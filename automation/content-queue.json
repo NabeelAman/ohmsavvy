@@ -78,7 +78,11 @@
       "Extech EX355",
       "Extech EX505A",
       "Extech EX430A",
-      "Hioki DT4256"
+      "Hioki DT4256",
+      "Fluke 1507",
+      "Fluke 325",
+      "Fluke 375 FC",
+      "Fluke 376 FC"
     ],
     "soldering-irons": [
       "Hakko FX888D",

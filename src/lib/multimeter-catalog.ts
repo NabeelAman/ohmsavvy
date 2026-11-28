@@ -489,14 +489,14 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best for 4-20 mA Loops",
-    // Specs per fluke.com (Fluke 789 ProcessMeter product page and spec table). Photo: Amazon main image of B000R8ETKW, shows "FLUKE 789 PROCESSMETER". Amazon-buyable 2026-10-24 (third-party seller, 1 left).
+    // Specs per fluke.com (Fluke 789 ProcessMeter product page and spec table). Photo: Amazon main image of B000R8ETKW, shows "FLUKE 789 PROCESSMETER". Amazon-buyable 2026-10-24 (third-party seller, 1 left); re-checked 2026-11-28: In Stock with add-to-cart at ZIP 10001.
     name: "Fluke 789",
     verifiedAt: "2026-10-24",
     image: "https://m.media-amazon.com/images/I/71dt8oDb+JL._SL1500_.jpg",
     rating: 4.7,
     bottomLine: "A full multimeter that also sources, simulates and powers 4-20 mA loops, with 0.001 mA resolution.",
     verdict:
-      "The 789 ProcessMeter is a 1000 V CAT IV 600V / CAT III 1000V multimeter with a process calibrator built in. It measures DC mA to 30 mA with 0.001 mA resolution and 0.05% accuracy, and it sources or simulates 0-20 or 4-20 mA at the same resolution, with 24 V compliance. A built-in 24 V loop supply powers a transmitter, the 250 Ω HART resistor is selectable, % of span shows next to the mA reading, and SpanCheck, step and ramp make valve and transmitter checks quick. It is expensive, and Amazon's new stock was down to one unit from a third-party seller.",
+      "The 789 ProcessMeter is a 1000 V CAT IV 600V / CAT III 1000V multimeter with a process calibrator built in. It measures DC mA to 30 mA with 0.001 mA resolution and 0.05% accuracy, and it sources or simulates 0-20 or 4-20 mA at the same resolution, with 24 V compliance. A built-in 24 V loop supply powers a transmitter, the 250 Ω HART resistor is selectable, % of span shows next to the mA reading, and SpanCheck, step and ramp make valve and transmitter checks quick. It is expensive for anyone who doesn't work on 4-20 mA loops.",
     specs: [
       { label: "Accuracy", value: "True RMS AC volts; 0.05% DC mA" },
       { label: "Safety rating", value: "CAT IV 600V / CAT III 1000V" },
@@ -504,7 +504,7 @@ export const multimeterCatalogPicks: Pick[] = [
       { label: "Best for", value: "Instrument techs: 4-20 mA loops and transmitters" },
     ],
     pros: ["0.001 mA measure and source resolution", "24 V loop power and 250 Ω HART resistor", "% of span, SpanCheck, step and ramp"],
-    cons: ["Expensive for a single-function-group meter", "Limited new Amazon stock from a third-party seller"],
+    cons: ["Expensive for a single-function-group meter", "Its sourcing and loop features are wasted outside process and instrumentation work"],
     ctaHref: "https://www.amazon.com/dp/B000R8ETKW?tag=ohmsavvy-20",
   },
   {
@@ -1106,5 +1106,85 @@ export const multimeterCatalogPicks: Pick[] = [
     pros: ["Low-pass filter plus AUTO V low-impedance mode", "4–20 mA percentage display and AC voltage detection", "CAT IV 600V, 3-year warranty, -25 to 65°C operation"],
     cons: ["No microamp range; DC current starts at 60 mA", "No temperature function", "IP40 only; drop height not stated"],
     ctaHref: "https://www.amazon.com/dp/B011DESFZS?tag=ohmsavvy-20",
+  },
+  {
+    badge: "Best Standalone Insulation Tester",
+    // Specs per fluke.com (Fluke 1507 product page and spec table, checked 2026-11-28): insulation test 50/100/250/500/1000 V (+20% / -0%), 0.01 MΩ to 10 GΩ, accuracy ±(3% + 5) at 50/100 V, ±(1.5% + 5) at 250/500 V and at 1000 V to 2000 MΩ, ±(10% + 3) above 2000 MΩ; 1 mA nominal test current; max capacitive load 1 µF; auto discharge <0.5 s for 1 µF or less; test inhibited above 30 V; automatic PI and DAR; Compare (pass/fail); earth bond 20.00 Ω to 20.00 kΩ, ±(1.5% + 3), >200 mA, open-circuit 4-8 V; AC/DC volts 600.0 V range, ±(2% + 3) at 50-400 Hz, 3 MΩ input; remote probe included; CAT IV 600V; IP40; 4 × AA, at least 1000 insulation tests and 2500 earth-bond measurements; 5.0 x 10.0 x 20.3 cm; 550 g; one-year warranty. Not a multimeter: no current, capacitance or frequency. Photo: Amazon main image of B000X4O9WI, shows "FLUKE 1507 INSULATION TESTER". Amazon-buyable 2026-11-28.
+    name: "Fluke 1507",
+    verifiedAt: "2026-11-28",
+    image: "https://m.media-amazon.com/images/I/71XfpQSOSrL._AC_SL1500_.jpg",
+    rating: 4.5,
+    bottomLine: "A dedicated 50–1000 V insulation tester reading to 10 GΩ, with PI/DAR, pass/fail compare and a 200 mA earth-bond test.",
+    verdict:
+      "The Fluke 1507 is a megohmmeter, not a multimeter. It tests insulation at 50, 100, 250, 500 and 1000 V from 0.01 MΩ to 10 GΩ, works out polarization index and dielectric absorption ratio automatically, and has a Compare function that flags pass or fail against a limit for repetitive tests. A low-resistance earth-bond range from 20.00 Ω to 20.00 kΩ uses more than 200 mA of test current, and a remote probe is included. It also reads AC/DC voltage to 600 V at ±(2% + 3) to confirm a circuit is dead. It doesn't measure current, capacitance or frequency, and Fluke gives it a one-year warranty.",
+    specs: [
+      { label: "Accuracy", value: "±(1.5% + 5) at 250–1000 V (to 2000 MΩ)" },
+      { label: "Safety rating", value: "CAT IV 600V" },
+      { label: "Auto-ranging", value: "Yes (insulation ranges)" },
+      { label: "Best for", value: "Motor, cable and panel insulation tests" },
+    ],
+    pros: ["Five test voltages, 50 V to 1000 V, up to 10 GΩ", "Automatic PI/DAR and pass/fail Compare", "200 mA earth-bond resistance test and remote probe"],
+    cons: ["Not a multimeter: no current, capacitance or frequency", "One-year warranty", "Voltage reading only ±(2% + 3)"],
+    ctaHref: "https://www.amazon.com/dp/B000X4O9WI?tag=ohmsavvy-20",
+  },
+  {
+    badge: "Best Compact AC/DC Clamp",
+    // Specs per fluke.com (Fluke 325 product page and spec table, checked 2026-11-28): True RMS; AC current 40.00 / 400.0 A, ±(2% + 5) 45-65 Hz, ±(2.5% + 5) 65-400 Hz; DC current 40.00 / 400.0 A, ±(2% + 5); AC V 600.0 V ±(1.5% + 5); DC V 600.0 V ±(1.0% + 5); resistance 400.0 Ω / 4000 Ω / 40.00 kΩ ±(1.0% + 5); continuity ≤30 Ω; capacitance to 1000 µF; frequency 5.0-500.0 Hz; contact temperature -10.0 to 400.0 °C with Type K thermocouple included; max wire 30 mm (600 MCM); backlight, hold, Min/Max; CAT III 600V / CAT IV 300V; 2 × AAA; 207 x 75 x 34 mm; 283 g; two-year warranty; TL75 leads and soft case included. Display counts and battery life not stated. Photo: Amazon main image of B0091EXB2A, shows "FLUKE 325 TRUE RMS CLAMP METER". Amazon-buyable 2026-11-28.
+    name: "Fluke 325",
+    verifiedAt: "2026-11-28",
+    image: "https://m.media-amazon.com/images/I/51VwXbOhWjL._SL1500_.jpg",
+    rating: 4.6,
+    bottomLine: "Fluke's smallest AC/DC clamp: 400 A both ways, plus temperature, capacitance, frequency and Min/Max in 283 g.",
+    verdict:
+      "The Fluke 325 adds DC current to the 323's formula. It clamps 400 A AC or DC, reads 600 V AC/DC, resistance to 40 kΩ, capacitance to 1000 µF, frequency from 5 to 500 Hz and contact temperature from -10 to 400 °C with the included Type K probe, and it has a backlight, Min/Max and hold. The jaws take a conductor up to 30 mm. It is rated CAT III 600V / CAT IV 300V and runs on two AAA cells with a two-year warranty. The limits are the 600 V ceiling, no inrush, no LoZ and no wireless logging, which is where the 375 FC comes in.",
+    specs: [
+      { label: "Accuracy", value: "True RMS, ±(2% + 5) A at 45–65 Hz" },
+      { label: "Safety rating", value: "CAT III 600V / CAT IV 300V" },
+      { label: "Auto-ranging", value: "Not stated" },
+      { label: "Best for", value: "AC/DC current, HVAC and solar DC checks" },
+    ],
+    pros: ["Clamps DC as well as AC current, to 400 A", "Temperature, capacitance and frequency built in", "Backlight and Min/Max in a 283 g body"],
+    cons: ["600 V maximum and CAT IV only to 300 V", "No inrush, LoZ or wireless logging", "Display counts and battery life not stated"],
+    ctaHref: "https://www.amazon.com/dp/B0091EXB2A?tag=ohmsavvy-20",
+  },
+  {
+    badge: "Best 600 A Wireless Clamp",
+    // Specs per fluke.com (Fluke 375 FC product page and spec table, checked 2026-11-28): True RMS; AC current (jaw) 600.0 A, ±(2% + 5) 10-100 Hz, ±(2.5% + 5) 100-500 Hz; DC current 600.0 A ±(2% + 5); AC to 2500 A with the optional iFlex probe (not included), ±(3% + 5) 5-500 Hz; AC V 1000 V ±(1.5% + 5) 20-500 Hz; DC V 1000 V ±(1% + 5); mV DC 500.0 mV; resistance 60 kΩ ±(1% + 5); capacitance 1000 µF ±(1% + 4); frequency 5.0-500.0 Hz; Min/Max/Avg and inrush; VFD low-pass filter; jaw opening 34 mm; Fluke Connect over Bluetooth; CAT III 1000V / CAT IV 600V; IP30 (non-operating); 2 × AA; 249 x 85 x 45 mm; 395 g; three-year warranty; TL75 leads and soft case included. No temperature function; display counts, LoZ and battery life not stated. Photo: Amazon main image of B017OVC1U4, shows "FLUKE 375 FC TRMS CLAMP METER". Amazon-buyable 2026-11-28.
+    name: "Fluke 375 FC",
+    verifiedAt: "2026-11-28",
+    image: "https://m.media-amazon.com/images/I/51EnuC3a1vL._SL1500_.jpg",
+    rating: 4.6,
+    bottomLine: "A 600 A AC/DC clamp rated to 1000 V with inrush, a VFD filter and Fluke Connect logging; iFlex extends it to 2500 A.",
+    verdict:
+      "The 375 FC is the industrial step up from Fluke's 32x clamps. Its jaws read 600 A AC or DC, voltage goes to 1000 V AC/DC, and the safety rating is CAT III 1000V / CAT IV 600V, so it suits commercial panels, drives and solar arrays. It records inrush and Min/Max/Avg, has a low-pass filter for variable-frequency drive outputs, measures millivolts, resistance to 60 kΩ, capacitance to 1000 µF and frequency, and sends readings to a phone over Fluke Connect. An optional iFlex probe, sold separately, reads AC current to 2500 A on big or awkward conductors. It has no temperature function and the case is only IP30.",
+    specs: [
+      { label: "Accuracy", value: "True RMS, ±(2% + 5) A at 10–100 Hz" },
+      { label: "Safety rating", value: "CAT III 1000V / CAT IV 600V" },
+      { label: "Auto-ranging", value: "Not stated" },
+      { label: "Best for", value: "Commercial panels, motors, drives, PV" },
+    ],
+    pros: ["600 A AC/DC jaw, 1000 V AC/DC, CAT IV 600V", "Inrush, Min/Max/Avg and a VFD low-pass filter", "Fluke Connect logging; iFlex input to 2500 A"],
+    cons: ["iFlex probe not included", "No temperature measurement", "IP30 only (non-operating)"],
+    ctaHref: "https://www.amazon.com/dp/B017OVC1U4?tag=ohmsavvy-20",
+  },
+  {
+    badge: "Best High-Current Clamp with iFlex",
+    // Specs per fluke.com (Fluke 376 FC product page and spec table, checked 2026-11-28): True RMS; AC current (jaw) 999.9 A, ±(2% + 5) 10-100 Hz, ±(2.5% + 5) 100-500 Hz; DC current 999.9 A ±(2% + 5); iFlex AC to 2500 A, ±(3% + 5) 5-500 Hz, iFlex probe included (18 in or 36 in by model); AC V 1000 V ±(1% + 5) 20-500 Hz; DC V 1000 V ±(1% + 5); mV DC 500.0 mV; resistance 60 kΩ ±(1% + 5); capacitance 1000 µF ±(1% + 4); frequency 5.0-500.0 Hz; inrush and Min/Max/Avg; low-pass (VFD) filter; jaw opening 34 mm; Fluke Connect over Bluetooth; CAT III 1000V / CAT IV 600V; IP30 (non-operating); 2 × AA; 249 x 85 x 45 mm; 395 g; TL75 leads, TPAK magnetic strap and soft case included. Warranty, temperature function, display counts and battery life not stated on the product page. Photo: Amazon main image of B017OVC2QM, shows "FLUKE 376 FC TRMS CLAMP METER" and "1000A" on the jaw. Amazon-buyable 2026-11-28.
+    name: "Fluke 376 FC",
+    verifiedAt: "2026-11-28",
+    image: "https://m.media-amazon.com/images/I/512K1hD6xaL._SL1500_.jpg",
+    rating: 4.6,
+    bottomLine: "A 999.9 A AC/DC clamp rated CAT IV 600V, shipped with an iFlex probe for AC current to 2500 A and Fluke Connect logging.",
+    verdict:
+      "The 376 FC is built for big conductors. The jaws read 999.9 A AC or DC, and the included iFlex flexible probe wraps around bus bars and bundled cables to read AC current up to 2500 A. Voltage goes to 1000 V AC/DC at ±(1% + 5), and it adds inrush, Min/Max/Avg, a low-pass filter for drive outputs, millivolts, resistance to 60 kΩ, capacitance to 1000 µF and frequency. Readings go to a phone over Fluke Connect, and a magnetic strap is in the box. It is rated CAT III 1000V / CAT IV 600V. It has no temperature or microamp function, so it isn't an HVAC flame-sensor tool, and the case is only IP30.",
+    specs: [
+      { label: "Accuracy", value: "True RMS, ±(2% + 5) A at 10–100 Hz" },
+      { label: "Safety rating", value: "CAT III 1000V / CAT IV 600V" },
+      { label: "Auto-ranging", value: "Not stated" },
+      { label: "Best for", value: "Switchgear, feeders, large motors and PV" },
+    ],
+    pros: ["999.9 A AC/DC jaw plus included iFlex to 2500 A AC", "Inrush, Min/Max/Avg, VFD filter and Fluke Connect", "CAT IV 600V with a TPAK magnetic strap"],
+    cons: ["No temperature or microamp range", "Warranty not stated on Fluke's product page", "IP30 only (non-operating)"],
+    ctaHref: "https://www.amazon.com/dp/B017OVC2QM?tag=ohmsavvy-20",
   },
 ];

@@ -72,7 +72,7 @@ const review: ProductReviewContent = {
     },
     {
       heading: "The current limit and other gaps",
-      body: "Current is the weak point. Fluke lists only 60 mA and 400 mA ranges, AC and DC, protected by a 0.44 A fuse and allowed a 600 mA overload for two minutes at most. That covers control circuits and 4–20 mA loops, but a fractional-horsepower motor drawing 1.5 A is already almost four times the top range, so running current needs a clamp meter. Kits that add the I400, 62MAX+ or MDT accessories have their own Amazon listings; the one we link is the bare meter. The case is IP40 in non-operating conditions, the drop rating isn't stated, and the warranty is three years, extendable to five with registration within 45 days according to the data sheet, an offer Fluke says may end without notice."
+      body: "Current is the weak point. Fluke lists only 60 mA and 400 mA ranges, AC and DC, protected by a 0.44 A fuse and allowed a 600 mA overload for two minutes at most. That covers control circuits and 4–20 mA loops, but a fractional-horsepower motor drawing 1.5 A is already almost four times the top range, so running current needs a clamp meter. Kits that add the I400, 62MAX+ or MDT accessories have their own Amazon listings; the one we link is the bare meter. The case is IP40 in non-operating conditions, the drop rating isn't stated, and the warranty is three years, extendable to five with registration within 45 days according to the data sheet, an offer Fluke says may end without notice. If you already own a good multimeter and want a standalone megohmmeter instead, our Fluke 1507 vs Fluke 1587 FC comparison weighs the 1507's 10 GΩ range and 200 mA earth-bond test against this meter."
     },
     {
       heading: "Battery life, size and spec conflicts",
@@ -132,6 +132,10 @@ const review: ProductReviewContent = {
     href: "/multimeters/best-multimeters"
   },
   related: [
+    {
+      label: "Fluke 1507 vs Fluke 1587 FC",
+      href: "/multimeters/fluke-1507-vs-fluke-1587-fc"
+    },
     {
       label: "Fluke 1577 vs Fluke 1587 FC",
       href: "/multimeters/fluke-1577-vs-fluke-1587-fc"

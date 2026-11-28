@@ -320,6 +320,11 @@ const comparison: ProductComparisonContent = {
           <Link href="/multimeters/fluke-t5-600-vs-fluke-323" className={link}>
             Fluke T5-600 vs 323
           </Link>
+          .{" "}
+          For a Fluke HVAC clamp with a flame-sensor µA range, set against Fluke&apos;s high-current iFlex model, read{" "}
+          <Link href="/multimeters/fluke-376-fc-vs-fluke-902-fc" className={link}>
+            Fluke 376 FC vs Fluke 902 FC
+          </Link>
           .
         </p>
       </section>

@@ -267,6 +267,11 @@ const comparison: ProductComparisonContent = {
           <Link href="/multimeters/fluke-175-vs-fluke-177" className={link}>
             Fluke 175 vs 177
           </Link>
+          .{" "}
+          And if the 117&apos;s VoltAlert and LoZ appeal but you want to keep the 175&apos;s 1000 V ranges in view, see{" "}
+          <Link href="/multimeters/fluke-117-vs-fluke-175" className={link}>
+            Fluke 117 vs Fluke 175
+          </Link>
           .
         </p>
         <KeyIdea title="Capability versus convenience">

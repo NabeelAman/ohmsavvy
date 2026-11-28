@@ -245,6 +245,11 @@ const comparison: ProductComparisonContent = {
           <Link href="/multimeters/clamp-meter-buying-guide" className={link}>
             clamp meter buying guide
           </Link>
+          .{" "}
+          If DC amps or temperature matter more than the T5&apos;s open-jaw design, compare the 323 with its sibling in{" "}
+          <Link href="/multimeters/fluke-323-vs-fluke-325" className={link}>
+            Fluke 323 vs Fluke 325
+          </Link>
           .
         </p>
       </section>

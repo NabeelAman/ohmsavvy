@@ -225,7 +225,12 @@ export default function ClampMeterBuyingGuidePage() {
             <Link href="/multimeters/best-multimeters" className="text-accent hover:underline">
               full multimeter roundup
             </Link>
-            .
+            .{" "}
+            If you are choosing between a compact 600 V clamp and a 1000 V industrial one, our{" "}
+            <Link href="/multimeters/fluke-325-vs-fluke-375-fc" className="text-accent hover:underline">
+              Fluke 325 vs Fluke 375 FC
+            </Link>{" "}
+            comparison shows what inrush, iFlex and CAT IV 600V add.
           </p>
         </section>
       </div>

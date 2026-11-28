@@ -117,7 +117,11 @@ export default function WhyDoCarHeadlightsKeepBurningOutPage() {
           With power off, unplug the headlight connector and look for corrosion, discoloration from heat, or
           signs of moisture intrusion. A connector with slightly loose or corroded pins concentrates
           resistance at that point, heating up and sometimes damaging the bulb&apos;s base or socket over
-          repeated cycles.
+          repeated cycles. To check whether a removed bulb is actually dead, or the socket is at fault, see{" "}
+          <Link href="/multimeters/how-to-test-a-headlight-bulb-with-a-multimeter" className={link}>
+            how to test a headlight bulb with a multimeter
+          </Link>
+          .
         </p>
         <DataTable
           head={["Observation", "Likely cause"]}

@@ -105,7 +105,12 @@ export default function WhyDoesMyCarKeepBlowingFusesPage() {
         <p className="text-muted leading-7">
           Check the number printed on the blown fuse against the rating shown in the owner&apos;s manual or
           on the fuse box cover for that specific slot. A previous repair using the wrong rating is an easy
-          thing to overlook and a common, simple explanation before assuming a wiring fault.
+          thing to overlook and a common, simple explanation before assuming a wiring fault. To confirm which
+          fuse has actually blown without pulling every one, see{" "}
+          <Link href="/multimeters/how-to-test-a-car-fuse-with-a-multimeter" className={link}>
+            how to test a car fuse with a multimeter
+          </Link>
+          .
         </p>
       </section>
 

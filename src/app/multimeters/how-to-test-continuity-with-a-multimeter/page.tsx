@@ -124,7 +124,12 @@ export default function HowToTestContinuityWithAMultimeterPage() {
           capacitor, a battery still connected — adds its own current into the measurement and can both give a
           meaningless reading and stress the meter&apos;s continuity circuit. Before testing, switch off the
           circuit at its source, then confirm it&apos;s dead with a voltage check in AC or DC volts mode. Only
-          once the display reads at or near 0 V should you switch to continuity.
+          once the display reads at or near 0 V should you switch to continuity. The same rule applies to holiday
+          light strings: unplug the set before beeping out bulbs and sockets, as described in{" "}
+          <Link href="/multimeters/how-to-fix-christmas-lights-half-out" className={link}>
+            how to fix Christmas lights half out
+          </Link>
+          .
         </p>
       </section>
 

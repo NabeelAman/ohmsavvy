@@ -258,7 +258,12 @@ export default function HowToTestAFuseWithAMultimeterPage() {
           <Link href="/multimeters/car-fuse-power-on-one-side-only" className={link}>
             power on one side of a car fuse only
           </Link>{" "}
-          works through the possibilities.
+          works through the possibilities. The same continuity check covers the two small glass fuses hidden in a
+          Christmas light plug; see{" "}
+          <Link href="/multimeters/how-to-fix-christmas-lights-with-a-multimeter" className={link}>
+            how to fix Christmas lights with a multimeter
+          </Link>
+          .
         </p>
       </section>
 

@@ -176,7 +176,12 @@ export default function HowToMeasureTheResistanceOfASpeakerWithAMultimeterPage()
           audio signal. It changes with frequency and includes effects from the coil&apos;s inductance and the
           cone&apos;s motion. A multimeter instead passes a small direct current through the coil and reports
           the resistance of the copper or aluminum wire, often written as Re or DCR on spec sheets. That
-          figure is always lower than the nominal rating.
+          figure is always lower than the nominal rating. If the coil reads normal but the speaker is still silent,
+          check the signal reaching it with{" "}
+          <Link href="/multimeters/how-to-test-audio-signal-with-a-multimeter" className={link}>
+            how to test an audio signal with a multimeter
+          </Link>
+          .
         </p>
         <Figure
           caption={

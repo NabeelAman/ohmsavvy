@@ -190,7 +190,12 @@ export default function AcVsDcVoltagePage() {
           </Link>
           . With AC there is no fixed positive side, so lead orientation doesn&apos;t change the reading.
           For AC from motor drives, dimmers or LED drivers, whose waveforms are far from a clean sine, a True
-          RMS meter gives an accurate figure where an average-responding meter can read noticeably off.
+          RMS meter gives an accurate figure where an average-responding meter can read noticeably off. For the
+          full outlet procedure, step by step, see{" "}
+          <Link href="/multimeters/how-to-test-ac-voltage-with-a-multimeter" className={link}>
+            how to test AC voltage with a multimeter
+          </Link>
+          .
         </p>
       </section>
 

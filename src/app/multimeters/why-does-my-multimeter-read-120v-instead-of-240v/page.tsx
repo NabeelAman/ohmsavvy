@@ -227,7 +227,11 @@ export default function MultimeterReads120Instead240Page() {
           The first two are about 120 V; the third is about 240 V. A reading of 120 V is therefore only
           &quot;wrong&quot; if you took it between L1 and L2. Ordinary outlets use one leg and neutral, so they
           read 120 V. Large appliances connect across both legs, and some also use the neutral to run 120 V
-          controls.
+          controls. For the routine check of a dryer, range or air conditioner circuit, start with{" "}
+          <Link href="/multimeters/how-to-check-240-voltage-with-a-multimeter" className={link}>
+            how to check 240 voltage with a multimeter
+          </Link>
+          .
         </p>
         <Figure
           caption={

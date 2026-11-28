@@ -360,7 +360,11 @@ export default function HowToCheckAnOutletForGroundWithAMultimeterPage() {
           through armored cable or metal conduit. To check, measure from the hot slot to the center cover-plate
           screw, which threads into the metal yoke and box. About 120 V means the box has a ground path; 0 V or a
           ghost reading means it doesn&apos;t. Paint on the screw can give a false zero, so scrape the probe tip on
-          the screw head.
+          the screw head. Not sure whether a large outlet is 120 V or 240 V before you probe it? See{" "}
+          <Link href="/multimeters/how-to-tell-if-an-outlet-is-110-or-220" className={link}>
+            how to tell if an outlet is 110 or 220
+          </Link>
+          .
         </p>
         <KeyIdea title="Two readings must match">
           Hot to neutral and hot to ground should read the same within a volt or two. If they don&apos;t, the ground

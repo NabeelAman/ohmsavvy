@@ -149,7 +149,12 @@ export default function CarRadioNoSoundPage() {
           voice coil usually reads a little below its rating on a meter&apos;s ohms range, roughly 3 to 4 Ω
           for a 4 Ω speaker. A reading of OL means an open coil or a broken wire, and a reading near 0 Ω on a
           pair means the two speaker wires are shorted together, a fault that can make many head units mute
-          or shut down their amplifier to protect themselves.
+          or shut down their amplifier to protect themselves. If the system uses a separate amplifier, check its
+          power, remote and ground as described in{" "}
+          <Link href="/multimeters/how-to-test-a-car-amp-with-a-multimeter" className={link}>
+            how to test a car amp with a multimeter
+          </Link>
+          .
         </p>
       </section>
 

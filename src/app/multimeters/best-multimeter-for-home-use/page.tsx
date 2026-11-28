@@ -97,6 +97,16 @@ const faqs = [
     answer:
       "For checking outlets, batteries and fuses, an average-responding meter such as the Fluke 107 or Klein MM325 reads correctly, because household mains is close to a clean sine wave. True RMS matters when you measure current or voltage on dimmers, variable-speed appliances, LED drivers or inverters, where waveforms are distorted. Most meters ranked near the top here are True RMS, so you don't have to choose.",
   },
+  {
+    question: "How quickly does a multimeter's auto power-off switch it off?",
+    answer:
+      "It depends on the model: makers commonly set the timeout somewhere between about 15 and 30 minutes of no button presses or dial changes, and some meters let you disable it for long logging sessions. Check the manual for your meter. If a meter turns off in the middle of a Min/Max recording, look for the disable option, usually a button held while switching on.",
+  },
+  {
+    question: "What accessories should come with a home multimeter?",
+    answer:
+      "At minimum, a pair of test leads with probe caps and the meter's batteries. Useful extras are a thermocouple for the temperature range, alligator clips for hands-free testing, a holster or zip case, and a spare fuse. Check the box contents on the listing before buying, because a temperature function is useless without its probe and some meters sell it separately.",
+  },
 ];
 
 const fitNotes: Record<string, string> = {
@@ -305,6 +315,29 @@ export default function BestMultimeterForHomeUsePage() {
             </Link>
             .
           </KeyIdea>
+        </div>
+        <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold">Auto-ranging, temperature, auto-off and what comes in the box</h2>
+          <p className="text-muted leading-7">
+            A home meter sits in a drawer for weeks between jobs, so the features that matter are the ones that make it
+            ready and easy to use the moment something breaks.
+          </p>
+          <DataTable
+            head={["Feature", "Why a homeowner wants it", "What to check"]}
+            rows={[
+              ["Auto-ranging", "No guessing between 200 V and 600 V ranges on an outlet", "Listed as auto-ranging; most meters here are"],
+              ["Temperature input", "Check fridge, freezer, oven, AC vent and water heater temperatures", "A °F/°C dial position and an included thermocouple"],
+              ["Auto power-off", "The battery is still good next time you need the meter", "Mentioned in the manual; the timeout varies by model"],
+              ["Backlight", "Readable inside cabinets, panels and crawl spaces", "A backlight button"],
+              ["Accessories in the box", "Start testing without buying extras", "Test leads with probe caps, batteries, a holster or case, and a thermocouple if the meter reads temperature"],
+            ]}
+          />
+          <p className="text-muted leading-7">
+            Temperature is the most underrated of these for a household. A freezer should hold about 0 °F (−18 °C) and a
+            refrigerator about 37 to 40 °F (3 to 4 °C), and air leaving a working central AC vent is typically 15 to 20 °F
+            cooler than the return air. A thermocouple taped in place settles in a few minutes and tells you whether the
+            appliance or the thermostat is the problem.
+          </p>
         </div>
       </section>
 

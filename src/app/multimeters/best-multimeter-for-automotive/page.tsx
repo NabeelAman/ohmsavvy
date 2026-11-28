@@ -77,6 +77,16 @@ const faqs = [
     answer:
       "Use a scope when the shape of the signal matters: a crank sensor with a missing tooth, a noisy cam signal, injector inductive kick or CAN bus traffic. A multimeter averages or samples a few times a second, so it shows that a signal exists but not whether every pulse is right. Many technicians carry both and start with the meter.",
   },
+  {
+    question: "Can an automotive multimeter check temperature?",
+    answer:
+      "Many can, through a Type K thermocouple plugged into the meter. That lets you check coolant temperature against the gauge, A/C vent output and exhaust or catalytic converter temperatures. Check whether the probe is included: on this list the Innova 3340 ships with one, while Fluke lists the probe as optional for the 88V. A meter with no temperature position can't add it later.",
+  },
+  {
+    question: "Why doesn't my meter read zero ohms when I short the leads together?",
+    answer:
+      "Because the test leads, probe tips and jack contacts have resistance of their own, typically a few tenths of an ohm. That is normal. Subtract it from low readings, or use the meter's REL or zero function if it has one. If the shorted reading is above about 1 Ω or jumps around, the leads are worn or a plug is loose; replace or reseat them before testing grounds.",
+  },
 ];
 
 const fitNotes: Record<string, string> = {
@@ -273,6 +283,37 @@ export default function BestMultimeterForAutomotivePage() {
             </Link>{" "}
             is at fault.
           </KeyIdea>
+        </div>
+        <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold">Everyday features that make a car meter easier to use</h2>
+          <p className="text-muted leading-7">
+            Engine functions get the attention, but most of a session under the hood is spent on plain volts and ohms,
+            often with the meter balanced on a fender or hanging from the hood. These general features decide how pleasant
+            that is. Check each one on the spec sheet of any meter you shortlist, because budget meters often drop one or two.
+          </p>
+          <DataTable
+            head={["Feature", "What it does", "Why it matters on a car"]}
+            rows={[
+              ["Auto-ranging", "Picks the scale for you", "One less setting while you back-probe with both hands"],
+              ["Data Hold", "Freezes the reading", "Read cranking voltage or a sensor value from the driver's seat"],
+              ["Min/Max", "Records the lowest and highest values", "Catches the voltage dip while cranking or a sensor dropout"],
+              ["Analog bar graph", "A fast-moving bar under the digits", "Shows a fluctuating sensor or charging voltage more clearly than flickering digits"],
+              ["Backlit, large display", "Readable in shade and footwells", "Engine bays and under-dash work are rarely well lit"],
+              ["Auto power-off", "Switches off after a period of no use", "Saves the battery when the meter is left on a seat"],
+              ["Low-battery indicator", "Warns before readings drift", "A weak battery can skew ohms readings, so trust a meter that tells you"],
+              ["True RMS", "Correct AC readings on distorted waveforms", "Only matters for AC ripple and sensor checks; DC work doesn't need it"],
+            ]}
+          />
+          <p className="text-muted leading-7">
+            Who needs which meter comes down to the work. A DIY owner checking batteries, fuses and grounds needs only an
+            accurate auto-ranging meter with a 10 A input and good leads. A hobbyist tuning older engines benefits from RPM
+            and dwell. A professional technician earns back the cost of fast peak capture, a high safety rating for hybrids
+            and a tough case. For the basics of each test, see our guide on{" "}
+            <Link href="/multimeters/how-to-use-an-automotive-multimeter" className={linkClass}>
+              how to use an automotive multimeter
+            </Link>
+            .
+          </p>
         </div>
       </section>
 

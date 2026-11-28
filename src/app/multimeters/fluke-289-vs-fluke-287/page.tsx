@@ -16,6 +16,13 @@
 // about 3 kΩ), fixed 1000 V manual range; AC low-pass filter that blocks above 1 kHz, manual ranging only.
 // Logging-vs-snapshot for professional electricians is covered by /multimeters/fluke-87v-vs-fluke-289 (another page);
 // this page compares the two 280 Series models and their electronics-repair use.
+// Added 2026-11-28 per the fluke.com 287 and 289 product pages (fetched this time): both "50,000 count, 1/4 VGA"
+// display with white backlight; real-time clock time-stamps saved readings; TrendCapture; Fluke Connect compatible
+// with the ir3000 FC wireless connector; ShareLive video call needs the Fluke Connect app and the ir3000 FC; in the box
+// meter, "(1 pair) TL71 Test Leads", AC175 alligator clips, "6 AA batteries (installed)", quick reference guide (the 287
+// list says "(1 pair) AC175"); 870.9 g (28 oz) each; limited lifetime warranty. Memory wording conflicts on fluke.com
+// (289: 15,000 events in features vs "up 10,000" in overview; 287: 10,000 readings in the table vs 15,000 events in the
+// overview); the manual's 10,000 intervals / 15,000 records figures above stand.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, FlowDiagram, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -406,6 +413,34 @@ const comparison: ProductComparisonContent = {
         to check whether voltage is present, since it can hide some of it; measure unfiltered first. Never use LoZ on
         circuits that a 3 kΩ load could damage.
       </Callout>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Display, clock, Fluke Connect and what ships in the box</h2>
+        <p className="text-muted leading-7 mb-4">
+          The parts you see and hold are the same on both meters. Fluke&apos;s product pages describe a 50,000-count
+          quarter-VGA screen with a white backlight on each, a real-time clock that time-stamps every saved
+          reading, and TrendCapture, which draws a logging session as a graph on the meter so you can spot a dip
+          without a PC. Both weigh 870.9 g on six AA cells, and both carry a limited lifetime warranty.
+        </p>
+        <DataTable
+          head={["", "Fluke 287", "Fluke 289"]}
+          rows={[
+            ["Display", "50,000-count 1/4 VGA, white backlight", "50,000-count 1/4 VGA, white backlight"],
+            ["Real-time clock and TrendCapture", "Yes", "Yes"],
+            ["Wireless", "Fluke Connect via optional ir3000 FC", "Fluke Connect via optional ir3000 FC"],
+            ["ShareLive video call", "Yes, with app and ir3000 FC", "Yes, with app and ir3000 FC"],
+            ["In the box", "TL71 leads, AC175 clips, 6 AA, guide", "TL71 leads, AC175 clips, 6 AA, guide"],
+            ["Weight", "870.9 g", "870.9 g"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Fluke Connect needs the optional ir3000 FC wireless connector, which isn&apos;t
+          in either box. With it, readings stream to the Fluke Connect phone app, and ShareLive lets a colleague
+          watch the live reading on a video call, handy when a senior tech is talking an apprentice through a fault.
+          One caution on memory: Fluke&apos;s own pages quote both 10,000 and 15,000 for each meter in different
+          places. The shared users manual settles it as up to 10,000 recorded intervals within a 15,000-record budget,
+          identical on both.
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -445,6 +480,16 @@ const comparison: ProductComparisonContent = {
       question: "Which has the better microamp range, the 287 or 289?",
       answer:
         "Neither: they're identical. Both have a 500 µA range resolving 0.01 µA with DC accuracy of ±(0.075% + 20) and a burden of 102 µV per µA, plus a 5,000 µA range at 0.1 µA. A 300 µA sleep current drops about 31 mV across either meter, which is usually harmless on a 3.3 V rail.",
+    },
+    {
+      question: "Do the Fluke 287 and 289 work with the Fluke Connect app?",
+      answer:
+        "Yes, with an accessory. Fluke lists both as Fluke Connect compatible through the ir3000 FC wireless connector, which is sold separately. The app can then show and save readings on a phone, and ShareLive video calls let someone else see the meter's reading live. Neither box includes the connector.",
+    },
+    {
+      question: "What comes in the box with the Fluke 287 and 289?",
+      answer:
+        "Fluke lists the same kit for both: the meter, one pair of TL71 test leads, AC175 alligator clips, six installed AA batteries and a quick reference guide. No temperature probe or PC cable is listed, so a thermocouple probe and the interface for FlukeView Forms or Fluke Connect are separate purchases.",
     },
   ],
   roundup: { label: "See the best multimeters for electronics repair", href: "/multimeters/best-multimeters-for-electronics-repair" },

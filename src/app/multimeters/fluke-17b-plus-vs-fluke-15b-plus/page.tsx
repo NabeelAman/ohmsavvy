@@ -13,6 +13,8 @@
 // named. Frequency ranges 50.00 Hz/500.0 Hz/5.000 kHz/50.00 kHz/100.0 kHz, ±(0.1% + 3). Duty cycle 1-99%, 0.1%
 // resolution, 1% typical "at 50 or 60 Hz, 10% to 90% duty". AC current 40-400 Hz and AC volts 40-500 Hz on both.
 // 15B+ in the box: TL75 leads, 2 AA. 17B+ in the box: TL75 leads, Type-K probe, 2 AA.
+// Added 2026-11-28 per the fluke.com 17B+ page: "AC/DC voltage measurement up to 1000V" with a CAT III 600 V rating
+// (IEC 61010-1, IEC61010-2-030), and the box list (Fluke 17B+, TL75 leads, Type-K probe, 2 AA) names no carrying case.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -490,6 +492,21 @@ const comparison: ProductComparisonContent = {
       question: "Why does the Amazon 17B+ listing show a 17B MAX?",
       answer:
         "The listing's main photo shows a meter printed 17B MAX, the newer model, so the listing may now ship the successor rather than the 17B+. Check the product details and the seller's notes before you order if you specifically want the 17B+, and compare the specs you receive against Fluke's own page.",
+    },
+    {
+      question: "What is the highest voltage the Fluke 17B+ can measure?",
+      answer:
+        "Fluke lists AC and DC voltage up to 1000 V on the 17B+, and the 15B+ shares those ranges. The safety rating is the catch: CAT III 600V and CAT II 1000V. So a reading near 1000 V is only appropriate on CAT II circuits such as equipment plugged into outlets, never on building wiring or panels above 600 V.",
+    },
+    {
+      question: "Does the Fluke 17B+ come with a carrying case?",
+      answer:
+        "No. Fluke's box list for the 17B+ is the meter, TL75 test leads, a Type-K thermocouple probe and two AA batteries; the 15B+ box is the same minus the probe. Neither lists a case or holster, so if the meter will travel in a bag with other tools, a soft case is a worthwhile extra to protect the display.",
+    },
+    {
+      question: "Is the Fluke 17B+ worth the money over a no-name meter?",
+      answer:
+        "For many buyers, yes. You get Fluke's published accuracy, µA-to-10 A current ranges, temperature, frequency, duty cycle and MIN MAX, with a CAT III 600V rating from a maker that publishes full spec tables. The trade-offs are no True RMS and a one-year warranty. If you measure electronic loads often, a True RMS meter is the better spend.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

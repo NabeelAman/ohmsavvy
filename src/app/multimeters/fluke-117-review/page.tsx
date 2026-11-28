@@ -4,6 +4,10 @@
 // 40.00 MΩ; 9,999 µF; 50.00 kHz; LoZ mode; VoltAlert non-contact detection; Min/Max/Average; backlight;
 // 167 × 84 × 46 mm; 550 g; one 9 V battery, about 400 h without backlight; 3-year warranty.
 // The page lists no microamp range (1 mA maximum resolution per its FAQ).
+// Added 2026-11-28 per the fluke.com 117 page above: in the box "Fluke 117 Digital Multimeter", "(1 pair) 4 mm
+// silicone test lead set", "Holster", "Quick reference guide" (the Models section lists a user manual instead, so the
+// page is inconsistent); Min/Max/Average; 3-year warranty. The page doesn't mention automotive use, data hold or
+// relative mode. Automotive notes on this page are our inference from the published ranges, labeled as such.
 import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { buildMetadata } from "@/lib/metadata";
@@ -62,6 +66,10 @@ const review: ProductReviewContent = {
     {
       heading: "Daily handling and build quality",
       body: "This unit was bought by OhmSavvy and hands-on tested, which is why it carries our \"Hands-on Tested\" badge instead of being assessed from its spec sheet alone. Detailed results from that testing aren't published on this page yet; when they are, they'll appear here alongside the method we used, so you can judge them for yourself. Until then, every spec, strength and limitation on this page is checked against Fluke's own published data, and the verdict rests on what those specs mean for the work you'll actually do with the meter."
+    },
+    {
+      heading: "What's in the box",
+      body: "Fluke's 117 page lists the meter, a pair of 4 mm silicone test leads, a holster and a quick reference guide. The page's Models section names a user manual instead of the quick reference guide, so the printed paperwork may vary; the manual is also on Fluke's site. Silicone leads stay flexible in the cold and are a step up from the PVC leads Fluke lists for the 115. No temperature probe ships with it, because the 117 has no temperature function."
     }
   ],
   alternatives: [
@@ -110,6 +118,18 @@ const review: ProductReviewContent = {
     {
       question: "How long does the Fluke 117 battery last?",
       answer: "Fluke rates the single 9 V alkaline battery at about 400 hours of typical use with the backlight off. Heavy backlight use shortens that, and so does leaving the dial switched on between jobs, so make turning it off part of packing up. Keep a spare 9 V in the case for jobs where a dead meter means a return trip."
+    },
+    {
+      question: "Is the Fluke 117 rated CAT IV?",
+      answer: "No. Fluke rates the 117 CAT III 600V only. That covers outlets, branch circuits, lighting and distribution panels inside a building, but not CAT IV locations such as the service drop, meter base or the line side of the main breaker. If your work takes you there, look at a CAT IV 600V meter such as the Fluke 179 or 87V."
+    },
+    {
+      question: "Can the Fluke 117 be used for automotive work?",
+      answer: "For basic checks, yes: battery voltage, charging voltage, fuses, continuity and resistance are all within its ranges. Fluke doesn't market it for automotive use, though, and it lacks RPM, pulse width, temperature and a microamp or milliamp range for small parasitic-drain readings. For regular car work, an automotive meter such as the Fluke 88V is the better fit."
+    },
+    {
+      question: "Why choose the Fluke 117 over a cheaper meter?",
+      answer: "Its three electrician features work together: VoltAlert finds a live conductor without contact, AutoVolt picks AC or DC on its own, and the LoZ input drains ghost voltage that fools high-impedance meters. Add True RMS, a 6,000-count display, a 3-year warranty and CAT III 600V, and you get a meter built for daily residential and commercial electrical work."
     }
   ],
   roundup: {

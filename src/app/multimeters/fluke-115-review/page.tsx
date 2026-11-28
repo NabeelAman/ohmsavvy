@@ -6,6 +6,10 @@
 //   time; backlight; CAT III 600 V; 9 V alkaline battery, 400 h typical without backlight; 167 × 84 × 46 mm, 550 g;
 //   operating -10 to +50 °C; 3-year warranty.
 // Fluke 87V µA range (0.01 µA DC resolution) and temperature input per https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v
+// Added 2026-11-28 per the fluke.com 115 page above: in the box "Digital multimeter, Holster, Installed 9V battery,
+// 4 mm PVC-Insulated test lead, Quick Reference Guide"; Fluke staff answer on that page: "Yes the Fluke 115 Digital
+// Multimeter is autoranging"; "Min/Max/Average with elapsed time to record signal fluctuations". Auto power off, data
+// hold and relative mode are not mentioned on the page.
 import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { buildMetadata } from "@/lib/metadata";
@@ -68,6 +72,14 @@ const review: ProductReviewContent = {
       heading: "Bought and tested on our bench",
       body: "We bought this unit and used it directly rather than relying only on Fluke's published specifications, which is why it carries a \"Hands-on Tested\" badge. We're not publishing specific bench measurements yet — our hands-on testing program is still early — but direct use didn't turn up anything that contradicts Fluke's reliability record or the 115's positioning as a general field-service meter.",
     },
+    {
+      heading: "What's in the box",
+      body: "Fluke lists five items: the meter, a holster, an installed 9 V battery, a pair of 4 mm PVC-insulated test leads and a quick reference guide. There's no thermocouple (the 115 has no temperature function) and no alligator clips, so add clip-on accessories if you need hands-free connections on terminal strips. The holster is what you'll hang the meter from or prop it up with on a panel, so keep it on."
+    },
+    {
+      heading: "Walking the dial: one function at a time",
+      body: "Fluke's staff confirm the 115 is auto-ranging, so each test is a dial turn and two probe touches. Volts: dial to AC or DC volts, leads in COM and V, and the 6,000-count display shows to 0.1 V on the 600 V range. Frequency: shares the volts input and reads to 50 kHz. Current: move the red lead to the A jack, break the circuit and put the meter in series, staying under 10 A continuous. Diode: the meter applies its test and shows the forward drop, up to 2.000 V. Capacitance: discharge the capacitor first, then read up to 9,999 µF. Continuity: the beeper sounds below roughly 20 Ω. Min/Max/Average with elapsed time sits on a button and records the lowest, highest and average reading while you watch something else, such as a motor starting. Fluke's page doesn't mention a data hold or relative mode, so don't count on either."
+    }
   ],
   alternatives: [
     {
@@ -115,6 +127,18 @@ const review: ProductReviewContent = {
       question: "Is the Fluke 115 safe for household electrical panels?",
       answer: "It's rated CAT III 600V under IEC 61010, which covers fixed building wiring, distribution panels and branch circuits in a home or light-commercial building. It isn't rated CAT IV, so it shouldn't be used at the meter base or service drop. Use it with intact CAT III-rated leads, and call a licensed electrician for anything inside a panel you aren't qualified to open.",
     },
+    {
+      question: "Is the Fluke 115 auto-ranging?",
+      answer: "Yes. Fluke's own staff answer on the 115 product page confirms it is autoranging, so you choose the function and the meter chooses the range. That speeds up mixed jobs where you jump from a 9 V battery to a 240 V outlet. Combined with the 6,000-count display, it shows 0.001 V steps on the 6 V range and 0.1 V on the 600 V range."
+    },
+    {
+      question: "Does the Fluke 115 have Min/Max recording?",
+      answer: "Yes. Fluke lists Min/Max/Average with elapsed time, which stores the lowest, highest and average reading since you pressed the button and shows how long it has been recording. It's useful for catching a voltage sag when a compressor starts or a supply that drifts over several minutes. It is not a data logger: readings aren't saved for download."
+    },
+    {
+      question: "What comes in the box with the Fluke 115?",
+      answer: "Per Fluke's product page: the meter, a holster, an installed 9 V battery, a pair of 4 mm PVC-insulated test leads and a quick reference guide. No temperature probe or alligator clips are included. If you want silicone leads or clips, Fluke and third-party sets rated for at least CAT III 600V are the ones to pair with it."
+    }
   ],
   roundup: {
     label: "See the full multimeter roundup",

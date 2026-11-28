@@ -16,6 +16,9 @@
 // has 400 µA to 10 A and temperature; Fluke T5-600 reads 100 A AC through its OpenJaw. Battery life not stated in
 // our sources for the 101. Worked accuracy figures are arithmetic on the published specs, not measurements.
 // Pick rating 4.1; not hands-on tested by OhmSavvy. No prices.
+// Added 2026-11-28: auto shutoff ("Auto Shutoff | Y"), "Hold | No" and the intended users ("residential/commercial
+// electricians and heating and air conditioning technicians") per the fluke.com en-in 101 page above, which doesn't
+// list box contents or name the test leads. Auto-ranging per the Fluke 101 Pick's spec row.
 import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { buildMetadata } from "@/lib/metadata";
@@ -70,6 +73,14 @@ const review: ProductReviewContent = {
     {
       heading: "Buying it in the US: import and warranty",
       body: "The 101 isn't listed on Fluke's US website. The Amazon listing we link is a third-party import of the model Fluke sells in markets such as India, and the warranty is one year rather than the two years Fluke gives the 106 and 107. Before buying, check the seller's details on the listing and ask how warranty claims are handled. Fluke also doesn't publish battery life for the 101 in the sources we use, so we list it as not stated. This review is desk research against Fluke's published data; we haven't bench-tested the meter."
+    },
+    {
+      heading: "What's in the box, and running a first check",
+      body: "Fluke's India product page, the official source for this model, doesn't publish a box list or name the leads, so check the seller's listing for what ships with the meter before you buy. Using it is simple because the 101 is auto-ranging: turn the dial to volts, ohms, continuity, diode, capacitance or Hz, plug the black lead into COM and the red lead into the other jack, and the meter picks the range. There's no hold button, so read the display while the probes are still on the circuit, and the meter shuts itself off if you forget it, which saves the two AAA cells."
+    },
+    {
+      heading: "Who Fluke built the 101 for",
+      body: "Fluke describes the 101 as a meter for basic electrical tests by residential and commercial electricians and heating and air conditioning technicians. That framing matches the spec sheet: CAT III 600V covers branch circuits and panels, the volts, continuity and diode functions cover most go/no-go checks, and capacitance helps with small HVAC components. It isn't pitched at plant or industrial maintenance, where 1000 V ranges, CAT IV ratings, current measurement and a low-pass filter matter, and Fluke's industrial meters such as the 87V cover that work."
     }
   ],
   alternatives: [
@@ -118,6 +129,18 @@ const review: ProductReviewContent = {
     {
       question: "Has OhmSavvy tested the Fluke 101?",
       answer: "No. This review is desk research against Fluke's published specifications and the Amazon listing, which is why the page shows a desk-research status. The worked accuracy figures are arithmetic on Fluke's specs, not measurements we took."
+    },
+    {
+      question: "Is the Fluke 101 auto-ranging, and does it turn itself off?",
+      answer: "Yes to both. The 101 picks its own range on each function, so you only choose volts, ohms, continuity, diode, capacitance or frequency on the dial. Fluke's spec table also lists automatic shutoff, which protects the two AAA cells if the meter is left on in a bag. What it doesn't have is a hold button: Fluke's table lists hold as 'No'."
+    },
+    {
+      question: "Is the Fluke 101 suitable for industrial use?",
+      answer: "Not as a main meter. Fluke positions it for residential and commercial electricians and HVAC technicians doing basic tests. Industrial work usually calls for 1000 V ranges, CAT IV ratings, current measurement and filtering for drive outputs, none of which the 101 offers. It can still ride along as a pocket backup for quick voltage and continuity checks on CAT III circuits."
+    },
+    {
+      question: "What comes in the box with the Fluke 101?",
+      answer: "Fluke's official product page for the 101 doesn't publish a box list or name the test leads, and the model is sold on Amazon through a third-party importer. Read the seller's listing for the included items before ordering, and make sure any leads you use carry at least a CAT III 600V rating to match the meter."
     }
   ],
   roundup: {

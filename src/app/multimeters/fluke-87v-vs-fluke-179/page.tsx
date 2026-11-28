@@ -4,6 +4,11 @@
 //   frequency to 200 kHz at ±(0.005% + 1); 32-segment bar graph updating 40 times/s; 10 A, 0.01 µA DC resolution)
 // - Fluke 179 product page and spec tab: https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-179
 //   (DC ±(0.09% + 2); AC ±(1.0% + 3); frequency to 100 kHz at ±(0.1% + 1); 10 A, 0.01 mA resolution; one 9 V, about 200 h)
+// Added 2026-11-28: 87V in the box (meter, TL75 leads, AC175 clips, holster with tilt-leg and lead storage, 80BK probe,
+// installed 9 V), Touch Hold and relative mode per the fluke.com 87V page; 179 in the box (meter, 80BK probe, installed
+// 9 V, test leads, quick reference guide), "manual and automatic ranging, Display Hold, Auto Hold, and Min/Max-Average
+// recording", C25 case as an accessory only, per the fluke.com 179 page. Both: lifetime warranty, CAT III 1000V /
+// CAT IV 600V, 10 A current, True RMS, per the pages cited above. Auto vs manual ranging behaviour is general practice.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -315,6 +320,33 @@ const comparison: ProductComparisonContent = {
           instead.
         </p>
       </section>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Similarities between the Fluke 87V and 179, and what each box holds</h2>
+        <p className="text-muted leading-7 mb-4">
+          The overlap is bigger than the price gap suggests. Both are True RMS, both carry CAT III 1000V / CAT IV
+          600V ratings, both read current to 10 A, both include an 80BK thermocouple probe and both come with a
+          lifetime warranty. The 179&apos;s page spells out manual and automatic ranging, Display Hold, Auto Hold and
+          Min/Max-average recording; the 87V&apos;s page highlights Touch Hold and a relative mode for zeroing out lead
+          resistance.
+        </p>
+        <DataTable
+          head={["In the box", "Fluke 87V", "Fluke 179"]}
+          rows={[
+            ["Test leads", "TL75 (TL175 in Europe)", "Test leads (model not named)"],
+            ["Alligator clips", "AC175", "Not listed"],
+            ["Holster", "Yes, with tilt-leg and lead storage", "Not listed"],
+            ["Temperature probe", "80BK", "80BK"],
+            ["9 V battery", "Installed", "Installed"],
+            ["Carrying case", "Not listed", "Not listed (C25 sold separately)"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Read across the box list and the 87V&apos;s extras are practical ones: clips for hands-free connection to
+          terminals and a holster with a tilt-leg that stands the meter up on a bench and stores the leads. A 179 owner will
+          likely want to add both. Neither box includes a hard case, so a technician who keeps either meter in a
+          service van should plan for one.
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -359,6 +391,16 @@ const comparison: ProductComparisonContent = {
       question: "Are the Fluke 87V and 179 waterproof or drop rated?",
       answer:
         "The Fluke specifications we cite don't list an IP rating or a drop height for either meter, so we treat both as not stated and don't rank them on ruggedness. Both are built as daily field meters with lifetime warranties. If you work in wet or washdown areas, check Fluke's current manual or choose a meter with a published IP rating.",
+    },
+    {
+      question: "Is auto-ranging better than manual ranging on these meters?",
+      answer:
+        "Auto-ranging is faster for general checks because the meter picks the range for you. Manual ranging helps when a signal drifts across a range boundary and the display keeps hunting, or when you want a fixed resolution while you adjust something. Fluke's 179 page lists both modes; the 87V product page doesn't describe its ranging controls, so check the users manual for the details.",
+    },
+    {
+      question: "Is the Fluke 87V good for electronics work?",
+      answer:
+        "Yes. Its 0.01 µA DC resolution reads small bias and sleep currents, DC volts accuracy of ±(0.05% + 1) and a 19,999-count high-resolution mode suit precise bench readings, and frequency runs to 200 kHz with duty cycle. The 179 handles basic electronics too, but its 0.01 mA current resolution and 100 kHz frequency ceiling make it the coarser tool.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

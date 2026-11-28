@@ -5,6 +5,11 @@
 // - Fluke 117: 114/115/116/117 datasheet and 2020 users manual, as cited on /multimeters/fluke-115-vs-fluke-117
 //   (DC ±(0.5% + 2); AC ±(1.0% + 3); 6 A / 10 A, no mA range; 40 MΩ; 9,999 µF; 50 kHz; VoltAlert; AutoVolt LoZ about 3 kΩ;
 //   550 g; 9 V, 400 h typical; 3-year warranty)
+// Added 2026-11-28: 179 in the box "179 Digital Multimeter, 80BK Temperature Probe, Installed 9V battery, Test leads,
+// Quick Reference Guide"; "manual and automatic ranging, Display Hold, Auto Hold, and Min/Max-Average recording";
+// 43 x 90 x 185 mm; the C25 soft case is listed only as a compatible accessory - all per the fluke.com 179 page.
+// 117 box (meter, 4 mm silicone leads, holster, quick reference guide), Min/Max/Average and 167 x 84 x 46 mm per the
+// fluke.com 117 page; 117 ranging per the 2020 users manual cited above.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
@@ -339,6 +344,36 @@ const comparison: ProductComparisonContent = {
           </KeyIdea>
         </div>
       </section>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What the 117 and 179 have in common, and the smaller differences</h2>
+        <p className="text-muted leading-7 mb-4">
+          Under the headline differences these meters share a lot. Both are True RMS on AC volts, both use a
+          6,000-count backlit display with a bar graph, both record minimum, maximum and average readings, and both
+          cover resistance, continuity, diode, capacitance and frequency. The smaller differences show up in the
+          box, on the scale and in the battery compartment.
+        </p>
+        <DataTable
+          head={["", "Fluke 117", "Fluke 179"]}
+          rows={[
+            ["True RMS AC", "Yes", "Yes"],
+            ["Min/Max/Average", "Yes", "Yes, plus Display Hold and Auto Hold"],
+            ["Size", "167 × 84 × 46 mm", "43 × 90 × 185 mm"],
+            ["Weight", "550 g", "420 g"],
+            ["Battery life (9 V)", "About 400 h", "About 200 h without backlight"],
+            ["Holster in the box", "Yes", "Not listed"],
+            ["Temperature probe in the box", "No", "Yes, 80BK"],
+            ["Carrying case", "Not listed", "Not listed (C25 sold as an accessory)"],
+            ["Warranty", "3 years", "Lifetime"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Battery life is the surprise. The 117&apos;s 9 V cell is rated for about twice as many hours, roughly 400
+          against 200, so a 179 user who leaves the backlight on will swap batteries noticeably more often. The 179
+          wins back the weight, at 420 g against 550 g, and it&apos;s the only one of the two with a thermocouple in
+          the box. Neither ships with a hard or soft carrying case in Fluke&apos;s lists, so budget for one if the
+          meter lives in a truck.
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -388,6 +423,16 @@ const comparison: ProductComparisonContent = {
       question: "What temperature probe comes with the Fluke 179?",
       answer:
         "Fluke says the 179 ships with a thermocouple, and the meter reads −40 °C to 400 °C. We haven't confirmed the supplied probe's type or its own temperature rating from Fluke's specifications, so treat that as not stated. A probe can be rated lower than the meter, so check the marking on the probe before measuring hot surfaces or flue gas.",
+    },
+    {
+      question: "Does the Fluke 179 come with a carrying case?",
+      answer:
+        "No. Fluke's box list for the 179 is the meter, an 80BK temperature probe, an installed 9 V battery, test leads and a quick reference guide. The C25 soft case appears only as a compatible accessory. The 117 ships with a holster but no case either, so plan on a separate case for either meter if it rides in a toolbox.",
+    },
+    {
+      question: "Which battery lasts longer, the Fluke 117 or the 179?",
+      answer:
+        "The 117. Fluke rates its single 9 V battery at about 400 hours without the backlight, against about 200 hours for the 179 under the same condition. In practice the backlight shortens both, so carry a spare 9 V cell if you work in dark basements or attics.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

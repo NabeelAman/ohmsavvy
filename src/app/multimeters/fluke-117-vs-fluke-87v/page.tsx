@@ -7,6 +7,10 @@
 //   AC V ±(0.7% + 2), 0.01 µA DC resolution, 50 MΩ, 9,999 µF, 200 kHz, duty cycle, -200 to 1090 °C, 250 µs peak capture,
 //   low-pass filter, 355 g (624 g in holster), 400 h battery, lifetime warranty)
 // Correction 2026-10-26: the old page said the 117 has no bar graph. Fluke lists a 33-segment bar graph on the 117.
+// Added 2026-11-28: 87V in the box "Fluke 87V Industrial Multimeter, TL75 Test Leads (TL175 Eur), AC175 Alligator
+// Clips, Holster with tilt-leg, test lead storage, 80BK Temperature Probe, 9V Battery (Installed)" and "Relative mode
+// lets you remove test lead resistance" per the fluke.com 87V page; 117 box list (meter, 4 mm silicone leads, holster,
+// quick reference guide) per the fluke.com 117 page.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea, MeterReadout } from "@/components/HowTo";
@@ -428,6 +432,30 @@ const comparison: ProductComparisonContent = {
         protection the rating describes. Verify on a known live source before and after testing a circuit you expect
         to be dead. Work on utility-side equipment belongs to qualified electricians; if you aren&apos;t one, call one.
       </Callout>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Buying checklist: six specs, and what each one asks of you</h2>
+        <p className="text-muted leading-7 mb-4">
+          Spec sheets are easier to read as questions about your own work. Run down these six and count how many
+          land on the 87V side; if it&apos;s two or fewer, the 117 will do the job.
+        </p>
+        <DataTable
+          head={["Spec", "Ask yourself", "Fluke 117", "Fluke 87V"]}
+          rows={[
+            ["True RMS", "Do I measure drives, LED drivers or electronic loads?", "Yes", "Yes, with a low-pass filter"],
+            ["CAT rating", "Do I test at the meter base or service entrance?", "CAT III 600V", "CAT III 1000V / CAT IV 600V"],
+            ["Voltage", "Do I work above 600 V, such as on PV strings?", "600 V", "1000 V"],
+            ["Current", "Do I need milliamps or microamps, not just amps?", "6 A / 10 A, 1 mA steps", "To 10 A, 0.01 µA DC resolution"],
+            ["Resistance", "Do I need above 40 MΩ, or lead resistance zeroed out?", "40 MΩ", "50 MΩ, plus relative mode"],
+            ["Temperature", "Do I read pipe, duct or motor temperatures?", "No", "Yes, 80BK probe included"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The box contents follow the same pattern. Fluke ships the 117 with 4 mm silicone leads, a holster and a
+          quick reference guide. The 87V box adds TL75 leads, AC175 alligator clips, a holster with a tilt-leg and
+          lead storage, the 80BK temperature probe and an installed 9 V battery, so it&apos;s ready for industrial
+          and HVAC readings out of the box.
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -477,6 +505,16 @@ const comparison: ProductComparisonContent = {
       question: "Is the Fluke 87V worth it for a hobbyist or apprentice?",
       answer:
         "Usually not as a first meter. Its value is CAT IV and 1000 V protection, calibration-grade DC accuracy, microamps, a drive filter and peak capture, which hobby and early apprentice work rarely needs. The 117 measures household circuits just as reliably for much less. Buy the 87V once your work moves into industrial, HVAC controls or instrumentation.",
+    },
+    {
+      question: "What comes in the box with the Fluke 117 and the 87V?",
+      answer:
+        "Fluke lists the 117 with a pair of 4 mm silicone test leads, a holster and a quick reference guide. The 87V ships with TL75 test leads, AC175 alligator clips, a holster with tilt-leg and lead storage, an 80BK temperature probe and an installed 9 V battery. The extra clips and probe are part of why the 87V kit costs more.",
+    },
+    {
+      question: "Can the Fluke 117 measure temperature like the 87V?",
+      answer:
+        "No. Temperature isn't a function on the 117, and Fluke doesn't include a thermocouple with it. The 87V reads -200 to 1090 °C through its thermocouple input, excluding probe limits, and its included 80BK bead probe is rated -40 to 260 °C. If you check supply air, pipe or motor housing temperatures, that alone can justify the 87V.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

@@ -9,6 +9,10 @@
 //   https://media.fluke.com/5e1db354-3a6e-49cf-9edd-b10800c0e608_original%20file.pdf
 // Conflicts between these sources are stated on the page (frequency top range, LoZ capacitance on the 115,
 // and the product pages' comparison table listing temperature for the 115/117 and frequency for the 117 only).
+// Added 2026-11-28: box contents per the fluke.com product pages. 115: "Digital multimeter, Holster, Installed 9V
+// battery, 4 mm PVC-Insulated test lead, Quick Reference Guide". 117: "Fluke 117 Digital Multimeter, (1 pair) 4 mm
+// silicone test lead set, Holster, Quick reference guide" (its Models section lists a user manual instead). Both pages
+// list a 3-year warranty; the 115 page's Fluke staff answer confirms it is autoranging.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, FlowDiagram, InfoCards, KeyIdea, MeterReadout } from "@/components/HowTo";
@@ -649,6 +653,33 @@ const comparison: ProductComparisonContent = {
         </Link>
         .
       </Callout>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What comes in the box: 115 vs 117</h2>
+        <p className="text-muted leading-7 mb-4">
+          The two kits look alike, with one difference worth knowing. Fluke ships the 117 with a 4 mm silicone test
+          lead set and the 115 with 4 mm PVC-insulated leads. Silicone stays supple in a cold truck and coils without
+          kinking; PVC is stiffer but perfectly serviceable. Both boxes include a holster and a quick reference guide,
+          and the 115&apos;s page lists the 9 V battery as installed.
+        </p>
+        <DataTable
+          head={["In the box", "Fluke 115", "Fluke 117"]}
+          rows={[
+            ["Meter and holster", "Yes", "Yes"],
+            ["Test leads", "4 mm PVC-insulated", "4 mm silicone"],
+            ["9 V battery", "Installed", "Not listed separately"],
+            ["Printed guide", "Quick reference guide", "Quick reference guide (Models list: user manual)"],
+            ["Warranty", "3 years", "3 years"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Neither kit includes alligator clips or a temperature probe. If you&apos;re weighing a Fluke against a
+          Klein Tools meter at this level, our{" "}
+          <Link href="/multimeters/klein-vs-fluke" className="text-accent hover:underline">
+            Klein vs Fluke multimeter guide
+          </Link>{" "}
+          compares the two brands model by model.
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -724,6 +755,16 @@ const comparison: ProductComparisonContent = {
       question: "Can the Fluke 117 measure a space heater's current?",
       answer:
         "Not a typical 1,500 W heater on 120 V. That draws about 12.5 A, above the 117's 10.00 A range, and Fluke allows 20 A for only 30 seconds. The 115 has the same limit. Measuring in series also means opening the circuit, so a clamp meter is the safer, easier tool for appliance current at home.",
+    },
+    {
+      question: "Is there a warranty on the Fluke 115 and 117?",
+      answer:
+        "Yes, and it's the same on both: Fluke's spec tables list a 3-year warranty. That's shorter than the lifetime warranty on Fluke's 170 series and the 87V, which is one reason those meters cost more. Register the meter and keep the receipt, because warranty claims go through Fluke's service centers rather than the retailer.",
+    },
+    {
+      question: "Do the Fluke 115 and 117 come with the same test leads?",
+      answer:
+        "Not quite. Fluke lists 4 mm silicone leads for the 117 and 4 mm PVC-insulated leads for the 115. Silicone leads stay flexible in the cold and resist kinking, which suits an electrician who coils them into a pouch all day. Both work with any CAT III 600V rated replacement leads that use standard 4 mm plugs.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

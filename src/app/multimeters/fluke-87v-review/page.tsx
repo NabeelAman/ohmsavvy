@@ -5,6 +5,13 @@
 // 9,999 µF; 200 kHz ±(0.005% + 1); duty cycle to 99.9%; temperature -200 to 1090 °C excluding probe (80BK probe in the
 // box, rated -40 to 260 °C); Peak Capture 250 µs; 355 g (624 g in holster); about 400 h battery; lifetime warranty.
 // No LoZ or non-contact voltage detection is listed for the 87V.
+// Added 2026-11-28 per the fluke.com 87V page above: in the box "Fluke 87V Industrial Multimeter, TL75 Test Leads
+// (TL175 Eur), AC175 Alligator Clips, Holster with tilt-leg, test lead storage, 80BK Temperature Probe, 9V Battery
+// (Installed)"; "Touch Hold keeps readings on display even after removing probes"; "Relative mode lets you remove test
+// lead resistance"; "Easy-access door for fast battery changes without breaking the calibration seal"; maximum duty
+// cycle 99.9%. The page lists no on-meter memory or saved readings and doesn't compare the 87V with earlier 87 models.
+// Counts arithmetic (6,000 vs 19,999) is ours, on the published display specs. "Withstands spikes over 8000 V" per the
+// same 87V page, as cited on /multimeters/fluke-87v-vs-fluke-87v-max.
 import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
@@ -61,6 +68,14 @@ const review: ProductReviewContent = {
     {
       heading: "Our testing status",
       body: "OhmSavvy bought this unit and hands-on tested it, which is why it carries our badge. We haven't published detailed findings from that testing on this page, so the analysis above rests on Fluke's published specifications and the kind of work they suit. We won't describe results we haven't published."
+    },
+    {
+      heading: "Everyday controls: Touch Hold, relative mode and duty cycle",
+      body: "Three controls do most of the daily work beyond the dial. Touch Hold freezes the reading on the display after you pull the probes away, so you can take a measurement deep in a cabinet and read it in the light. Relative mode subtracts a stored value, and Fluke points it at test lead resistance: short the leads, zero them, and a low-ohm reading on a contactor or motor lead shows only the part under test. The frequency function adds duty cycle up to 99.9%, which reads PWM fan controls and solenoid drivers. Fluke also designed the battery door so you can swap the 9 V cell without breaking the calibration seal, a small detail that matters on meters kept under a calibration program."
+    },
+    {
+      heading: "What's in the box",
+      body: "The 87V kit is complete for industrial and HVAC work from day one. Fluke lists the meter, TL75 test leads (TL175 in Europe), AC175 alligator clips, a holster with a tilt-leg and test lead storage, the 80BK temperature probe and an installed 9 V battery. The 80BK bead probe covers -40 to 260 °C, narrower than the meter's -200 to 1090 °C input range, so a different thermocouple probe is needed for furnace flue or exhaust readings."
     }
   ],
   alternatives: [
@@ -104,6 +119,18 @@ const review: ProductReviewContent = {
     {
       question: "Does hands-on testing change the assessment of this meter at all?",
       answer: "Not so far. OhmSavvy bought this unit and tested it hands-on, which is why it carries the badge, but we haven't published detailed findings from that testing on this page yet. The assessment above rests on Fluke's published specifications and the work those specs suit. If our testing ever changes the verdict, we'll update this review and say so clearly."
+    },
+    {
+      question: "What does the count figure mean for the Fluke 87V's accuracy?",
+      answer: "Counts set the finest step the display can show. In normal mode the 87V shows up to 6,000 counts, so its 6 V range reads 5.999 V; in high-resolution mode it shows 19,999 counts, adding a digit. Accuracy specs add a number of counts to the percentage: ±(0.05% + 1) on DC volts means 0.05% of the reading plus one step in the last digit."
+    },
+    {
+      question: "Can the Fluke 87V store or log readings?",
+      answer: "Not on the meter. Fluke's 87V page lists no memory, logging or saved-reading function. Touch Hold keeps one reading on screen, and Peak Capture grabs fast events as short as 250 µs, but nothing is stored for download. If you need time-stamped logs, the Fluke 287 and 289 record readings with a real-time clock and graph them on screen."
+    },
+    {
+      question: "How long does a Fluke 87V last?",
+      answer: "Fluke backs the 87V with a lifetime warranty, which is the clearest published signal of its expected service life. It's built to withstand spikes over 8000 V and has a battery door that doesn't disturb the calibration seal. Regular calibration and replacing worn leads keep it accurate over the years."
     }
   ],
   roundup: {

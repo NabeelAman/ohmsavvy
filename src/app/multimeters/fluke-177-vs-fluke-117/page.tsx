@@ -11,6 +11,11 @@
 //   550 g; 9 V, 400 h typical; 3-year warranty).
 // Impulse values in the chart are the standard IEC 61010-1 test transients commonly published for each category
 // (hedged on the page), not product-specific figures.
+// Added 2026-11-28: 177 in the box "Fluke 177 Digital Mutlimeter [sic], (1 pair) Test leads, 9V Battery (Installed),
+// Quick reference guide" and Fluke staff "Yes, the Fluke 177 True-RMS Digital Multimeter measures milliamps and
+// millivolts" per the fluke.com 177 page; 117 box list per the fluke.com 117 page (meter, 4 mm silicone leads, holster,
+// quick reference guide). Neither page lists a microamp range. True RMS vs average-responding behaviour on distorted
+// waveforms is a standard engineering fact.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -316,6 +321,37 @@ const comparison: ProductComparisonContent = {
         anything, keep within the meter&apos;s rating (the 117 isn&apos;t rated for the meter base or service drop), and
         call a licensed electrician for work at the service entrance unless it is your trade.
       </Callout>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Small currents and True RMS: two questions buyers ask</h2>
+        <p className="text-muted leading-7 mb-4">
+          Neither of these meters is a microamp tool. The 117&apos;s current function starts on a 6 A range with
+          1 mA as its finest step, so it can&apos;t resolve a flame-sensor signal of a few microamps or a small
+          standby drain. The 177 goes further down, with a 400 mA jack and 0.01 mA resolution, which handles
+          4–20 mA control loops and most milliamp checks, but Fluke still lists no µA range for it. For HVAC flame
+          rods, a meter with a dedicated microamp range such as the Fluke 116 is the right tool.
+        </p>
+        <DataTable
+          head={["Question", "Fluke 177", "Fluke 117"]}
+          rows={[
+            ["Finest current step", "0.01 mA", "1 mA"],
+            ["Separate mA jack", "Yes, 400 mA", "No (A jack only)"],
+            ["Microamp range", "Not listed", "Not listed"],
+            ["True RMS AC volts and amps", "Yes", "Yes"],
+            ["Box: holster included", "Not listed", "Yes"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Is True RMS necessary? On a clean sine wave an average-responding meter reads the same as a True RMS meter,
+          but on the distorted current drawn by LED drivers, electronic ballasts, switch-mode supplies and
+          variable-speed blowers it can read noticeably low or high. Both of these meters are True RMS, so
+          neither is a compromise here. If you&apos;re also weighing Klein Tools meters, which mix True RMS and
+          average-responding models across the range, see our{" "}
+          <Link href="/multimeters/klein-vs-fluke" className="text-accent hover:underline">
+            Klein vs Fluke multimeter guide
+          </Link>
+          .
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -350,6 +386,21 @@ const comparison: ProductComparisonContent = {
       question: "Which Fluke lasts longer on a battery, the 117 or 177?",
       answer:
         "The 117. Fluke quotes 400 hours typical on a 9 V alkaline cell for the 117 and about 200 hours for the 177, measured without the backlight. Both have backlit displays, and using the light shortens either figure. If you use your meter all day, the 117 needs about half as many battery changes.",
+    },
+    {
+      question: "Can the Fluke 117 measure microamps?",
+      answer:
+        "No. Fluke's 117 page lists no microamp range, and the current function begins on a 6 A range with 1 mA as the best resolution. That rules it out for furnace flame-sensor readings and fine parasitic-drain work. The 177 resolves 0.01 mA on its 400 mA input, which is better for milliamp circuits but still not a microamp range.",
+    },
+    {
+      question: "Do I really need a True RMS multimeter?",
+      answer:
+        "If you measure anything beyond plain resistive loads, yes. LED drivers, dimmers, variable-speed motors and computer power supplies draw non-sinusoidal current, and an average-responding meter can misread it by a wide margin. Both the Fluke 177 and 117 are True RMS on AC volts and amps, so either one gives trustworthy readings on modern electronic loads.",
+    },
+    {
+      question: "Which comes with more in the box, the Fluke 177 or 117?",
+      answer:
+        "The 117. Fluke lists the meter, a pair of 4 mm silicone test leads, a holster and a quick reference guide. The 177's list is the meter, a pair of test leads, an installed 9 V battery and a quick reference guide, with no holster named. Neither includes alligator clips or a temperature probe.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

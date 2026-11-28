@@ -13,6 +13,10 @@
 //   (115: 6.000 A / 10.00 A AC and DC, AC ±(1.5% + 3), 20 A for 30 s; capacitance 1 nF to 9,999 µF ±(1.9% + 2);
 //   frequency to 50.00 kHz ±(0.1% + 2); diode 2.000 V ±(0.9% + 2); no AutoVolt/LoZ; normal V input >10 MΩ DC, >5 MΩ AC).
 // - Fluke 110/113/114/115/117 Users Manual (March 2020): https://media.fluke.com/5e1db354-3a6e-49cf-9edd-b10800c0e608_original%20file.pdf
+// Added 2026-11-28: 114 in the box "Fluke 114 Digital Multimeter, (1 pair) Test leads, Holster, Installed 9 V battery,
+// Quick reference guide", "manual and automatic ranging", 167 x 84 x 46 mm, 550 g, 9 V alkaline IEC 6LR61 per the
+// fluke.com 114 page; 115 in the box "Digital multimeter, Holster, Installed 9V battery, 4 mm PVC-Insulated test lead,
+// Quick Reference Guide" and Fluke staff "Yes the Fluke 115 Digital Multimeter is autoranging" per the fluke.com 115 page.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, FlowDiagram, KeyIdea } from "@/components/HowTo";
@@ -320,6 +324,39 @@ const comparison: ProductComparisonContent = {
         in the A jack. Prove dead with a live-dead-live test on a known source before touching a conductor. Panel work
         belongs with a licensed electrician.
       </Callout>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">In the box, size and build: Fluke 114 vs 115</h2>
+        <p className="text-muted leading-7 mb-4">
+          Physically these are the same meter. Fluke gives both a 167 × 84 × 46 mm case, 550 g, one 9 V alkaline
+          battery rated for about 400 hours without the backlight, a holster and a 3-year warranty. The box contents
+          differ only in wording: Fluke lists a pair of test leads for the 114 and a pair of 4 mm PVC-insulated leads
+          for the 115, and both ship with the battery installed and a quick reference guide.
+        </p>
+        <DataTable
+          head={["Item", "Fluke 114", "Fluke 115"]}
+          rows={[
+            ["Meter, holster, installed 9 V battery", "Yes", "Yes"],
+            ["Test leads", "1 pair (type not named)", "1 pair, 4 mm PVC-insulated"],
+            ["Quick reference guide", "Yes", "Yes"],
+            ["Temperature probe / clips", "No", "No"],
+            ["Ranging", "Manual and automatic", "Auto-ranging (per Fluke staff)"],
+            ["Size and weight", "167 × 84 × 46 mm, 550 g", "167 × 84 × 46 mm, 550 g"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Because the bodies match, the choice never comes down to grip, pouch size or battery cost. It comes down to
+          the dial: AutoVolt LoZ on the 114 against current, capacitance, frequency and diode test on the 115. For a
+          deeper look at the 114 on its own, see the{" "}
+          <Link href="/multimeters/fluke-114-review" className="text-accent hover:underline">
+            Fluke 114 review
+          </Link>
+          , and for the 115, the{" "}
+          <Link href="/multimeters/fluke-115-review" className="text-accent hover:underline">
+            Fluke 115 review
+          </Link>
+          .
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -356,6 +393,16 @@ const comparison: ProductComparisonContent = {
       question: "Is the Fluke 114 True RMS?",
       answer:
         "Yes. Fluke specifies True RMS on the 114's AC volts and AC millivolts ranges, at ±(1.0% + 3) from 45 to 500 Hz. That keeps readings trustworthy on circuits with LED drivers, dimmers or other non-sinusoidal loads. The 115 is also True RMS, on AC volts and AC amps.",
+    },
+    {
+      question: "What comes in the box with the Fluke 114 and 115?",
+      answer:
+        "Fluke lists nearly identical kits: the meter, a holster, an installed 9 V battery, one pair of test leads and a quick reference guide. The 115's leads are described as 4 mm PVC-insulated; the 114's lead type isn't named. Neither includes alligator clips or a temperature probe, so budget for clips if you work on terminal strips.",
+    },
+    {
+      question: "Do the Fluke 114 and 115 have the same warranty?",
+      answer:
+        "Yes. Fluke's spec tables give both meters a 3-year warranty, shorter than the lifetime warranty on the Fluke 170 series and the 87V. Both also share the same case, battery and 400-hour typical battery life, so ownership costs are the same. The difference between them is purely the measurement functions on the dial.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

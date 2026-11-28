@@ -21,6 +21,11 @@
 //   (conflict stated). Continuity on below 25 Ω, off above 250 Ω, catches opens/shorts of 250 µs; diode 2.400 V,
 //   1% + 2. MIN MAX: ±12 counts for DC changes longer than 275 ms, ±40 counts for AC changes longer than 1.2 s.
 //   Fuses 440 mA and 11 A, 1000 V. Display timeout 2 minutes, disable by power-up option.
+// Added 2026-11-28: in the box, both per the fluke.com 175 and 177 pages: meter, "(1 pair) Test leads", "9V Battery
+// (Installed)", "Quick reference guide"; both pages: "manual and automatic ranging, Display Hold, Auto Hold, and
+// Min/Max-average recording". Fluke 115 comparison facts per /multimeters/fluke-115-review (DC V ±(0.5% + 2), 6 A /
+// 10 A with no mA jack, CAT III 600V, 3-year warranty). Country of manufacture: the question on the 177 page has no
+// Fluke answer, so the page doesn't state one.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -405,6 +410,34 @@ const comparison: ProductComparisonContent = {
         live circuit through the meter&apos;s fuse. Prove a circuit dead with the live-dead-live check before touching it.
         Leave work at the service entrance to a licensed electrician unless it is your trade.
       </Callout>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What&apos;s in the box, and the controls they share</h2>
+        <p className="text-muted leading-7 mb-4">
+          Fluke lists identical box contents for both: the meter, one pair of test leads, an installed 9 V battery
+          and a quick reference guide. Neither ships with a holster in Fluke&apos;s list, and neither includes a
+          temperature probe, which only the Fluke 179 adds. The day-to-day controls are the same too: both switch
+          between automatic and manual ranging, and both have Display Hold, Auto Hold and Min/Max-average recording.
+        </p>
+        <DataTable
+          head={["Feature", "What it does", "175", "177"]}
+          rows={[
+            ["Auto / manual ranging", "Lock a range to stop the display hunting on a drifting signal", "Yes", "Yes"],
+            ["Display Hold", "Freezes the reading at the press of a button", "Yes", "Yes"],
+            ["Auto Hold", "Captures a stable reading on its own, so you can watch the probes", "Yes", "Yes"],
+            ["Min/Max-average", "Records the lowest, highest and average value while you work", "Yes", "Yes"],
+            ["Backlight", "Lights the display in dark panels and crawlspaces", "No", "Yes"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Auto Hold is the one people underuse. With it on, you can keep your eyes on the probe tips in a crowded
+          panel; the meter captures the reading once it settles, and you read it after pulling the leads away.
+          If you&apos;re choosing between the 175 and the electrician-focused Fluke 117 instead, our{" "}
+          <Link href="/multimeters/fluke-117-vs-fluke-175" className="text-accent hover:underline">
+            Fluke 117 vs Fluke 175
+          </Link>{" "}
+          comparison covers VoltAlert and LoZ against the 175&apos;s CAT IV rating.
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -444,6 +477,21 @@ const comparison: ProductComparisonContent = {
       question: "Are the Fluke 175 and 177 safe for electrical panels?",
       answer:
         "Yes, within their ratings. Both carry CAT III 1000V and CAT IV 600V, which covers distribution panels and the service entrance on systems up to 600 V to ground. Use leads with a matching rating, check the meter on a known live source before and after testing, and leave service-entrance work to qualified electricians.",
+    },
+    {
+      question: "Do the Fluke 175 and 177 come with test leads?",
+      answer:
+        "Yes. Fluke's box list for both meters includes one pair of test leads, an installed 9 V battery and a quick reference guide. Fluke doesn't list a holster or a temperature probe for either model, so if you want a protective holster or a soft case, plan on buying one separately from Fluke's accessory range.",
+    },
+    {
+      question: "Is the Fluke 177 better than the Fluke 115?",
+      answer:
+        "For most professional work, yes. The 177 reads DC volts at ±(0.09% + 2) against the 115's ±(0.5% + 2), adds a 400 mA jack with 0.01 mA resolution, reaches 1000 V and carries CAT III 1000V / CAT IV 600V ratings with a lifetime warranty. The 115 is lighter on features but costs less and has a 3-year warranty.",
+    },
+    {
+      question: "Where are the Fluke 175 and 177 made?",
+      answer:
+        "Fluke doesn't state a country of manufacture on its 175 or 177 product pages; a shopper asked on the 177 page and no answer was posted. Check the label on the meter or the box, or ask the seller before buying if origin matters for your purchasing rules. The specifications and lifetime warranty are the same either way.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

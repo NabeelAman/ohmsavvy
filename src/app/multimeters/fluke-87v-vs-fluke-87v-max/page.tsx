@@ -20,6 +20,9 @@
 //   (hands-on tested, 4.8).
 // IP code meanings (IEC 60529: 3 = solid objects over 2.5 mm, 6 = dust-tight, 0 = no water protection, 7 = temporary
 // immersion, commonly 1 m for 30 minutes) are standard values, hedged on the page.
+// Added 2026-11-28: box contents and electronics-related specs restated from the two product-page notes above (87V:
+// TL75 leads, AC175 clips, 80BK probe, 9 V, holster with tilt-leg; 87V MAX: TL175 TwistGuard leads, AC175 clips,
+// 80BK-A probe, batteries, removable holster). Neither Fluke page states a release date or country of manufacture.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -337,6 +340,30 @@ const comparison: ProductComparisonContent = {
         of an equal rating; check the cap on your probe tips before metering at a service entrance, and follow your
         site&apos;s lockout and PPE rules.
       </Callout>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What&apos;s in each box: 87V vs 87V MAX</h2>
+        <p className="text-muted leading-7 mb-4">
+          Both kits are ready to use, but the parts differ in ways that matter on site. The 87V MAX ships with TL175
+          TwistGuard leads, AC175
+          clips, an 80BK-A temperature probe and three AA cells. The 87V ships with TL75 leads, AC175 clips, the 80BK
+          probe and a 9 V battery, in a holster with a tilt-leg and lead storage.
+        </p>
+        <DataTable
+          head={["In the box", "Fluke 87V", "Fluke 87V MAX"]}
+          rows={[
+            ["Test leads", "TL75", "TL175 TwistGuard"],
+            ["Alligator clips", "AC175", "AC175"],
+            ["Temperature probe", "80BK", "80BK-A"],
+            ["Batteries", "One 9 V", "Three AA"],
+            ["Holster", "Tilt-leg, lead storage", "Removable, doubles as a probe holder"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The battery change is the practical one: AA cells are cheaper and easier to find than 9 V batteries, and
+          Fluke rates the MAX at about 800 hours against 400 for the 87V. The holster difference matters too: the
+          MAX&apos;s holster comes off and doubles as a probe holder, while the 87V&apos;s has a tilt-leg for bench use.
+        </p>
+      </section>
     </>
   ),
   bottomLine:
@@ -376,6 +403,16 @@ const comparison: ProductComparisonContent = {
       question: "Is the 87V MAX heavier than the 87V?",
       answer:
         "Yes. Fluke lists the 87V MAX at 698.5 g with its holster and the 87V at 624 g with holster, so the MAX is about 75 g heavier. Its holstered case is also larger, 215 × 101 × 60 mm against 201 × 98 × 52 mm. Sealing gaskets, a thicker shell and three AA cells account for the extra mass.",
+    },
+    {
+      question: "Are the Fluke 87V and 87V MAX good for electronics?",
+      answer:
+        "Yes, equally so. Both read DC volts at ±(0.05% + 1), switch to a 19,999-count high-resolution mode and resolve current down to 0.1 µA or finer, which covers sensor signals, standby currents and logic rails. The MAX adds IP67 and a 4 m drop rating, which protect it in the field but don't change bench accuracy.",
+    },
+    {
+      question: "When was the Fluke 87V released, and where is it made?",
+      answer:
+        "Fluke's current product pages for the 87V and 87V MAX don't state a release date or a country of manufacture, and we don't publish dates from secondary sources. What the pages do confirm is that both are current models with lifetime warranties and the same core accuracy, so age and origin don't change which one suits your job.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

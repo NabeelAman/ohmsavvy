@@ -151,6 +151,13 @@ export default function ClampMeterBuyingGuidePage() {
             standard multimeter for general diagnostics, and a clamp meter specifically for fast,
             no-disconnect current checks.
           </p>
+          <p className="text-muted leading-7 mt-4">
+            Once you own one, our guide on{" "}
+            <Link href="/multimeters/how-to-use-a-clamp-meter" className="text-accent hover:underline">
+              how to use a clamp meter
+            </Link>{" "}
+            turns its amp and volt readings into watts and running cost.
+          </p>
         </section>
 
         <section>

@@ -337,6 +337,11 @@ export default function WhatIsAnOhmmeterPage() {
           Everything about using an ohmmeter follows from that one fact: the circuit must be dead, parallel paths
           change the answer, the leads are part of the measurement, and insulation needs a much higher test voltage.
         </KeyIdea>
+        <p className="text-muted leading-7 mt-4">
+          Its sister instrument is explained in{" "}
+          <Link href="/multimeters/what-is-a-voltmeter" className={link}>what is a voltmeter</Link>
+          , including why it connects in parallel.
+        </p>
       </section>
 
       <section>

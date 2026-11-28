@@ -203,6 +203,13 @@ export default function BestMultimeterForHvacPage() {
             </Link>
             .
           </p>
+          <p className="text-muted leading-7">
+            For the test sequence itself, from the disconnect to the flame sensor, see{" "}
+            <Link href="/multimeters/how-to-use-a-multimeter-for-hvac" className={linkClass}>
+              how to use a multimeter for HVAC
+            </Link>
+            .
+          </p>
         </div>
 
         <Callout title="Live 240 V circuits and stored charge">

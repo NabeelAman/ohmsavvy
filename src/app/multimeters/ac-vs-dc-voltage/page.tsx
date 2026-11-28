@@ -216,6 +216,11 @@ export default function AcVsDcVoltagePage() {
           dead. If a reading makes no sense, the dial setting is the first thing to check, before the
           circuit.
         </p>
+        <p className="text-muted leading-7 mt-4">
+          For what the current itself is and how amps relate to volts and watts, see{" "}
+          <Link href="/multimeters/what-is-electric-current" className={link}>what electric current is</Link>
+          .
+        </p>
       </section>
 
       <section id="meters">

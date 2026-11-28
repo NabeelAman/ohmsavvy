@@ -321,6 +321,11 @@ export default function HowToTestAaBatteriesWithAMultimeterPage() {
           </Link>
           .
         </p>
+        <p className="text-muted leading-7 mt-4">
+          For 9V, coin, 18650 and 12V batteries on one chart, see{" "}
+          <Link href="/multimeters/how-to-test-a-battery-with-a-multimeter" className={link}>how to test any battery with a multimeter</Link>
+          .
+        </p>
       </section>
 
       <section>

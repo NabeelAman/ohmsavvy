@@ -2180,6 +2180,18 @@
         "Miniware TS101"
       ],
       "notes": "trending 2026-11-28 (autocomplete score 19): Both the Q-MING 60W Kit and the Miniware TS101 offer sufficient power and temperature control for general soldering tasks, making them suitable for guitar work which typically requires precise and controlled soldering."
+    },
+    {
+      "keyword": "best multimeter for electronics work",
+      "category": "multimeters",
+      "type": "remix",
+      "status": "pending",
+      "targetPicks": [
+        "Fluke 115",
+        "AstroAI DM6000AR",
+        "UNI-T UT139C"
+      ],
+      "notes": "trending 2026-11-28 (autocomplete score 10): The Fluke 115 offers reliable, auto-ranging features suitable for general electronics work, the AstroAI DM6000AR is ideal for microcontroller and electronics projects with high accuracy, and the UNI-T UT139C provides True RMS accuracy at a budget-friendly price."
     }
   ]
 }

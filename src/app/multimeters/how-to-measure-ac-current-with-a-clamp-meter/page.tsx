@@ -1,5 +1,6 @@
 import Link from "@/components/AppLink";
 import {
+  BarChart,
   Callout,
   DataTable,
   Figure,
@@ -58,13 +59,16 @@ export default function HowToMeasureAcCurrentWithAClampMeterPage() {
         ),
       }}
       toc={[
+        { id: "what-is-a-clamp-meter", label: "What a clamp meter is, part by part" },
         { id: "how-it-works", label: "How a clamp meter actually measures current" },
+        { id: "what-it-measures", label: "What a clamp meter measures" },
         { id: "single-conductor-rule", label: "The single-conductor rule" },
         { id: "step-by-step", label: "Measuring AC current step by step" },
         { id: "accuracy-tips", label: "Getting an accurate reading" },
         { id: "jaw-size", label: "Jaw size vs. what you're clamping" },
         { id: "ac-only-vs-ac-dc", label: "Confirm your meter reads AC" },
         { id: "inrush-current", label: "Can it catch a brief inrush spike?" },
+        { id: "clamp-vs-multimeter", label: "Clamp meter or multimeter?" },
         { id: "clamp-meters", label: "Clamp meters we recommend" },
       ]}
       faq={[
@@ -88,6 +92,22 @@ export default function HowToMeasureAcCurrentWithAClampMeterPage() {
           q: "How do I measure a small AC current, under 1 amp, with a clamp meter?",
           a: "Loop the single conductor through the jaw several times, then divide the reading by the number of turns. Five passes of a wire carrying 0.4 A make the meter see about 2 A, which sits higher in its range where resolution is better. For milliamp-level or DC microamp work, a meter with test leads or a dedicated µA range is the better tool.",
         },
+        {
+          q: "Can a clamp meter measure DC current?",
+          a: "Only an AC/DC model can. The current transformer in an AC-only clamp needs a changing magnetic field, so a steady DC current gives it nothing to sense. AC/DC clamps add a Hall-effect sensor that responds to a static field. Look for an A with a straight line on the dial, or DC A on the spec sheet, before buying one for car or solar work.",
+        },
+        {
+          q: "How do you measure power using a clamp meter?",
+          a: "Measure the supply voltage with the test leads, clamp the hot conductor for current, and multiply. A 120 V circuit drawing 8 A carries about 960 VA. For resistive loads such as heaters that equals real watts; motors and electronics deliver less real power because of power factor. Power clamps such as the Fieldpiece SC480 calculate watts and power factor directly.",
+        },
+        {
+          q: "Why use a clamp meter instead of a multimeter for current?",
+          a: "A multimeter measures current in series, so you must switch off, open the circuit, insert the meter and route the whole load through its fused 10 A jack. A clamp reads the same current from outside the insulation with the circuit running, typically up to 400 A or more. For anything above a few amps, or any mains circuit, the clamp is faster and safer.",
+        },
+        {
+          q: "What does the Hold button on a clamp meter do?",
+          a: "Hold freezes the number on the display so you can take the meter out of a cramped panel or from behind an appliance and read it in good light. Press it again to release. It does not record peaks: a short surge that happens after you pressed Hold is not captured, which is the job of an inrush or Max function.",
+        },
       ]}
       next={[
         {
@@ -102,6 +122,63 @@ export default function HowToMeasureAcCurrentWithAClampMeterPage() {
         },
       ]}
     >
+      <section id="what-is-a-clamp-meter">
+        <h2 className="text-xl font-semibold mb-3">What a clamp meter is, part by part</h2>
+        <p className="text-muted leading-7 mb-4">
+          A clamp meter is a current meter built around a pair of hinged jaws. You open the jaws, close them
+          around one wire and read the current on the display, with no need to disconnect anything. Most
+          models also take ordinary test leads, so the same tool doubles as a basic multimeter for voltage,
+          resistance and continuity. Knowing what each control does saves fumbling while your hand is next to
+          a live panel.
+        </p>
+        <Figure caption="The parts you use on a typical clamp meter. Layouts vary by brand, but almost every model has these controls.">
+          <svg viewBox="0 0 320 250" className="w-full h-auto" role="img" aria-label="Labeled clamp meter showing the jaws with a current transformer inside, the jaw-opening trigger, the LCD display, the Hold and backlight buttons, the rotary function switch and the test-lead jacks">
+            <g fill="none" strokeLinecap="round">
+              <path d="M120 70 A40 40 0 1 1 200 70" className="stroke-foreground" strokeWidth="10" />
+              <rect x="112" y="70" width="96" height="160" rx="14" className="stroke-foreground" strokeWidth="2" />
+              <rect x="126" y="86" width="68" height="34" rx="4" className="stroke-foreground" strokeWidth="1.5" />
+              <circle cx="140" cy="134" r="6" className="stroke-foreground" strokeWidth="1.5" />
+              <circle cx="180" cy="134" r="6" className="stroke-foreground" strokeWidth="1.5" />
+              <circle cx="160" cy="172" r="20" className="stroke-foreground" strokeWidth="2" />
+              <line x1="160" y1="172" x2="160" y2="155" className="stroke-accent" strokeWidth="3" />
+              <circle cx="140" cy="214" r="5" className="stroke-foreground" strokeWidth="1.5" />
+              <circle cx="180" cy="214" r="5" stroke="#d13b3b" strokeWidth="2" />
+              <path d="M208 82 L224 82 L224 104 L208 104" className="stroke-foreground" strokeWidth="2" />
+              <path d="M200 30 L248 24" className="stroke-muted" strokeWidth="1" />
+              <path d="M224 93 L248 93" className="stroke-muted" strokeWidth="1" />
+              <path d="M126 103 L72 80" className="stroke-muted" strokeWidth="1" />
+              <path d="M134 134 L72 134" className="stroke-muted" strokeWidth="1" />
+              <path d="M180 172 L248 172" className="stroke-muted" strokeWidth="1" />
+              <path d="M140 219 L80 226" className="stroke-muted" strokeWidth="1" />
+            </g>
+            <text x="250" y="20" fontSize="13" className="fill-foreground">Jaws</text>
+            <text x="250" y="35" fontSize="11" className="fill-muted">(current</text>
+            <text x="250" y="48" fontSize="11" className="fill-muted">transformer)</text>
+            <text x="250" y="97" fontSize="13" className="fill-foreground">Trigger</text>
+            <text x="4" y="76" fontSize="13" className="fill-foreground">Display</text>
+            <text x="4" y="130" fontSize="13" className="fill-foreground">Hold /</text>
+            <text x="4" y="145" fontSize="13" className="fill-foreground">backlight</text>
+            <text x="250" y="170" fontSize="13" className="fill-foreground">Rotary</text>
+            <text x="250" y="185" fontSize="13" className="fill-foreground">switch</text>
+            <text x="4" y="230" fontSize="13" className="fill-foreground">Lead jacks</text>
+          </svg>
+        </Figure>
+        <div className="mt-4">
+          <DataTable
+            head={["Part", "What it does", "When you use it"]}
+            rows={[
+              ["Jaws (current transformer)", "A split iron core with a winding that picks up the wire's magnetic field", "Every current reading; keep the tips clean and fully closed"],
+              ["Jaw-opening trigger", "Lever that hinges the jaws open", "Open, place around one conductor, release so the tips meet"],
+              ["Rotary function switch", "Selects A~, V~, V⎓, Ω, continuity and any extra modes", "Set it before clamping; don't turn it with the leads on a live circuit"],
+              ["LCD display", "Shows the value, unit and mode icons", "Check the unit (A, mA, V) and the AC/DC symbol before trusting the number"],
+              ["Hold button", "Freezes the reading", "Panels and appliances where you can't see the screen"],
+              ["Backlight button", "Lights the display", "Dark cabinets, crawl spaces, outdoor units at dusk"],
+              ["Test-lead jacks", "COM and VΩ inputs for leads", "Voltage, resistance and continuity, not clamp current"],
+            ]}
+          />
+        </div>
+      </section>
+
       <section>
         <h2 id="how-it-works" className="text-xl font-semibold mb-3">How a clamp meter actually measures current</h2>
         <p className="text-muted leading-7">
@@ -111,6 +188,47 @@ export default function HowToMeasureAcCurrentWithAClampMeterPage() {
           with the conductor. This is what makes it faster and safer than breaking the circuit open the
           way an in-series multimeter current measurement requires.
         </p>
+      </section>
+
+      <section id="what-it-measures">
+        <h2 className="text-xl font-semibold mb-3">What a clamp meter measures</h2>
+        <p className="text-muted leading-7 mb-4">
+          AC current through the jaws is the core function, and on a basic model it is the only one that uses
+          the jaws at all. Everything else comes through the test leads, and the list varies widely between
+          models, so check the dial before you assume a feature is there.
+        </p>
+        <DataTable
+          head={["Measurement", "Through", "Found on", "Typical use"]}
+          rows={[
+            ["AC current", "Jaws", "Every clamp meter", "Branch circuits, motors, heaters, overload checks"],
+            ["DC current", "Jaws (Hall sensor)", "AC/DC models only", "Car batteries, solar strings, DC motors"],
+            ["Inrush current", "Jaws", "Many HVAC and electrician models", "Compressor and motor start-up surge"],
+            ["AC and DC voltage", "Test leads", "Almost all", "Outlet, panel and control-circuit checks"],
+            ["Resistance and continuity", "Test leads", "Almost all", "Windings, fuses, switches"],
+            ["Capacitance", "Test leads", "Most HVAC models", "Run and start capacitors"],
+            ["DC microamps", "Test leads", "HVAC models such as the Klein CL445", "Furnace flame sensors"],
+            ["Temperature", "Thermocouple", "Some models", "Supply and return air, pipes"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The arithmetic behind a current check tells you whether a number makes sense. Current equals power
+          divided by voltage, so a 600 W microwave on 120 V should pull about 5 A, and a 15 A breaker is fully
+          loaded at 15 × 120 = 1,800 W. Common electrical practice keeps continuous loads to 80% of the
+          breaker rating, which is 12 A on a 15 A circuit and 16 A on a 20 A one, so readings above those
+          figures on a circuit that runs for hours are worth investigating.
+        </p>
+        <div className="mt-4">
+          <BarChart
+            items={[
+              { label: "LED lamp, 10 W", value: 0.08, display: "≈0.08 A" },
+              { label: "Laptop charger, 90 W", value: 0.75, display: "≈0.75 A" },
+              { label: "Microwave, 600 W", value: 5, display: "≈5 A" },
+              { label: "15 A circuit, 80% limit", value: 12, display: "12 A", highlight: true },
+              { label: "Space heater, 1,500 W", value: 12.5, display: "≈12.5 A" },
+            ]}
+          />
+          <p className="text-xs text-muted mt-2">Current at 120 V calculated as watts ÷ volts; real draw varies with the device and its power factor.</p>
+        </div>
       </section>
 
       <section>
@@ -257,6 +375,35 @@ export default function HowToMeasureAcCurrentWithAClampMeterPage() {
           </Link>{" "}
           guide covers in more depth.
         </p>
+      </section>
+
+      <section id="clamp-vs-multimeter">
+        <h2 className="text-xl font-semibold mb-3">Clamp meter or multimeter?</h2>
+        <p className="text-muted leading-7 mb-4">
+          Both read current, but in opposite ways. A multimeter becomes part of the circuit: you break it open
+          and the whole load flows through the meter&apos;s fused shunt, usually limited to 10 A and often to
+          short bursts. A clamp stays outside the insulation and reads the field, so the circuit keeps running
+          and the limit is set by the jaw, commonly 400 A to 1,000 A. The trade-off is resolution. A clamp
+          is poor at milliamps, where a multimeter&apos;s mA and µA ranges are far better, which is why our{" "}
+          <Link href="/multimeters/can-you-measure-current-without-breaking-the-circuit-with-a-multimeter" className={link}>
+            guide to measuring current without breaking the circuit
+          </Link>{" "}
+          walks through the in-between options. For DC loads such as a car battery or a solar string, see{" "}
+          <Link href="/multimeters/how-to-measure-dc-current-with-a-clamp-meter" className={link}>
+            how to measure DC current with a clamp meter
+          </Link>
+          .
+        </p>
+        <DataTable
+          head={["", "Clamp meter", "Multimeter (series)"]}
+          rows={[
+            ["Circuit opened?", "No", "Yes"],
+            ["Typical maximum", "400–1,000 A", "10 A (some 20 A briefly)"],
+            ["Small currents", "Weak below about 1 A", "Good down to µA"],
+            ["Blown-fuse risk", "None on clamp current", "Real if the leads sit in the A jack on a voltage"],
+            ["Best for", "Mains loads, motors, panels", "Electronics, standby drain, sensors"],
+          ]}
+        />
       </section>
 
       <section>

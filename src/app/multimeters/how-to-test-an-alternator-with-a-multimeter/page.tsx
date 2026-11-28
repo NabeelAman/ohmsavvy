@@ -257,7 +257,11 @@ export default function HowToTestAnAlternatorPage() {
           <Link href="/multimeters/how-to-check-voltage-drop-on-a-car" className={link}>
             voltage drop guide
           </Link>{" "}
-          shows the same technique on other circuits.
+          shows the same technique on other circuits. No meter to hand? Our guide to{" "}
+          <Link href="/multimeters/how-to-test-an-alternator-without-a-multimeter" className={link}>
+            testing an alternator without a multimeter
+          </Link>{" "}
+          covers the warning-light, headlight and OBD2 checks.
         </p>
       </section>
 

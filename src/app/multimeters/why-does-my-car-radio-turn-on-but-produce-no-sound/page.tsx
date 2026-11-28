@@ -173,7 +173,11 @@ export default function CarRadioNoSoundPage() {
         <p className="text-muted leading-7 mb-4">
           With the head unit&apos;s connector unplugged and the circuit dead, check continuity from each
           speaker-output pin through to its corresponding speaker connector. No continuity on one or more
-          channels points to a break in that specific speaker&apos;s wiring.
+          channels points to a break in that specific speaker&apos;s wiring. Our step-by-step guide to{" "}
+          <Link href="/multimeters/how-to-test-car-speaker-wire-with-a-multimeter" className={link}>
+            testing car speaker wire with a multimeter
+          </Link>{" "}
+          adds the short-to-chassis check and a battery test for polarity.
         </p>
         <DataTable
           head={["Finding", "Likely cause"]}

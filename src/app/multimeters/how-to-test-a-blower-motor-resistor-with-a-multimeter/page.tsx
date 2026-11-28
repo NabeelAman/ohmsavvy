@@ -173,7 +173,12 @@ export default function HowToTestABlowerMotorResistorPage() {
           Because every resistor step sits in one series chain, a single open point anywhere in that chain,
           most often the thermal fuse, kills every speed that relies on it. The top speed keeps working
           because it never passes through the pack, which is why &quot;only high works&quot; points so
-          strongly at the resistor.
+          strongly at the resistor. If no speed works at all, including high, the motor itself is the next
+          suspect; our guide to{" "}
+          <Link href="/multimeters/how-to-test-a-blower-motor-with-a-multimeter" className={link}>
+            testing a blower motor with a multimeter
+          </Link>{" "}
+          covers that half of the circuit, including furnace blowers.
         </p>
         <Figure
           caption={

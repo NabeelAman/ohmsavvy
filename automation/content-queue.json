@@ -472,11 +472,12 @@
       "keyword": "kaiweets vs klein multimeter",
       "category": "multimeters",
       "type": "remix",
-      "status": "pending",
+      "status": "skip-duplicate",
       "targetPicks": [
         "KAIWEETS KM200s",
         "Klein Tools MM400"
-      ]
+      ],
+      "notes": "covered by /multimeters/kaiweets-km602-vs-klein-tools-mm400 (refill 2026-11-28)"
     },
     {
       "keyword": "uni-t vs fluke multimeter",

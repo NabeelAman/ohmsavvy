@@ -114,6 +114,14 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
             if you&apos;re not sure what that means for your meter.
           </Callout>
 
+          <p className="text-muted leading-7">
+            Before you touch a conductor, make sure it&apos;s dead: see{" "}
+            <Link href="/multimeters/how-to-tell-if-a-wire-is-live-without-a-tester" className="text-accent hover:underline">
+              how to tell if a wire is live without a tester
+            </Link>
+            .
+          </p>
+
           <section>
             <StepHeading n={1}>Finding an open wire with continuity mode</StepHeading>
             <p className="text-muted leading-7">

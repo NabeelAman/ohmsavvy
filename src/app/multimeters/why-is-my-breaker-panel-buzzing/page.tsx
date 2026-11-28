@@ -312,6 +312,11 @@ export default function WhyIsMyBreakerPanelBuzzingPage() {
           the same; the meter and everything upstream of it belong to them. If an older panel has been
           flagged at a home inspection, ask the electrician whether replacement is the better fix than repair.
         </KeyIdea>
+        <p className="text-muted leading-7 mt-4">
+          If you want to know what the thermal and magnetic parts inside each breaker do, read{" "}
+          <Link href="/multimeters/what-is-a-circuit-breaker" className={link}>what a circuit breaker is and how it trips</Link>
+          .
+        </p>
       </section>
 
       <section>

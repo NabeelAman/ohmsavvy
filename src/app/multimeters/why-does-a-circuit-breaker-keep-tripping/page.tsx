@@ -308,6 +308,11 @@ export default function WhyDoesACircuitBreakerKeepTrippingPage() {
           testing inside it, or working on any wiring you&apos;re not confident handling safely should go to
           a licensed electrician.
         </p>
+        <p className="text-muted leading-7 mt-4">
+          The opposite problem, a breaker that stays on while the circuit fails, is covered in{" "}
+          <Link href="/multimeters/can-a-circuit-breaker-fail-without-tripping" className={link}>can a circuit breaker fail without tripping</Link>
+          .
+        </p>
       </section>
 
       <section>

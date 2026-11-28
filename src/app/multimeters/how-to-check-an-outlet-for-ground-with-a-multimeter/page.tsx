@@ -381,6 +381,11 @@ export default function HowToCheckAnOutletForGroundWithAMultimeterPage() {
           is missing or poor. If they match, the ground pin is connected to something, and only the load test or an
           electrician tells you whether that something is a real ground.
         </KeyIdea>
+        <p className="text-muted leading-7 mt-4">
+          For live, dead, reversed-polarity and open-neutral outlets, see our full guide to{" "}
+          <Link href="/multimeters/how-to-test-an-outlet-with-a-multimeter" className={link}>testing an outlet with a multimeter</Link>
+          .
+        </p>
       </section>
 
       <section>

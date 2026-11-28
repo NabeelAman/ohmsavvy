@@ -400,10 +400,11 @@ export function BarChart({
             <span className="text-xs sm:text-sm leading-5">{it.label}</span>
             <div className="flex items-center gap-2 min-w-0">
               <div
-                className={`h-5 rounded ${it.highlight ? "bg-accent" : "bg-accent/40"}`}
+                className={`h-5 shrink-0 rounded ${it.highlight ? "bg-accent" : "bg-accent/40"}`}
                 style={{ width: `${pct * 0.78}%` }}
               />
-              <span className="font-mono text-xs text-muted whitespace-nowrap">{it.display}</span>
+              {/* Long value labels wrap on phones instead of pushing the page sideways (320px audit, 2026-11-28). */}
+              <span className="min-w-0 break-words font-mono text-xs text-muted sm:whitespace-nowrap">{it.display}</span>
             </div>
           </div>
         );

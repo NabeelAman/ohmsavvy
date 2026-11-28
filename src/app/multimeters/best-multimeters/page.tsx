@@ -302,6 +302,10 @@ export const picks: Pick[] = [
     pros: ["AutoV LoZ and NCV built in", "VFD voltage and frequency mode", "Max/Min/Avg, relative zero and Type-K temperature"],
     cons: ["CAT IV only to 300V, below the Fluke 179 and Klein MM700", "Less familiar brand in the US; Amazon listing is the EEVblog edition"],
     ctaHref: "https://www.amazon.com/dp/B01JZ1ADCO?tag=ohmsavvy-20",
+    unavailable: {
+      note: "Amazon lists the EEVblog Brymen BM235 as currently unavailable (checked 2026-11-28). The UNI-T UT61E+ is the closest in-stock alternative: a 22,000-count True RMS meter at a similar price.",
+      alternative: "UNI-T UT61E+",
+    },
   },
   {
     badge: "Best Value Fluke",

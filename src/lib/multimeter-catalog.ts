@@ -66,6 +66,10 @@ export const multimeterCatalogPicks: Pick[] = [
     pros: ["0.01 µA and 0.01 Ω resolution at 60,000 counts", "Fast latching BeepLit continuity (<100 µs)", "Relative zero, Max/Min/Avg and crest capture"],
     cons: ["0.2 mV/µA burden is higher than the BM235's", "No data logging or PC connection"],
     ctaHref: "https://www.amazon.com/dp/B08N61LF4Z?tag=ohmsavvy-20",
+    unavailable: {
+      note: "Amazon lists the EEVblog Brymen BM786 as currently unavailable (checked 2026-11-28). The Fluke 87V is the in-stock alternative for high-resolution electronics and CAT IV work.",
+      alternative: "Fluke 87V",
+    },
   },
   {
     badge: "Best Budget Meter for Electronics",
@@ -1026,6 +1030,10 @@ export const multimeterCatalogPicks: Pick[] = [
     pros: ["CAT IV 600V / CAT III 1000V, 1000 V AC/DC", "LoZ input plus a 400.0 µA range", "IP42, 2 m drop, temperature to 1500°F"],
     cons: ["Discontinued by Klein (the MM720 replaces it)", "4,000 counts; AC specified only 50–400 Hz", "No NCV listed; warranty length not stated"],
     ctaHref: "https://www.amazon.com/dp/B018CMKWSC?tag=ohmsavvy-20",
+    unavailable: {
+      note: "Amazon lists the Klein Tools MM700 as currently unavailable (checked 2026-11-28; Klein has also discontinued it). The Klein Tools MM450 is the closest in-stock Klein alternative.",
+      alternative: "Klein Tools MM450",
+    },
   },
   {
     badge: "Best Compact Extech with LoZ and NCV",

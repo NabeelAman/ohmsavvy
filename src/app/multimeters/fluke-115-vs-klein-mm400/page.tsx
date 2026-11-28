@@ -248,7 +248,11 @@ const comparison: ProductComparisonContent = {
           <Link href="/multimeters/klein-mm400-review" className={link}>
             Klein MM400 review
           </Link>{" "}
-          for the full picture.
+          for the full picture. For how the two brands compare beyond this pair, see our{" "}
+          <Link href="/multimeters/klein-vs-fluke" className={link}>
+            Klein vs Fluke multimeters
+          </Link>{" "}
+          brand guide.
         </p>
         <Callout title="Same CAT rating, same limits">
           Both meters are rated CAT III 600V, which covers branch circuits, receptacles and distribution panels but

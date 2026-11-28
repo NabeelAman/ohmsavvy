@@ -148,6 +148,10 @@ const comparison: ProductComparisonContent = {
           <Link href="/oscilloscopes/siglent-sds1104x-e-review" className={link}>
             Siglent SDS1104X-E review
           </Link>
+          . For the rest of each brand&apos;s lineup, from 12-bit touchscreens to 200 MHz models, see{" "}
+          <Link href="/oscilloscopes/siglent-vs-rigol" className={link}>
+            Siglent vs Rigol oscilloscopes
+          </Link>
           .
         </p>
       </section>

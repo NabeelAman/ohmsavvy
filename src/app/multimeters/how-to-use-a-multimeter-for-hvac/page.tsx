@@ -407,7 +407,7 @@ export default function HowToUseAMultimeterForHvacPage() {
               name: "Fluke 116",
               image: fluke116.image,
               alt: "Fluke 116 HVAC True RMS multimeter",
-              href: "/multimeters/best-multimeter-for-hvac-technicians#fluke-116",
+              href: "/multimeters/fluke-116-review",
               note: "600.0 µA range at 0.1 µA, Type K temperature, capacitance to 9,999 µF and AUTO-V/LoZ. No amps ranges, so pair it with a clamp.",
             },
             {

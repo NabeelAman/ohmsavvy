@@ -433,6 +433,11 @@ export default function HowToUseAClampMeterPage() {
           </Link>
           .
         </p>
+        <p className="text-muted leading-7 mt-4">
+          If your loads are DC, such as solar strings or batteries, read{" "}
+          <Link href="/multimeters/how-to-measure-dc-current-with-a-clamp-meter" className={link}>how to measure DC current with a clamp meter</Link>
+          .
+        </p>
       </section>
 
       <section>

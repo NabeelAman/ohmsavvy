@@ -461,6 +461,11 @@ export default function HowToTestVoltageWithAMultimeterPage() {
           when a heavy load runs, or an outlet that reads 118 V idle and 104 V with a space heater on, tells an
           electrician far more than &quot;the outlet seems weak&quot;.
         </p>
+        <p className="text-muted leading-7 mt-4">
+          For a mains-only walkthrough with the AC range and True RMS readings, see{" "}
+          <Link href="/multimeters/how-to-test-ac-voltage-with-a-multimeter" className={link}>how to test AC voltage with a multimeter</Link>
+          .
+        </p>
       </section>
 
       <section>

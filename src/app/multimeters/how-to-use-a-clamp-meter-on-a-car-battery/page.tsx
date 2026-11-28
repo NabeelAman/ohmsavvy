@@ -378,6 +378,11 @@ export default function HowToUseAClampMeterOnACarBatteryPage() {
           </Link>
           .
         </p>
+        <p className="text-muted leading-7 mt-4">
+          For DC clamp technique away from the car, including zeroing and direction, see{" "}
+          <Link href="/multimeters/how-to-measure-dc-current-with-a-clamp-meter" className={link}>how to measure DC current with a clamp meter</Link>
+          .
+        </p>
       </section>
 
       <section>

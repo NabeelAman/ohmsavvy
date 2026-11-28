@@ -66,6 +66,7 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         { id: "causes", label: "Why a capacitor reading looks wrong" },
         { id: "steps", label: "Step-by-step test" },
         { id: "voltmeter", label: "Testing with the voltmeter range" },
+        { id: "analog", label: "Testing with an analog multimeter" },
         { id: "in-circuit", label: "In-circuit readings and parallel parts" },
         { id: "tolerance", label: "Is the reading inside tolerance?" },
         { id: "esr", label: "Aging electrolytics and ESR" },
@@ -125,6 +126,18 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         {
           q: "How do I read the value printed on a capacitor?",
           a: "Electrolytics print it plainly, such as 470 µF 35 V. Small ceramic and film parts use a three-digit code in picofarads: the first two digits are the value and the third is the number of zeros, so 104 is 10 followed by four zeros, 100,000 pF or 100 nF. A following letter gives tolerance: J ±5%, K ±10%, M ±20%. Motor capacitors print µF or MFD directly.",
+        },
+        {
+          q: "What is the symbol for microfarad on a capacitor?",
+          a: "Microfarad is written µF, using the Greek letter mu. Because µ is awkward to print, older parts and schematics often use uF or mfd instead, and many motor run capacitors say MFD; all mean the same unit. Small ceramics skip the unit and use a three-digit code in picofarads, so 104 means 10 followed by four zeros: 100,000 pF, which is 100 nF or 0.1 µF.",
+        },
+        {
+          q: "Is testing a capacitor in circuit or with an ESR meter more accurate?",
+          a: "They answer different questions. A multimeter's capacitance range reads value, and in circuit it adds every parallel capacitor and suffers from leakage, so it is the least accurate option. An ESR meter uses a small high-frequency signal that largely ignores parallel parts, so it is far more useful in circuit for spotting dried-out electrolytics. For a definite value, lift one leg and measure out of circuit.",
+        },
+        {
+          q: "Is an analog or a digital multimeter better for testing capacitors?",
+          a: "A digital meter with a capacitance range is better for almost every job, because it gives a number you can check against the marked tolerance. An analog meter is still handy for a quick go/no-go on large electrolytics, since the needle's kick and slow return show charging more clearly than a changing digit. It cannot give a value and shows nothing on small ceramics.",
         },
       ]}
       next={[
@@ -335,6 +348,56 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         />
       </section>
 
+      <section id="analog" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold mb-3">How to test a capacitor with an analog multimeter</h2>
+        <p className="text-muted leading-7 mb-4">
+          An analog multimeter has no capacitance range, but its moving needle makes the charging of a capacitor
+          easy to watch. On the ohms ranges the meter pushes a small current from its internal battery through
+          the part. An empty capacitor accepts that current freely, so it first looks like a short, then looks
+          more and more like an open circuit as it charges. The needle shows exactly that: a quick swing toward
+          0 Ω followed by a steady drift back toward infinity.
+        </p>
+        <ol className="list-decimal pl-5 space-y-2 text-muted leading-7 mb-4">
+          <li>Discharge the capacitor and lift it out of the circuit, as in steps 1 and 2 above.</li>
+          <li>
+            Zero the meter: short the probes on the ohms range and turn the zero-adjust knob until the needle
+            sits on 0 Ω. Repeat whenever you change range, because the internal battery ages.
+          </li>
+          <li>
+            Pick a range that suits the size. Larger capacitors need a lower ohms range to charge in a sensible
+            time: R×100 or R×1k for hundreds of microfarads, R×10k for a few microfarads.
+          </li>
+          <li>
+            Connect the probes. On many analog meters the black lead carries the battery&apos;s positive side in
+            ohms mode, the reverse of a digital meter, so for an electrolytic the black lead goes on the + lead.
+            Your meter&apos;s manual confirms which way round it is.
+          </li>
+          <li>
+            Watch the needle. Then discharge the part, swap the probes and repeat; a healthy capacitor kicks the
+            same way both times.
+          </li>
+        </ol>
+        <DataTable
+          head={["Needle behavior", "What it means", "Verdict"]}
+          rows={[
+            ["Swings toward 0 Ω, then returns slowly to infinity", "Capacitor charges and then blocks DC", "Good (value still unknown)"],
+            ["Swings toward 0 Ω and stays there", "Dielectric has broken down", "Shorted, replace"],
+            ["Never moves on a large electrolytic", "No charging current flows", "Open, replace"],
+            ["Returns but stops partway up the scale", "Current keeps leaking through", "Leaky, replace"],
+            ["Bigger kick and slower return than a new part", "More capacitance than marked", "Compare with a known good part"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The charging time follows the RC time constant, τ = R × C. On an R×1k range an analog meter&apos;s
+          internal resistance is typically in the tens of kilohms; take 20 kΩ as an illustrative figure. A
+          100 µF capacitor then gives τ = 20,000 × 0.0001 = 2 s, and the needle needs roughly 5τ, about 10
+          seconds, to settle. A 1 µF part on the same range settles in about 0.1 s, too fast to see, which is
+          why you move to R×10k for small values and why parts under about 0.1 µF show no kick at all. So the
+          analog method tells you open, shorted or leaky; it cannot tell a 100 µF part from a 68 µF one, and a
+          digital capacitance range is still the test for tolerance.
+        </p>
+      </section>
+
       <section id="in-circuit" className="scroll-mt-28">
         <h2 className="text-xl font-semibold mb-3">In-circuit readings and parallel parts</h2>
         <p className="text-muted leading-7 mb-4">
@@ -395,6 +458,26 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
           the marked value of any single part. An in-circuit reading that is lower than the marked value is
           more telling, because parallel parts can only add capacitance, so a low reading points at the target
           or at leakage. Even then, confirm it with the part lifted.
+        </p>
+        <h3 className="text-lg font-semibold mt-6 mb-2">Quick in-circuit checks for polar and nonpolar capacitors</h3>
+        <p className="text-muted leading-7 mb-4">
+          You can still learn a lot without desoldering. With the board unplugged and discharged, a resistance
+          reading that stays at or near 0 Ω in both probe directions points to a shorted capacitor, the most
+          common hard failure of tantalum and multilayer ceramic parts. Because a short on a rail also shorts
+          every other part across that rail, follow up by lifting the suspect, or by powering the rail from a
+          current-limited supply and feeling for the part that warms up.
+        </p>
+        <p className="text-muted leading-7">
+          Polarized electrolytics and tantalums have a positive lead; the stripe marks negative. In circuit, put
+          the red probe on the positive side so the meter&apos;s test voltage charges the part the right way, and
+          expect a resistance reading that rises slowly as it charges through the surrounding circuit. Nonpolar
+          ceramic and film capacitors can be probed either way round, but their small values charge almost
+          instantly, so in circuit you can only rule out a dead short. Motor run capacitors, which are also
+          nonpolar, are always tested with their wires removed; our guide to{" "}
+          <Link href="/multimeters/how-to-test-a-fan-motor-capacitor-with-a-multimeter" className={link}>
+            testing a fan motor capacitor
+          </Link>{" "}
+          covers those.
         </p>
       </section>
 

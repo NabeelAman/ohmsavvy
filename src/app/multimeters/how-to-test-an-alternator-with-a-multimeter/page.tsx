@@ -57,12 +57,14 @@ export default function HowToTestAnAlternatorPage() {
       }}
       toc={[
         { id: "how-charging-works", label: "What you are actually measuring" },
+        { id: "charging-system", label: "Testing the whole charging system" },
         { id: "resting-voltage-first", label: "Check resting voltage first" },
         { id: "charging-voltage-at-idle", label: "Measure charging voltage at idle" },
         { id: "charging-under-load", label: "Measure charging voltage under load" },
         { id: "ac-ripple-check", label: "Check for AC ripple (diode fault)" },
         { id: "interpreting-results", label: "Interpreting the readings" },
         { id: "charge-wire-drop", label: "Rule out the charge cable" },
+        { id: "off-the-car", label: "Testing an alternator off the car" },
         { id: "which-meter", label: "Which meter to use" },
       ]}
       faq={[
@@ -85,6 +87,18 @@ export default function HowToTestAnAlternatorPage() {
         {
           q: "Does engine rpm affect the charging voltage reading?",
           a: "Yes. Alternator output generally increases with engine speed up to a point, so a reading taken right at idle can look lower than one taken at a fast idle or moderate rpm. Test at both idle and a slightly elevated rpm (per your service manual's test procedure) for a fuller picture.",
+        },
+        {
+          q: "Could a bad battery cause the alternator not to charge?",
+          a: "It can make the alternator look bad. A battery with a shorted cell rests near 10.5 V and drags charging voltage down, and a sulfated battery can refuse charge so the voltage climbs fast. Many alternators also need battery voltage on the sense or ignition circuit to start charging. Charge and load-test the battery first, then retest the alternator; a weak battery also overworks a good alternator and shortens its life.",
+        },
+        {
+          q: "What are the signs of a bad alternator?",
+          a: "Common signs are a battery or charge warning light while driving, headlights that dim at idle and brighten with revs, a battery that keeps going flat even when it tests good, a whining or grinding noise from the alternator, a burning smell from a slipping belt or hot wiring, and electrical glitches such as a flickering dash. Confirm with the voltage tests on this page before buying parts.",
+        },
+        {
+          q: "How do I test the whole car charging system with a multimeter?",
+          a: "Work through it in order: resting battery voltage and a cranking test to prove the battery, then charging voltage at idle and under load, AC ripple for the diodes, and voltage drop on the B+ cable and the ground strap. Check the belt and the charging fuse or fusible link by eye and for continuity. Each step isolates one part of the system, so you replace only what failed.",
         },
       ]}
       next={[
@@ -158,6 +172,44 @@ export default function HowToTestAnAlternatorPage() {
             </g>
           </svg>
         </Figure>
+      </section>
+
+      <section>
+        <h2 id="charging-system" className="text-xl font-semibold mb-3">Testing the whole car charging system</h2>
+        <p className="text-muted leading-7 mb-4">
+          A car&apos;s charging system is more than the alternator. It depends on four things working together:
+          a battery that can accept and hold charge, a belt that turns the alternator without slipping, the
+          alternator with its regulator and diodes, and the wiring that links them, including the main charge
+          fuse or fusible link and the engine and body ground straps. On many cars built since the mid-2000s the
+          engine computer also commands the charging voltage, so a fault code can be part of the story. Testing
+          the system means checking each of those in turn, which is what the steps below do. The table maps the
+          usual symptoms to the part that most often causes them.
+        </p>
+        <DataTable
+          head={["Symptom", "Likely cause", "How to check", "Fix or who to call"]}
+          rows={[
+            ["Battery light on, battery voltage under 13 V running", "Alternator not charging, blown charge fuse, broken belt", "Steps 2 and 3, fuse continuity, look at the belt", "Replace the fuse or belt, then the alternator"],
+            ["Battery dead every morning, charging voltage normal", "Parasitic drain or a worn battery", "Resting voltage after a night, drain test", "Find the drain or replace the battery"],
+            ["Lights dim at idle, brighten with revs", "Weak output or slipping belt", "Step 3 at idle and at 2,000 rpm", "Belt tension, then the alternator"],
+            ["Voltage above about 15 V", "Regulator fault or a bad sense wire", "Step 2 and the regulator sense lead", "Alternator or regulator replacement"],
+            ["Radio whine, flickering dash, AC volts over about 0.5 V", "Failed rectifier diode", "Step 4 AC ripple check", "Rebuild or replace the alternator"],
+            ["Good at the alternator, low at the battery", "Corroded B+ cable or ground strap", "Voltage drop test below", "Clean or replace the cable; a shop if unsure"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Start with the battery, because every later reading depends on it. If it won&apos;t hold a charge, our
+          guide to{" "}
+          <Link href="/multimeters/how-to-test-a-car-battery-with-a-multimeter" className={link}>
+            testing a car battery with a multimeter
+          </Link>{" "}
+          covers the cranking test that separates a worn battery from a charging fault. To see the
+          alternator&apos;s output in amps rather than volts, a DC clamp around the B+ cable does it without
+          disconnecting anything; see{" "}
+          <Link href="/multimeters/how-to-use-a-clamp-meter-on-a-car-battery" className={link}>
+            how to use a clamp meter on a car battery
+          </Link>
+          .
+        </p>
       </section>
 
       <section>
@@ -262,6 +314,39 @@ export default function HowToTestAnAlternatorPage() {
             testing an alternator without a multimeter
           </Link>{" "}
           covers the warning-light, headlight and OBD2 checks.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="off-the-car" className="text-xl font-semibold mb-3">How to check an alternator off the car</h2>
+        <p className="text-muted leading-7 mb-4">
+          Once the alternator is out, it can&apos;t make power for a voltage test, but a multimeter on ohms and
+          diode mode still finds the common hard faults. Many auto parts stores will also spin it on a bench
+          tester for free, which is the only off-car test that proves output under load. With a meter, check
+          these four things. The figures are typical ranges for passenger-car alternators; your rebuild
+          manual&apos;s numbers take priority.
+        </p>
+        <DataTable
+          head={["Check", "Where to probe", "Typical good reading", "Bad reading means"]}
+          rows={[
+            ["Rotor (field) winding", "Across the two slip rings", "About 2–6 Ω", "OL: open field; near 0 Ω: shorted"],
+            ["Rotor insulation", "Slip ring to rotor shaft", "OL", "Any reading: rotor shorted to ground"],
+            ["Stator windings", "Between each pair of stator leads", "Well under 1 Ω, all equal", "OL on one pair: open phase"],
+            ["Stator insulation", "Any stator lead to the case", "OL", "Any reading: winding grounded"],
+            ["Rectifier diodes", "Diode mode, each diode both ways", "About 0.4–0.7 V one way, OL the other", "Both ways low or both OL: failed diode"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Stator resistance is so low that a typical meter&apos;s lead resistance, often 0.1–0.3 Ω, is a large
+          part of the reading, so short the probes first and subtract that figure, or use the meter&apos;s
+          relative mode. The arithmetic: a display of 0.4 Ω with 0.25 Ω of lead resistance means the winding
+          itself is about 0.15 Ω. What matters is that all three pairs read the same. The full diode procedure,
+          including how to reach the rectifier on common designs, is in our guide to{" "}
+          <Link href="/multimeters/how-to-check-a-car-alternator-diode-with-a-multimeter" className={link}>
+            checking an alternator diode
+          </Link>
+          . Worn brushes and a failing regulator often pass every meter test and only show up on a bench tester,
+          so if the alternator passes here but failed on the car, get it bench tested before you refit it.
         </p>
       </section>
 

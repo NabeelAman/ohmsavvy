@@ -138,6 +138,60 @@ export default function HowToUseAMultimeterPage() {
           </Callout>
 
           <section>
+            <h2 className="text-xl font-semibold mb-3">What is a multimeter? The parts you&apos;ll use</h2>
+            <p className="text-muted leading-7 mb-4">
+              A multimeter is a voltmeter, an ohmmeter and usually an ammeter in one case, with a rotary dial
+              that chooses which job it does. Every model, digital or analog, budget or professional, has the same
+              four parts, and knowing what each one does prevents most beginner mistakes.
+            </p>
+            <ul className="space-y-2 list-disc pl-5 text-muted leading-7 mb-4">
+              <li>
+                <strong className="text-foreground">Display.</strong> A digital meter shows the value with its
+                unit and symbols such as a minus sign, AC/DC, or OL for over-range. Its &quot;count&quot;
+                (2,000, 6,000 and so on) sets the resolution: a 6,000-count meter shows 5.999 V on its 6 V range
+                where a 2,000-count meter must jump to the 20 V range and show 6.00 V.
+              </li>
+              <li>
+                <strong className="text-foreground">Rotary dial.</strong> Selects the function and, on manual
+                meters, the range. Always turn it with the probes off the circuit.
+              </li>
+              <li>
+                <strong className="text-foreground">Input jacks.</strong> COM is the black lead&apos;s home for
+                every measurement. The red lead goes in the V/Ω jack for voltage, resistance, continuity and diode
+                tests, and moves to the fused mA/µA or 10 A jack only for current.
+              </li>
+              <li>
+                <strong className="text-foreground">Test leads and probes.</strong> The leads carry their own CAT
+                rating, and the meter is only as safe as the lower of the two ratings.
+              </li>
+            </ul>
+            <div className="overflow-x-auto rounded-lg border border-border bg-surface">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-left">
+                    <th className="py-2 px-3 font-display text-xs uppercase">Probe type</th>
+                    <th className="py-2 px-3 font-display text-xs uppercase">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Standard pointed probes", "Outlets, terminals, general testing"],
+                    ["Alligator clips", "Hands-free readings on batteries and wires"],
+                    ["Back-probe pins", "Car sensor connectors without piercing the seal"],
+                    ["Hook or grabber clips", "Component legs and IC pins on a bench"],
+                    ["SMD tweezers", "Tiny surface-mount resistors and capacitors"],
+                  ].map(([t, use]) => (
+                    <tr key={t} className="border-b border-border last:border-0">
+                      <td className="py-2 px-3 font-medium">{t}</td>
+                      <td className="py-2 px-3 text-muted">{use}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
             <h2 className="text-xl font-semibold mb-3">Reading the dial: what the symbols mean</h2>
             <p className="text-muted leading-7 mb-5">
               Every multimeter uses roughly the same set of symbols, which is why switching between
@@ -230,6 +284,16 @@ export default function HowToUseAMultimeterPage() {
               the voltage jack, then touch black to the negative terminal and red to the positive.
               The display shows the voltage directly — a negative sign just means the probes are
               reversed, not that something&apos;s wrong.
+            </p>
+            <p className="text-muted leading-7 mt-4">
+              On a manual-ranging meter, consider the overload before you connect: pick a range above the
+              voltage you expect, such as 20 V for a 12 V battery, because an over-range input just shows OL or
+              a 1 at the left of the display. For live outlets, switches and what each voltage reading means,
+              see{" "}
+              <Link href="/multimeters/how-to-test-voltage-with-a-multimeter" className="text-accent hover:underline">
+                how to test voltage with a multimeter
+              </Link>
+              .
             </p>
           </section>
 
@@ -393,6 +457,67 @@ export default function HowToUseAMultimeterPage() {
                 hand.
               </Callout>
             </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">How to use an analog multimeter</h2>
+            <p className="text-muted leading-7 mb-4">
+              An analog multimeter does the same jobs with a needle moving over printed scales instead of a
+              digital display, and three habits make it read correctly. First, check the needle rests exactly on
+              zero at the left before you start, and correct it with the small screw on the face if not. Second,
+              read the scale that matches the range you selected: a meter set to 10 V uses the 0–10 scale, and
+              on the 50 V range the same needle position on the 0–50 scale gives the answer. Third, on ohms,
+              short the probes and turn the zero-adjust knob until the needle sits on 0 Ω, and repeat that every
+              time you change the ohms range. The ohms scale runs backward, right to left, and gets crowded at
+              the high end, so choose the range that puts the needle near the middle.
+            </p>
+            <p className="text-muted leading-7">
+              Analog meters load circuits more than digital ones. A typical sensitivity of 20,000 Ω per volt
+              means that on the 10 V range the meter presents 10 × 20,000 = 200 kΩ, against roughly 10 MΩ for a
+              typical digital meter, so readings on high-impedance circuits come out low. Their advantage is
+              showing trends, such as a capacitor charging or a sensor sweeping. Our guide to{" "}
+              <Link href="/multimeters/how-to-use-an-analog-multimeter" className="text-accent hover:underline">
+                using an analog multimeter
+              </Link>{" "}
+              covers the scales and the mirror strip in detail.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">How to change a multimeter fuse</h2>
+            <p className="text-muted leading-7 mb-4">
+              If current readings suddenly show zero while voltage still works, the current-jack fuse has almost
+              certainly blown, usually because the red lead was left in the A jack while measuring voltage.
+            </p>
+            <ol className="space-y-2 list-decimal pl-5 text-muted leading-7 mb-4">
+              <li>Confirm it: with the red lead in the V/Ω jack and the dial on ohms, touch the probe tip to the metal inside the A or mA jack. A good fuse reads a low resistance, typically well under 10 Ω; OL means it has blown. Some meters, Fluke models among them, print their own fuse check in the manual, so follow that if yours does.</li>
+              <li>Turn the meter off and remove both test leads.</li>
+              <li>Open the battery door or back case, as the manual shows; many meters hide the fuses under the battery.</li>
+              <li>Read the old fuse: current rating, voltage rating and breaking capacity are printed on it and listed in the manual.</li>
+              <li>Fit an identical replacement, close the case and check a known current before trusting it.</li>
+            </ol>
+            <p className="text-muted leading-7">
+              Never fit a cheap glass fuse in place of the ceramic high-breaking-capacity fuse a good meter uses.
+              The breaking capacity, often in the thousands of amps on CAT III meters, is what lets the fuse open
+              safely if the meter is ever connected across a mains supply in current mode; a glass fuse can arc
+              and explode instead. Why fuses blow, and how to avoid it, is in{" "}
+              <Link href="/multimeters/why-does-a-multimeter-fuse-blow-when-measuring-current" className="text-accent hover:underline">
+                why a multimeter fuse blows when measuring current
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">What makes a good multimeter</h2>
+            <ul className="space-y-2 list-disc pl-5 text-muted leading-7">
+              <li>A CAT rating that matches your work: CAT II for plug-in devices, CAT III 600 V or better for home wiring and panels.</li>
+              <li>True RMS if you measure motors, dimmers, LED drivers or anything else with a distorted AC waveform.</li>
+              <li>Autoranging plus a manual range button, so beginners get easy readings and experienced users can lock a range.</li>
+              <li>A fused current input with ceramic fuses, and a fast continuity beep.</li>
+              <li>Enough resolution for your smallest readings: 6,000 counts covers most home and car work.</li>
+              <li>Useful extras for your trade, such as LoZ for electricians, microamps for HVAC flame sensors or capacitance for appliance repair.</li>
+            </ul>
           </section>
 
           <Callout title="Common beginner mistakes">

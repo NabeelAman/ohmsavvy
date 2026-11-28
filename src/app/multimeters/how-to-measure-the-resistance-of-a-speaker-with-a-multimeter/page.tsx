@@ -410,6 +410,11 @@ export default function HowToMeasureTheResistanceOfASpeakerWithAMultimeterPage()
           </Link>
           .
         </p>
+        <p className="text-muted leading-7 mt-4">
+          Once you know the load, use it to set your amplifier&apos;s gain in{" "}
+          <Link href="/multimeters/how-to-tune-an-amp-with-a-multimeter" className={link}>how to tune an amp with a multimeter</Link>
+          .
+        </p>
       </section>
       <section>
         <h2 id="meters" className="text-xl font-semibold mb-3">Meters for speaker coil checks</h2>

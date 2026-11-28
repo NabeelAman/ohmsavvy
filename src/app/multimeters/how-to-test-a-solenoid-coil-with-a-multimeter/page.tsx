@@ -331,6 +331,11 @@ export default function HowToTestASolenoidCoilWithAMultimeterPage() {
           </Link>{" "}
           rules out the cables and grounds.
         </p>
+        <p className="text-muted leading-7 mt-4">
+          The same coil checks, plus a vacuum hold test, are applied to an EVAP solenoid in{" "}
+          <Link href="/multimeters/how-to-test-a-purge-valve-with-a-multimeter" className={link}>how to test a purge valve with a multimeter</Link>
+          .
+        </p>
       </section>
 
       <section>

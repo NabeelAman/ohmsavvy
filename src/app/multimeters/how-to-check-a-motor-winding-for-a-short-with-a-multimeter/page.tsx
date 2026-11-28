@@ -372,6 +372,11 @@ export default function HowToCheckAMotorWindingForAShortWithAMultimeterPage() {
           brushes, a dirty commutator or an open armature coil. Finally, test the terminals and the armature
           to the frame, exactly as for an AC motor.
         </p>
+        <p className="text-muted leading-7 mt-4">
+          For a worked appliance example, including the ground-leak test that explains GFCI trips, see{" "}
+          <Link href="/multimeters/how-to-test-a-dishwasher-circulation-pump-with-a-multimeter" className={link}>how to test a dishwasher circulation pump with a multimeter</Link>
+          .
+        </p>
       </section>
 
       <section>

@@ -348,6 +348,11 @@ export default function HowToTestACoolantTemperatureSensorPage() {
           </Link>{" "}
           apply here too.
         </p>
+        <p className="text-muted leading-7 mt-4">
+          For the reference, ground and back-probing checks that apply to every engine sensor, see{" "}
+          <Link href="/multimeters/how-to-test-car-sensors-with-a-multimeter" className={link}>how to test car sensors with a multimeter</Link>
+          .
+        </p>
       </section>
 
       <section>

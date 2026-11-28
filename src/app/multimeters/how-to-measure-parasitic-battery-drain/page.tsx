@@ -364,6 +364,11 @@ export default function HowToMeasureParasiticBatteryDrainPage() {
             but reads less precisely at very small currents.
           </KeyIdea>
         </div>
+        <p className="text-muted leading-7 mt-4">
+          For what a DC clamp does well on a car, such as starter draw and charging current, see{" "}
+          <Link href="/multimeters/how-to-use-a-clamp-meter-on-a-car-battery" className={link}>how to use a clamp meter on a car battery</Link>
+          .
+        </p>
       </section>
 
       <section>

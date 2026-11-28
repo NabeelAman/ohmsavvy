@@ -259,7 +259,12 @@ export default function HowToTellIfMultimeterTestLeadsAreBadPage() {
           jack the suspect lead came from and repeat the probes-together test. If the high reading follows
           the old lead, the lead is at fault. If it stays with the jack, the meter&apos;s socket is worn or
           dirty, and replacing the leads will not help. A worn input jack on a meter you use for mains work
-          is a job for the maker&apos;s service center, not a home repair.
+          is a job for the maker&apos;s service center, not a home repair. If the lead is the problem, our guide
+          to{" "}
+          <Link href="/multimeters/how-to-choose-multimeter-test-leads" className={link}>
+            choosing multimeter test leads
+          </Link>{" "}
+          covers CAT ratings, tips and the accessories worth adding.
         </p>
       </section>
 

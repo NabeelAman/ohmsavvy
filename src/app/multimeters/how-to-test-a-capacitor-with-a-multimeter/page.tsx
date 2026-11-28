@@ -69,6 +69,8 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         { id: "in-circuit", label: "In-circuit readings and parallel parts" },
         { id: "tolerance", label: "Is the reading inside tolerance?" },
         { id: "esr", label: "Aging electrolytics and ESR" },
+        { id: "how-meters-measure", label: "How a meter measures capacitance" },
+        { id: "reads-high", label: "Why a reading comes out higher than marked" },
         { id: "which-meter", label: "Which meter to use" },
       ]}
       faq={[
@@ -115,6 +117,14 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         {
           q: "How do you test a capacitor at home without a capacitance meter?",
           a: "Use the charge-and-hold voltmeter test on this page: charge the capacitor from a battery through a resistor, disconnect it, and watch the DC voltage hold or fall. Or use the ohms range and watch the reading climb as the meter charges the part. Neither gives a microfarad value, but both catch the most common failures: shorted, open and badly leaky capacitors.",
+        },
+        {
+          q: "Why is my capacitance reading higher than the marked value?",
+          a: "Often it is simply inside a wide tolerance: many electrolytics are ±20%, and some ceramic types allow +80%. On small values, the test leads and your fingers add a few picofarads. In circuit, parts in parallel add their capacitance to the reading. A reading far above tolerance on a lifted, discharged part is unusual and worth repeating with the leads nulled.",
+        },
+        {
+          q: "How do I read the value printed on a capacitor?",
+          a: "Electrolytics print it plainly, such as 470 µF 35 V. Small ceramic and film parts use a three-digit code in picofarads: the first two digits are the value and the third is the number of zeros, so 104 is 10 followed by four zeros, 100,000 pF or 100 nF. A following letter gives tolerance: J ±5%, K ±10%, M ±20%. Motor capacitors print µF or MFD directly.",
         },
       ]}
       next={[
@@ -429,6 +439,54 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
           with a dedicated ESR meter, or swap the part for one with the same capacitance, an equal or higher
           voltage rating and the same temperature rating (105 °C if the original was). If the capacitance reads
           well below tolerance as well, the part is far gone and the decision is easy.
+        </p>
+      </section>
+
+      <section id="how-meters-measure" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold mb-3">How a meter measures capacitance</h2>
+        <p className="text-muted leading-7 mb-4">
+          Most handheld meters measure capacitance by charging the part with a known, constant current and timing
+          how long its voltage takes to rise by a set amount. Because a capacitor&apos;s voltage climbs at a rate of
+          current divided by capacitance, the meter can turn that time into microfarads: C = I × t ÷ V. As an
+          illustration, charging at 10 µA through a 1 V rise in 0.1 s means C = 0.00001 × 0.1 ÷ 1 = 1 µF. Larger
+          capacitors take proportionally longer, which is why a few thousand microfarads can take several seconds
+          to settle, and why meters switch to higher test currents on their top ranges.
+        </p>
+        <DataTable
+          head={["Capacitor type", "Typical range", "What to expect on the meter"]}
+          rows={[
+            ["Ceramic (marked 101 to 105)", "100 pF to 1 µF", "Fast reading; lead capacitance matters below about 100 pF"],
+            ["Film (signal, snubber)", "1 nF to 10 µF", "Stable, close to marked value"],
+            ["Aluminum electrolytic", "1 µF to tens of thousands µF", "Slower on large values; wide tolerance"],
+            ["Motor run capacitor", "2 to 80 µF", "Should sit within ±5% or ±6%"],
+            ["Motor start capacitor", "About 80 to 400 µF", "Marked as a range; must fall inside it"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          For three-digit codes on small parts, see{" "}
+          <Link href="/multimeters/how-to-check-a-ceramic-capacitor-with-a-multimeter" className={link}>
+            how to check a ceramic capacitor
+          </Link>
+          . For motor capacitors marked with a µF range, our guide to{" "}
+          <Link href="/multimeters/how-to-test-a-start-capacitor-with-a-multimeter" className={link}>
+            testing a start capacitor
+          </Link>{" "}
+          covers the pass window and bleeder resistors.
+        </p>
+      </section>
+
+      <section id="reads-high" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold mb-3">Why a reading comes out higher than marked</h2>
+        <p className="text-muted leading-7">
+          A low reading is the usual failure sign, so a high one surprises people. There are four common reasons.
+          First, tolerance: a 100 µF electrolytic marked ±20% can legitimately read anywhere from 80 to 120 µF, and
+          some general-purpose ceramic types are specified at +80%/−20%. Second, stray capacitance: on picofarad
+          parts, the leads and your fingers on the probes can add several picofarads, so null the leads with the
+          REL button and don&apos;t touch the metal. Third, parallel parts: in circuit, every capacitor connected
+          across the same two points adds to the total. Fourth, temperature and age: some ceramic dielectrics change
+          value noticeably with temperature. If a lifted, discharged part reads far above tolerance with nulled leads,
+          repeat the measurement; a genuinely high reading on a large electrolytic sometimes comes with high leakage,
+          which is a reason to replace it.
         </p>
       </section>
 

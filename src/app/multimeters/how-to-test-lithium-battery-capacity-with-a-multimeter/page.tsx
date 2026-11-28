@@ -118,6 +118,10 @@ export default function HowToTestLithiumBatteryCapacityWithAMultimeterPage() {
         { id: "calculate-mah", label: "5. Calculate mAh and Wh" },
         { id: "judge-the-result", label: "6. Judge the result" },
         { id: "voltage-soc-table", label: "Voltage vs state of charge" },
+        { id: "ah-vs-wh", label: "Amp-hours vs watt-hours" },
+        { id: "load-types", label: "Constant current, resistance or power" },
+        { id: "battery-life", label: "Estimating battery life" },
+        { id: "peukert", label: "Peukert's law and battery chemistry" },
         { id: "which-meter", label: "Which meter to use" },
       ]}
       faq={[
@@ -140,6 +144,14 @@ export default function HowToTestLithiumBatteryCapacityWithAMultimeterPage() {
         {
           q: "Why does my capacity test give less than the rated mAh?",
           a: "Rated capacity is measured at a low current, at about 25 °C, from a full charge to the maker's cutoff. A higher test current, a cold room, stopping at a higher cutoff voltage, an incomplete charge, or resistance in the test leads all lower the result. Repeat the test with the datasheet's conditions before deciding the cell is worn.",
+        },
+        {
+          q: "What is the difference between watt-hour and amp-hour capacity?",
+          a: "Amp-hours (or mAh) count charge: how many amps for how many hours. Watt-hours count energy: amp-hours multiplied by voltage. Two batteries with the same mAh but different voltages store different energy, so Wh is the fair comparison. A 3,000 mAh cell at a nominal 3.6 V holds about 3 × 3.6 = 10.8 Wh.",
+        },
+        {
+          q: "How do I calculate how long a battery will last?",
+          a: "Divide usable capacity by the load's current, or usable energy by its power. A 100 Ah battery feeding a 5 A load lasts about 20 hours in theory. In practice, use only the usable fraction (around 80 to 90% for lithium, about 50% for lead-acid to protect its life), allow for inverter or converter losses, and reduce further in the cold.",
         },
       ]}
       next={[
@@ -385,6 +397,86 @@ export default function HowToTestLithiumBatteryCapacityWithAMultimeterPage() {
             48 V LiFePO4 cell imbalance test
           </Link>{" "}
           explains how to find it.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="ah-vs-wh" className="text-xl font-semibold mb-3">Amp-hours vs watt-hours: which number matters</h2>
+        <p className="text-muted leading-7 mb-4">
+          Your discharge log gives you both. Amp-hours (Ah, or mAh for small cells) are the current you drew multiplied
+          by the hours it lasted. Watt-hours (Wh) are amp-hours multiplied by the average voltage during the discharge,
+          so they measure energy rather than charge. Wh is the fairer way to compare batteries of different voltages:
+          a 10,000 mAh power bank built from 3.6 V cells stores about 36 Wh, while a 12 V, 10 Ah battery stores about
+          120 Wh, more than three times as much, even though both say &quot;10,000 mAh&quot; in some form.
+        </p>
+        <DataTable
+          head={["Battery", "Rated charge", "Nominal voltage", "Energy (Ah × V)"]}
+          rows={[
+            ["18650 cell", "3,000 mAh", "3.6 V", "≈ 10.8 Wh"],
+            ["Power bank (3.6 V cells)", "10,000 mAh", "3.6 V", "≈ 36 Wh"],
+            ["Drill pack (5S)", "4.0 Ah", "18 V", "72 Wh"],
+            ["12 V LiFePO4", "100 Ah", "12.8 V", "1,280 Wh"],
+            ["48 V LiFePO4 (16S)", "100 Ah", "51.2 V", "5,120 Wh"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          In practice the difference matters when a converter sits between battery and load. A power bank&apos;s USB
+          output runs at 5 V or higher, so its delivered mAh at the USB port is lower than the cell rating even before
+          conversion losses, which is why a &quot;10,000 mAh&quot; bank never refills a phone with a 5,000 mAh battery
+          twice. Comparing in watt-hours avoids that trap.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="load-types" className="text-xl font-semibold mb-3">Constant current, constant resistance or constant power</h2>
+        <p className="text-muted leading-7">
+          The load you test with changes the result. A constant-current load, such as an electronic load set to 1 A,
+          draws the same current all the way down, which makes mAh arithmetic simple and matches how datasheets rate
+          cells. A plain resistor is a constant-resistance load: as the voltage falls, so does the current (I = V ÷ R),
+          so the cell lasts longer than a constant-current test at the starting current and you must log current
+          throughout. A constant-power load, like an inverter or a phone&apos;s regulator, draws more current as the
+          voltage drops to keep the same watts, which works the cell harder near the end. For a capacity figure you
+          can compare with the datasheet, test at constant current; to predict runtime on real equipment, test with a
+          load that behaves like it.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="battery-life" className="text-xl font-semibold mb-3">Estimating battery life from capacity</h2>
+        <p className="text-muted leading-7 mb-4">
+          Once you know a battery&apos;s real capacity, runtime follows: hours ≈ usable Wh ÷ load W, or usable Ah ÷ load
+          A. Usable is the key word. Lithium packs are commonly run from about 100% down to 10 to 20%, while lead-acid
+          batteries last longest when you use only about half their rating. Add conversion losses if an inverter is
+          involved, often 10 to 15%. Worked example: a 12.8 V, 100 Ah LiFePO4 battery stores 1,280 Wh; using 90% gives
+          1,152 Wh; through an inverter at 90% efficiency that is about 1,037 Wh, so a 100 W load runs for roughly 10
+          hours.
+        </p>
+        <Figure caption={<>Estimated runtime of a 12.8 V, 100 Ah LiFePO4 battery (90% usable, 90% inverter efficiency, about 1,037 Wh delivered) at different loads, calculated as Wh ÷ W.</>}>
+          <BarChart
+            items={[
+              { label: "50 W (router, lights)", value: 20.7, display: "≈ 20.7 h" },
+              { label: "100 W (TV, laptop)", value: 10.4, display: "≈ 10.4 h", highlight: true },
+              { label: "300 W (fridge running)", value: 3.5, display: "≈ 3.5 h" },
+              { label: "1,000 W (microwave)", value: 1.04, display: "≈ 1.0 h" },
+            ]}
+          />
+        </Figure>
+      </section>
+
+      <section>
+        <h2 id="peukert" className="text-xl font-semibold mb-3">Peukert&apos;s law and battery chemistry</h2>
+        <p className="text-muted leading-7 mb-4">
+          Batteries deliver less capacity at higher currents, and Peukert&apos;s law describes how much. It says
+          runtime t = H × (C ÷ (I × H))^k, where C is the rated capacity at the rated discharge time H, I is the actual
+          current and k is the Peukert exponent. A perfect battery has k = 1. Lead-acid batteries typically sit around
+          1.1 to 1.3, so a high current costs them a lot of capacity. Lithium-ion and LiFePO4 cells are much closer to
+          1, commonly quoted around 1.02 to 1.05, which is one reason they hold up so much better under heavy loads.
+        </p>
+        <p className="text-muted leading-7">
+          Worked example for a lead-acid battery rated 100 Ah at the 20-hour rate (5 A), with k = 1.2, discharged at
+          20 A: t = 20 × (100 ÷ (20 × 20))^1.2 = 20 × 0.25^1.2 ≈ 3.8 hours, so it delivers about 76 Ah instead of 100.
+          The same calculation with k = 1.05 gives about 4.7 hours, or roughly 93 Ah. These are model estimates; your
+          discharge test is the real answer, and it&apos;s why you should test at a current close to your actual load.
         </p>
       </section>
 

@@ -4587,6 +4587,9 @@ export const content: ContentEntry[] = [
   { category: "multimeters", type: "how-to-guide", title: "How to Test an Alternator Without a Multimeter", description: "Warning light, headlight and rev test, noises, belt checks, OBD2 voltage and the free parts-store test.", href: "/multimeters/how-to-test-an-alternator-without-a-multimeter" },
   { category: "multimeters", type: "how-to-guide", title: "How to Test a Blower Motor With a Multimeter", description: "Car and furnace blowers: power at the motor, ground, winding resistance, current draw and the run capacitor.", href: "/multimeters/how-to-test-a-blower-motor-with-a-multimeter" },
   { category: "multimeters", type: "how-to-guide", title: "How to Test Car Speaker Wire With a Multimeter", description: "Continuity end to end, shorts to chassis and between leads, the load at the head unit and a battery polarity test.", href: "/multimeters/how-to-test-car-speaker-wire-with-a-multimeter" },
+  { category: "multimeters", type: "how-to-guide", title: "How to Test a Start Capacitor With a Multimeter", description: "Discharge, read the µF range, measure capacitance, bleeder resistors, start vs run caps and the 2,652 formula.", href: "/multimeters/how-to-test-a-start-capacitor-with-a-multimeter" },
+  { category: "multimeters", type: "how-to-guide", title: "How to Test an Earth Rod With a Multimeter", description: "What a meter can and can't measure on a ground rod, clamp and two-point checks, fall-of-potential and target values.", href: "/multimeters/how-to-test-an-earth-rod-with-a-multimeter" },
+  { category: "multimeters", type: "how-to-guide", title: "How to Choose Multimeter Test Leads", description: "CAT ratings, tip length, silicone vs PVC, plugs and lead resistance, and which clips and probes suit each job.", href: "/multimeters/how-to-choose-multimeter-test-leads" },
 ];
 
 /** The Pick names a use-case guide recommends (single source for the page and its cards). */

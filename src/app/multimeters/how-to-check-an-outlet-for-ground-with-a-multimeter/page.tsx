@@ -153,6 +153,8 @@ export default function HowToCheckAnOutletForGroundWithAMultimeterPage() {
         { id: "bootleg-test", label: "5. Load test for a bootleg ground" },
         { id: "prove-again", label: "6. Prove the meter again" },
         { id: "two-prong", label: "Two-prong outlets" },
+        { id: "what-is-grounding", label: "What grounding is, from outlet to earth" },
+        { id: "vehicle-ground", label: "Checking electrical ground in a car" },
         { id: "cat-rating", label: "CAT rating and meter choice" },
       ]}
       faq={[
@@ -175,6 +177,14 @@ export default function HowToCheckAnOutletForGroundWithAMultimeterPage() {
         {
           q: "Can I fix a missing ground myself?",
           a: "Swapping a two-prong outlet for a GFCI receptacle labeled 'No Equipment Ground' is a common DIY fix where local rules allow homeowners to do their own wiring. Running a new ground wire, or correcting a bootleg ground, means tracing cable back toward the panel and is a job for a licensed electrician. Never add a jumper from neutral to the ground screw.",
+        },
+        {
+          q: "What is electrical grounding?",
+          a: "Grounding gives fault current a low-resistance path back to the source so a breaker trips quickly, and it keeps metal cases and the electrical system close to earth potential. In a home, the ground wire runs from each outlet's round pin back to the panel, where it is bonded to neutral and connected to a ground rod or other electrode. In a car, the metal body serves as the return path.",
+        },
+        {
+          q: "How do I check the ground on a car with a multimeter?",
+          a: "Use a voltage drop test rather than ohms. With the circuit working, put the meter on DC volts, one probe on the component's ground terminal or case and the other on the battery negative post. A good ground reads under about 0.1 to 0.2 V for most circuits, and up to roughly 0.5 V on the starter ground while cranking. Higher readings point to a corroded or loose ground strap.",
         },
       ]}
       next={[
@@ -371,6 +381,56 @@ export default function HowToCheckAnOutletForGroundWithAMultimeterPage() {
           is missing or poor. If they match, the ground pin is connected to something, and only the load test or an
           electrician tells you whether that something is a real ground.
         </KeyIdea>
+      </section>
+
+      <section>
+        <h2 id="what-is-grounding" className="text-xl font-semibold mb-3">What grounding is, from outlet to earth</h2>
+        <p className="text-muted leading-7 mb-4">
+          The ground pin on an outlet is the last link in a chain. The bare or green equipment grounding conductor runs
+          from the receptacle back to the panel&apos;s ground bar. At the main panel, ground and neutral are bonded
+          together, and a grounding electrode conductor connects them to the earth through a ground rod, a metal water
+          pipe or a concrete-encased electrode. When a hot wire touches a metal appliance case, the grounding conductor
+          carries a large fault current straight back to the panel and the breaker trips in a fraction of a second. The
+          earth connection itself mainly limits voltage from lightning and utility surges; it is not what trips the
+          breaker in a typical US home.
+        </p>
+        <p className="text-muted leading-7">
+          That means the outlet tests on this page check the part of the chain that protects you day to day. The rod
+          at the far end needs a different method, because a multimeter can&apos;t measure resistance to soil on its
+          own; see{" "}
+          <Link href="/multimeters/how-to-test-an-earth-rod-with-a-multimeter" className={link}>
+            how to test an earth rod with a multimeter
+          </Link>{" "}
+          for what a meter can and can&apos;t tell you there.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="vehicle-ground" className="text-xl font-semibold mb-3">Checking electrical ground in a car</h2>
+        <p className="text-muted leading-7 mb-4">
+          Vehicles use the metal body and engine block as the return path to the battery negative, so &quot;ground&quot;
+          in a car means a set of straps and bolts: battery negative to body, battery negative or body to engine block,
+          and smaller ground wires from lights, sensors and audio equipment to nearby body bolts. Corrosion at any of
+          those joints adds resistance that shows up as dim lights, slow cranking, sensor errors or alternator whine
+          in the speakers.
+        </p>
+        <DataTable
+          head={["Ground point", "Test with the circuit working", "Healthy reading", "If high"]}
+          rows={[
+            ["Engine block to battery negative", "DC volts while cranking", "Under about 0.5 V", "Clean or replace the engine strap"],
+            ["Body to battery negative", "DC volts with headlights on", "Under about 0.2 V", "Clean the body ground bolt"],
+            ["Light or sensor ground wire", "DC volts with the circuit on", "Under about 0.1 V", "Clean the terminal and bolt"],
+            ["Amplifier or speaker ground", "DC volts while playing", "A few tenths of a volt or less", "Re-ground to bare metal near the amp"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Measure voltage drop rather than resistance: an ohms test passes a tiny current that won&apos;t reveal a joint
+          that fails under real load. The step-by-step method, including where to put each probe, is in{" "}
+          <Link href="/multimeters/how-to-test-a-car-ground-wire-with-a-multimeter" className={link}>
+            how to test a car ground wire with a multimeter
+          </Link>
+          .
+        </p>
       </section>
 
       <section>

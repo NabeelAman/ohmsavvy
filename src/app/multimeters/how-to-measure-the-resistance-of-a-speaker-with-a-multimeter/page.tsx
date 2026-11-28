@@ -118,6 +118,8 @@ export default function HowToMeasureTheResistanceOfASpeakerWithAMultimeterPage()
         { id: "reading-the-result", label: "Open, shorted or good" },
         { id: "crossovers", label: "Speakers with crossovers" },
         { id: "series-and-parallel", label: "Series and parallel wiring" },
+        { id: "is-it-blown", label: "Is the speaker blown? Other quick tests" },
+        { id: "speaker-problems", label: "Possible causes of speaker problems" },
         { id: "which-meter", label: "Which meter to use" },
         { id: "meters", label: "Meters for speaker coil checks" },
       ]}
@@ -141,6 +143,14 @@ export default function HowToMeasureTheResistanceOfASpeakerWithAMultimeterPage()
         {
           q: "What does a scratchy sound with a normal resistance mean?",
           a: "The voice coil is probably intact but rubbing in the magnet gap, often from a sagging suspension, heat damage or debris. A multimeter cannot detect that. Press the cone gently and evenly with your fingertips; scraping or uneven movement confirms it. Readings that flicker while you move the cone suggest a fraying lead wire instead.",
+        },
+        {
+          q: "How do you check if a speaker is blown with a multimeter?",
+          a: "Disconnect it and measure across its terminals on the lowest ohms range. A blown speaker with a burned-through voice coil reads OL, and one with melted, shorted windings reads far below its nominal rating, close to 0 Ω. A reading slightly under the nominal impedance means the coil is electrically intact, though the cone or suspension can still be damaged, so listen for rubbing or distortion too.",
+        },
+        {
+          q: "Can I test a speaker with a battery?",
+          a: "Yes, briefly. Touch a 1.5 V AA cell across the speaker terminals for a moment: a working woofer's cone moves in or out and makes a soft click, and reversing the battery moves it the other way, which also identifies polarity. Don't hold it on, and don't do this with tweeters, which are delicate and can be damaged by DC. The multimeter test is gentler and gives a number.",
         },
       ]}
       next={[
@@ -336,6 +346,52 @@ export default function HowToMeasureTheResistanceOfASpeakerWithAMultimeterPage()
           A combined reading that is too high usually means one driver in a parallel set is open; too low
           suggests a short or an unintended extra connection. Check that the final nominal load suits the
           amplifier&apos;s rated minimum impedance.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="is-it-blown" className="text-xl font-semibold mb-3">Is the speaker blown? Other quick tests</h2>
+        <p className="text-muted leading-7 mb-4">
+          The resistance reading answers one question: is the voice coil electrically intact? A speaker can pass that
+          test and still sound wrong, so pair it with three quick checks. First, the cone test: with the speaker
+          disconnected, press the cone gently and evenly near the dust cap. It should move smoothly and silently; a
+          scraping feel means the coil is rubbing. Second, the battery pop test on woofers only: a brief touch of a
+          1.5 V cell across the terminals should push the cone out or in with a soft thump. Third, a listening test
+          at low volume with a known-good source, comparing against the same speaker on the other side.
+        </p>
+        <p className="text-muted leading-7">
+          On a two-way speaker, a tweeter that has gone silent may be fine itself while its crossover capacitor has
+          failed open. Disconnect the capacitor from the circuit and check it in capacitance mode against its marked
+          value, as covered in{" "}
+          <Link href="/multimeters/how-to-test-a-capacitor-with-a-multimeter" className={link}>
+            how to test a capacitor with a multimeter
+          </Link>
+          . Crossover capacitors are usually non-polarized film or bipolar electrolytic parts of a few microfarads.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="speaker-problems" className="text-xl font-semibold mb-3">Possible causes of speaker problems</h2>
+        <DataTable
+          head={["Symptom", "Likely cause", "How to check", "Fix"]}
+          rows={[
+            ["No sound, coil reads OL", "Burned-out voice coil or broken lead", "Ohms at the driver terminals", "Replace the driver or recone"],
+            ["No sound, coil reads normal", "No signal, bad wire or amp channel", "Swap channels; check the signal", "Fix wiring or amplifier"],
+            ["Distortion at moderate volume", "Coil rub, torn cone or amp clipping", "Cone press test; lower the gain", "Replace driver; set gain correctly"],
+            ["Sound cuts in and out", "Loose terminal or frayed lead wire", "Flex wires while metering", "Re-terminate or repair the lead"],
+            ["Thin sound, weak bass", "Speakers wired out of phase", "Battery test for polarity", "Match + and − on every speaker"],
+            ["Hum or buzz with no music", "Ground loop or poor amplifier ground", "Check ground connections", "Correct the grounding"],
+            ["Tweeter silent, woofer fine", "Open tweeter or crossover capacitor", "Ohms on tweeter; µF on capacitor", "Replace the failed part"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Amplifier settings cause more &quot;blown&quot; speakers than anything else. A gain set too high clips the
+          signal, and the clipped waveform delivers extra high-frequency energy that overheats voice coils, tweeters
+          first. If you power the speaker from a car or home amplifier, set its gain by measurement as described in{" "}
+          <Link href="/multimeters/how-to-test-a-car-amp-with-a-multimeter" className={link}>
+            how to test a car amp with a multimeter
+          </Link>
+          .
         </p>
       </section>
 

@@ -97,6 +97,8 @@ export default function HowToMeasureResistanceInOhmsPage() {
         { id: "color-code", label: "Check against the color code" },
         { id: "tolerance", label: "Is it within tolerance?" },
         { id: "in-circuit", label: "Why in-circuit readings mislead" },
+        { id: "ohms-law", label: "Ohm's law: calculating resistance" },
+        { id: "what-readings-mean", label: "What an ohm reading means" },
         { id: "which-meter", label: "Which meter to use" },
       ]}
       faq={[
@@ -119,6 +121,14 @@ export default function HowToMeasureResistanceInOhmsPage() {
         {
           q: "What does a reading like 0.000 MΩ mean?",
           a: "You are on a range far too high for the part, so a small value rounds to zero. Auto-ranging meters avoid this, but on a manual meter step down until the reading shows several significant digits without going OL.",
+        },
+        {
+          q: "How do you calculate resistance?",
+          a: "Divide voltage by current: R = V ÷ I. A part with 12 V across it carrying 0.5 A has 24 Ω. If you know power instead, R = V² ÷ P, so a 1,500 W heater on 120 V is about 9.6 Ω when hot. Resistors in series add; two in parallel combine as (R1 × R2) ÷ (R1 + R2).",
+        },
+        {
+          q: "What is a good ohm reading on a multimeter?",
+          a: "It depends entirely on what you're measuring. A wire, fuse or closed switch should read close to 0 Ω, ideally under about 1 Ω after nulling the leads. A resistor should match its marked value within tolerance. Coils and heating elements have specific values in their service data. Insulation between conductors should read OL or many megohms. There is no single good number.",
         },
       ]}
       next={[
@@ -335,6 +345,67 @@ export default function HowToMeasureResistanceInOhmsPage() {
           Very low resistances, below about 1 Ω, are hard for an ordinary two-wire meter because contact and lead
           resistance are a similar size to the value itself. Null the leads and press hard; for precise milliohm
           work, a dedicated low-resistance meter is the proper tool.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="ohms-law" className="text-xl font-semibold mb-3">Ohm&apos;s law: calculating resistance instead of measuring it</h2>
+        <p className="text-muted leading-7 mb-4">
+          Ohm&apos;s law ties voltage, current and resistance together: V = I × R, which rearranges to R = V ÷ I and
+          I = V ÷ R. It lets you work out a resistance you can&apos;t measure directly, such as a heating element at
+          operating temperature, and it lets you sanity-check an ohms reading against what a part should draw. Add
+          power and you get two more handy forms: P = V × I and R = V² ÷ P. The worked examples below use round
+          numbers; your parts will differ.
+        </p>
+        <DataTable
+          head={["What you know", "Formula", "Worked example", "Result"]}
+          rows={[
+            ["Voltage and current", "R = V ÷ I", "12 V ÷ 0.5 A", "24 Ω"],
+            ["Voltage and power", "R = V² ÷ P", "120² ÷ 1,500 W", "9.6 Ω (hot)"],
+            ["Resistance and voltage", "I = V ÷ R", "5 V ÷ 220 Ω", "≈ 22.7 mA"],
+            ["Two resistors in series", "R1 + R2", "1 kΩ + 2.2 kΩ", "3.2 kΩ"],
+            ["Two resistors in parallel", "(R1 × R2) ÷ (R1 + R2)", "(1k × 1k) ÷ 2k", "500 Ω"],
+          ]}
+          mono={[1]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The heater example shows why cold ohms readings and operating figures often disagree: a 1,500 W heater is
+          about 9.6 Ω when hot, and its cold reading can be somewhat lower because most heating alloys rise in
+          resistance as they warm. Tungsten filaments change far more, by roughly ten times. To measure a working
+          part&apos;s resistance under power, read the voltage across it and the current through it at the same time,
+          as explained in{" "}
+          <Link href="/multimeters/how-to-measure-resistance-with-a-voltmeter" className={link}>
+            how to measure resistance with a voltmeter
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section>
+        <h2 id="what-readings-mean" className="text-xl font-semibold mb-3">What an ohm reading means</h2>
+        <p className="text-muted leading-7 mb-4">
+          A resistance number only means something next to what you expected. Use this table as a starting point for
+          common parts, then check the maker&apos;s service data for exact values. All readings assume the part is
+          unpowered and isolated from the rest of the circuit, with the leads nulled.
+        </p>
+        <DataTable
+          head={["Part", "Healthy reading", "Fault reading", "What the fault means"]}
+          rows={[
+            ["Wire, fuse, closed switch", "Near 0 Ω (under ~1 Ω)", "OL", "Open: broken wire, blown fuse, failed contact"],
+            ["Open switch, insulation", "OL or many MΩ", "Low Ω", "Short or leakage path"],
+            ["Resistor", "Marked value ± tolerance", "OL or far off", "Burned open or drifted"],
+            ["Relay or solenoid coil", "Tens to hundreds of Ω (per spec)", "OL / near 0", "Open winding / shorted turns"],
+            ["Heating element", "Roughly V² ÷ P cold or a little lower", "OL", "Element burned through"],
+            ["Speaker voice coil", "A little under nominal (e.g. ~6 Ω for 8 Ω)", "OL / near 0", "Open coil / shorted coil"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          OL is not an error. It means the resistance is higher than the range can show, so on a wire or fuse it
+          indicates a break, and on insulation it&apos;s exactly what you want. Our explainer on{" "}
+          <Link href="/multimeters/what-does-ol-mean-on-a-multimeter" className={link}>
+            what OL means on a multimeter
+          </Link>{" "}
+          covers the other places it appears.
         </p>
       </section>
 

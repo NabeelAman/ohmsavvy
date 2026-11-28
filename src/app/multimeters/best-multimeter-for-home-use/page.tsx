@@ -107,6 +107,16 @@ const faqs = [
     answer:
       "At minimum, a pair of test leads with probe caps and the meter's batteries. Useful extras are a thermocouple for the temperature range, alligator clips for hands-free testing, a holster or zip case, and a spare fuse. Check the box contents on the listing before buying, because a temperature function is useless without its probe and some meters sell it separately.",
   },
+  {
+    question: "What is the cheapest multimeter that is still safe for home use?",
+    answer:
+      "Look for CAT III 600V printed on the meter itself, not only in the listing. On this list the Klein Tools MM325 is the lowest-cost meter with that rating, and it adds a dedicated battery-test position. The KAIWEETS KM200s costs even less but is rated CAT II 600V, which suits plug-in appliances and batteries rather than receptacles and fixed wiring.",
+  },
+  {
+    question: "Can one multimeter cover both the house and the car?",
+    answer:
+      "Yes for basic jobs. Any meter here reads a 12 V car battery, checks fuses and tests continuity on a trailer plug. The KAIWEETS HT118A goes further with duty cycle, temperature and a 10 A range for parasitic-drain checks. For engine work such as RPM, dwell or injector pulse width, an automotive meter is the better tool; our automotive ranking compares those.",
+  },
 ];
 
 const fitNotes: Record<string, string> = {

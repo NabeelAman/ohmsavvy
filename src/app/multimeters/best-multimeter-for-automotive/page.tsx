@@ -46,6 +46,31 @@ const lookFor = [
   { label: "CAT rating", desc: "A 12 V system is low risk, but hybrid packs and shop wiring call for CAT III or CAT IV." },
 ];
 
+// Under-$100 group: Amazon buy box below $100 at ZIP 10001 on 2026-11-28 (Innova 3340, BTMETER BT-770K,
+// KAIWEETS HT118A, ANENG SZ26). The Craftsman listing showed only "See All Buying Options", so no price was read.
+const under100Rows: string[][] = [
+  ["Innova 3340", "RPM (pickup included), dwell, duty, pulse width, temp", "CAT II 600V", "Most complete DIY engine kit"],
+  ["BTMETER BT-770K", "Dwell, duty, 0.1–10 ms pulse width, temp; RPM clamp extra", "CAT III 1000V", "20 A input and a magnet hanger"],
+  ["KAIWEETS HT118A", "Duty, frequency, temp, 600 µA range", "CAT III 1000V / CAT IV 600V", "Parasitic drain and sensor checks"],
+  ["ANENG SZ26", "RPM and dwell (4/6/8 cyl), duty", "CAT III 600V / CAT II 1000V", "Points ignitions and small engines"],
+];
+
+const carOwnerRows: string[][] = [
+  ["Battery, fuses and lights only", "KAIWEETS HT118A", "Volts, continuity and a 10 A range cover these; no engine functions needed"],
+  ["Classic car with points ignition", "Innova 3340 or ANENG SZ26", "Dwell and RPM set up a points ignition"],
+  ["Modern car, DIY sensor diagnosis", "Innova 3340", "Pulse width and duty cycle for injectors and solenoids, pickup included"],
+  ["Hybrid or EV owner", "Fluke 88V", "CAT IV 600V for high-voltage DC; leave the pack itself to trained technicians"],
+  ["Professional technician", "Fluke 88V or Power Probe DM600MAX", "Peak capture, durability and logging pay off daily"],
+];
+
+const heavyDutyRows: string[][] = [
+  ["Sealed, drop-rated body", "Diesel, grease and rain in the yard", "Power Probe DM600MAX: IP67, 4 ft drop"],
+  ["20 A for 30 s", "Glow plugs, blower motors and lift pumps", "Fluke 88V and 87V; BT-770K for 10 s"],
+  ["CAT IV 600V", "Shop mains, chargers and hybrid buses", "Fluke 88V, Fluke 87V, both Power Probes, Fluke 179"],
+  ["Fast Min/Max", "Dropouts on long harnesses and trailers", "250 µs Peak on the Fluke 87V and 88V"],
+  ["Guided tests", "Starting and charging complaints", "Power Probe DM300AUTO cranking and alternator tests"],
+];
+
 const faqs = [
   {
     question: "What multimeter features do you need for automotive diagnostics?",
@@ -86,6 +111,21 @@ const faqs = [
     question: "Why doesn't my meter read zero ohms when I short the leads together?",
     answer:
       "Because the test leads, probe tips and jack contacts have resistance of their own, typically a few tenths of an ohm. That is normal. Subtract it from low readings, or use the meter's REL or zero function if it has one. If the shorted reading is above about 1 Ω or jumps around, the leads are worn or a plug is loose; replace or reseat them before testing grounds.",
+  },
+  {
+    question: "What can an automotive multimeter measure?",
+    answer:
+      "Every meter here reads DC voltage for batteries, charging and sensor supplies, resistance and continuity for wiring, grounds and coils, and current for parasitic drain and small motors. Automotive models add duty cycle for solenoids and mixture control, pulse width for injectors, RPM and dwell for ignition, frequency for wheel-speed and MAF sensors, and temperature for coolant sensors and A/C vents.",
+  },
+  {
+    question: "Are cheap multimeters worth it for car work?",
+    answer:
+      "For batteries, fuses, lights and basic wiring, yes. A budget meter such as the KAIWEETS HT118A reads a 12 V system accurately enough and adds a 600 µA range for parasitic-drain checks. Cheap meters fall short on engine functions, fast Min/Max capture and durability. If you diagnose engines regularly, the Innova 3340 is a better buy than a general budget meter.",
+  },
+  {
+    question: "What is the best multimeter for heavy-duty mechanics?",
+    answer:
+      "Heavy-duty work on trucks, buses and farm machinery needs a meter that survives the yard and handles 24 V systems, high current and shop mains. The Power Probe DM600MAX is the toughest here, with an IP67 body and a 4 ft drop rating. The Fluke 88V adds 20 A for 30 seconds, 250 µs peak capture and CAT IV 600V for hybrid buses and chargers.",
   },
 ];
 
@@ -313,6 +353,57 @@ export default function BestMultimeterForAutomotivePage() {
               how to use an automotive multimeter
             </Link>
             .
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold">Best automotive multimeter under $100</h2>
+          <p className="text-muted leading-7">
+            Four of the ten showed an Amazon price under $100 when we checked on 28 November 2026. Of those, the Innova
+            3340 is the best automotive multimeter under $100, because it is the only one that ships with its inductive
+            RPM pickup and temperature probe and still covers dwell, duty cycle and injector pulse width. The BTMETER
+            BT-770K has a higher safety rating and a 20 A input but needs a separate clamp for RPM. Prices change daily,
+            so check the live figure before buying.
+          </p>
+          <DataTable head={["Meter", "Automotive functions", "Safety rating", "Why pick it"]} rows={under100Rows} />
+          <p className="text-muted leading-7">
+            For general meters in the same price band that aren&apos;t built for cars, see our{" "}
+            <Link href="/multimeters/best-multimeter-under-100" className={linkClass}>
+              best multimeters under $100
+            </Link>
+            , and for the cheapest options our{" "}
+            <Link href="/multimeters/best-budget-multimeters" className={linkClass}>
+              best budget multimeters
+            </Link>
+            .
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold">Best multimeter for cars: match the meter to the car</h2>
+          <p className="text-muted leading-7">
+            The right meter for your car depends less on the car than on what you plan to fix. A driver who only checks
+            the battery and fuses needs none of the engine functions that drive up price, while someone chasing a misfire
+            on a modern engine needs pulse width and duty cycle. Owners of hybrids need a high safety rating even if they
+            never open the high-voltage system, because the meter will end up on shop chargers and household circuits
+            too.
+          </p>
+          <DataTable head={["You are…", "Start with", "Why"]} rows={carOwnerRows} />
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold">For heavy-duty mechanics: trucks, buses and farm equipment</h2>
+          <p className="text-muted leading-7">
+            Heavy-duty work stresses a meter differently from a car bay. Most trucks and buses run 24 V systems, current
+            loads such as glow plugs and blower motors are larger, harnesses are long, and the meter lives in a yard
+            where diesel, grease and rain are routine. Those conditions favor sealing, drop ratings, a high current
+            input and fast capture over extra dial positions.
+          </p>
+          <DataTable head={["Need", "Why it matters", "Meters on this list"]} rows={heavyDutyRows} />
+          <p className="text-muted leading-7">
+            A 24 V system is still a low-voltage system, so any meter here reads it. The difference is what else the meter
+            meets in a heavy-duty shop: battery chargers, block heaters and mains-powered equipment, where a CAT IV 600V
+            rating protects you against transients a CAT II automotive meter isn&apos;t built for.
           </p>
         </div>
       </section>

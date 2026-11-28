@@ -42,6 +42,22 @@ const faqs = [
     q: "Does a clamp meter replace a standard multimeter?",
     a: "No — a clamp meter measures current without breaking the circuit open, which is faster and safer for everyday checks, but it's less practical for resistance, continuity, diode test, and low-current work. Most electricians carry both; see our clamp meter buying guide for when a clamp function is worth prioritizing.",
   },
+  {
+    q: "How much should you spend on a multimeter?",
+    a: "Spend enough to get a genuine CAT rating that fits the highest-energy circuit you will touch, then stop. For batteries, electronics and plug-in appliances, a budget meter rated CAT II or CAT III does the job. For household wiring, a mid-range CAT III 600V True RMS meter is the sweet spot. Panel, service-entrance and industrial work justifies a professional CAT IV meter with a long warranty.",
+  },
+  {
+    q: "Can you ruin a multimeter by using it wrong?",
+    a: "Yes. The classic mistake is leaving the red lead in the amps jack and touching a voltage source, which shorts the source through the meter's fuse; a meter with properly rated HBC fuses survives that, a cheap one may not. Measuring resistance on a live circuit, exceeding the voltage rating and dropping it onto concrete are the other common killers. Lead Alert or jack lights help prevent the first one.",
+  },
+  {
+    q: "Does a multimeter complete a circuit when you measure?",
+    a: "Only when you measure current. On the amps setting the meter is placed in series and the current flows through it, so it does complete the circuit, which is why the amps jack has a fuse. On volts the meter connects in parallel through a high input impedance, typically 10 MΩ, and draws almost nothing. On resistance and continuity it supplies its own small test current to an unpowered part.",
+  },
+  {
+    q: "How do you use a manual-ranging multimeter?",
+    a: "Pick the function, then start on a range higher than the value you expect and step down until the reading shows the most digits without going over-range (OL). To check a 12 V battery, for example, choose the 20 V range rather than 200 V for finer resolution. Manual ranging is slower than auto-ranging but steadier on readings that hover near a range boundary.",
+  },
 ];
 
 export default function MultimeterBuyingGuidePage() {
@@ -321,6 +337,89 @@ export default function MultimeterBuyingGuidePage() {
             reference (a wall outlet&apos;s nominal voltage, for instance) before you trust a
             reading that matters. If a meter starts reading inconsistently on a value you know
             should be stable, that&apos;s a sign to retire it, not a quirk to work around.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold mb-3">Things to consider before buying a multimeter: a checklist</h2>
+          <p className="text-muted leading-7">
+            If you only have five minutes before ordering, work down this list in order. The early items decide
+            whether the meter is safe and useful for your work; the later ones decide whether it is pleasant to use.
+          </p>
+          <ol className="mt-3 space-y-2 text-muted leading-7 list-decimal pl-5">
+            <li>
+              <strong className="text-foreground">What you will measure.</strong> List the jobs: outlets, batteries,
+              car sensors, circuit boards, HVAC controls. Each one points to specific functions, such as µA for flame
+              sensors or duty cycle for injectors.
+            </li>
+            <li>
+              <strong className="text-foreground">The CAT rating for the worst place you will probe.</strong> CAT II for
+              plug-in equipment, CAT III 600V for building wiring, CAT IV for service entrances and outdoor feeders.
+            </li>
+            <li>
+              <strong className="text-foreground">True RMS or not.</strong> Needed for dimmers, drives, LED drivers and
+              inverters; not needed for batteries and clean mains.
+            </li>
+            <li>
+              <strong className="text-foreground">The four core functions.</strong> Voltage, resistance, continuity and
+              current are what electricians use most. Check that the current ranges cover your loads, or plan on a
+              clamp.
+            </li>
+            <li>
+              <strong className="text-foreground">Ranging.</strong> Auto-ranging for speed and beginners; a manual
+              Range button for readings that hover near a boundary.
+            </li>
+            <li>
+              <strong className="text-foreground">Durability.</strong> A holster or over-molded case, a published drop
+              height, an IP rating if you work outdoors, and fused current inputs with high-breaking-capacity fuses.
+            </li>
+            <li>
+              <strong className="text-foreground">Display and usability.</strong> Backlight, display count, a stand or
+              magnetic hanger and jack warnings such as Lead Alert.
+            </li>
+            <li>
+              <strong className="text-foreground">Budget and running costs.</strong> Battery type, fuse cost and
+              availability, and the warranty length.
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold mb-3">How much should you spend on a multimeter?</h2>
+          <p className="text-muted leading-7">
+            Price follows safety rating and build more than measurement count. We avoid quoting dollar figures because
+            Amazon prices move daily, so the table describes the three tiers by what you get. A budget meter is enough
+            for most hobby and household work if its CAT rating is printed on the case. Professional meters cost
+            several times more, mainly for higher CAT ratings, tougher cases, tighter accuracy and longer warranties.
+          </p>
+          <div className="mt-4">
+            <DataTable
+              head={["Tier", "What you typically get", "Good for", "Examples we rank"]}
+              rows={[
+                ["Budget", "CAT II or CAT III 600V, 2,000 to 6,000 counts, often True RMS at the upper end", "Batteries, electronics, plug-in appliances, occasional outlet checks", "KAIWEETS KM200s, Klein Tools MM325, AstroAI DM6000AR"],
+                ["Mid-range", "CAT III 600V or CAT IV 600V, True RMS, LoZ or temperature, sturdier case", "Household wiring, HVAC, automotive, serious hobby work", "Klein Tools MM720, Klein Tools MM420, UNI-T UT61E+"],
+                ["Professional", "CAT IV 600V / CAT III 1000V, high accuracy, Min/Max or logging, long warranty", "Electricians, industrial maintenance, bench engineering", "Fluke 179, Fluke 87V, Fluke 289"],
+              ]}
+            />
+          </div>
+          <p className="mt-3 text-muted leading-7">
+            For ranked lists at each level, see our{" "}
+            <Link href="/multimeters/best-budget-multimeters" className="text-accent hover:underline">
+              best budget multimeters
+            </Link>
+            , the{" "}
+            <Link href="/multimeters/best-multimeter-under-100" className="text-accent hover:underline">
+              best multimeters under $100
+            </Link>{" "}
+            and, at the top end, the{" "}
+            <Link href="/multimeters/best-fluke-multimeters" className="text-accent hover:underline">
+              best Fluke multimeters
+            </Link>
+            . If brand reputation matters to you, our guide to the{" "}
+            <Link href="/multimeters/best-multimeter-brands" className="text-accent hover:underline">
+              best multimeter brands
+            </Link>{" "}
+            compares warranties and support.
           </p>
         </section>
 

@@ -97,6 +97,16 @@ const faqs = [
     answer:
       "Only if you want to record readings over time. The OWON B41T+ sends data to a phone over Bluetooth and stores up to 10,000 points by itself, which helps when watching a battery drain overnight or a temperature over an afternoon. For checking a fuse or an outlet, Bluetooth adds pairing steps and nothing else, so most buyers are better served by a plainer meter.",
   },
+  {
+    question: "What does resolution mean on a multimeter?",
+    answer:
+      "Resolution is the smallest change the display can show on a given range. A 6,000-count meter on its 6 V range shows 5.999 V, so it resolves 1 mV; on the 600 V range it resolves 0.1 V. It is not the same as accuracy: a meter can show three decimal places and still be off by its stated tolerance, which is why the spec reads as a percentage plus a number of digits.",
+  },
+  {
+    question: "Are digital or analog multimeters more accurate on a budget?",
+    answer:
+      "At the same price a digital meter is almost always more accurate and far easier to read, because you get a number instead of a needle position you have to interpret against a scale. Analog meters still help when you want to watch a value swing, such as a capacitor charging, but a digital meter with Min/Max recording covers much of that job. Every pick on this page is digital.",
+  },
 ];
 
 const fitNotes: Record<string, string> = {

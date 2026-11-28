@@ -906,6 +906,16 @@ const faqs = [
     answer:
       "For learning the basics, yes, with limits. Handhelds like the FNIRSI 2C53T or OWON HDS272S are portable and add a multimeter, but their small screens and short records make detail hard to see. USB scopes such as the PicoScope 2204A use your laptop's screen and polished software but need a computer. If you will mostly work at a bench, a 7-inch benchtop is easier to learn on.",
   },
+  {
+    question: "Should I buy an analog or a digital oscilloscope?",
+    answer:
+      "Buy digital. Every scope on this page is a digital storage oscilloscope, which can freeze a waveform, measure frequency and amplitude automatically, capture one-off events and decode serial buses. Analog scopes draw the trace directly on a CRT and still show fast repeating signals smoothly, but they can't store a single event and are now mostly secondhand. Our analog vs digital guide covers the details.",
+  },
+  {
+    question: "What is the best oscilloscope overall?",
+    answer:
+      "There isn't one best oscilloscope for everyone, because bandwidth, channels and budget depend on the work. For most people starting out, a four-channel digital scope such as the Rigol DHO804, Siglent SDS1104X-E or Rigol DS1054Z, all three of which we have bought and tested, is the best balance. The ranking on this page orders all of them for beginners and hobbyists.",
+  },
 ];
 
 export default function BestOscilloscopesPage() {
@@ -1040,6 +1050,42 @@ export default function BestOscilloscopesPage() {
             <p className="text-xs text-muted leading-5">
               From the maker&apos;s page or datasheet for each model. &quot;Not in our data&quot; means we haven&apos;t
               verified the converter resolution for that model, not that it is unusual.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-semibold">Analog vs digital: which kind of oscilloscope to buy</h2>
+            <p className="text-muted leading-7">
+              Every oscilloscope ranked here is digital, and that is the right choice for nearly every buyer today. An
+              analog oscilloscope steers an electron beam across a CRT in real time, so a fast repeating signal looks
+              smooth and continuous, but it can&apos;t store a one-off event or calculate measurements. A digital storage
+              oscilloscope samples the input, keeps it in memory and draws it on an LCD, which lets it freeze a glitch,
+              measure frequency, rise time and amplitude for you, decode I2C or UART traffic and save screenshots.
+            </p>
+            <DataTable
+              head={["", "Analog oscilloscope", "Digital storage oscilloscope"]}
+              rows={[
+                ["Capturing a single event", "No; the trace fades", "Yes, with single-shot trigger"],
+                ["Automatic measurements", "No; read the graticule", "Yes: frequency, Vpp, rise time and more"],
+                ["Serial decoding", "No", "Available on most picks here"],
+                ["Display of fast repeating signals", "Continuous and smooth", "Depends on update rate and memory"],
+                ["Availability", "Mostly secondhand", "New, with warranty"],
+              ]}
+            />
+            <p className="text-muted leading-7">
+              The full explanation, including when an old analog scope is still worth having on the bench, is in our{" "}
+              <Link href="/oscilloscopes/analog-vs-digital-oscilloscope" className="text-accent hover:underline">
+                analog vs digital oscilloscope
+              </Link>{" "}
+              guide. If you are new to the instrument altogether, start with{" "}
+              <Link href="/oscilloscopes/what-is-an-oscilloscope" className="text-accent hover:underline">
+                what an oscilloscope is
+              </Link>{" "}
+              and the{" "}
+              <Link href="/oscilloscopes/oscilloscope-buying-guide" className="text-accent hover:underline">
+                oscilloscope buying guide
+              </Link>
+              .
             </p>
           </div>
         </div>

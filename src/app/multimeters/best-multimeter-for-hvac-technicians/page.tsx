@@ -45,6 +45,13 @@ const lookFor = [
   { label: "CAT rating", desc: "Disconnects and condensers are fed from building wiring: CAT III 600V is the floor." },
 ];
 
+const meterTypes: string[][] = [
+  ["Lead-type multimeter", "Fluke 116, Klein MM720, Fluke 87V, Klein MM420, Fluke 117", "µA flame current, capacitors, LoZ control checks", "Compressor and fan amps mean opening the circuit (or no amp range at all on the 116)"],
+  ["HVAC clamp meter", "Klein CL445, Fluke 902 FC, UEi DL579, Fieldpiece SC260", "Running and inrush amps plus µA through the leads", "Lower resolution on resistance and voltage than a bench-grade meter"],
+  ["Power clamp", "Fieldpiece SC480", "Watts, power factor and phase rotation on commercial gear", "Bulkier and more than a residential tech needs"],
+  ["Stick or pocket meter", "Fieldpiece SC260 (pocket clamp)", "A second meter on the van or in a jacket", "No µA range on the SC260, so no flame-sensor checks"],
+];
+
 const faqs = [
   {
     question: "What features does an HVAC multimeter need?",
@@ -75,6 +82,21 @@ const faqs = [
     question: "Is CAT III 600V enough for HVAC work?",
     answer:
       "For most residential and light-commercial equipment, yes: condensers, air handlers and their disconnects are downstream of the panel, which is CAT III territory, and supply voltages stay below 600 V. If you also work on service entrances or outdoor feeders, choose a CAT IV 600V meter such as the Klein MM720, Fluke 87V, Klein CL445 or Fieldpiece SC480.",
+  },
+  {
+    question: "What types of multimeter do HVAC technicians use?",
+    answer:
+      "Three types cover nearly all HVAC work. A lead-type digital multimeter reads microamps, capacitance and control voltages most precisely. An HVAC clamp meter reads motor and compressor current without opening the circuit and usually adds capacitance and temperature. A power clamp such as the Fieldpiece SC480 adds watts and phase rotation for commercial equipment. Analog meters still exist but are rare on service vans now.",
+  },
+  {
+    question: "Which brand of multimeter is best for HVAC?",
+    answer:
+      "Fluke, Fieldpiece, Klein Tools and UEi all make meters aimed at HVAC. Fluke's 116 is the reference lead-type HVAC meter, Fieldpiece focuses on HVACR clamps and wireless apps, Klein's CL445 brings CAT IV 600V and inrush at a lower price, and UEi's DL579 adds AC/DC microamps and two temperature probes. Pick by the functions and warranty you need rather than the logo.",
+  },
+  {
+    question: "What are the disadvantages of a digital multimeter for HVAC work?",
+    answer:
+      "A digital meter samples a few times a second, so a flickering flame signal or a contactor that chatters can be hard to follow on the numbers alone; a bar graph or Min/Max mode helps. Its high input impedance also shows ghost voltage on long control runs unless it has LoZ. And digital meters need batteries, so a flat cell in the van can end a call early.",
   },
 ];
 
@@ -273,6 +295,33 @@ export default function BestMultimeterForHvacPage() {
             </Link>
             .
           </KeyIdea>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold">Which type of HVAC meter do you need?</h2>
+          <p className="text-muted leading-7">
+            The ten picks fall into four types, and most technicians end up with two of them: a lead-type meter for
+            precision and a clamp for current. The table shows where each type earns its place on a service call and
+            what it gives up. If you can only afford one tool, an HVAC clamp with a µA range through the leads, such as
+            the Klein CL445 or UEi DL579, covers the widest set of residential calls.
+          </p>
+          <DataTable head={["Type", "Picks on this list", "Best at", "Trade-off"]} rows={meterTypes} />
+          <h3 className="text-xl font-semibold">Auto-ranging or manual ranging?</h3>
+          <p className="text-muted leading-7">
+            Auto-ranging saves time when you jump between a 24 V control circuit, a 240 V condenser feed and a
+            capacitor in the same visit. Fluke doesn&apos;t state auto-ranging for the 902 FC, so check its manual if that matters to you.
+            Manual ranging still helps when a reading hunts between ranges, for example on a weak flame signal, so a
+            meter with a Range button gives you both. Speed matters more than control on most residential calls.
+          </p>
+          <h3 className="text-xl font-semibold">Display, budget and accessories</h3>
+          <p className="text-muted leading-7">
+            A backlit display is worth having for attics, crawl spaces and dark mechanical rooms, and a dual display that
+            shows volts and amps together, as on the CL445, saves a dial turn during a compressor start. On budget, the
+            jump from a basic meter to one with a 0.1 µA range is the one upgrade that changes what you can diagnose;
+            wireless logging and power measurement are worth paying for only on commercial work. Finally, check what is
+            in the box: a magnetic hanger, a Type K probe and a pipe clamp turn one meter into a temperature tool too,
+            and the UEi DL579 ships with two K-type probes for split readings.
+          </p>
         </div>
       </section>
 

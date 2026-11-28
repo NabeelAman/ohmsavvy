@@ -101,6 +101,21 @@ const faqs = [
     answer:
       "Not directly with standard probes. The ground clip on a mains-powered bench scope connects to earth, so clipping it onto a mains-referenced point creates a short circuit. Mains measurements need a differential probe or an isolation approach rated for the job. Learn on low-voltage circuits first, and treat anything connected to the wall outlet as a separate, safety-rated task.",
   },
+  {
+    question: "What is the best oscilloscope for a hobbyist?",
+    answer:
+      "For most hobbyists the Rigol DHO804 is the best oscilloscope: four 12-bit channels at 70 MHz, a 7-inch touchscreen and USB-C power, and it carries our Hands-on Tested badge. If you want a built-in signal generator too, the Rigol DHO914S covers more jobs in one box. On a tight budget, the Siglent SDS1104X-E and Rigol DS1054Z remain proven four-channel choices.",
+  },
+  {
+    question: "Can I use my laptop as an oscilloscope?",
+    answer:
+      "Yes, with a USB oscilloscope that uses the laptop as its screen, such as a PicoScope or Hantek USB model, or with a sound-card adapter for audio signals only. USB scopes save bench space but tie up the computer and usually trade away front-panel knobs. A sound card cannot measure DC or anything much above audio frequencies, and connecting it to anything but a low-voltage signal can damage the laptop.",
+  },
+  {
+    question: "What types of oscilloscopes can a hobbyist buy?",
+    answer:
+      "Hobbyists choose between bench digital storage oscilloscopes like the ten here, handheld and pocket scopes that run on batteries, USB scopes that use a PC as the display, and mixed-signal models that add logic channels. Analog scopes still turn up secondhand but lack storage, measurements and decoding. For a home bench, a four-channel digital scope gives the most capability per dollar.",
+  },
 ];
 
 const tableRows = [
@@ -255,6 +270,39 @@ export default function BestOscilloscopeForHomeElectronicsLabPage() {
               measuring ripple voltage
             </Link>
             .
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="font-display text-2xl">Best oscilloscope for hobbyists: the five specs that decide it</h2>
+          <p className="text-muted leading-7">
+            A hobbyist&apos;s bench is a home lab by another name, so the ranking above already targets hobby work. If
+            you are choosing your first serious scope, these five specifications decide most of the value, in roughly
+            this order of importance for typical hobby projects such as microcontrollers, audio, power supplies and
+            radio kits.
+          </p>
+          <DataTable
+            head={["Spec", "Rule of thumb for hobby work", "Range on this list"]}
+            rows={[
+              ["Bandwidth", "3 to 5 times the highest frequency you measure; 50–100 MHz covers most microcontroller and audio work", "70 MHz (DHO804) to 200 MHz (SDS1202X-E)"],
+              ["Sample rate", "At least 4 to 5 samples per period of the fastest signal; 1 GSa/s is common", "Check each maker's figure with all channels on; it can be shared"],
+              ["Channels", "Four lets you watch input, output, a rail and a clock together", "Two (DHO802, SDS1202X-E, DSO2D10, DSO2D15) or four"],
+              ["Memory depth", "Millions of points keep the sample rate high on long captures", "8 Mpts (Hantek DSO2000) to 50 Mpts (DHO900)"],
+              ["Vertical resolution", "12-bit shows small ripple and audio detail that 8-bit hides", "8-bit or 12-bit; DSO2D15 adds a 12-bit high-res mode"],
+            ]}
+          />
+          <p className="text-muted leading-7">
+            Price follows those specs, but the cheapest route to a good hobby bench is usually the lowest bandwidth that
+            covers your projects with four channels, rather than the highest bandwidth with two. If you have never used
+            a scope, start with{" "}
+            <Link href="/oscilloscopes/what-is-an-oscilloscope" className="text-accent underline">
+              what an oscilloscope is
+            </Link>{" "}
+            and our{" "}
+            <Link href="/oscilloscopes/best-beginner-oscilloscopes" className="text-accent underline">
+              best oscilloscopes for beginners
+            </Link>
+            , which includes cheaper handheld and USB options.
           </p>
         </div>
 

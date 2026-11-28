@@ -139,7 +139,11 @@ const comparison: ProductComparisonContent = {
           <Link href="/multimeters/fluke-117-review" className={link}>
             Fluke 117 review
           </Link>{" "}
-          covers the larger meter in depth.
+          covers the larger meter in depth, and the{" "}
+          <Link href="/multimeters/fluke-114-review" className={link}>
+            Fluke 114 review
+          </Link>{" "}
+          explains why the go/no-go meter has no diode test or current ranges.
         </p>
       </section>
 

@@ -165,7 +165,11 @@ const comparison: ProductComparisonContent = {
           <Link href="/multimeters/fluke-115-review" className={link}>
             Fluke 115 review
           </Link>{" "}
-          has the longer write-up of the general-purpose meter.
+          has the longer write-up of the general-purpose meter, and our{" "}
+          <Link href="/multimeters/fluke-113-review" className={link}>
+            Fluke 113 review
+          </Link>{" "}
+          looks at VCHEK, hold and min/max on the utility meter in more detail.
         </p>
       </section>
 

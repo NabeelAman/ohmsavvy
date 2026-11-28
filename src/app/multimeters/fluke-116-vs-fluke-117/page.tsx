@@ -169,7 +169,12 @@ const comparison: ProductComparisonContent = {
           <Link href="/multimeters/fluke-115-vs-fluke-117" className={link}>
             Fluke 115 vs Fluke 117
           </Link>{" "}
-          page covers that pair.
+          page covers that pair. For the HVAC meter on its own, from silicone leads to the flame-sensor range, read
+          our{" "}
+          <Link href="/multimeters/fluke-116-review" className={link}>
+            Fluke 116 review
+          </Link>
+          .
         </p>
       </section>
 

@@ -173,7 +173,11 @@ const comparison: ProductComparisonContent = {
           to source and simulate mA, or need a 24 V loop power supply, there is a ProcessMeter for you. The data sheet
           then prints a single accuracy table for both models and a short list headed &quot;789 additional
           features&quot; with two entries, the loop supply and the HART resistor. That is the whole difference in
-          measuring and output capability.
+          measuring and output capability. Our{" "}
+          <Link href="/multimeters/fluke-789-review" className={link}>
+            Fluke 789 ProcessMeter review
+          </Link>{" "}
+          goes through the larger model&apos;s loop modes and accessories on their own.
         </p>
         <InfoCards
           items={[

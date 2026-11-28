@@ -187,7 +187,11 @@ const comparison: ProductComparisonContent = {
           Two common assumptions about this pair are wrong. The 88V does have a high-resolution mode: its manual lists
           19,999 counts, the same as the 87V. And the 88V does measure temperature, over the same -200 °C to 1090 °C span.
           The real gaps are the AC conversion method and the dedicated car functions. The 87V carries our Hands-on Tested
-          badge; the 88V does not, so everything we say about it comes from Fluke&apos;s documents, not our bench.
+          badge; the 88V does not, so everything we say about it comes from Fluke&apos;s documents, not our bench. The{" "}
+          <Link href="/multimeters/fluke-88v-review" className={link}>
+            Fluke 88V review
+          </Link>{" "}
+          walks through operating it, from pulse width to power-up options.
         </p>
       </section>
 

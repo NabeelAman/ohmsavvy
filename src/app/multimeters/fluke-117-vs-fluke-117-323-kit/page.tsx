@@ -124,7 +124,12 @@ const comparison: ProductComparisonContent = {
         <h2 className="text-2xl font-semibold mb-4">Fluke 117 vs 117/323 kit spec by spec</h2>
         <p className="text-muted leading-7 mb-4">
           The 117 in the box is identical, so the only specs that differ are the ones the 323 brings. Two numbers
-          sum it up: how much current you can read, and how you have to connect to read it.
+          sum it up: how much current you can read, and how you have to connect to read it. What ships in the box,
+          and where Fluke&apos;s own kit page contradicts itself, is covered in our{" "}
+          <Link href="/multimeters/fluke-117-323-kit-review" className={link}>
+            Fluke 117/323 kit review
+          </Link>
+          .
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
           <Figure caption={<>Highest continuous AC current, on a log scale: 10A in series on the 117, 400A by clamp on the 323.</>}>

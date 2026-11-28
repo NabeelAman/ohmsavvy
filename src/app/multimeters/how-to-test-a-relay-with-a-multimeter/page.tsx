@@ -71,6 +71,7 @@ export default function HowToTestARelayWithAMultimeterPage() {
         { id: "contacts-at-rest", label: "2. Check the contacts at rest" },
         { id: "energized", label: "3. Energize the coil and recheck" },
         { id: "under-load", label: "4. Test the contacts under load" },
+        { id: "diode-test", label: "Testing in diode-test mode" },
         { id: "special-types", label: "Latching and solid-state relays" },
         { id: "meters", label: "Meters for relay testing" },
       ]}
@@ -98,6 +99,18 @@ export default function HowToTestARelayWithAMultimeterPage() {
         {
           q: "What is a good contact resistance for a relay?",
           a: "Small power relays commonly specify an initial contact resistance of no more than about 100 milliohms, measured by the maker at a stated current. Your meter's leads add a few tenths of an ohm, so zero them with REL mode first. A closed contact that reads well over the datasheet figure after zeroing, or jumps around when you tap the case, is worn.",
+        },
+        {
+          q: "What are the symptoms of a bad relay?",
+          a: "The load it controls stops working, works only sometimes, or will not switch off. You may hear rapid chattering instead of one clean click, or no click at all. In a car, typical signs are a fuel pump, horn, cooling fan or headlights that cut out, a no-start with no fuel pressure, or a fan that runs with the ignition off. A hot or discolored relay case also points to failing contacts.",
+        },
+        {
+          q: "How do you check if a relay is bad without a multimeter?",
+          a: "Swap it with an identical relay from a non-critical circuit in the same fuse box, such as the horn, and see whether the fault moves. You can also feel or listen for the click when the circuit is switched on. Both only show that the coil works or that a different relay cures the symptom; a multimeter is still the way to prove the contacts are good.",
+        },
+        {
+          q: "Can I test a relay with the diode-test mode?",
+          a: "Yes, for two things. Across a relay with a built-in suppression diode, diode mode reads roughly 0.5 to 0.7 V one way and OL the other, which identifies the coil polarity. Across closed contacts, diode mode reads close to 0 V and usually beeps, which works as a quick continuity check. It does not measure coil resistance; use the ohms range for that.",
         },
       ]}
       next={[
@@ -366,6 +379,43 @@ export default function HowToTestARelayWithAMultimeterPage() {
           failure, and the only way to catch it is to measure across the contacts while they are closed,
           ideally while they carry the real load current.
         </KeyIdea>
+      </section>
+
+      <section id="diode-test">
+        <h2 className="text-xl font-semibold mb-3">Testing a relay in diode-test mode</h2>
+        <p className="text-muted leading-7 mb-4">
+          Many relays hide a component across the coil that the ohms test alone can misread: a suppression
+          diode (or sometimes a resistor) that absorbs the voltage spike when the coil switches off. If the
+          diode has failed short, the relay&apos;s driver transistor or the computer pin behind it can be
+          damaged, and the coil may read almost 0 Ω. Diode-test mode tells you whether the diode is there
+          and healthy.
+        </p>
+        <ol className="list-decimal pl-5 space-y-2 text-muted leading-7 mb-4">
+          <li>Set the dial to the diode symbol. The meter now pushes a small current and shows the voltage across the probes.</li>
+          <li>Put the red probe on coil pin 86 (or the pin marked +) and black on 85 (or −). Note the reading.</li>
+          <li>Swap the probes and read again.</li>
+          <li>Compare with the table below.</li>
+        </ol>
+        <DataTable
+          head={["Forward / reversed reading", "What it means"]}
+          rows={[
+            ["About 0.5–0.7 V one way, coil-like value or OL the other", "Healthy relay with a suppression diode; the low reading shows which pin is negative"],
+            ["Same reading both ways, often a few hundred mV or higher", "Plain coil, or a coil with a resistor across it"],
+            ["Near 0 V both ways", "Shorted diode or shorted coil: replace the relay"],
+            ["OL both ways", "Open coil: replace the relay"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          A relay with an internal diode must be powered the right way round, so take the polarity from the
+          case diagram or from this test before you energize the coil in step 3. Car relays that carry a diode
+          are usually marked with a diode symbol on the case, and our{" "}
+          <Link href="/multimeters/how-to-test-an-automotive-relay-with-a-multimeter" className={link}>
+            automotive relay guide
+          </Link>{" "}
+          explains the 85, 86, 30, 87 and 87a pin numbers, including how a five-pin changeover relay
+          differs from a four-pin type: the extra 87a pin is connected to 30 at rest and opens when the coil
+          is energized, so test it as the NC contact.
+        </p>
       </section>
 
       <section id="special-types">

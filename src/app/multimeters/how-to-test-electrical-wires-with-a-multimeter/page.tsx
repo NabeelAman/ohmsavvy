@@ -3,7 +3,8 @@ import Link from "@/components/AppLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
-import { BarChart, Figure } from "@/components/HowTo";
+import { BarChart, DataTable, Figure } from "@/components/HowTo";
+import { FaqAccordion } from "@/components/FaqAccordion";
 
 export const metadata = buildMetadata({
   title: "How to Test Electrical Wires With a Multimeter",
@@ -13,6 +14,29 @@ export const metadata = buildMetadata({
 });
 
 const pick = picks.find((p) => p.name === "Klein Tools MM400")!;
+
+const faqs = [
+  {
+    q: "How do I tell if a wire is hot with a multimeter?",
+    a: "Set the meter to AC volts, put the black probe on a known ground such as the bare ground wire or a grounded metal box, and touch the red probe to the wire's bare end. About 120 V in a US home means the wire is hot; near 0 V means it is not. Check the meter on a known live outlet first so a dead meter can't fool you.",
+  },
+  {
+    q: "What is the main cause of electrical wire failure?",
+    a: "In homes, it is usually connections rather than the wire itself: loose screw terminals, failed push-in backstabs and overheated splices. Physical damage from nails, rodents and pinching comes next, then insulation aging from heat. In cars and equipment, vibration, corrosion and chafing against sharp edges dominate. Most failures show up first as a warm, discolored or intermittent connection.",
+  },
+  {
+    q: "What should I do with exposed or damaged wires?",
+    a: "Switch off the circuit at the breaker and confirm it is dead with a meter. If only the outer jacket is nicked and the conductor insulation is intact, the run can often be protected; if conductor insulation is damaged, cut back to sound wire and splice inside an approved junction box with rated connectors. Electrical tape alone is not a permanent fix for mains wiring. If unsure, call a licensed electrician.",
+  },
+  {
+    q: "Can I test a wire without disconnecting it?",
+    a: "For voltage, yes: measure from the wire to ground or neutral with the circuit live, using a meter rated CAT III for household circuits. For continuity or resistance, no. A connected wire is in parallel with switches, loads and other branches, so the meter reads paths you did not intend to test. Disconnect at least one end before using continuity mode.",
+  },
+  {
+    q: "How do I find which wire is which in a bundle?",
+    a: "With power off, twist two conductors together at one end of the run, then go to the other end and use continuity to find the pair that beeps. Untwist, join a different pair, and repeat until every conductor is labeled. This works for cable runs between rooms, trailer harnesses and old wiring with faded colors.",
+  },
+];
 
 /** Numbered step heading, matching the other how-to guides. */
 function StepHeading({ n, children }: { n: number; children: React.ReactNode }) {
@@ -219,6 +243,79 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
             </ul>
           </section>
 
+          <section>
+            <StepHeading n={5}>Checking house wiring: is the wire hot?</StepHeading>
+            <p className="text-muted leading-7 mb-4">
+              Continuity finds breaks in dead wiring; to see whether a wire is live, you switch to
+              voltage. This is the test for an outlet that stopped working, a switch box with unlabeled
+              conductors, or a fixture you are about to replace. Use a meter rated at least CAT III
+              300 V for household circuits and hold the probes by their finger guards.
+            </p>
+            <ol className="list-decimal pl-5 space-y-2 text-muted leading-7 mb-4">
+              <li>Set the dial to AC volts (V~). On a manual meter, pick the range above 120 V, such as 200 V or 600 V.</li>
+              <li>Prove the meter on a known live outlet: you should see about 120 V.</li>
+              <li>Hold the black probe on ground (the bare copper wire, a green screw or a grounded metal box).</li>
+              <li>Touch the red probe to each conductor in turn. The one reading about 120 V is hot; neutral and ground read close to 0 V.</li>
+              <li>Prove the meter on the live outlet again, so a meter that failed halfway can&apos;t give you a false &quot;dead&quot;.</li>
+            </ol>
+            <DataTable
+              head={["Probes on", "Healthy US circuit reads", "If it reads otherwise"]}
+              rows={[
+                ["Hot to neutral", "About 120 V (114–126 V is the usual ±5% band)", "0 V: tripped breaker, open hot or open neutral"],
+                ["Hot to ground", "About 120 V", "0 V with hot-neutral OK: missing or broken ground"],
+                ["Neutral to ground", "Under about 2 V", "Several volts: loose neutral or overloaded circuit"],
+                ["Hot to hot (240 V circuit)", "About 240 V", "About 120 V: one leg of the breaker is off"],
+              ]}
+            />
+            <p className="mt-4 text-muted leading-7">
+              A non-contact voltage tester is a quick first check, but it can miss a hot wire inside
+              metal conduit and can glow on a dead wire that picks up induced voltage. Treat it as a
+              screening tool and confirm with the meter. Readings of a few volts to tens of volts on a
+              disconnected wire are often &quot;ghost&quot; voltage coupled from neighboring cables;
+              our explainer on{" "}
+              <Link href="/multimeters/multimeter-input-impedance-explained" className="text-accent hover:underline">
+                multimeter input impedance
+              </Link>{" "}
+              explains why, and how a low-impedance (LoZ) mode clears it.
+            </p>
+          </section>
+
+          <section>
+            <StepHeading n={6}>Testing a long wire for continuity</StepHeading>
+            <p className="text-muted leading-7">
+              When the two ends of a wire are in different rooms or at opposite ends of a trailer, your
+              probe leads can&apos;t reach both. Use the wire&apos;s neighbor as a return path: with
+              power off, join the suspect wire to a second conductor you know is good at the far end
+              (a short jumper or wire nut), then measure across the two wires at the near end. A
+              reading near the expected copper resistance for twice the run length means the suspect
+              wire is intact. OL means it is broken, and you can repeat the test at a midpoint box to
+              find which half holds the fault. Our{" "}
+              <Link href="/multimeters/how-to-measure-continuity-on-a-long-electrical-wire" className="text-accent hover:underline">
+                long-wire continuity guide
+              </Link>{" "}
+              covers extension leads and the arithmetic for long runs, and{" "}
+              <Link href="/multimeters/how-to-find-a-broken-wire-with-a-multimeter" className="text-accent hover:underline">
+                finding a broken wire
+              </Link>{" "}
+              covers the flex test for intermittent breaks.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-3">Why wires fail: symptoms and fixes</h2>
+            <DataTable
+              head={["Symptom", "Likely cause", "How to check", "Fix or who to call"]}
+              rows={[
+                ["Outlet or light dead, breaker not tripped", "Loose or failed connection upstream", "Voltage at the dead outlet, then at the previous box on the circuit", "Remake the connection; electrician if inside walls"],
+                ["Lights flicker or dim when loads start", "Loose neutral or overloaded circuit", "Neutral-to-ground voltage under load", "Tighten terminals; electrician for panel work"],
+                ["Wire works until it is moved", "Broken strands under the insulation", "Resistance while flexing the wire", "Replace the section"],
+                ["Breaker trips instantly", "Short between hot and neutral or ground", "Continuity hot-to-ground with the circuit off and loads unplugged", "Find the damaged cable or device"],
+                ["Car circuit weak or intermittent", "Corroded connector or ground", "Voltage drop across the connection under load", "Clean, crimp or replace the terminal"],
+                ["Warm or discolored outlet or switch", "High-resistance connection heating up", "Look and feel with power off; check terminal tightness", "Replace the device; call an electrician if wiring is scorched"],
+              ]}
+            />
+          </section>
+
           <Callout title="Automotive-specific cautions">
             Keep the multimeter leads clear of moving parts — belts, fans, pulleys — whenever the
             engine could start or is running. Disconnect the battery&apos;s negative terminal before
@@ -228,6 +325,25 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
             inside an airbag, ABS, or other safety-critical module&apos;s harness, that&apos;s worth
             leaving to a qualified technician rather than troubleshooting it yourself.
           </Callout>
+
+          <section>
+            <h2 className="text-xl font-semibold mb-4">Frequently asked questions</h2>
+            <FaqAccordion items={faqs} />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                }),
+              }}
+            />
+          </section>
 
           <section className="pt-2">
             <h2 className="text-xl font-semibold mb-4">Where to go next</h2>

@@ -62,8 +62,10 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
       }}
       toc={[
         { id: "safety", label: "Discharge first: how much energy is stored" },
+        { id: "types", label: "Types, failure causes and visual signs" },
         { id: "causes", label: "Why a capacitor reading looks wrong" },
         { id: "steps", label: "Step-by-step test" },
+        { id: "voltmeter", label: "Testing with the voltmeter range" },
         { id: "in-circuit", label: "In-circuit readings and parallel parts" },
         { id: "tolerance", label: "Is the reading inside tolerance?" },
         { id: "esr", label: "Aging electrolytics and ESR" },
@@ -93,6 +95,26 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         {
           q: "Can I test a capacitor with an analog multimeter?",
           a: "An analog meter on a high ohms range gives a clear charge kick on electrolytics: the needle swings toward zero ohms, then drifts back toward infinity as the part charges. A larger capacitor gives a slower return. That shows the part is not open or shorted, but it gives no number, so a digital capacitance range is still needed to check value against tolerance.",
+        },
+        {
+          q: "How long does a capacitor last?",
+          a: "Film and ceramic capacitors often outlast the equipment. Aluminum electrolytics are the wear item: makers rate them in hours at maximum temperature, commonly 1,000 to 10,000 hours at 85 or 105 °C, and a common rule of thumb doubles that life for every 10 °C cooler. A 2,000-hour, 105 °C part running at 65 °C works out to about 32,000 hours, under four years of continuous use.",
+        },
+        {
+          q: "Can a bad capacitor damage other parts of an appliance?",
+          a: "It can. A failed motor run capacitor makes the motor hum, draw high current and overheat its windings. A dried-out filter capacitor in a power supply lets ripple through, stressing regulators and the circuits they feed. A shorted capacitor can blow a fuse or burn a board trace. Replacing a suspect capacitor early is usually far cheaper than the part it would take with it.",
+        },
+        {
+          q: "Does a capacitor's reading change as it deteriorates?",
+          a: "Yes, but slowly and not always in the reading you expect. Electrolytics typically lose capacitance as the electrolyte dries, while their ESR and leakage rise. Motor run capacitors drift low, and a reading more than about 6 to 10 percent under the label is a common replacement point. A part can sit inside tolerance on capacitance and still be failing on ESR.",
+        },
+        {
+          q: "What does a bad capacitor look like?",
+          a: "On electrolytics, look for a domed or split top vent, brown crust or residue around the base, a swollen sleeve, or a can lifting off the board. Motor run capacitors bulge at the top or leak oil. Ceramic chips can crack. Plenty of failed capacitors look perfect, though, so a clean appearance never clears a part; measure it.",
+        },
+        {
+          q: "How do you test a capacitor at home without a capacitance meter?",
+          a: "Use the charge-and-hold voltmeter test on this page: charge the capacitor from a battery through a resistor, disconnect it, and watch the DC voltage hold or fall. Or use the ohms range and watch the reading climb as the meter charges the part. Neither gives a microfarad value, but both catch the most common failures: shorted, open and badly leaky capacitors.",
         },
       ]}
       next={[
@@ -147,6 +169,45 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
           V²/R = 400² ÷ 10,000 = 16 W at the moment of contact, which is why a 1/4 W part can crack; use a
           power resistor with insulated clip leads, or a purpose-made discharge tool. Then confirm the
           terminals read close to 0 V DC before going further.
+        </p>
+      </section>
+
+      <section id="types" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold mb-3">Capacitor types, why they fail and the visual signs</h2>
+        <p className="text-muted leading-7 mb-4">
+          Capacitors split into two groups that you test slightly differently. Polarized types (aluminum
+          electrolytics and tantalums) have a marked negative lead and must be connected the right way round,
+          by the meter as well as by the circuit. Non-polarized types (ceramic, film and AC motor capacitors)
+          work either way. Knowing which you have tells you how it usually dies:
+        </p>
+        <DataTable
+          head={["Type", "Polarized?", "Typical range", "Usual failure"]}
+          rows={[
+            ["Aluminum electrolytic", "Yes", "1 µF – 10,000 µF+", "Dries out: capacitance falls, ESR rises, vent bulges"],
+            ["Tantalum", "Yes", "0.1 µF – 1,000 µF", "Fails short, sometimes burning, after a surge or reverse voltage"],
+            ["Ceramic (MLCC)", "No", "1 pF – 100 µF", "Cracks from board flex or heat and goes short or open"],
+            ["Film", "No", "1 nF – 100 µF", "Very durable; slowly loses value after overvoltage events"],
+            ["Motor run (HVAC, fans)", "No", "1.5 µF – 80 µF", "Drifts low with heat, bulges, motor hums or won't start"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4 mb-4">
+          The causes are few and predictable: heat (the biggest one for electrolytics), voltage above the
+          rating, reverse polarity on a polarized part, ripple current higher than the design allows, and plain
+          age. Before you reach for the meter, look the part over:
+        </p>
+        <ul className="list-disc pl-5 space-y-2 text-muted leading-7 mb-4">
+          <li>A domed or split top on an electrolytic can (the scored vent is designed to open under pressure).</li>
+          <li>Brown or crusty residue at the base, or a can sitting crooked on its leads.</li>
+          <li>A bulged top or oily film on a motor run capacitor.</li>
+          <li>Scorch marks or a cracked body on a tantalum or ceramic chip.</li>
+        </ul>
+        <p className="text-muted leading-7">
+          Any of those is enough to replace the part, but no visible damage proves nothing: many electrolytics
+          fail with a flat, clean top. For the common HVAC case, our{" "}
+          <Link href="/multimeters/how-to-test-a-fan-motor-capacitor-with-a-multimeter" className={link}>
+            fan motor capacitor guide
+          </Link>{" "}
+          covers dual run capacitors and their terminals.
         </p>
       </section>
 
@@ -229,6 +290,39 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
             for this to show anything, so it only works on larger values.
           </p>
         </div>
+      </section>
+
+      <section id="voltmeter" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold mb-3">Testing a capacitor with the voltmeter range</h2>
+        <p className="text-muted leading-7 mb-4">
+          If your meter has no capacitance range, its DC volts range can still show whether a capacitor stores
+          and holds charge. You charge it from a known low voltage, then watch how fast that voltage falls.
+          A good capacitor holds it; a leaky one lets it collapse; a shorted one never charges at all.
+        </p>
+        <ol className="list-decimal pl-5 space-y-2 text-muted leading-7 mb-4">
+          <li>Discharge the capacitor and remove it, or lift one leg.</li>
+          <li>Pick a source well under its voltage rating, such as a 9 V battery for a part rated 16 V or more. Never exceed the printed voltage.</li>
+          <li>Connect the battery through a resistor of about 1 kΩ, positive to the capacitor&apos;s positive lead, for a few seconds.</li>
+          <li>Disconnect the battery and immediately measure across the capacitor on DC volts.</li>
+          <li>Watch the reading for 10 to 30 seconds.</li>
+        </ol>
+        <p className="text-muted leading-7 mb-4">
+          The numbers tell you what to expect. Charging time is set by the time constant, resistance times
+          capacitance: 1 kΩ × 100 µF = 0.1 s, and a capacitor is about 99% charged after five time constants,
+          so half a second is plenty. Once disconnected, the meter itself becomes the load. With a typical
+          10 MΩ input, the time constant is 10 MΩ × 100 µF = 1,000 s, so a healthy 100 µF part should lose
+          only a few percent of its voltage in 30 seconds. A reading that halves within a few seconds points to
+          heavy internal leakage.
+        </p>
+        <DataTable
+          head={["What the voltmeter shows", "Likely condition"]}
+          rows={[
+            ["Starts near the battery voltage, falls slowly", "Good"],
+            ["Starts near the battery voltage, falls within seconds", "Leaky; replace"],
+            ["Reads 0 V or close to it", "Shorted or open; confirm with the ohms test"],
+            ["Small part (under about 1 µF) drops fast", "Normal: the meter's own load drains small values quickly"],
+          ]}
+        />
       </section>
 
       <section id="in-circuit" className="scroll-mt-28">

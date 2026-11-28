@@ -80,6 +80,7 @@ export default function HowToTestAFuseWithAMultimeterPage() {
         ),
       }}
       toc={[
+        { id: "what-is-a-fuse", label: "What a fuse is, and what blows it" },
         { id: "before-you-start", label: "Before you start" },
         { id: "step-remove", label: "1. Isolate and remove the fuse" },
         { id: "step-set", label: "2. Set the meter and check the leads" },
@@ -87,6 +88,7 @@ export default function HowToTestAFuseWithAMultimeterPage() {
         { id: "step-read", label: "4. Read the result" },
         { id: "by-fuse-type", label: "Fuse types and where to probe" },
         { id: "misleading-readings", label: "Readings that mislead" },
+        { id: "precautions", label: "Precautions" },
       ]}
       faq={[
         {
@@ -109,6 +111,18 @@ export default function HowToTestAFuseWithAMultimeterPage() {
           q: "How do I read the rating printed on a fuse before replacing it?",
           a: "Glass and ceramic cartridges are usually stamped on an end cap with the current, often a letter for speed and the voltage, for example T2AL250V: T means time-delay (slow-blow), F means fast, 2A is the current, L means low breaking capacity and 250V is the maximum voltage. Blade fuses use color plus a molded number for amps. Match every part of that code.",
         },
+        {
+          q: "Can a car fuse go bad without blowing?",
+          a: "Yes, though less often than it simply blows. A blade fuse can crack internally from vibration, its legs can corrode or lose tension in the fuse box, and an overheated fuse can partly melt its housing while the element stays intact. Each adds resistance, so the circuit gets weak or intermittent power. A meter reading above about 1 Ω, or a discolored housing, means replace it and inspect the socket.",
+        },
+        {
+          q: "How do I know if a car fuse is blown?",
+          a: "Pull it and look through the colored plastic: a blown blade fuse shows a gap or a burned, melted strip between the two legs. Confirm with the meter, since hairline breaks are hard to see. Without pulling it, touch the two small test points on top of the fuse with a test light or the meter on DC volts; battery voltage on both points means it is intact.",
+        },
+        {
+          q: "Why does a new fuse blow immediately?",
+          a: "An instant blow, with a flash or pop, means a dead short: a wire rubbing through to the chassis, a pinched harness, a failed motor or a water-damaged connector. A fuse that lasts minutes or hours before blowing points to an overload, a component drawing more than its circuit was designed for. Find the cause before fitting another fuse, and never fit a larger one.",
+        },
       ]}
       next={[
         {
@@ -123,6 +137,52 @@ export default function HowToTestAFuseWithAMultimeterPage() {
         },
       ]}
     >
+      <section id="what-is-a-fuse">
+        <h2 className="text-xl font-semibold mb-3">What a fuse is, and what blows it</h2>
+        <p className="text-muted leading-7 mb-4">
+          A fuse is a deliberately weak link: a thin strip or wire of metal sized to melt when the current
+          through it stays above its rating for long enough. When it melts, the circuit opens and the wiring
+          behind it is protected from overheating. A blown fuse is therefore a symptom, never the fault
+          itself, and testing it with a multimeter is the quick way to confirm which circuit lost its
+          protection. The two families you meet most often are cartridge fuses (a glass or ceramic tube with a
+          metal cap on each end, used in plugs, appliances, meters and older panels) and blade fuses (a
+          colored plastic body with two flat legs, used in cars, boats, RVs and trailers).
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          The rating tells you how much margin you have. A fuse carries its rated current indefinitely and
+          blows faster the further the current climbs above it: a fast-acting fuse may open in milliseconds
+          at ten times its rating, while a time-delay (slow-blow) type rides through a motor&apos;s brief
+          start-up surge and only blows on a sustained overload. Blade fuses follow a standard color code,
+          so you can read the rating at a glance:
+        </p>
+        <DataTable
+          head={["Blade fuse color", "Rating", "Typical circuits"]}
+          rows={[
+            ["Tan", "5 A", "Sensors, small control circuits"],
+            ["Red", "10 A", "Lighting, radio memory, instruments"],
+            ["Blue", "15 A", "Power outlets, wipers, horn"],
+            ["Yellow", "20 A", "Power seats, sunroof, some fans"],
+            ["Clear / natural", "25 A", "Heated rear window, blower"],
+            ["Green", "30 A", "Cooling fans, power windows"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4 mb-4">
+          Use the color code as a first check only: always match the number molded on the fuse and printed on
+          the fuse box lid. When a fuse tests open, work through the likely reasons before replacing it:
+        </p>
+        <DataTable
+          head={["Symptom", "Likely cause", "How to check", "Fix or who to call"]}
+          rows={[
+            ["Fuse blows instantly with a flash", "Dead short to ground", "Resistance from the load side of the fuse socket to ground, power off", "Trace and repair the wiring; a mechanic or electrician if it's behind panels"],
+            ["Fuse blows after minutes or hours", "Overload or a failing motor", "Clamp the circuit's current and compare with the fuse rating", "Reduce the load or replace the motor or device"],
+            ["Fuse blows only in wet weather", "Water in a connector or lamp", "Inspect connectors for green corrosion", "Dry, clean and seal the connector"],
+            ["Fuse is intact but the circuit is dead", "Corroded socket or broken wire", "Voltage on both test points, then at the load", "Clean or replace the socket; see the wire tests"],
+            ["Fuse housing is melted or brown", "Loose socket heating the fuse", "Wiggle the fuse; check the socket's grip", "Replace the socket or fuse box section"],
+            ["Wrong rating found in the holder", "Earlier bad repair", "Compare with the box lid or manual", "Fit the correct rating and inspect the wiring for heat damage"],
+          ]}
+        />
+      </section>
+
       <section id="before-you-start">
         <h2 className="text-xl font-semibold mb-3">Before you start</h2>
         <p className="text-muted leading-7 mb-4">
@@ -265,6 +325,17 @@ export default function HowToTestAFuseWithAMultimeterPage() {
           </Link>
           .
         </p>
+      </section>
+
+      <section id="precautions">
+        <h2 className="text-xl font-semibold mb-3">Precautions before and after the test</h2>
+        <ul className="list-disc pl-5 space-y-2 text-muted leading-7">
+          <li>Pull fuses only with the device unplugged, the breaker off or the ignition off; a fuse pulled under load can arc.</li>
+          <li>In a home panel, a breaker is the fuse&apos;s modern replacement. Leave the panel cover on and call a licensed electrician if a breaker keeps tripping.</li>
+          <li>Keep one hand clear of metal when probing, and hold probes by their insulated grips.</li>
+          <li>Never bridge a fuse holder with wire or foil to &quot;see if it works&quot;: that removes the only protection the wiring has.</li>
+          <li>After fitting a replacement, power the circuit and confirm it works before reassembling trim or covers, so a second blow is easy to spot.</li>
+        </ul>
       </section>
 
       <section>

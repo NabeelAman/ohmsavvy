@@ -4,6 +4,7 @@ import {
   Callout,
   DataTable,
   Figure,
+  FlowDiagram,
   HowToShell,
   InfoCards,
   KeyIdea,
@@ -100,6 +101,7 @@ export default function HowToTestACrankshaftPositionSensorPage() {
       toc={[
         { id: "causes", label: "Causes at a glance" },
         { id: "symptoms", label: "Symptoms that point to the sensor" },
+        { id: "symptom-detail", label: "Each symptom, explained" },
         { id: "sensor-types", label: "Inductive or Hall-effect?" },
         { id: "inductive-resistance", label: "Inductive: resistance test" },
         { id: "inductive-ac-output", label: "Inductive: AC output while cranking" },
@@ -133,6 +135,18 @@ export default function HowToTestACrankshaftPositionSensorPage() {
         {
           q: "Will a bad crankshaft sensor throw a check engine light?",
           a: "Usually, but not always. Codes in the P0335 to P0339 range commonly relate to the crank sensor circuit and often set when the computer sees cam pulses but no crank pulses. An intermittent dropout can stall the engine before a code matures, though, so a no-start with no code does not clear the sensor. Test it directly with the steps on this page.",
+        },
+        {
+          q: "What happens when a crank sensor goes bad?",
+          a: "The engine computer loses its reference for spark and injection timing. A sensor that dies completely usually leaves the engine cranking without starting, or stalls it while running. One that fails intermittently produces random stalling, misfires, hesitation and a tachometer that flickers or drops, often worse when the engine is hot. Many engines also set a code in the P0335 to P0339 range.",
+        },
+        {
+          q: "How do I diagnose a bad crankshaft sensor step by step?",
+          a: "Read codes and watch engine RPM on a scan tool while cranking: zero RPM with the engine turning points at the crank circuit. Then identify the sensor type. Test an inductive sensor's resistance and AC output; test a 3-wire Hall sensor's reference, ground and switching signal. If the sensor passes at the connector, repeat the signal test at the ECU to clear the harness.",
+        },
+        {
+          q: "Can I drive with a failing crankshaft position sensor?",
+          a: "It is risky. The engine can stall without warning, including at speed or in traffic, and you lose power assistance for steering and brakes when it does. Some engines fall back on the camshaft signal and run poorly, but many will not restart until the sensor cools or is replaced. Test and fix it before relying on the vehicle.",
         },
       ]}
       next={[
@@ -190,6 +204,40 @@ export default function HowToTestACrankshaftPositionSensorPage() {
           clearly turning the engine, the computer is not receiving crank pulses, and the sensor circuit
           moves to the top of the list.
         </p>
+      </section>
+
+      <section>
+        <h2 id="symptom-detail" className="text-xl font-semibold mb-3">Each crank sensor symptom, explained</h2>
+        <p className="text-muted leading-7 mb-4">
+          Every symptom of a failing crankshaft sensor comes back to one thing: the engine computer briefly
+          loses track of where the pistons are, so it fires the spark or the injector at the wrong moment, or
+          not at all. The same symptoms have other causes, though, which is why the table includes what else
+          to rule out before you blame the sensor.
+        </p>
+        <DataTable
+          head={["Symptom", "Why a bad crank sensor causes it", "Other common causes to rule out"]}
+          rows={[
+            ["Hard starting or crank, no start", "No pulses at all, so no spark or fuel is commanded", "No fuel pressure, immobilizer, failed ignition coil supply"],
+            ["Intermittent stalling", "Signal drops out, often when the sensor gets hot", "Idle air control fault, vacuum leak, failing fuel pump relay"],
+            ["Check engine light", "ECU sees missing or implausible pulses (P0335–P0339 family)", "Wiring or reluctor damage setting the same code"],
+            ["Uneven acceleration or hesitation", "Timing wobbles as pulses go missing under load", "Throttle position sensor, clogged fuel filter, MAF sensor"],
+            ["Misfires and engine vibration", "Spark or injection mistimed on some cycles", "Spark plugs, coils, injectors"],
+            ["Rough idle", "Small timing errors at low RPM, where each pulse matters most", "Vacuum leaks, dirty throttle body"],
+            ["Reduced gas mileage", "Mistimed injection wastes fuel; ECU may run richer", "Tire pressure, O2 sensor, dragging brakes"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4 mb-4">
+          On a 3-wire sensor the whole test comes down to four checks in a fixed order, each one ruling out a
+          part of the circuit before the next. The detailed readings are in steps 3 and 4 below.
+        </p>
+        <FlowDiagram
+          steps={[
+            { label: "Reference", sub: "5 V or 12 V, key on" },
+            { label: "Ground", sub: "Under ≈0.1 V drop" },
+            { label: "Signal", sub: "Toggles as engine turns" },
+            { label: "At the ECU", sub: "Same signal arrives" },
+          ]}
+        />
       </section>
 
       <section>

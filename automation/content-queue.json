@@ -2204,6 +2204,24 @@
         "UNI-T UT139C"
       ],
       "notes": "trending 2026-11-29 (autocomplete score 10): The Fluke 115 offers reliable, auto-ranging features suitable for general electrical and electronics work with a CAT III 600V safety rating. The KAIWEETS KM200s provides basic functionality at a lower price point, ideal for home use and beginners. The UNI-T UT139C offers True RMS accuracy and auto-ranging at a budget-friendly price, making it a versatile choice for general use."
+    },
+    {
+      "keyword": "best multimeter for kids",
+      "category": "multimeters",
+      "type": "remix",
+      "status": "skip-no-fit",
+      "notes": "trending 2026-11-29: None of the multimeters listed are specifically designed or marketed for use by children. They are all intended for professional or hobbyist use, and lack features that would make them safe or appropriate for children."
+    },
+    {
+      "keyword": "best soldering iron for occasional use",
+      "category": "soldering-irons",
+      "type": "remix",
+      "status": "pending",
+      "targetPicks": [
+        "Q-MING 60W Kit",
+        "Pinecil V2"
+      ],
+      "notes": "trending 2026-11-29 (autocomplete score 18): The Q-MING 60W Kit is explicitly designed for beginners and occasional use, offering a straightforward dial control and a complete starter kit. The Pinecil V2, while geared towards portability, offers rapid heat-up times and digital temperature control, making it suitable for quick, occasional soldering tasks."
     }
   ]
 }

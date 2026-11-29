@@ -2192,6 +2192,18 @@
         "UNI-T UT139C"
       ],
       "notes": "trending 2026-11-28 (autocomplete score 10): The Fluke 115 offers reliable, auto-ranging features suitable for general electronics work, the AstroAI DM6000AR is ideal for microcontroller and electronics projects with high accuracy, and the UNI-T UT139C provides True RMS accuracy at a budget-friendly price."
+    },
+    {
+      "keyword": "best multimeter for general use",
+      "category": "multimeters",
+      "type": "remix",
+      "status": "pending",
+      "targetPicks": [
+        "Fluke 115",
+        "KAIWEETS KM200s",
+        "UNI-T UT139C"
+      ],
+      "notes": "trending 2026-11-29 (autocomplete score 10): The Fluke 115 offers reliable, auto-ranging features suitable for general electrical and electronics work with a CAT III 600V safety rating. The KAIWEETS KM200s provides basic functionality at a lower price point, ideal for home use and beginners. The UNI-T UT139C offers True RMS accuracy and auto-ranging at a budget-friendly price, making it a versatile choice for general use."
     }
   ]
 }

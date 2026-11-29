@@ -219,6 +219,14 @@ export default function HowToTestAFuseWithAMultimeterPage() {
         </Link>{" "}
         instead.
       </Callout>
+      <p className="text-muted leading-7 mb-4">
+        A meter&apos;s own current fuses are rated to match its current ranges, so if you keep blowing them,
+        check whether the job needs a higher range. Our{" "}
+        <Link href="/multimeters/10a-vs-20a-multimeter" className={link}>
+            10A vs 20A multimeter comparison
+          </Link>{" "}
+        explains what those ratings actually allow.
+      </p>
 
       <section id="step-set">
         <StepHeading n={2}>Set the meter and check the leads</StepHeading>

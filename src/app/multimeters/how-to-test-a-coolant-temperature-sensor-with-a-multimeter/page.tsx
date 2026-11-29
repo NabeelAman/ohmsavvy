@@ -199,7 +199,12 @@ export default function HowToTestACoolantTemperatureSensorPage() {
           <Link href="/multimeters/how-to-test-a-thermistor-with-a-multimeter" className={link}>
             how to test a thermistor
           </Link>
-          ; this page sticks to the car.
+          ; this page sticks to the car. To check the engine&apos;s actual temperature while you test, a meter
+          with a thermocouple input helps, as explained in{" "}
+          <Link href="/multimeters/how-to-measure-temperature-with-a-multimeter" className={link}>
+            how to measure temperature with a multimeter
+          </Link>
+          .
         </p>
       </section>
 

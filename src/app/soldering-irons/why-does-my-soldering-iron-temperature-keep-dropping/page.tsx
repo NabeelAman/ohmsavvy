@@ -194,7 +194,12 @@ export default function WhyDoesMySolderingIronTemperatureKeepDroppingPage() {
           <Link href="/soldering-irons/how-to-solder-copper-wire-to-a-circuit-board-ground-pad" className={link}>
             soldering to a ground pad
           </Link>{" "}
-          covers that case step by step.
+          covers that case step by step. To see how far the tip really drops, measure it with a thermocouple, as
+          described in{" "}
+          <Link href="/multimeters/how-to-measure-temperature-with-a-multimeter" className={link}>
+            how to measure temperature with a multimeter
+          </Link>
+          .
         </p>
         <p className="text-muted leading-7 mb-4">
           A rough heat budget shows why power matters. Copper&apos;s specific heat is about 0.385 J per gram per

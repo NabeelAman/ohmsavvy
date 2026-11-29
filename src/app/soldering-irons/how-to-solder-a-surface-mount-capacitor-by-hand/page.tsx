@@ -266,7 +266,12 @@ export default function HowToSolderASurfaceMountCapacitorByHandPage() {
           <Link href="/multimeters/how-to-check-a-ceramic-capacitor-with-a-multimeter" className={link}>
             checking a ceramic capacitor with a multimeter
           </Link>{" "}
-          explains why readings from X7R and similar dielectrics can sit below the nominal value.
+          explains why readings from X7R and similar dielectrics can sit below the nominal value. Large
+          electrolytics in power supplies are a very different job; see{" "}
+          <Link href="/soldering-irons/how-to-solder-snap-in-capacitors" className={link}>
+            how to solder snap-in capacitors
+          </Link>
+          .
         </p>
         <Figure
           caption={

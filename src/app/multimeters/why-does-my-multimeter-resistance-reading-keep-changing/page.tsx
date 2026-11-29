@@ -297,6 +297,10 @@ export default function ResistanceReadingKeepsChangingPage() {
           <Link href="/multimeters/how-to-tell-if-multimeter-test-leads-are-bad" className={link}>
             how to tell if multimeter test leads are bad
           </Link>
+          . If the display goes below zero instead of drifting, see{" "}
+          <Link href="/multimeters/what-does-negative-resistance-mean-on-a-multimeter" className={link}>
+            what negative resistance means on a multimeter
+          </Link>
           .
         </p>
         <p className="text-muted leading-7">

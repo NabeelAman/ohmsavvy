@@ -304,7 +304,11 @@ export default function SwitchingPowerSupplyBuzzingNoisePage() {
           <Link href="/multimeters/how-to-check-a-12v-power-supply-under-load" className={link}>
             how to check a 12V power supply under load
           </Link>
-          .
+          . If a bulging bulk capacitor turns out to be the culprit, our guide to{" "}
+          <Link href="/soldering-irons/how-to-solder-snap-in-capacitors" className={link}>
+            soldering snap-in capacitors
+          </Link>{" "}
+          covers safe discharge and replacement.
         </p>
         <div className="grid sm:grid-cols-2 gap-4 items-center">
           <Figure caption={<>Illustrative reading: a 12 V supply holding its voltage at half load. The buzz is likely harmless whine.</>}>

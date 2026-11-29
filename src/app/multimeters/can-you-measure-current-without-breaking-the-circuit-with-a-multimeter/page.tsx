@@ -171,6 +171,11 @@ export default function CanYouMeasureCurrentWithoutBreakingTheCircuitPage() {
           to blow a meter&apos;s fuse, or worse on high-energy circuits.
         </p>
         <p className="text-muted leading-7">
+          If the current you expect is near the top of a meter&apos;s range, our{" "}
+          <Link href="/multimeters/10a-vs-20a-multimeter" className={link}>
+            10A vs 20A multimeter guide
+          </Link>{" "}
+          covers how long each range can safely carry it.{" "}
           Breaking in is fine for a low-voltage project on the bench, and our guides to{" "}
           <Link href="/multimeters/how-to-measure-milliamps-with-a-multimeter" className={link}>
             measuring milliamps

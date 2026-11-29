@@ -47,7 +47,11 @@ export default function WhyIsMyMultimeterReadingWrongPage() {
           <Link href="/multimeters/unstable-multimeter-readings" className={link}>
             what causes unstable multimeter readings
           </Link>{" "}
-          instead.
+          instead. A resistance reading with a minus sign has its own causes, covered in{" "}
+          <Link href="/multimeters/what-does-negative-resistance-mean-on-a-multimeter" className={link}>
+            what negative resistance means on a multimeter
+          </Link>
+          .
         </>
       }
       aside={{

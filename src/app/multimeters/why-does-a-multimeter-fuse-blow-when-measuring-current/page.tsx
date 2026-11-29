@@ -221,7 +221,11 @@ export default function WhyDoesAMultimeterFuseBlowPage() {
           whole circuit current through itself, so its designers make its resistance as low as possible:
           the 10 A path is usually a shunt of a few hundredths of an ohm plus the fuse and leads, and the mA
           path a few ohms at most. The meter works out the current from the small voltage dropped across
-          that shunt.
+          that shunt. That shunt also explains why high-current ranges are time-limited, covered in{" "}
+          <Link href="/multimeters/10a-vs-20a-multimeter" className={link}>
+            10A vs 20A multimeters
+          </Link>
+          .
         </p>
         <p className="text-muted leading-7 mb-4">
           That low resistance is only safe in series, where the load sets the current and the meter just

@@ -222,7 +222,11 @@ export default function WhyDoesMySolderingIronFailOnThickWiresPage() {
           Each length of wire near the joint therefore has about sixteen times the mass to heat, and the iron
           has to deliver about sixteen times the energy before the copper reaches the solder&apos;s melting
           point. To your eye the thick wire may look only &ldquo;a few times bigger&rdquo;; to the iron it is
-          a much larger job.
+          a much larger job. The same problem shows up on board parts with thick pins, such as the ones in{" "}
+          <Link href="/soldering-irons/how-to-solder-snap-in-capacitors" className={link}>
+            how to solder snap-in capacitors
+          </Link>
+          .
         </p>
         <p className="text-muted leading-7 mb-4">
           The arithmetic is simple enough to check. Take a 10 mm length of solid copper at the joint. Its

@@ -430,6 +430,10 @@ export default function WhyDoesMyMultimeterShowNegativeVoltagePage() {
           <Link href="/multimeters/why-does-my-multimeter-show-the-wrong-voltage" className={link}>
             why a multimeter shows the wrong voltage
           </Link>
+          . A minus sign on the ohms range has different causes again, explained in{" "}
+          <Link href="/multimeters/what-does-negative-resistance-mean-on-a-multimeter" className={link}>
+            what negative resistance means on a multimeter
+          </Link>
           .
         </p>
       </section>

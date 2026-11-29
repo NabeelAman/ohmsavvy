@@ -165,6 +165,14 @@ export default function HowToMeasureResistanceInAParallelCircuitPage() {
             ["One specific resistor's own value", "Isolate it (lift one leg) before measuring"],
           ]}
         />
+        <p className="text-muted leading-7 mt-4">
+          Current works the other way round: each branch has to be opened so the meter can sit in series with it,
+          as shown in{" "}
+          <Link href="/multimeters/how-to-measure-current-in-a-parallel-circuit-with-a-multimeter" className={link}>
+            how to measure current in a parallel circuit
+          </Link>
+          .
+        </p>
       </section>
 
       <section>

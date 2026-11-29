@@ -173,7 +173,11 @@ export default function HowToCheckAThermocoupleWithAMultimeterPage() {
           <Link href="/multimeters/how-to-test-a-thermistor-with-a-multimeter" className={link}>
             testing a thermistor with a multimeter
           </Link>{" "}
-          instead.
+          instead. If you want to use a thermocouple probe to take readings rather than test a sensor, see{" "}
+          <Link href="/multimeters/how-to-measure-temperature-with-a-multimeter" className={link}>
+            how to measure temperature with a multimeter
+          </Link>
+          .
         </p>
         <DataTable
           head={["", "Thermocouple", "Thermistor"]}

@@ -52,12 +52,17 @@ by hand) must follow. It exists because this site's only real differentiator is
   praise); give comparison context against the realistic alternatives; close with
   a recommendation tied to a defined buyer profile. Avoid thin reviews that only
   list features with no judgment attached.
-- Author byline stays "OhmSavvy Research Team," not a fabricated individual bio —
-  this is a deliberate trade-off against typical E-E-A-T advice (a named author
-  with credentials usually helps). The site's standing policy (`/about`) is to
-  never publish a credential that isn't genuinely true, and no individual author
-  is actually behind this content, so a fabricated byline would violate the
-  no-fabrication rule this entire standard exists to enforce.
+- Author byline is **Sam Holt**, the pen name of OhmSavvy's founder (owner's decision,
+  2026-12-01). It comes from `src/lib/author.ts` (`AUTHOR`, `AUTHOR_JSON_LD`) and the shared
+  components render it; don't hand-write bylines or author JSON-LD on pages. The author page
+  `/authors/sam-holt` says plainly that it's a pen name. Never add credentials, degrees,
+  employers, years of experience, certifications, a face photo or a location for Sam: none
+  are published, so none may be claimed. A byline never implies hands-on testing; only
+  `handsOnTested` picks may be described as tested.
+- Structured data (2026-12-01): Product + Review rating markup is emitted only for
+  `handsOnTested` picks (`src/lib/structured-data.ts`). Desk-researched picks appear in
+  ItemLists as plain ListItems with no rating, and review pages always carry an Article by
+  Sam Holt. Never add aggregateRating or hand-written rating JSON-LD to a page.
 
 ## 2. Product data and figures
 

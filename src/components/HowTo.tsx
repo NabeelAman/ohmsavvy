@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/AppLink";
 import type { Category } from "@/lib/content";
+import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
 import { productImageSrc, skipOptimizer } from "@/lib/images";
 import { categoryOfPick, pickByName } from "@/lib/catalog";
 import { ContentLinks } from "./ContentLinks";
@@ -66,7 +67,7 @@ export function HowToShell({
       ...(aside?.image ? { image: [aside.image] } : {}),
       datePublished: published,
       dateModified: updated ?? published,
-      author: { "@type": "Organization", name: "OhmSavvy Research Team", url: `${SITE}/about` },
+      author: AUTHOR_JSON_LD,
       publisher: { "@type": "Organization", name: "OhmSavvy", url: SITE },
     },
     {
@@ -109,9 +110,11 @@ export function HowToShell({
             <h1 className="text-3xl sm:text-4xl leading-tight">{title}</h1>
             <div className="mt-5 text-lg text-muted leading-7">{intro}</div>
             <p className="mt-4 text-xs text-muted">
-              By the <Link prefetch={false} href="/about" className="underline underline-offset-2 hover:text-accent">OhmSavvy Research Team</Link>
+              By <Link prefetch={false} href={AUTHOR.path} rel="author" className="font-medium underline underline-offset-2 hover:text-accent">{AUTHOR.name}</Link>
               {" · "}
               <time dateTime={updated ?? published}>Updated {formatDate(updated ?? published)}</time>
+              {" · "}
+              <Link prefetch={false} href="/how-we-research" className="whitespace-nowrap underline underline-offset-2 hover:text-accent">How we research</Link>
             </p>
           </div>
           {aside && (

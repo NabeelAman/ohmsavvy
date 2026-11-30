@@ -43,10 +43,12 @@ const CATEGORIES = [
 const COMPANY = [
   { href: "/about", label: "About OhmSavvy" },
   { href: "/contact", label: "Contact us" },
-  { href: "/about#how-we-review", label: "How we test" },
+  { href: "/how-we-test", label: "How we test" },
+  { href: "/how-we-research", label: "How we research" },
   { href: "/about#ratings", label: "Our ratings" },
-  { href: "/about#standards", label: "Editorial standards" },
-  { href: "/about#how-were-funded", label: "Affiliate disclosure" },
+  { href: "/editorial-policy", label: "Editorial policy" },
+  { href: "/authors/sam-holt", label: "Our editor" },
+  { href: "/affiliate-disclosure", label: "Affiliate disclosure" },
   { href: "/privacy-policy", label: "Privacy policy" },
   { href: "/terms-of-service", label: "Terms of service" },
 ];

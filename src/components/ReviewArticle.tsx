@@ -2,6 +2,8 @@ import Image from "next/image";
 import { productImageSrc, skipOptimizer } from "@/lib/images";
 import Link from "@/components/AppLink";
 import { content } from "@/lib/content";
+import { AUTHOR } from "@/lib/author";
+import { picksGraphLd } from "@/lib/structured-data";
 import { ArticleTocBar, ArticleTocSidebar, type TocItem } from "./ArticleToc";
 import { ImageLightbox } from "./ImageLightbox";
 import { ReadingProgress } from "./ReadingProgress";
@@ -139,28 +141,8 @@ export function ReviewArticle({
   const picks = allPicks.filter((p) => !p.unavailable);
   const retired = allPicks.filter((p) => p.unavailable);
 
-  // A Review per pick, not an AggregateRating — this is a single editorial rating,
-  // not an aggregate of multiple independent reviews, and claiming otherwise would
-  // misrepresent the data to search engines (and readers).
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: picks.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Product",
-        name: p.name,
-        ...(p.image ? { image: p.image } : {}),
-        description: p.bottomLine,
-        review: {
-          "@type": "Review",
-          reviewRating: { "@type": "Rating", ratingValue: p.rating, bestRating: "5" },
-          author: { "@type": "Organization", name: "OhmSavvy" },
-        },
-      },
-    })),
-  };
+  // Rating markup only for hands-on tested picks; see src/lib/structured-data.ts.
+  const jsonLd = { "@context": "https://schema.org", "@graph": picksGraphLd(picks) };
 
   const featured = picks.slice(0, Math.min(3, picks.length));
   const testedCount = picks.filter((p) => p.handsOnTested).length;
@@ -189,20 +171,24 @@ export function ReviewArticle({
           {/* Byline + disclosure */}
           <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm ${hideByline ? "hidden" : ""}`}>
             <span className="inline-flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/15 font-display text-xs text-accent">
-                OS
+              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 font-display text-xs text-accent">
+                {AUTHOR.initials}
               </span>
               <span>
-                By <span className="font-medium">OhmSavvy Research Team</span>
+                By{" "}
+                <Link prefetch={false} href={AUTHOR.path} rel="author" className="font-medium hover:text-accent">
+                  {AUTHOR.name}
+                </Link>
               </span>
             </span>
             <span className="text-muted">
               Specs verified against manufacturer data
               {testedCount > 0 ? ` · ${testedCount} of ${picks.length} hands-on tested` : " · desk research"}
             </span>
+            <Link prefetch={false} href="/how-we-test" className="text-muted underline underline-offset-2 hover:text-accent">How we test</Link>
           </div>
           <p className="mt-3 text-xs text-muted leading-5">
-            Disclosure: OhmSavvy earns a commission from qualifying Amazon purchases made through the links below, at no
+            <Link prefetch={false} href="/affiliate-disclosure" className="underline underline-offset-2 hover:text-accent">Disclosure</Link>: OhmSavvy earns a commission from qualifying Amazon purchases made through the links below, at no
             extra cost to you.{" "}
             <Link prefetch={false} href="/about#how-were-funded" className="text-accent hover:underline">
               How we&apos;re funded

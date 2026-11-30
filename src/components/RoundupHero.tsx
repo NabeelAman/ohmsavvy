@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "@/components/AppLink";
 import { content, type Category } from "@/lib/content";
 import { productImageSrc, skipOptimizer } from "@/lib/images";
+import { AUTHOR } from "@/lib/author";
 import type { Pick } from "./ReviewArticle";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
@@ -102,17 +103,18 @@ export function RoundupHero({
 
             <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <span className="inline-flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent/15 font-display text-xs text-accent">OS</span>
+                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 font-display text-xs text-accent">{AUTHOR.initials}</span>
                 <span>
                   By{" "}
-                  <Link prefetch={false} href="/about" className="font-medium hover:text-accent">
-                    OhmSavvy Research Team
+                  <Link prefetch={false} href={AUTHOR.path} rel="author" className="font-medium hover:text-accent">
+                    {AUTHOR.name}
                   </Link>
                 </span>
               </span>
               <span className="text-muted">
                 Updated <time dateTime={updated}>{formatDate(updated)}</time>
               </span>
+              <Link prefetch={false} href="/how-we-test" className="text-muted underline underline-offset-2 hover:text-accent">How we test</Link>
             </div>
 
             <dl className="mt-6 grid grid-cols-3 max-w-lg divide-x divide-border rounded-xl border border-border bg-surface">

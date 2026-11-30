@@ -17,6 +17,11 @@ process.chdir(root);
 const STATIC_PAGES = [
   "",
   "/about",
+  "/affiliate-disclosure",
+  "/authors/sam-holt",
+  "/editorial-policy",
+  "/how-we-research",
+  "/how-we-test",
   "/contact",
   "/privacy-policy",
   "/terms-of-service",

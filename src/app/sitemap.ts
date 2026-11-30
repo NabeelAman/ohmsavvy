@@ -15,6 +15,11 @@ const localeRoutes = LOCALES.flatMap((locale) => TRANSLATED_PAGES.map((p) => `/$
 const staticPages = [
   "",
   "/about",
+  "/affiliate-disclosure",
+  "/authors/sam-holt",
+  "/editorial-policy",
+  "/how-we-research",
+  "/how-we-test",
   "/contact",
   "/privacy-policy",
   "/terms-of-service",

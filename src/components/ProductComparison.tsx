@@ -2,6 +2,8 @@ import Image from "next/image";
 import { productImageSrc, skipOptimizer } from "@/lib/images";
 import Link from "@/components/AppLink";
 import { reviewHrefFor, siblingComparisons, type Category } from "@/lib/content";
+import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
+import { picksGraphLd } from "@/lib/structured-data";
 import type { ReviewLink } from "./ProductReview";
 import type { Faq, Pick } from "./ReviewArticle";
 import { Badge } from "./ui/Badge";
@@ -142,27 +144,10 @@ export function ProductComparison({ comparison }: { comparison: ProductCompariso
       .map((c) => ({ label: c.title, href: c.href })),
   ];
 
-  const itemList = {
-    "@type": "ItemList",
-    itemListElement: [a.pick, b.pick].map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Product",
-        name: p.name,
-        ...(p.image ? { image: p.image } : {}),
-        description: p.bottomLine,
-        review: {
-          "@type": "Review",
-          reviewRating: { "@type": "Rating", ratingValue: p.rating, bestRating: "5" },
-          author: { "@type": "Organization", name: "OhmSavvy" },
-        },
-      },
-    })),
-  };
   const url = comparison.path ? `${SITE}${comparison.path}` : undefined;
   const hub = CATEGORY_HUB[comparison.category];
-  const graph: Record<string, unknown>[] = [itemList];
+  // Rating markup only for hands-on tested picks; see src/lib/structured-data.ts.
+  const graph: Record<string, unknown>[] = picksGraphLd([a.pick, b.pick]);
   if (url) {
     graph.push({
       "@type": "BreadcrumbList",
@@ -183,7 +168,7 @@ export function ProductComparison({ comparison }: { comparison: ProductCompariso
       ...(a.pick.image || b.pick.image ? { image: [a.pick.image, b.pick.image].filter(Boolean) } : {}),
       datePublished: comparison.published,
       dateModified: comparison.updated ?? comparison.published,
-      author: { "@type": "Organization", name: "OhmSavvy Research Team", url: `${SITE}/about` },
+      author: AUTHOR_JSON_LD,
       publisher: { "@type": "Organization", name: "OhmSavvy", url: SITE },
     });
   }
@@ -221,13 +206,15 @@ export function ProductComparison({ comparison }: { comparison: ProductCompariso
       <p className="mt-5 text-lg text-muted leading-7 max-w-3xl">{comparison.intro}</p>
       {comparison.published && (
         <p className="mt-4 text-xs text-muted">
-          By the <Link prefetch={false} href="/about" className="underline underline-offset-2 hover:text-accent">OhmSavvy Research Team</Link>
+          By <Link prefetch={false} href={AUTHOR.path} rel="author" className="font-medium underline underline-offset-2 hover:text-accent">{AUTHOR.name}</Link>
           {" · "}
           <time dateTime={comparison.updated ?? comparison.published}>Updated {formatDate(comparison.updated ?? comparison.published)}</time>
+          {" · "}
+          <Link prefetch={false} href="/how-we-research" className="whitespace-nowrap underline underline-offset-2 hover:text-accent">How we research</Link>
         </p>
       )}
       <p className="mt-4 text-xs text-muted leading-5">
-        Disclosure: OhmSavvy earns a commission from qualifying Amazon purchases made through these links,
+        <Link prefetch={false} href="/affiliate-disclosure" className="underline underline-offset-2 hover:text-accent">Disclosure</Link>: OhmSavvy earns a commission from qualifying Amazon purchases made through these links,
         at no extra cost to you.{" "}
         <Link prefetch={false} href="/about#how-were-funded" className="text-accent hover:underline">
           How we&apos;re funded

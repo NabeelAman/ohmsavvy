@@ -78,7 +78,7 @@ const NEVER = [
   ["Invent test results", "We never publish a measurement or finding we didn't actually get on our own bench."],
   ["Badge before testing", "Hands-on Tested goes on a product only after its testing is complete."],
   ["Show the wrong photo", "If we can't confirm a photo is the exact model, the slot shows a labelled \"Photo coming soon\" illustration instead of guessing."],
-  ["Fake people", "No invented author bios or credentials. We publish as the OhmSavvy team."],
+  ["Fake people", "No invented author bios or credentials. Our founder writes as Sam Holt, a pen name we disclose openly."],
   ["Skip the safety notes", "Guides that touch mains or high voltage say so plainly, with the ratings and precautions that apply."],
 ];
 
@@ -553,18 +553,31 @@ export default function AboutPage() {
               </p>
             </div>
           </Reveal>
+          <Reveal className="mt-4">
+            <p className="text-sm text-muted leading-6">
+              The detail behind these rules:{" "}
+              <Link prefetch={false} href="/how-we-research" className="font-medium text-accent hover:underline">how we research</Link>
+              {", "}
+              <Link prefetch={false} href="/how-we-test" className="font-medium text-accent hover:underline">how we test</Link>
+              {" and our "}
+              <Link prefetch={false} href="/editorial-policy" className="font-medium text-accent hover:underline">editorial policy</Link>.
+            </p>
+          </Reveal>
         </section>
 
         {/* Team, rankings, funding */}
         <div className="grid gap-5 md:grid-cols-3">
           <Reveal>
             <section className="h-full rounded-2xl border border-border bg-surface p-6">
-              <h2 className="text-lg font-semibold">Who&apos;s behind OhmSavvy</h2>
+              <h2 className="text-lg font-semibold">Who writes OhmSavvy</h2>
               <p className="mt-2 text-sm text-muted leading-6">
-                OhmSavvy is a small, independent site: we research and verify every review, and we buy and test our
-                top picks on our own bench. We publish under the OhmSavvy name and never invent author bios or
-                credentials: if a byline ever claims a specific qualification, it&apos;s genuinely true.
+                OhmSavvy is a small, independent site. Its founder writes under the pen name Sam Holt, buys and
+                bench-tests the top picks, and checks every spec against manufacturer data. We never invent author bios
+                or credentials: if a byline ever claims a specific qualification, it&apos;s genuinely true.
               </p>
+              <Link prefetch={false} href="/authors/sam-holt" className="mt-3 inline-block text-sm font-medium text-accent hover:underline">
+                Meet Sam Holt →
+              </Link>
             </section>
           </Reveal>
           <Reveal delay={80}>

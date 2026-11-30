@@ -3,6 +3,8 @@ import { productImageSrc, skipOptimizer } from "@/lib/images";
 import Link from "@/components/AppLink";
 import { comparisonsFor, reviewHrefFor, type Category } from "@/lib/content";
 import lastMod from "@/lib/sitemap-lastmod.json";
+import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
+import { testedProductLd } from "@/lib/structured-data";
 import type { Faq, Pick } from "./ReviewArticle";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
@@ -67,20 +69,28 @@ export function ProductReview({ review }: { review: ProductReviewContent }) {
       .map((c) => ({ label: c.title, href: c.href })),
   ];
 
-  // A single editorial Review, never an AggregateRating — same rule as ReviewArticle.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: pick.name,
-    ...(pick.image ? { image: pick.image } : {}),
-    description: pick.bottomLine,
-    review: {
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: pick.rating, bestRating: "5" },
-      author: { "@type": "Organization", name: "OhmSavvy" },
+  // Every review page gets an Article by Sam Holt. Product + Review rating markup only for
+  // hands-on tested picks (see src/lib/structured-data.ts); never an AggregateRating.
+  const pageUrl = reviewHref ? `https://ohmsavvy.com${reviewHref}` : undefined;
+  const product = testedProductLd(pick);
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "Article",
+      headline: review.heading,
+      description: pick.bottomLine,
+      ...(pageUrl ? { url: pageUrl, mainEntityOfPage: pageUrl } : {}),
+      ...(pick.image ? { image: [pick.image] } : {}),
       ...(updated ? { dateModified: updated } : {}),
+      author: AUTHOR_JSON_LD,
+      publisher: { "@type": "Organization", name: "OhmSavvy", url: "https://ohmsavvy.com" },
+      about: { "@type": "Thing", name: pick.name },
     },
-  };
+  ];
+  if (product) {
+    const r = product.review as Record<string, unknown>;
+    graph.push({ ...product, review: { ...r, ...(updated ? { dateModified: updated } : {}) } });
+  }
+  const jsonLd = { "@context": "https://schema.org", "@graph": graph };
 
   return (
     <article className="mx-auto max-w-4xl px-6 pt-16 pb-28 sm:pb-16">
@@ -95,9 +105,11 @@ export function ProductReview({ review }: { review: ProductReviewContent }) {
       <p className="mt-4 text-lg text-muted leading-7 max-w-3xl">{pick.bottomLine}</p>
       {updated && (
         <p className="mt-4 text-xs text-muted">
-          By the <Link prefetch={false} href="/about" className="underline underline-offset-2 hover:text-accent">OhmSavvy Research Team</Link>
+          By <Link prefetch={false} href={AUTHOR.path} rel="author" className="font-medium underline underline-offset-2 hover:text-accent">{AUTHOR.name}</Link>
           {" · "}
           <time dateTime={updated}>Updated {formatDate(updated)}</time>
+          {" · "}
+          <Link prefetch={false} href="/how-we-test" className="whitespace-nowrap underline underline-offset-2 hover:text-accent">How we test</Link>
         </p>
       )}
 
@@ -182,7 +194,7 @@ export function ProductReview({ review }: { review: ProductReviewContent }) {
         </div>
       </div>
       <p className="mt-3 text-xs text-muted leading-5">
-        Disclosure: OhmSavvy earns a commission from qualifying Amazon purchases made through these links,
+        <Link prefetch={false} href="/affiliate-disclosure" className="underline underline-offset-2 hover:text-accent">Disclosure</Link>: OhmSavvy earns a commission from qualifying Amazon purchases made through these links,
         at no extra cost to you.{" "}
         <Link prefetch={false} href="/about#how-were-funded" className="text-accent hover:underline">
           How we&apos;re funded

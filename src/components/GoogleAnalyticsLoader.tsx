@@ -41,15 +41,31 @@ function loadGA4() {
   document.head.appendChild(script);
 }
 
+// AdSense Auto ads, deferred the same way (2026-12-01): loaded eagerly in <head>, adsbygoogle.js plus
+// show_ads_impl cost about 1.5 s of main-thread time and ~250 KB on every mobile page load. Auto ads still run
+// for every visitor who scrolls, taps or types; verification uses the google-adsense-account meta tag.
+let adsLoaded = false;
+
+function loadAdSense(client: string) {
+  if (adsLoaded || !client) return;
+  adsLoaded = true;
+  const script = document.createElement("script");
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+  script.async = true;
+  script.crossOrigin = "anonymous";
+  document.head.appendChild(script);
+}
+
 const INTERACTION_EVENTS = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
 
-export default function GoogleAnalyticsLoader() {
+export default function GoogleAnalyticsLoader({ adsenseClient = "" }: { adsenseClient?: string }) {
   const pathname = usePathname();
   const isFirstRender = useRef(true);
 
   useEffect(() => {
     const onInteraction = () => {
       loadGA4();
+      loadAdSense(adsenseClient);
       INTERACTION_EVENTS.forEach((event) => window.removeEventListener(event, onInteraction));
     };
     INTERACTION_EVENTS.forEach((event) =>
@@ -58,7 +74,7 @@ export default function GoogleAnalyticsLoader() {
     return () => {
       INTERACTION_EVENTS.forEach((event) => window.removeEventListener(event, onInteraction));
     };
-  }, []);
+  }, [adsenseClient]);
 
   useEffect(() => {
     if (isFirstRender.current) {

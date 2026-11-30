@@ -104,16 +104,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`h-full antialiased ${bigShouldersDisplay.variable} ${ibmPlexMono.variable} ${sourceSans3.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        {/* AdSense site verification + Auto ads. Plain <script> so it is in the
-            server HTML that Google's verifier reads; async keeps it off the
-            render path. */}
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-        />
-      </head>
+      {/* AdSense Auto ads load after the first interaction (GoogleAnalyticsLoader), not here: the eager script
+          cost about 1.5 s of mobile main-thread time per page (Lighthouse, 2026-12-01). Site verification is the
+          google-adsense-account meta tag in `metadata.other`. */}
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Script id="theme-init" strategy="beforeInteractive">{THEME_INIT_SCRIPT}</Script>
         <script
@@ -123,7 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
-        <GoogleAnalyticsLoader />
+        <GoogleAnalyticsLoader adsenseClient={ADSENSE_CLIENT} />
       </body>
     </html>
   );

@@ -252,7 +252,12 @@ export default function HowToTestASolderingIronPage() {
           An open element or a damaged cord on a cheap plug-in iron usually isn&apos;t worth repairing. On a
           station, replacement heaters and handpieces are often sold separately, so check spares before
           replacing the whole unit. If you do replace it, these picks from our reviews have readable
-          temperature settings, which makes every test on this page easier to repeat.
+          temperature settings, which makes every test on this page easier to repeat.{" "}
+          For the full ranking, see our{" "}
+          <Link href="/soldering-irons/best-soldering-irons" className={link}>
+            best soldering irons
+          </Link>{" "}
+          roundup.
         </p>
         <ProductStrip
           title="Stations with temperature you can verify"

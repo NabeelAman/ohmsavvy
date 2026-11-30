@@ -329,7 +329,12 @@ export default function HowToTestAHallEffectSensorWithAMultimeterPage() {
           <Link href="/multimeters/best-multimeters" className={link}>
             best multimeters
           </Link>{" "}
-          roundup.
+          roundup.{" "}
+          For sensors on a car or motorcycle, the{" "}
+          <Link href="/multimeters/best-multimeter-for-automotive" className={link}>
+            best multimeters for automotive diagnostics
+          </Link>{" "}
+          guide focuses on meters for vehicle work.
         </p>
         <ProductStrip
           title="Meters in our reviews"

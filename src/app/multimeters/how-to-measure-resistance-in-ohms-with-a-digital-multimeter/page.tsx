@@ -421,7 +421,12 @@ export default function HowToMeasureResistanceInOhmsPage() {
           <Link href="/multimeters/multimeter-accuracy-for-electronics-repair" className={link}>
             multimeter accuracy for electronics repair
           </Link>{" "}
-          for how to read accuracy specs.
+          for how to read accuracy specs.{" "}
+          If you are still choosing a meter, our{" "}
+          <Link href="/multimeters/best-multimeter-for-beginners" className={link}>
+            best multimeters for beginners
+          </Link>{" "}
+          guide ranks auto-ranging models that pick the right ohms range for you.
         </p>
         <ProductStrip
           title="Meters from our reviews"

@@ -267,7 +267,12 @@ export default function HowToTestAnLedStripWithAMultimeterPage() {
         <p className="text-muted leading-7 mb-4">
           Strip testing needs only DC volts, continuity and diode mode, so a modest meter is enough. Sharp
           probe tips help on the small copper pads, and a backlit display helps when the strip runs under a
-          cabinet or along a dark cove.
+          cabinet or along a dark cove.{" "}
+          For low-voltage hobby and PCB work like this, see our{" "}
+          <Link href="/multimeters/best-multimeters-for-arduino-and-circuit-board-testing" className={link}>
+            best multimeters for Arduino and PCB testing
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Meters for checking LED strips"

@@ -419,7 +419,12 @@ export default function HowToTestAnIgnitionCoilWithAMultimeterPage() {
         <p className="text-muted leading-7 mb-4">
           Primary readings under an ohm reward a meter with good low-ohm resolution and a relative mode;
           an inductive RPM pickup adds a quick check that each coil is firing. These picks come from our
-          verified multimeter list.
+          verified multimeter list.{" "}
+          For more meters ranked on in-car work, see our{" "}
+          <Link href="/multimeters/best-multimeter-for-automotive" className={link}>
+            best multimeters for automotive diagnostics
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Meters for coil resistance and ignition checks"

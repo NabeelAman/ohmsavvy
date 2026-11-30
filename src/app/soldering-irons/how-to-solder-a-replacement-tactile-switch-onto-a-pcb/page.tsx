@@ -254,7 +254,12 @@ export default function HowToSolderAReplacementTactileSwitchOntoAPcbPage() {
           <Link href="/soldering-irons/soldering-iron-temperature-by-metal" className={link}>
             temperature guide
           </Link>
-          . Keep the tip off the plastic body.
+          . Keep the tip off the plastic body.{" "}
+          If you need an iron for jobs like this, see our{" "}
+          <Link href="/soldering-irons/best-soldering-iron-for-beginners" className={link}>
+            best soldering irons for beginners
+          </Link>
+          .
         </p>
       </section>
 

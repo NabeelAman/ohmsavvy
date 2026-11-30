@@ -316,7 +316,12 @@ export default function HowToSolderAReplacementUsbConnectorPage() {
           <Link href="/soldering-irons/best-soldering-iron-for-circuit-board-repair" className={link}>
             best soldering iron for circuit board repair
           </Link>{" "}
-          compares the options.
+          compares the options.{" "}
+          If you plan to add hot air for USB-C, our{" "}
+          <Link href="/soldering-irons/best-soldering-iron-for-rework" className={link}>
+            best soldering iron for rework
+          </Link>{" "}
+          guide covers tools for SMD rework.
         </p>
         <ProductStrip
           title="Stations from our reviews"

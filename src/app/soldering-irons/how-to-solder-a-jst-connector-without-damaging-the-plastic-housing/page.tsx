@@ -279,7 +279,12 @@ export default function HowToSolderAJstConnectorPage() {
           <Link href="/soldering-irons/soldering-iron-tip-types" className={link}>
             soldering iron tip types
           </Link>{" "}
-          guide.
+          guide.{" "}
+          For irons with fast recovery and fine tips, see our{" "}
+          <Link href="/soldering-irons/best-soldering-iron-for-circuit-board-repair" className={link}>
+            best soldering irons for circuit board repair
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Temperature-controlled irons for connector work"

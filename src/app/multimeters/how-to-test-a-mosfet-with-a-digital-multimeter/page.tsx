@@ -357,7 +357,12 @@ export default function HowToTestAMosfetWithADigitalMultimeterPage() {
           <Link href="/multimeters/multimeter-buying-guide" className={link}>
             multimeter buying guide
           </Link>{" "}
-          explains display counts, True RMS and CAT ratings.
+          explains display counts, True RMS and CAT ratings.{" "}
+          For meters ranked on bench and board work, see the{" "}
+          <Link href="/multimeters/best-multimeters-for-electronics-repair" className={link}>
+            best multimeters for electronics repair
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Meters in our reviews"

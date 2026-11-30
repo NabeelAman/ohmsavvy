@@ -262,7 +262,12 @@ export default function HowToCheckA24vTransformerWithAMultimeterPage() {
           Checking the transformer means probing a board that also carries line voltage on the primary, so
           pick a meter rated at least CAT III 600V. Once the 24V side checks out, the same visit often moves on
           to capacitors, temperature rise or a flame sensor, which is where an HVAC-focused meter earns its
-          place.
+          place.{" "}
+          Our{" "}
+          <Link href="/multimeters/best-multimeter-for-hvac-technicians" className={link}>
+            best multimeters for HVAC technicians
+          </Link>{" "}
+          guide ranks meters for exactly this kind of service call.
         </p>
         <ProductStrip
           title="Meters for 24V controls and HVAC calls"

@@ -387,6 +387,11 @@ export default function HowToMeasureParasiticBatteryDrainPage() {
           <Link href="/multimeters/multimeter-buying-guide" className={link}>
             multimeter buying guide
           </Link>
+          .{" "}
+          For meters picked for battery and charging-system checks, see the{" "}
+          <Link href="/multimeters/best-multimeters-for-car-battery-testing" className={link}>
+            best multimeters for car battery testing
+          </Link>
           .
         </p>
         <ProductStrip

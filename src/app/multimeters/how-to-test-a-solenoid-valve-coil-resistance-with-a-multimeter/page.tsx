@@ -367,7 +367,12 @@ export default function HowToTestASolenoidValveCoilResistanceWithAMultimeterPage
           <Link href="/multimeters/best-multimeters" className={link}>
             best multimeters
           </Link>{" "}
-          roundup.
+          roundup.{" "}
+          For valves on heating, cooling and refrigeration equipment, the{" "}
+          <Link href="/multimeters/best-multimeter-for-hvac-technicians" className={link}>
+            best multimeters for HVAC technicians
+          </Link>{" "}
+          guide narrows the choice.
         </p>
         <ProductStrip
           title="Meters in our reviews"

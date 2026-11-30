@@ -450,7 +450,12 @@ export default function WhyDoesMyMultimeterShowNegativeVoltagePage() {
         <p className="text-muted leading-7 mb-4">
           Every digital meter shows the minus sign, so polarity is never the reason to upgrade. These verified
           picks are worth a look if you also want True RMS for AC work and a display that resolves small DC
-          offsets.
+          offsets.{" "}
+          If you are buying your first meter, our{" "}
+          <Link href="/multimeters/best-multimeter-for-beginners" className={link}>
+            best multimeters for beginners
+          </Link>{" "}
+          guide is a good place to start.
         </p>
         <ProductStrip
           title="Meters for DC polarity checks"

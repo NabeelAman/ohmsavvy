@@ -401,7 +401,12 @@ export default function HowToSolderARibbonCableConnectorOntoAPcbPage() {
           <Link href="/soldering-irons/how-to-solder-a-replacement-rotary-encoder-onto-a-circuit-board" className={link}>
             how to solder a replacement rotary encoder onto a circuit board
           </Link>
-          .
+          .{" "}
+          For fine-pitch board work, our{" "}
+          <Link href="/soldering-irons/best-soldering-iron-for-circuit-board-repair" className={link}>
+            best soldering irons for circuit board repair
+          </Link>{" "}
+          guide compares temperature-controlled options.
         </p>
         <div className="mt-6">
           <ProductStrip

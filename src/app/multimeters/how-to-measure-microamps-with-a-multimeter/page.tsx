@@ -217,7 +217,12 @@ export default function HowToMeasureMicroampsWithAMultimeterPage() {
           <Link href="/multimeters/how-to-measure-milliamps-with-a-multimeter" className={link}>
             milliamps guide
           </Link>{" "}
-          for the base technique this builds on.
+          for the base technique this builds on.{" "}
+          To find a meter that actually has a µA range, see our{" "}
+          <Link href="/multimeters/best-multimeters-for-measuring-microamps" className={link}>
+            best multimeters for measuring microamps
+          </Link>
+          .
         </p>
       </section>
 

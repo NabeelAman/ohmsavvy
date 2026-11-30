@@ -293,7 +293,12 @@ export default function HowToCleanFluxResidueAfterSolderingElectronicsPage() {
           Flux that is held at too high a temperature for too long tends to darken and bake onto the board,
           and that charred film is the hardest kind to shift with alcohol. A temperature-controlled iron set
           only as hot as the joint needs keeps residue lighter and easier to dissolve. On a bench where
-          boards are cleaned and handled constantly, ESD-safe construction matters too.
+          boards are cleaned and handled constantly, ESD-safe construction matters too.{" "}
+          Our{" "}
+          <Link href="/soldering-irons/best-soldering-irons-for-electronics" className={link}>
+            best soldering irons for electronics
+          </Link>{" "}
+          guide compares temperature-controlled irons for this kind of board work.
         </p>
         <ProductStrip
           title="Temperature-controlled irons for electronics benches"

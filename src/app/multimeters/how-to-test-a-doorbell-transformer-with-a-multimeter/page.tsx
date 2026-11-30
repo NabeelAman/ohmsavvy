@@ -282,7 +282,12 @@ export default function HowToTestADoorbellTransformerPage() {
           <Link href="/multimeters/best-multimeter-for-beginners" className={link}>
             best multimeter for beginners
           </Link>{" "}
-          guide covers simple, forgiving options.
+          guide covers simple, forgiving options.{" "}
+          For a meter you will also use around the house, see the{" "}
+          <Link href="/multimeters/best-multimeter-for-home-use" className={link}>
+            best multimeters for home use
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Meters in our reviews"

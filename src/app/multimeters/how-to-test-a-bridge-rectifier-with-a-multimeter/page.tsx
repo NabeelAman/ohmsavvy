@@ -217,7 +217,12 @@ export default function HowToTestABridgeRectifierWithAMultimeterPage() {
         <p className="text-muted leading-7 mb-4">
           Any meter with a diode-test position will run the eight checks above. If the rectifier lives in a
           mains-powered supply, a meter with a proper CAT rating is the safer choice for the live voltage
-          checks you will make before and after the repair.
+          checks you will make before and after the repair.{" "}
+          For more meters ranked on this kind of bench work, see the{" "}
+          <Link href="/multimeters/best-multimeters-for-electronics-repair" className={link}>
+            best multimeters for electronics repair
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Meters for diode and rectifier checks"

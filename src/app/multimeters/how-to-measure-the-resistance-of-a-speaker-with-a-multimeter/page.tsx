@@ -419,7 +419,12 @@ export default function HowToMeasureTheResistanceOfASpeakerWithAMultimeterPage()
       <section>
         <h2 id="meters" className="text-xl font-semibold mb-3">Meters for speaker coil checks</h2>
         <p className="text-muted leading-7 mb-6">
-          A voice coil reads only a few ohms, so the lead offset matters. These meters give clear low-ohm readings, and one can subtract the leads for you.
+          A voice coil reads only a few ohms, so the lead offset matters. These meters give clear low-ohm readings, and one can subtract the leads for you.{" "}
+          For more meters ranked on small resistances, see the{" "}
+          <Link href="/multimeters/best-multimeters-for-measuring-low-resistance" className={link}>
+            best multimeters for measuring low resistance
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Meters for speaker resistance"

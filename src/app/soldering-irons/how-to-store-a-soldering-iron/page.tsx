@@ -215,7 +215,12 @@ export default function HowToStoreASolderingIronPage() {
         <h2 className="text-xl font-semibold mb-3">Bench, kit and portable irons</h2>
         <p className="text-muted leading-7 mb-4">
           How you store an iron depends on its type: a station lives on the bench, a kit iron goes back in its
-          box, and a portable iron travels in a bag. These verified picks cover all three.
+          box, and a portable iron travels in a bag. These verified picks cover all three.{" "}
+          For the full ranking, see our{" "}
+          <Link href="/soldering-irons/best-soldering-irons" className={link}>
+            best soldering irons
+          </Link>{" "}
+          roundup.
         </p>
         <ProductStrip
           title="Irons and how they store"

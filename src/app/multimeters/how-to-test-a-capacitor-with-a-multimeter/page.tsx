@@ -592,6 +592,11 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
           <Link href="/multimeters/how-to-use-a-multimeter" className={link}>
             how to use a multimeter
           </Link>
+          .{" "}
+          To compare meters with a capacitance range for board-level work, see our{" "}
+          <Link href="/multimeters/best-multimeters-for-electronics-repair" className={link}>
+            best multimeters for electronics repair
+          </Link>
           .
         </p>
         {/* Fluke 115 capacitance 1,000 nF lowest range (1 nF resolution), 9,999 µF top, 1.9% + 2 for 100–1,000 µF per https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-115 */}

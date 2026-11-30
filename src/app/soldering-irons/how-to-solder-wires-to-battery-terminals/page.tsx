@@ -230,7 +230,12 @@ export default function HowToSolderWiresToBatteryTerminalsPage() {
           A battery post or a thick cable lug soaks up heat fast, so an underpowered iron has to sit on the
           joint for a long time, which is exactly what you want to avoid. Look for enough power to hold the tip
           temperature on heavy metal, a range of chisel tips and a setting you can read and repeat. These picks
-          from our reviews meet that bar.
+          from our reviews meet that bar.{" "}
+          For irons ranked on car wiring and terminals, see the{" "}
+          <Link href="/soldering-irons/best-soldering-iron-for-automotive-electronics" className={link}>
+            best soldering irons for automotive electronics
+          </Link>
+          .
         </p>
         <ProductStrip
           title="Irons with the power for battery terminals"

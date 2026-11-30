@@ -116,7 +116,7 @@ export default function AffiliateDisclosurePage() {
 
       <section className="mt-12 grid gap-3 sm:grid-cols-2">
         {[
-          ["/editorial-policy", "Editorial policy", "Independence, ratings, AI use and corrections."],
+          ["/editorial-policy", "Editorial policy", "Independence, ratings, fact-checking and corrections."],
           ["/contact", "Contact us", "Questions about a link, an ad or a recommendation."],
         ].map(([href, t, d]) => (
           <Link

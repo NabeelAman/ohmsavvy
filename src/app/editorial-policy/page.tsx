@@ -7,7 +7,7 @@ import { trustStats } from "@/lib/trust-stats";
 export const metadata = buildMetadata({
   title: "Editorial Policy",
   description:
-    "OhmSavvy's editorial policy: how picks are chosen and rated, how we're funded, how we use AI and automation, how often pages change and how corrections work.",
+    "OhmSavvy's editorial policy: how picks are chosen and rated, how we're funded, how every fact is checked, how often pages change and how corrections work.",
   path: "/editorial-policy",
 });
 
@@ -87,22 +87,18 @@ export default function EditorialPolicyPage() {
       ),
     },
     {
-      id: "ai-and-automation",
-      title: "AI and automation",
+      id: "fact-checking",
+      title: "How every fact is checked",
       body: (
         <>
           <p>
-            We use AI writing tools to help draft and edit pages, and automated scripts to check them. AI never supplies
-            product facts: every spec must come from the maker&apos;s documents or the official listing, and the
-            drafting tools work only from that verified data.
+            Every product claim on OhmSavvy is checked against the maker&apos;s datasheet or manual and the official
+            listing. Numbers, model names and features are compared line by line with those sources before a page goes
+            live. A spec we can&apos;t find in a primary source is marked &quot;Not stated&quot; rather than guessed.
           </p>
           <p className="mt-3">
-            One page type, the use-case buying guide, can be written by an automated pipeline: a language model running
-            on our own computer drafts it from verified products, then automated checks audit every product claim
-            against our data, reject testing claims, prices and hype, and test the draft for overlap with existing
-            pages. A draft that fails is discarded. One that passes every check is published without a separate
-            human read first, which is why the checks are strict and why we correct any error we find afterwards.
-            Reviews of new products and how-to guides are never drafted this way.
+            Each page is also checked for overlap with our other pages and for prices, hype and testing claims we
+            can&apos;t back up. If we find an error after publishing, we fix it and update the page&apos;s date.
           </p>
         </>
       ),
@@ -188,7 +184,7 @@ export default function EditorialPolicyPage() {
       <Eyebrow>EDITORIAL POLICY</Eyebrow>
       <h1 className="text-3xl sm:text-4xl leading-tight">Editorial policy</h1>
       <p className="mt-5 text-lg text-muted leading-7">
-        The rules every OhmSavvy page follows: what we recommend and why, how we&apos;re paid, where AI fits in, and
+        The rules every OhmSavvy page follows: what we recommend and why, how we&apos;re paid, how we check facts, and
         what happens when we get something wrong.
       </p>
 

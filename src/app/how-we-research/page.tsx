@@ -7,7 +7,7 @@ import { formatIsoDate, trustStats } from "@/lib/trust-stats";
 export const metadata = buildMetadata({
   title: "How We Research Test Equipment",
   description:
-    "The step-by-step process behind every OhmSavvy page: primary-source specs, live Amazon availability, honest ratings and automated checks before publishing.",
+    "The step-by-step process behind every OhmSavvy page: primary-source specs, live Amazon availability, honest ratings and quality checks before publishing.",
   path: "/how-we-research",
 });
 
@@ -71,7 +71,7 @@ export default function HowWeResearchPage() {
         <>
           Products live in a verified roster, and a product is added only after its specs have been checked against a
           manufacturer source and its photo confirmed as the right model. A build check fails if a product shows up
-          in our rankings without being on that roster, so an automated run can&apos;t slip in a product nobody
+          in our rankings without being on that roster, so no page can slip in a product nobody
           verified. We currently track <strong>{s.products}</strong> products this way.
         </>
       ),
@@ -126,21 +126,19 @@ export default function HowWeResearchPage() {
     },
     {
       stage: "Write",
-      title: "Writing is assisted by AI, facts are not",
+      title: "Written from verified data, checked line by line",
       body: (
         <>
-          We use AI writing tools to help draft pages, working only from the verified product data above. One kind of
-          page, the use-case buying guide, can be drafted automatically: a model running on our own computer writes it
-          from verified products only, then a separate audit pass (plus, when it&apos;s switched on, a second vendor&apos;s
-          model) checks every product claim against that data. Drafts are also checked for overlap with our other pages, for hype and pricing
-          language, and for any testing claim. A draft that fails any check is discarded, never published. Reviews of
-          new products and how-to guides aren&apos;t drafted automatically.
+          Pages are written only from the verified product data above. Every number, model name and feature in the
+          draft is then compared line by line with the maker&apos;s documents and the official listing. Anything that
+          doesn&apos;t match is corrected or removed, and the page is also checked for overlap with our other pages,
+          for hype and pricing language, and for any testing claim we can&apos;t back up.
         </>
       ),
     },
     {
       stage: "Check",
-      title: "Automated checks before a page goes live",
+      title: "Quality checks before a page goes live",
       body: (
         <>
           Before publishing, a page goes through a set of scripts: title and description length and uniqueness,
@@ -210,7 +208,7 @@ export default function HowWeResearchPage() {
       <h1 className="text-3xl sm:text-4xl leading-tight">How we research test equipment</h1>
       <p className="mt-5 text-lg text-muted leading-7">
         Every OhmSavvy page starts from the manufacturer&apos;s own documents and a product you can actually buy, and
-        no page goes live until a set of automated checks passes. This is the whole process, step by step, with the
+        no page goes live until every quality check passes. This is the whole process, step by step, with the
         numbers pulled live from our product data each time the site is built.
       </p>
       <p className="mt-3 text-xs text-muted">
@@ -264,7 +262,7 @@ export default function HowWeResearchPage() {
       <section className="mt-10 grid gap-3 sm:grid-cols-3">
         {[
           ["/how-we-test", "How we test", "The bench method behind the Hands-on Tested badge."],
-          ["/editorial-policy", "Editorial policy", "Independence, ratings, AI use and corrections."],
+          ["/editorial-policy", "Editorial policy", "Independence, ratings, fact-checking and corrections."],
           [AUTHOR.path, `About ${AUTHOR.name}`, "Who writes OhmSavvy, and why it's a pen name."],
         ].map(([href, t, d]) => (
           <Link

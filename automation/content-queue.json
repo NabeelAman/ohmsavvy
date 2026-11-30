@@ -2251,6 +2251,17 @@
         "Fluke 115"
       ],
       "notes": "trending 2026-11-30 (autocomplete score 10): The KAIWEETS KM200s is explicitly recommended for beginners and home use, offering True RMS accuracy and auto-ranging at a budget-friendly price. The Fluke 115, while more advanced, is still suitable for general electrical and electronics work and lacks the electrician-specific features that might be overwhelming for a novice, making it a balanced choice for beginners."
+    },
+    {
+      "keyword": "best multimeter for pcb repair",
+      "category": "multimeters",
+      "type": "remix",
+      "status": "pending",
+      "targetPicks": [
+        "Fluke 115",
+        "UNI-T UT139C"
+      ],
+      "notes": "trending 2026-11-30 (autocomplete score 10): Both the Fluke 115 and UNI-T UT139C offer True RMS accuracy, auto-ranging, and a CAT III 600V safety rating, making them suitable for precise and safe PCB repair work."
     }
   ]
 }

@@ -5,11 +5,12 @@ import { guidePicks } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
 import { picks as allPicks } from "../best-soldering-irons/page";
 
-// Drafted with a local model from verified Pick data only, fact-checked by
-// automation/ollama/article.mjs, and reviewed in preview before publishing.
+// Facts only from the verified Picks in ../best-soldering-irons/page.tsx (Hakko FX-888DX per
+// hakkousa.com; YIHUA 862BD+ per its official Amazon listing). Rewritten and fact-checked
+// line by line against that data on 2026-12-01.
 export const metadata = buildMetadata({
   title: "Best Soldering Iron for Rework",
-  description: "Find the best soldering iron for rework tasks with our detailed guide. Learn about the top choices for SMD and BGA rework, and general repair work.",
+  description: "Two stations for SMD rework compared on maker specs: the Hakko FX-888DX for precise iron work, and the YIHUA 862BD+ when the job also needs hot air.",
   path: "/soldering-irons/best-soldering-iron-for-rework",
 });
 
@@ -18,40 +19,44 @@ const picks = names.map((n) => allPicks.find((p) => p.name === n)!).filter(Boole
 
 const faqs = [
   {
-    question: "What is the best soldering iron for SMD rework?",
-    answer: "The YIHUA 862BD+ is an excellent choice for SMD rework due to its dual-purpose setup with a hot air rework station. It provides a wide temperature range and precise control for both soldering and desoldering tasks. Its 75W iron and 500W hot air gun make it suitable for SMD and BGA rework alongside general soldering needs."
+    question: "Do I need hot air for rework, or is an iron enough?",
+    answer: "It depends on the parts. Two-legged parts like resistors and capacitors come off fine with a good iron. Chips with many pins, or with pads hidden underneath, have to be heated all at once, and that takes hot air. If you only replace connectors and passives, the Hakko FX-888DX is enough. If you swap ICs, look at the YIHUA 862BD+."
   },
   {
-    question: "How does the Hakko FX-888DX compare for rework tasks?",
-    answer: "The Hakko FX-888DX excels in rework tasks with its 100W station and precise temperature control. It offers robust features for both through-hole and surface mount work, making it a top choice for serious hobbyists and professionals. Its ESD safety and compatibility with other Hakko handpieces ensure reliable performance for complex rework tasks."
+    question: "What does the YIHUA 862BD+ give you that the Hakko doesn't?",
+    answer: "A hot air gun. The 862BD+ has a 75W iron and a separate 500W hot air gun in one station, with its own temperature setting and LED readout for each. The iron runs from 200 to 480°C and the hot air from 100 to 480°C. The Hakko is iron-only."
   },
   {
-    question: "What are the key features to look for in a rework soldering iron?",
-    answer: "Key features to look for in a rework soldering iron include high power, precise temperature control, and versatility. Models like the Hakko FX-888DX and YIHUA 862BD+ offer these features, ensuring efficient and accurate rework tasks. High power ensures quick heat-up times, precise temperature control ensures stable temperatures, and versatility ensures you can handle both through-hole and surface mount work."
+    question: "Why pick the Hakko FX-888DX if it has no hot air?",
+    answer: "For the iron itself. Hakko rates it at ±1°C at idle across a 50 to 480°C range, it has a rotary dial with five presets, and it uses the common T18 tips. The station can also drive other Hakko handpieces, so you can add to it later."
   },
   {
-    question: "Why is ESD safety important for rework soldering irons?",
-    answer: "ESD safety is crucial in rework tasks to prevent damage to sensitive electronic components. Soldering irons like the Hakko FX-888DX, which are ESD safe, protect your equipment and ensure reliable performance. ESD safety is particularly important in professional settings where sensitive components are being worked on, ensuring that your tools do not cause damage during rework tasks."
+    question: "Are both stations ESD safe?",
+    answer: "Yes. Hakko lists the FX-888DX as ESD safe, and the 862BD+ Amazon listing describes it as ESD safe too. That matters in rework, because you're working right next to static-sensitive chips."
+  },
+  {
+    question: "Will the YIHUA 862BD+ work outside the US?",
+    answer: "Not the version we link. That Amazon listing is the 110 to 127V model with a US plug. Buyers elsewhere need the variant made for their mains voltage."
   }
 ];
 
 const fitNotes: Record<string, string> = {
-  "Hakko FX-888DX": "The Hakko FX-888DX is ideal for rework tasks due to its 100W station and precise temperature control. It maintains stable temperatures and is ESD safe, making it suitable for both through-hole and surface mount work. Its compatibility with other Hakko handpieces enhances its versatility, ensuring reliable performance for complex rework tasks.",
-  "YIHUA 862BD+": "The YIHUA 862BD+ is perfect for rework tasks requiring both soldering and hot air rework. Its 75W iron and 500W hot air gun provide a wide temperature range, making it suitable for SMD and BGA rework alongside general soldering needs. The dual-purpose setup ensures efficient and accurate rework tasks."
+  "Hakko FX-888DX": "Pick this if your rework is mostly connectors, through-hole parts and two-legged SMD parts. The 100W station drives a 65W FX-8801 iron with T18 tips, holds ±1°C at idle by Hakko's figure, and has five presets on a rotary dial. It's ESD safe. Hakko doesn't state a heat-up time or a sleep mode.",
+  "YIHUA 862BD+": "Pick this if you replace chips. It puts a 75W iron and a 500W hot air gun in one station (720W total), each with its own temperature setting and LED readout: 200 to 480°C on the iron, 100 to 480°C on the air. The linked listing is the US 110 to 127V version."
 };
 
 const advice = [
   {
-    heading: "Consider Power and Temperature Control",
-    body: "For rework tasks, choose a soldering iron with high power and precise temperature control. The Hakko FX-888DX, for example, has a 100W station and digital closed-loop temperature control, ensuring stable temperatures. This precision is crucial for both through-hole and surface mount work, preventing damage to sensitive components during rework. Additionally, a quick heat-up time is essential for efficient work, especially when switching between different tasks."
+    heading: "Match the tool to the parts you remove",
+    body: "Rework means taking a part off and putting a new one on without damaging the board. An iron handles anything you can heat one pad at a time. Multi-pin chips and parts with pads underneath have to be heated all at once, which is what a hot air gun is for. Check the parts on the boards you actually repair before you decide."
   },
   {
-    heading: "Versatility for Different Tasks",
-    body: "Choose a soldering iron that can handle both through-hole and surface mount work. The YIHUA 862BD+ offers a dual-purpose setup with a hot air rework station, providing a wide temperature range and precise control for both soldering and desoldering tasks. This versatility makes it ideal for comprehensive rework tasks, ensuring you have the right tool for every job."
+    heading: "Look for stable, adjustable temperature",
+    body: "Small pads lift if they're overheated, and joints go dull if the tip cools too much. A closed-loop station holds the tip at the temperature you set. The Hakko FX-888DX is rated at ±1°C at idle. On the YIHUA 862BD+, the iron and the hot air each have their own setting and readout, so you can run them at different temperatures."
   },
   {
-    heading: "Safety and Compatibility",
-    body: "Ensure your soldering iron is ESD safe and compatible with various handpieces. The Hakko FX-888DX, for instance, is ESD safe and works with other Hakko handpieces, enhancing its utility for professional use. This compatibility ensures you can use the iron with a variety of tools, making it a versatile choice for any rework task. Additionally, a robust build quality and reliable performance are essential for consistent results."
+    heading: "Protect static-sensitive parts",
+    body: "Both stations are described as ESD safe by their makers' listings. Use a grounded mat and wrist strap as well when you work on boards with ICs. With hot air, shield nearby plastic connectors, because 480°C of air will melt them."
   }
 ];
 
@@ -63,7 +68,7 @@ export default function BestSolderingIronForReworkPage() {
         label="Soldering Irons · For SMD Rework"
         heading="Best Soldering Irons for Rework"
         tagline="Compared honestly — no pay-for-placement."
-        description="This guide helps you choose the best soldering iron for rework tasks, whether you're a professional technician or a serious hobbyist."
+        description="Two stations, two kinds of rework: a precise iron for pads you can heat one at a time, and an iron plus hot air for chips that need heating all at once."
         primaryCta={{ label: "See all soldering iron picks", href: "/soldering-irons/best-soldering-irons" }}
         secondaryCta={{ label: "Compare Side by Side", href: "#full-comparison" }}
         stats={[
@@ -75,7 +80,7 @@ export default function BestSolderingIronForReworkPage() {
       <ReviewArticle
         picks={picks}
         faqs={faqs}
-        howWeChose="We selected the best soldering irons for rework by focusing on power, temperature control, and versatility. The Hakko FX-888DX offers robust features for serious hobbyists and professionals, while the YIHUA 862BD+ combines a soldering iron with a hot air rework station for comprehensive SMD and BGA tasks."
+        howWeChose="We only list stations from our verified roster, with specs taken from the maker or the official listing. For rework we looked at three things: how steadily the iron holds its temperature, whether hot air is included, and ESD safety."
         fitNotes={fitNotes}
         advice={advice}
       />

@@ -171,11 +171,11 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 3-in-1 Handheld",
-    // Specs per hantek.com (Hantek2000 series page). Photo: hantek.com's own product image
-    // times out in a real browser (hotlink/referrer protection on their CDN, confirmed
-    // 2026-10-25 — a bare curl succeeds but every in-browser load hits the 8s timeout), so
-    // no image is used rather than ship a broken one.
+    // Specs per hantek.com (Hantek2000 series page). Photo: the main image of the exact Amazon
+    // listing (ASIN B0DYVD4YF6), checked by eye on 2026-12-01: "Hantek2D72 Handheld Oscilloscope"
+    // is printed on the unit. hantek.com's own image times out in browsers (hotlink protection).
     name: "Hantek 2D72",
+    image: "https://m.media-amazon.com/images/I/61wMfgdjuwL._SL1500_.jpg",
     rating: 4.3,
     bottomLine: "A handheld oscilloscope, multimeter and signal generator in one: 70 MHz, two channels, battery powered.",
     verdict:

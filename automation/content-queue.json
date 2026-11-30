@@ -2222,6 +2222,24 @@
         "Pinecil V2"
       ],
       "notes": "trending 2026-11-29 (autocomplete score 18): The Q-MING 60W Kit is explicitly designed for beginners and occasional use, offering a straightforward dial control and a complete starter kit. The Pinecil V2, while geared towards portability, offers rapid heat-up times and digital temperature control, making it suitable for quick, occasional soldering tasks."
+    },
+    {
+      "keyword": "best multimeter for aviation",
+      "category": "multimeters",
+      "type": "remix",
+      "status": "skip-no-fit",
+      "notes": "trending 2026-11-30: None of the multimeters listed are specifically designed for aviation use, and none of them offer features unique to aviation maintenance or testing. The best picks for general electrical work and safety ratings are suitable for many applications, but aviation requires specialized tools and certifications not covered by these multimeters."
+    },
+    {
+      "keyword": "best soldering iron for industrial use",
+      "category": "soldering-irons",
+      "type": "remix",
+      "status": "pending",
+      "targetPicks": [
+        "Weller WE1010NA",
+        "YIHUA 862BD+"
+      ],
+      "notes": "trending 2026-11-30 (autocomplete score 17): The Weller WE1010NA and YIHUA 862BD+ both offer high power and precise temperature control, essential for industrial use, with the YIHUA 862BD+ additionally providing hot air rework capabilities for advanced SMD and BGA tasks."
     }
   ]
 }

@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for 4–20mA Loop Testing",
@@ -286,7 +287,7 @@ export default function BestMultimetersFor420maLoopTestingPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for 4-20 mA work: loop functions first (source, simulate, 24 V loop power and clamp-on reading), then mA resolution and published accuracy, then logging, burden voltage and percent-of-span display. Every figure comes from the maker's site, datasheet or manual; the ranking is desk research, and only the Fluke 87V carries our Hands-on Tested badge."

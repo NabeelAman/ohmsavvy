@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { CLAMP_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Best Clamp Meter for Electricians: 10 Picks",
@@ -339,7 +340,7 @@ export default function BestClampMeterForElectriciansPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={CLAMP_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked clamp meters and one open-jaw tester for licensed and apprentice electricians. The CAT rating and voltage at the panel came first, then current reach including DC, inrush, LoZ and power functions, and finally size and warranty. Specialist solar and HVAC clamps were included but ranked on how well they serve general electrical work. Specs come from maker pages, datasheets and manuals; every pick showed an Amazon buy box on 28 November 2026. None of these clamps has been hands-on tested by us, so the ranking is desk research."

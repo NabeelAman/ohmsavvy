@@ -6,6 +6,7 @@ import { BarChart, DataTable, Figure, InfoCards, KeyIdea } from "@/components/Ho
 import { picks as allPicks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Top 10 Oscilloscopes for Arduino & ESP32 Projects",
@@ -254,7 +255,7 @@ export default function BestOscilloscopeForArduinoProjectsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SCOPE_TOPICS}
         picks={picks}
         faqs={faqs}
         fitNotes={fitNotes}

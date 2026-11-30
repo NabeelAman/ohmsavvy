@@ -19,6 +19,7 @@ import { BarChart, Callout, DataTable, Figure, FlowDiagram, InfoCards, KeyIdea, 
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/fluke-115-vs-fluke-117";
 
@@ -153,6 +154,7 @@ function VoltAlertDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MULTIMETER_TOPICS,
   category: "multimeters",
   heading: "Fluke 117 vs Fluke 115",
   path,

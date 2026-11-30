@@ -7,6 +7,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { buildMetadata } from "@/lib/metadata";
 import { picks } from "../best-soldering-irons/page";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "YIHUA 862BD+ Review",
@@ -16,6 +17,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: SOLDERING_TOPICS,
   pick: picks.find((p) => p.name === "YIHUA 862BD+")!,
   category: "soldering-irons",
   heading: "YIHUA 862BD+ Review",

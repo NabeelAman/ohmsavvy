@@ -4,6 +4,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ReviewArticle, type Pick } from "@/components/ReviewArticle";
 import { BarChart, DataTable, Figure } from "@/components/HowTo";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 const linkClass = "text-accent hover:underline";
 
@@ -646,7 +647,7 @@ export default function BestMultimetersPage() {
           </div>
         </div>
       </section>
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         hideByline
         picks={picks}
         faqs={faqs}

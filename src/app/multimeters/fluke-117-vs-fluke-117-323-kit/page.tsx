@@ -12,6 +12,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MIXED_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/fluke-117-vs-fluke-117-323-kit";
 
@@ -67,6 +68,7 @@ function SeriesVsClampDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MIXED_TOPICS,
   category: "multimeters",
   heading: "Fluke 117 vs Fluke 117/323 Kit",
   path,

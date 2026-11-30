@@ -13,6 +13,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/extech-ex330-vs-uni-t-ut139c";
 
@@ -63,6 +64,7 @@ function WaveformDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MULTIMETER_TOPICS,
   category: "multimeters",
   heading: "Extech EX330 vs UNI-T UT139C",
   path,

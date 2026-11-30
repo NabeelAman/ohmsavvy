@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for Arduino and PCB Testing",
@@ -294,7 +295,7 @@ export default function BestMultimetersForArduinoAndCircuitBoardTestingPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for microcontroller and circuit board work: microamp range and resolution first, then published burden voltage, display counts and DC accuracy, then continuity speed, diode test and extras such as logging. Every figure comes from the maker's manual, datasheet or product page; the ranking is desk research, and only the Fluke 87V carries our Hands-on Tested badge."

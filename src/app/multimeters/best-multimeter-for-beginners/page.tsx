@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Autoranging Multimeters for Beginners",
@@ -351,7 +352,7 @@ export default function BestMultimeterForBeginnersPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We considered only meters that their maker or official listing describes as auto-ranging, then ranked them for a first-time owner: features that prevent mistakes (Smart mode, lead guidance) first, then a documented safety rating suited to household work, then the measurement range and value for the price. Specs come from maker manuals, product pages and official listings; the ranking is desk research, and only the Fluke 115 carries our Hands-on Tested badge."

@@ -18,6 +18,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 const path = "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z";
 
@@ -65,6 +66,7 @@ function QuantizationDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Rigol DHO804 vs Rigol DS1054Z",
   path,

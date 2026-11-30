@@ -8,6 +8,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-soldering-irons/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Weller WE1010NA Review",
@@ -17,6 +18,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: SOLDERING_TOPICS,
   pick: picks.find((p) => p.name === "Weller WE1010NA")!,
   category: "soldering-irons",
   heading: "Weller WE1010NA Review",

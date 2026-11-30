@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-soldering-irons/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Q-MING 60W Soldering Iron Kit Review",
@@ -14,6 +15,7 @@ export const metadata = buildMetadata({
 // the official Amazon listing (ASIN in ctaHref). Solder melting points and tip temperatures are standard values, hedged.
 // Weller WE1010NA: 85W station with a 70W iron, ~28 s from 50 to 350°C, per https://www.weller-tools.com/en/products/we1010na
 const review: ProductReviewContent = {
+  sources: SOLDERING_TOPICS,
   pick: picks.find((p) => p.name === "Q-MING 60W Kit")!,
   category: "soldering-irons",
   heading: "Q-MING 60W Soldering Iron Kit Review",

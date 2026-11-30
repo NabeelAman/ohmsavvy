@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { buildMetadata } from "@/lib/metadata";
 import { picks } from "../best-beginner-oscilloscopes/page";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Rigol DS1054Z extras per the DS1000Z datasheet DSA20100-2020-09
 // (https://www.rigol.com/dam/global/downloads/brochures/en/data-sheet/oscilloscopes/DS1000Z_DataSheet_EN.pdf):
@@ -19,6 +20,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: SCOPE_TOPICS,
   pick: picks.find((p) => p.name === "Rigol DS1054Z")!,
   category: "oscilloscopes",
   heading: "Rigol DS1054Z Review",

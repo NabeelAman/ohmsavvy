@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/co
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Hantek DSO2D10 memory/display/decoding/ADC/two-channel sample rate per https://www.hantek.com/products/detail/17182 (checked 2026-10-24). Hantek publishes no waveform update rate there.
 const path = "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10";
@@ -19,6 +20,7 @@ export const metadata = buildMetadata({
 const link = "text-accent hover:underline";
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Siglent SDS1202X-E vs Hantek DSO2D10",
   path,

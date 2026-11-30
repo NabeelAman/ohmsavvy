@@ -6,6 +6,8 @@ import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
 import { picksGraphLd } from "@/lib/structured-data";
 import type { ReviewLink } from "./ProductReview";
 import type { Faq, Pick } from "./ReviewArticle";
+import { Sources } from "./Sources";
+import type { SourceTopic } from "@/lib/sources";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
 import { Card } from "./ui/Card";
@@ -35,6 +37,8 @@ export type ProductComparisonContent = {
   /** When a real third option (or neither) beats both — stated plainly, not a generic hedge. Omit when both picks genuinely cover the field. */
   chooseNeitherIf?: string;
   faqs: Faq[];
+  /** Standards/safety topics for the "Sources & references" section; product sources come from the pick(s). */
+  sources?: SourceTopic[];
   roundup: ReviewLink;
   related: ReviewLink[];
   /** Canonical path; enables visible breadcrumbs and BreadcrumbList schema. */
@@ -327,6 +331,8 @@ export function ProductComparison({ comparison }: { comparison: ProductCompariso
             })}
           </div>
         </Card>
+
+        {comparison.sources && <Sources picks={[comparison.a.pick, comparison.b.pick]} topics={comparison.sources} className="" />}
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">Frequently asked questions</h2>

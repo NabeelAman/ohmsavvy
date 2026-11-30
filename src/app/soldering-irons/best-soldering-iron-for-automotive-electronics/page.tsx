@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 // Pinecil V2 28 g with tip; rated 12–24V input, 88W at 24V per
 // https://pine64.org/documentation/Pinecil/Further_information/Specifications/
@@ -306,7 +307,7 @@ export default function BestSolderingIronForAutomotiveElectronicsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SOLDERING_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for car, truck and motorcycle electrical work: the ability to work at the vehicle without a wall outlet came first, then reserve power for thick wiring, a usable temperature range, ESD safety and stability for bench repairs on modules, and features such as sleep and secure holders. Every figure comes from the maker's site or the official Amazon listing; this is desk research, and none of these ten has been hands-on tested by us."

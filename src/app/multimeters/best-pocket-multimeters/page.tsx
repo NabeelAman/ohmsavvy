@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Best Pocket Multimeters: 8 Compact Picks",
@@ -316,7 +317,7 @@ export default function BestPocketMultimetersPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We considered compact meters and clamps whose maker or official listing publishes a small size or low weight, and that showed an Amazon buy box at ZIP 10001 on 28 November 2026. We ranked them on carry size first, then safety rating, True RMS, the functions kept and durability. Specs come from maker pages, datasheets and official Amazon listings; none of these eight has been hands-on tested by us, so the ranking is desk research."

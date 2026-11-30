@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 // Pinecil V2 28 g with tip per https://pine64.org/documentation/Pinecil/Further_information/Specifications/
 // Weller WE1010NA 100–450°C, ET tips, 70W iron per
@@ -298,7 +299,7 @@ export default function BestSolderingIronForDiyElectronicsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SOLDERING_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for hobbyists who build a wide mix of projects: how much of the range from fine header pins to heavy battery wiring each iron can handle, then temperature control and tip choice, portability, room to grow into hot air and SMD work, and ESD safety. Every figure comes from the maker's site or the official Amazon listing, and conflicts are noted; this is desk research, and none of these ten has been hands-on tested by us."

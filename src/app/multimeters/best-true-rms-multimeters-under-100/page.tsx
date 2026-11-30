@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best True RMS Multimeters Under $100",
@@ -299,7 +300,7 @@ export default function BestTrueRmsMultimetersUnder100Page() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We kept only meters that their maker or official listing describes as True RMS and that were listed under $100 on Amazon.com in October 2026, then ranked them on AC measurement quality: published bandwidth and filtering, display counts, documented safety rating and current ranges. Figures come from maker manuals, product pages and official listings; this is desk research, and none of these ten carries our Hands-on Tested badge."

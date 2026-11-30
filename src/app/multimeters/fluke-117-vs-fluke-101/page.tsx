@@ -12,6 +12,7 @@ import { BarChart, Callout, DataTable, Figure, FlowDiagram, KeyIdea } from "@/co
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/fluke-117-vs-fluke-101";
 
@@ -64,6 +65,7 @@ function RmsDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MULTIMETER_TOPICS,
   category: "multimeters",
   heading: "Fluke 117 vs Fluke 101",
   path,

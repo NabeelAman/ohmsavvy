@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { picks as allPicks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 const path = "/oscilloscopes/best-oscilloscopes-for-electronics-repair";
 
@@ -257,7 +258,7 @@ export default function BestOscilloscopesForElectronicsRepairPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SCOPE_TOPICS}
         picks={picks}
         faqs={faqs}
         fitNotes={fitNotes}

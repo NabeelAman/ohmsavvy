@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Extech EX330 Review",
@@ -15,6 +16,7 @@ export const metadata = buildMetadata({
 // 2-year warranty, and box contents (leads, Type K probe, batteries, tilt stand, rubber holster)
 // per https://www.extech.com/products/ex330/
 const review: ProductReviewContent = {
+  sources: MULTIMETER_TOPICS,
   pick: picks.find((p) => p.name === "Extech EX330")!,
   category: "multimeters",
   heading: "Extech EX330 Review",

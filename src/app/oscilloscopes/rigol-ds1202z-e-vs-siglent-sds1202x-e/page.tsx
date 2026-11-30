@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Rigol DS1202Z-E: 200MHz, 2 channels, 1 GSa/s, 24 Mpts max memory, up to 30,000 wfm/s. Per the official Amazon
 // listing title/bullets (B0H1J12LDJ, manufacturer RIGOL TECHNOLOGIES CO., LTD., checked 2026-10-24), matching this
@@ -74,6 +75,7 @@ function DeadTimeDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Rigol DS1202Z-E vs Siglent SDS1202X-E: Which Is Better?",
   path,

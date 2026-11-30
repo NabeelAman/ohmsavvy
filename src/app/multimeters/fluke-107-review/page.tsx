@@ -20,6 +20,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 const pick = getAllPicks("multimeters").find((p) => p.name === "Fluke 107")!;
 
@@ -32,6 +33,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: MULTIMETER_TOPICS,
   pick,
   category: "multimeters",
   heading: "Fluke 107 Review",

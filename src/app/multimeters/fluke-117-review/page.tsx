@@ -13,6 +13,7 @@ import { ProductReview, type ProductReviewContent } from "@/components/ProductRe
 import { buildMetadata } from "@/lib/metadata";
 import { localeAlternates } from "@/lib/i18n";
 import { picks } from "../best-multimeters/page";
+import { ELECTRICIAN_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Fluke 117 Review",
@@ -23,6 +24,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: ELECTRICIAN_TOPICS,
   pick: picks.find((p) => p.name === "Fluke 117")!,
   category: "multimeters",
   heading: "Fluke 117 Review",

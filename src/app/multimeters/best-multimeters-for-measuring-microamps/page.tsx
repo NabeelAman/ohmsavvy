@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for Measuring Microamps",
@@ -278,7 +279,7 @@ export default function BestMultimetersForMeasuringMicroampsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for microamp work: the smallest current range and its resolution first, then the burden voltage the maker publishes, then logging and PC links for long sleep-current runs. Figures come from maker spec tables, manuals and official listings; this is desk research, and only the Fluke 87V carries our Hands-on Tested badge."

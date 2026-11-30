@@ -12,6 +12,7 @@ import { BarChart, Callout, DataTable, Figure, FlowDiagram, KeyIdea } from "@/co
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MIXED_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/fluke-117-vs-fluke-t5-600";
 
@@ -86,6 +87,7 @@ function OneConductorDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MIXED_TOPICS,
   category: "multimeters",
   heading: "Fluke 117 vs Fluke T5-600",
   path,

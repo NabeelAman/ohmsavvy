@@ -9,6 +9,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "UNI-T UT139C Review",
@@ -18,6 +19,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: MULTIMETER_TOPICS,
   pick: picks.find((p) => p.name === "UNI-T UT139C")!,
   category: "multimeters",
   heading: "UNI-T UT139C Review",

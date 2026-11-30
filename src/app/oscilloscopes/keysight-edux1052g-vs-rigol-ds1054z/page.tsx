@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Keysight EDUX1052G extras per the InfiniiVision 1000 X-Series data sheet 5992-3484EN (Nov 2024)
 // (https://www.keysight.com/content/dam/keysight/en/doc/ungate/data-sheets/5992-3484.pdf) and
@@ -81,6 +82,7 @@ function BodeSetupDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Keysight EDUX1052G vs Rigol DS1054Z for Beginners",
   path,

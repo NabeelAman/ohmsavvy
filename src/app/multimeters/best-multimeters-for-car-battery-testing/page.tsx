@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for Car Battery Testing",
@@ -286,7 +287,7 @@ export default function BestMultimetersForCarBatteryTestingPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for 12 V battery work: DC voltage accuracy for state of charge, Min/Max or peak capture for cranking dips, current ranges for parasitic draw and logging for drains that come and go, with guided battery tests counted as a bonus. Figures come from maker pages, manuals or official Amazon listings; the ranking is desk research, and only the Fluke 87V carries our Hands-on Tested badge."

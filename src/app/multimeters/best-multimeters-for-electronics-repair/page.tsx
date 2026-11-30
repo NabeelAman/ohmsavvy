@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for Electronics Repair",
@@ -351,7 +352,7 @@ export default function BestMultimetersForElectronicsRepairPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for bench and board-level repair: display counts and low-ohm resolution with lead zeroing first, then capacitance range, microamp current, diode test and logging for intermittent faults, with safety ratings for mains work. All specifications come from the makers' datasheets, manuals and product pages; this is desk research, and only the Fluke 87V carries our Hands-on Tested badge."

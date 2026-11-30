@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Best Multimeters for Motorcycle Electrical Faults",
@@ -274,7 +275,7 @@ export default function BestMultimetersForMotorcycleElectricalProblemsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for motorcycle charging, starting and wiring faults: AC volts for stator legs, diode and continuity tests, current ranges fine enough for small-battery drains, then size, toughness and Min/Max for intermittent faults. Specifications come from maker pages, manuals or official Amazon listings; the ranking is desk research, and only the Fluke 87V carries our Hands-on Tested badge."

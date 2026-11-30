@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { picks as allPicks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Oscilloscopes for Power Supply Testing",
@@ -291,7 +292,7 @@ export default function BestOscilloscopesForPowerSupplyTestingPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SCOPE_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for supply and regulator testing: native vertical resolution and memory per channel first, then channel count, bandwidth for switching edges and built-in loop-analysis tools. All figures come from maker datasheets, product pages or official listings; the ranking is desk research, and only the Rigol DHO804, Siglent SDS1104X-E and Rigol DS1054Z carry our Hands-on Tested badge."

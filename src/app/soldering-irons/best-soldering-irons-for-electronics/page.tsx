@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { picks as allPicks } from "../best-soldering-irons/page";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 // Weller WE1010NA 100–450°C range, ET tips, 85W station / 70W iron, ±6°C stability, standby and auto setback, password
 // lock per https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na-120v
@@ -331,7 +332,7 @@ export default function BestSolderingIronsForElectronicsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SOLDERING_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for mixed through-hole and SMD board work: published temperature stability and control first, then tip family and availability, ESD safety, hot air for rework and features for the money. Every figure comes from the maker's site or the official Amazon listing, and where they conflict we say so; this is desk research, and none of these ten has been hands-on tested by us."

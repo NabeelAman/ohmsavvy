@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 // Weller WE1010NA standby and auto setback, password lock per
 // https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na-120v
@@ -283,7 +284,7 @@ export default function BestSolderingIronForBeginnersPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SOLDERING_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for someone who has never soldered before: safety features such as sleep, idle setback, sturdy holders and ESD safety first, then a temperature readout and simple controls, then what the kit includes and how far the iron can grow with you. Every figure comes from the maker's site or the official Amazon listing; this is desk research, and none of these ten has been hands-on tested by us."

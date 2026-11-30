@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/co
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 const path = "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3";
 
@@ -17,6 +18,7 @@ export const metadata = buildMetadata({
 const link = "text-accent hover:underline";
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "FNIRSI 1014D vs FNIRSI DSO-TC3",
   path,

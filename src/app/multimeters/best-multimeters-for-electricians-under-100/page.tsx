@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { ELECTRICIAN_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for Electricians Under $100",
@@ -308,7 +309,7 @@ export default function BestMultimetersForElectriciansUnder100Page() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={ELECTRICIAN_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We filtered our verified multimeter catalog to meters listed under $100 on Amazon.com in October 2026, then ranked them for electrical work: the CAT rating documented by the maker or printed on the meter first, then LoZ, NCV, True RMS and how each one reads current, with toughness as a tie-breaker. This is desk research against maker manuals, product pages and official listings; none of these ten carries our Hands-on Tested badge."

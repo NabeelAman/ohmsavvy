@@ -14,6 +14,7 @@ import { BarChart, Callout, DataTable, Figure, FlowDiagram, KeyIdea } from "@/co
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-soldering-irons/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 const path = "/soldering-irons/pinecil-v2-vs-ts101-soldering-iron";
 
@@ -87,6 +88,7 @@ function PdHandshakeDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SOLDERING_TOPICS,
   category: "soldering-irons",
   heading: "Pinecil V2 vs TS101 Soldering Iron",
   path,

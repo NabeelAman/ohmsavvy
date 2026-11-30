@@ -24,6 +24,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
+import { ELECTRICIAN_TOPICS } from "@/lib/sources";
 
 const pick = getAllPicks("multimeters").find((p) => p.name === "Fluke 117/323 Kit")!;
 
@@ -36,6 +37,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: ELECTRICIAN_TOPICS,
   pick,
   category: "multimeters",
   heading: "Fluke 117/323 Kit Review",

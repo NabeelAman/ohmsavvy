@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Best Multimeter Under $100: 10 Budget Picks",
@@ -306,7 +307,7 @@ export default function BestMultimeterUnder100Page() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We considered only budget meters with a safety rating documented in the maker's manual or marked on the case, then ranked them for a general buyer: how many everyday jobs one meter covers safely first, then True RMS, display counts and current resolution, convenience features such as NCV, Smart mode or a rechargeable cell, and warranty. Specs come from maker manuals, product pages and official listings; where they conflict we use the lower figure. This is desk research, and none of these ten has been hands-on tested by us."

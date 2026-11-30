@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // MINIWARE DS213 extra facts (2 analog channels CH_A/CH_B plus 2 digital CH_C/CH_D; 100 MSa/s real time, per-channel
 // split not stated; 8-bit; 4K points per channel; 8 MB built-in USB disk for BMP/BUF/CSV files; generator with square
@@ -85,6 +86,7 @@ function HookupDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "MINIWARE DS213 vs FNIRSI DSO152",
   path,

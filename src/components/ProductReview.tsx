@@ -6,6 +6,8 @@ import lastMod from "@/lib/sitemap-lastmod.json";
 import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
 import { testedProductLd } from "@/lib/structured-data";
 import type { Faq, Pick } from "./ReviewArticle";
+import { Sources } from "./Sources";
+import type { SourceTopic } from "@/lib/sources";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
 import { Card } from "./ui/Card";
@@ -35,6 +37,8 @@ export type ProductReviewContent = {
   assessment: { heading: string; body: string }[];
   alternatives: ReviewAlternative[];
   faqs: Faq[];
+  /** Standards/safety topics for the "Sources & references" section; product sources come from the pick(s). */
+  sources?: SourceTopic[];
   roundup: ReviewLink;
   related: ReviewLink[];
 };
@@ -305,6 +309,8 @@ export function ProductReview({ review }: { review: ProductReviewContent }) {
             </div>
           )}
         </Card>
+
+        {review.sources && <Sources picks={[review.pick]} topics={review.sources} className="" />}
 
         <section>
           <h2 className="text-2xl font-semibold mb-4">Frequently asked questions</h2>

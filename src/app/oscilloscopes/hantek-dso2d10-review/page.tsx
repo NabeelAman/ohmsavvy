@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Hantek DSO2D10 per https://www.hantek.com/products/detail/17182 (checked 2026-10-24, as cited on
 // rigol-ds1054z-vs-hantek-dso2d10): 100MHz, 2 channels, 1 GSa/s (1 ch) / 500 MSa/s (2 ch), 8 Mpts (1 ch) / 4 Mpts (2 ch),
@@ -19,6 +20,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: SCOPE_TOPICS,
   pick: picks.find((p) => p.name === "Hantek DSO2D10")!,
   category: "oscilloscopes",
   heading: "Hantek DSO2D10 Review",

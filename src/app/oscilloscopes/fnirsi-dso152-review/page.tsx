@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // FNIRSI DSO152: 200kHz, 1 channel, 2.5 MSa/s per the Pick. 2.8-inch 320 x 240 LCD, 1000mAh battery (about 4 hours),
 // USB-C charging 5V/1A, AC/DC coupling, 10mV/div to 20V/div, 10us/div to 50s/div, Auto/Normal/Single trigger,
@@ -17,6 +18,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: SCOPE_TOPICS,
   pick: picks.find((p) => p.name === "FNIRSI DSO152")!,
   category: "oscilloscopes",
   heading: "FNIRSI DSO152 Review",

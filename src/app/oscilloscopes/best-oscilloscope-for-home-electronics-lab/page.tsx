@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure } from "@/components/HowTo";
 import { picks as allPicks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Oscilloscopes for Home Electronics Labs",
@@ -314,7 +315,7 @@ export default function BestOscilloscopeForHomeElectronicsLabPage() {
         </Callout>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SCOPE_TOPICS}
         picks={picks}
         faqs={faqs}
         fitNotes={fitNotes}

@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Best Budget Multimeters Under $50: 10 Picks",
@@ -366,7 +367,7 @@ export default function BestBudgetMultimetersPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We considered only meters that showed an Amazon buy box below $50 at ZIP 10001 on 28 November 2026. We ranked them first on the safety rating printed on the meter or in the manual, then on True RMS, auto-ranging, current ranges, published accuracy and useful extras such as NCV and temperature. Specs come from maker manuals, product pages and official Amazon listings; none of these budget meters has been hands-on tested by us, so the ranking is desk research."

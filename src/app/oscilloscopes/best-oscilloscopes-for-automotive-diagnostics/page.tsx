@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { picks as allPicks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Oscilloscopes for Automotive Diagnostics",
@@ -289,7 +290,7 @@ export default function BestOscilloscopesForAutomotiveDiagnosticsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SCOPE_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for vehicle work rather than general electronics: channel count first, then battery or USB power, record length, input voltage limits and CAN or LIN decoding. Every figure comes from the maker's datasheet, manual or official listing; this is desk research, and only the Rigol DS1054Z carries our Hands-on Tested badge."

@@ -21,6 +21,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Fluke 17B+ vs Fluke 179",
@@ -72,6 +73,7 @@ function FormFactorDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MULTIMETER_TOPICS,
   category: "multimeters",
   heading: "Fluke 17B+ vs Fluke 179",
   path: "/multimeters/fluke-17b-plus-vs-fluke-179",

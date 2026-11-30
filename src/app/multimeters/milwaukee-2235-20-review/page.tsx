@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { CLAMP_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Milwaukee 2235-20 Clamp Meter Review",
@@ -16,6 +17,7 @@ export const metadata = buildMetadata({
 // The 2235-20NST kit page (same meter plus NIST certificate) says "resistance measurement to 4000 ohms" and a jaw
 // that fits up to 350 MCM: https://www.milwaukeetool.com/products/details/400-amp-clamp-meter-kit-nist/2235-20NST
 const review: ProductReviewContent = {
+  sources: CLAMP_TOPICS,
   pick: picks.find((p) => p.name === "Milwaukee 2235-20")!,
   category: "multimeters",
   heading: "Milwaukee 2235-20 Clamp Meter Review",

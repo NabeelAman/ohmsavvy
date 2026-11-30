@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // OWON VDS1022I extra facts (5 mV/div–5 V/div, 1 MΩ || 10 pF input, 14 ns rise time, 170 × 120 × 18 mm, 2+1 multi-function
 // trigger/pass-fail port, math + − × ÷ invert FFT; operating systems not named) per
@@ -83,6 +84,7 @@ function GroundPathDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "OWON VDS1022I vs Hantek 6022BE",
   path,

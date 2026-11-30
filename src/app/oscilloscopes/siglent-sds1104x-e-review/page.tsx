@@ -13,6 +13,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Siglent SDS1104X-E Review",
@@ -22,6 +23,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: SCOPE_TOPICS,
   pick: picks.find((p) => p.name === "Siglent SDS1104X-E")!,
   category: "oscilloscopes",
   heading: "Siglent SDS1104X-E Review",

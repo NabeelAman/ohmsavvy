@@ -7,6 +7,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Craftsman CMMT14171 Review",
@@ -16,6 +17,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: MULTIMETER_TOPICS,
   pick: picks.find((p) => p.name === "Craftsman CMMT14171")!,
   category: "multimeters",
   heading: "Craftsman CMMT14171 Review",

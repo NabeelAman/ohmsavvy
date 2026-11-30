@@ -4,6 +4,7 @@ import Link from "@/components/AppLink";
 import { ReviewArticle, type Pick } from "@/components/ReviewArticle";
 import { BarChart, DataTable, Figure } from "@/components/HowTo";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 const linkClass = "text-accent hover:underline";
 
@@ -1090,7 +1091,7 @@ export default function BestOscilloscopesPage() {
           </div>
         </div>
       </section>
-      <ReviewArticle
+      <ReviewArticle sources={SCOPE_TOPICS}
         hideByline
         picks={picks}
         faqs={faqs}

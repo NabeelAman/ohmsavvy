@@ -12,6 +12,7 @@ import { BarChart, Callout, DataTable, Figure, FlowDiagram, InfoCards, KeyIdea }
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MIXED_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/fluke-117-vs-milwaukee-2235-20";
 
@@ -128,6 +129,7 @@ function CurrentPathDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MIXED_TOPICS,
   category: "multimeters",
   heading: "Fluke 117 vs Milwaukee 2235-20 Clamp Meter",
   path,

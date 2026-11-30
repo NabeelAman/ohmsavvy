@@ -17,6 +17,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 const path = "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t";
 
@@ -88,6 +89,7 @@ function ThreeInOneDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Hantek 2D72 vs FNIRSI 2C53T",
   path,

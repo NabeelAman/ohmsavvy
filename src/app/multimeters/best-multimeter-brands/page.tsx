@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Best Multimeter Brands: 10 Makers Compared",
@@ -313,7 +314,7 @@ export default function BestMultimeterBrandsPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked brands rather than single meters: the breadth and quality of each maker's current range, how fully and consistently it publishes specifications, the safety ratings printed on its meters, and warranty and support. For each brand we chose one verified model that showed an Amazon buy box at ZIP 10001 on 28 November 2026. Specs come from maker pages, manuals and official listings. Only the Fluke 117 carries our Hands-on Tested badge; the rest is desk research."

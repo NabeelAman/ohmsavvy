@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 // Weller WE1010NA 100–450°C, ET tips, 70W iron, ±6°C stability, standby and auto setback, password lock per
 // https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na-120v
@@ -297,7 +298,7 @@ export default function BestSolderingIronForCircuitBoardRepairPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={SOLDERING_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for removing and replacing parts on existing boards: hot air capability first, then published temperature stability and control, ESD safety, tip shapes and availability, and features such as presets, locks, calibration and sleep. Every figure comes from the maker's site or the official Amazon listing, and conflicts are noted. This is desk research; none of these ten has been hands-on tested by us."

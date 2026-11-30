@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // FNIRSI DSO-TC3 per https://www.fnirsi.com/products/dso-tc3 and the DSO-TC3 manual V1.9
 // (https://cdn.shopify.com/s/files/1/0694/8310/2426/files/DSO-TC3_Manual-V1.9-2023.03.29.pdf, checked 2026-10-24):
@@ -86,6 +87,7 @@ function EdgeRoundingDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "FNIRSI DSO-TC3 vs FNIRSI DSO152",
   path,

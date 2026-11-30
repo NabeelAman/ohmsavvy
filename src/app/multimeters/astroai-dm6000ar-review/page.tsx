@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "AstroAI DM6000AR Review",
@@ -15,6 +16,7 @@ export const metadata = buildMetadata({
 // https://www.astroai.com/astroai-digital-multimeter-trms-6000-counts/ap/100019 (product title and comparison
 // table). True RMS and "no CAT rating stated" per the Pick in best-multimeters.
 const review: ProductReviewContent = {
+  sources: MULTIMETER_TOPICS,
   pick: picks.find((p) => p.name === "AstroAI DM6000AR")!,
   category: "multimeters",
   heading: "AstroAI DM6000AR Review",

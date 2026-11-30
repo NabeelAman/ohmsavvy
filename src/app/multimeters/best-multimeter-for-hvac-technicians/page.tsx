@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { ELECTRICIAN_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for HVAC Technicians",
@@ -332,7 +333,7 @@ export default function BestMultimeterForHvacPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={ELECTRICIAN_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for HVAC service and troubleshooting: first by how many core tests each covers on its own (flame-sensor microamps, capacitance, temperature, clamp current and inrush), then by LoZ, CAT rating and extras such as power and phase rotation. Every figure comes from the maker's site, datasheet or manual; the ranking is desk research, and only the Fluke 87V and Fluke 117 carry our Hands-on Tested badge."

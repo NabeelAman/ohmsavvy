@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 // Klein MM400 per https://www.kleintools.com/catalog/multimeters/digital-multimeter-auto-ranging-600v (checked 2026-10-26,
 // as cited on fluke-115-vs-klein-mm400): 2 x AAA; 4000-count; 600 V AC/DC; 10 A AC/DC; 40 Mohm; 200 uF; 1 Hz to 50 kHz;
@@ -18,6 +19,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: MULTIMETER_TOPICS,
   pick: picks.find((p) => p.name === "Klein Tools MM400")!,
   category: "multimeters",
   heading: "Klein Tools MM400 Review",

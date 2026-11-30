@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/co
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Hantek DSO2D10 per https://www.hantek.com/products/detail/17182 (checked 2026-10-24, research/verified-facts.md):
 // 100MHz, 2 channels, 1 GSa/s (1 ch) / 500 MSa/s (2 ch), 8 Mpts (1 ch) / 4 Mpts (2 ch), 8-bit with 12-bit high-res
@@ -80,6 +81,7 @@ function SetupDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Hantek DSO2D10 vs Siglent SDS1104X-E",
   path,

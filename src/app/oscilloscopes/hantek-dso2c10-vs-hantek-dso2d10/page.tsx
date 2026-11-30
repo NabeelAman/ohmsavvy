@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/co
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Hantek DSO2C10 and DSO2D10: shared 8 Mpts (1 ch) / 4 Mpts (2 ch) memory, 8-bit with 12-bit high-resolution mode, UART/RS232, I2C, SPI,
 // CAN and LIN trigger and decode, 7-inch 800 × 480, under 30 W, 1900 g series weight; generator row "1CH" for DSO2D10 and "-" for DSO2C10;
@@ -26,6 +27,7 @@ export const metadata = buildMetadata({
 const link = "text-accent hover:underline";
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Hantek DSO2C10 vs Hantek DSO2D10",
   path,

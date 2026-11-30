@@ -4,6 +4,7 @@ import Link from "@/components/AppLink";
 import { ReviewArticle, type Pick } from "@/components/ReviewArticle";
 import { BarChart, DataTable, Figure } from "@/components/HowTo";
 import { buildMetadata } from "@/lib/metadata";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 const linkClass = "text-accent hover:underline";
 
@@ -453,7 +454,7 @@ export default function BestSolderingIronsPage() {
           </div>
         </div>
       </section>
-      <ReviewArticle
+      <ReviewArticle sources={SOLDERING_TOPICS}
         hideByline
         picks={picks}
         faqs={faqs}

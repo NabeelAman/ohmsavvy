@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-soldering-irons/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 // Pinecil V2 per https://pine64.org/documentation/Pinecil/Further_information/Specifications/ (checked 2026-10-26,
 // as cited on pinecil-v2-vs-q-ming-60w-kit): 12-24 V, 88 W; USB-C PD 12-20 V 3 A and QC 3.0 12-20 V 3 A; DC5525 barrel
@@ -20,6 +21,7 @@ export const metadata = buildMetadata({
 });
 
 const review: ProductReviewContent = {
+  sources: SOLDERING_TOPICS,
   pick: picks.find((p) => p.name === "Pinecil V2")!,
   category: "soldering-irons",
   heading: "Pinecil V2 Review",

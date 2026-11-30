@@ -16,6 +16,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea, MeterReadout 
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MIXED_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/fluke-101-vs-fluke-t5-600";
 
@@ -66,6 +67,7 @@ function CurrentPathDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: MIXED_TOPICS,
   category: "multimeters",
   heading: "Fluke 101 vs Fluke T5-600",
   path,

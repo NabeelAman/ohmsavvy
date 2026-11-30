@@ -17,6 +17,8 @@ import { SpecValue } from "./ui/SpecValue";
 import { Stars } from "./ui/Stars";
 import { PhotoPlaceholder } from "./PhotoPlaceholder";
 import { categoryOfPick } from "@/lib/catalog";
+import { Sources } from "./Sources";
+import type { SourceTopic } from "@/lib/sources";
 
 export type Pick = {
   badge: string;
@@ -125,6 +127,7 @@ export function ReviewArticle({
   fitNotes,
   advice,
   hideByline = false,
+  sources,
 }: {
   /** True when the page header already shows the byline (RoundupHero); the disclosure still renders. */
   hideByline?: boolean;
@@ -136,6 +139,8 @@ export function ReviewArticle({
   fitNotes?: Record<string, string>;
   /** Optional buying-advice sections for this page's use case. */
   advice?: { heading: string; body: string }[];
+  /** Standards/safety topics for the "Sources & references" section; product sources come from the picks. */
+  sources?: SourceTopic[];
 }) {
   // Products Amazon no longer sells are left out of the ranking and listed separately.
   const picks = allPicks.filter((p) => !p.unavailable);
@@ -498,6 +503,8 @@ export function ReviewArticle({
               </p>
             </Reveal>
           </section>
+
+          {sources && <Sources picks={allPicks} topics={sources} />}
 
           {/* 5. FAQ */}
           {faqs.length > 0 && (

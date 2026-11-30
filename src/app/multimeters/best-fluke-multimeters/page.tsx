@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { ELECTRICIAN_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Best Fluke Multimeters: 10 Models Ranked",
@@ -349,7 +350,7 @@ export default function BestFlukeMultimetersPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={ELECTRICIAN_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We considered every Fluke handheld multimeter we track that showed an Amazon buy box at ZIP 10001 on 28 November 2026 and ranked ten on how well each serves its intended trade, then on how broadly useful it is, its safety rating, True RMS and warranty. Specifications come from fluke.com, Fluke datasheets and manuals. The 117, 115 and 87V carry our Hands-on Tested badge; the others are ranked by desk research."

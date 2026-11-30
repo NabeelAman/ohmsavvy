@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for Home Use & DIY (2026)",
@@ -351,7 +352,7 @@ export default function BestMultimeterForHomeUsePage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked meters for homeowners and DIYers who measure a few times a year. A safety rating suitable for fixed household wiring came first, then non-contact voltage, ease of use for an occasional user, the range of household jobs covered (outlets, batteries, fuses, appliance elements, temperature) and value. Specs come from maker manuals, product pages and official listings; the Fluke 117 carries our Hands-on Tested badge, and the rest are ranked by desk research."

@@ -4,6 +4,7 @@ import { DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MIXED_TOPICS } from "@/lib/sources";
 
 const path = "/multimeters/fluke-117-vs-fluke-323";
 
@@ -18,6 +19,7 @@ export const metadata = buildMetadata({
 const link = "text-accent hover:underline";
 
 const comparison: ProductComparisonContent = {
+  sources: MIXED_TOPICS,
   category: "multimeters",
   heading: "Fluke 117 vs Fluke 323",
   path,

@@ -15,6 +15,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 const path = "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e";
 
@@ -79,6 +80,7 @@ function EdgeDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Rigol DS1054Z vs Siglent SDS1104X-E",
   path,

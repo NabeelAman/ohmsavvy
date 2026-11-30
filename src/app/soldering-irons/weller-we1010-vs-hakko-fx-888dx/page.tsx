@@ -13,6 +13,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-soldering-irons/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 const path = "/soldering-irons/weller-we1010-vs-hakko-fx-888dx";
 
@@ -97,6 +98,7 @@ function SetbackTimeline() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SOLDERING_TOPICS,
   category: "soldering-irons",
   heading: "Weller WE1010 vs Hakko FX-888DX",
   path,

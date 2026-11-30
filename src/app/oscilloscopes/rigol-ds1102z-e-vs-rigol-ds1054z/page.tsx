@@ -4,6 +4,7 @@ import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowT
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
+import { SCOPE_TOPICS } from "@/lib/sources";
 
 // Rigol DS1102Z-E: 100MHz, 2 channels, 1 GSa/s (1 ch), 500 MSa/s (2 ch), 24 Mpts memory per Rigol's datasheet (the
 // series page says 12M standard), 7-inch 800x480 display, up to 30,000 wfm/s, standard UART/I2C/SPI/parallel decode,
@@ -101,6 +102,7 @@ function SampleShareDiagram() {
 }
 
 const comparison: ProductComparisonContent = {
+  sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "Rigol DS1102Z-E vs DS1054Z: Which Fits Your Lab?",
   path,

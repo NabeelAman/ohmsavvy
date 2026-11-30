@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { buildMetadata } from "@/lib/metadata";
 import { getAllPicks } from "@/lib/catalog";
 import { guidePicks } from "@/lib/content";
+import { ELECTRICIAN_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for Electricians (2026)",
@@ -401,7 +402,7 @@ export default function BestMultimeterForElectriciansPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={ELECTRICIAN_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked tools for licensed and apprentice electricians doing residential, commercial and light industrial work. The highest CAT rating and voltage coverage came first, then LoZ or AutoV for ghost voltage, True RMS, a practical way to read load current, and durability features such as drop and IP ratings. Clamps and testers were included where they solve a daily electrician's job better than a meter. Specs come from maker pages, datasheets and manuals; the Fluke 117 and 87V carry our Hands-on Tested badge, and the rest are ranked by desk research."

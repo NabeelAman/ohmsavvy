@@ -4,6 +4,7 @@ import { ReviewArticle } from "@/components/ReviewArticle";
 import { guidePicks } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
 import { picks as allPicks } from "../best-soldering-irons/page";
+import { SOLDERING_TOPICS } from "@/lib/sources";
 
 // Facts only from the verified Picks in ../best-soldering-irons/page.tsx (Hakko FX-888DX per
 // hakkousa.com; YIHUA 862BD+ per its official Amazon listing). Rewritten and fact-checked
@@ -77,7 +78,7 @@ export default function BestSolderingIronForReworkPage() {
           { value: "$0", label: "Sponsored" },
         ]}
       />
-      <ReviewArticle
+      <ReviewArticle sources={SOLDERING_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We only list stations from our verified roster, with specs taken from the maker or the official listing. For rework we looked at three things: how steadily the iron holds its temperature, whether hot air is included, and ESD safety."

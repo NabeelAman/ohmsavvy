@@ -2,6 +2,7 @@ import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "Southwire 14070T Review",
@@ -16,6 +17,7 @@ export const metadata = buildMetadata({
 // https://www.southwire.com/tools-equipment/test-measurement/14070t-multimeter-techpro-trms/p/63018240
 // Southwire's page doesn't mention a magnetic strap, so the earlier strap claims were removed.
 const review: ProductReviewContent = {
+  sources: MULTIMETER_TOPICS,
   pick: picks.find((p) => p.name === "Southwire 14070T")!,
   category: "multimeters",
   heading: "Southwire 14070T Review",

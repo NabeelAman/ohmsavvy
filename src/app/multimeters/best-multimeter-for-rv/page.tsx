@@ -6,6 +6,7 @@ import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/comp
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
 import { guidePicks } from "@/lib/content";
+import { MULTIMETER_TOPICS } from "@/lib/sources";
 
 export const metadata = buildMetadata({
   title: "10 Best Multimeters for RV Owners",
@@ -258,7 +259,7 @@ export default function BestMultimeterForRvPage() {
         </div>
       </section>
 
-      <ReviewArticle
+      <ReviewArticle sources={MULTIMETER_TOPICS}
         picks={picks}
         faqs={faqs}
         howWeChose="We ranked these ten for RV electrical work: CAT rating for shore power and generator outlets, True RMS for distorted generator and inverter AC, µA and mA ranges plus a 10 A jack for house-bank drains, DC resolution for lithium batteries, and temperature for fridge checks. Figures come from maker pages, manuals or official Amazon listings; the ranking is desk research, and only the Fluke 87V, 117 and 115 carry our Hands-on Tested badge."

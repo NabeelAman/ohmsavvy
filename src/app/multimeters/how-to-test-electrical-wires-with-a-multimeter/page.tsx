@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { productImageSrc, skipOptimizer } from "@/lib/images";
 import { ContentLinks } from "@/components/ContentLinks";
 import Link from "@/components/AppLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -85,9 +87,8 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           <div className="rounded-lg border border-border bg-surface-raised shadow-sm overflow-hidden">
             <div className="h-1.5 bg-accent" />
             {pick.image ? (
-              <div className="h-40 flex items-center justify-center bg-surface p-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pick.image} alt="A digital multimeter used for continuity testing" className="h-full object-contain" />
+              <div className="relative h-40 bg-surface">
+                <Image src={productImageSrc(pick.image, 160)} unoptimized={skipOptimizer(pick.image)} alt="A digital multimeter used for continuity testing" fill sizes="160px" loading="eager" className="object-contain p-4" />
               </div>
             ) : null}
             <p className="px-4 py-3 text-xs text-muted leading-5">

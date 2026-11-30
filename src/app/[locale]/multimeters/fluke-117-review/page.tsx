@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { productImageSrc, skipOptimizer } from "@/lib/images";
 import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import { Stars } from "@/components/ui/Stars";
@@ -308,10 +310,9 @@ export default async function LocalizedFluke117ReviewPage({ params }: { params: 
           <Stars rating={pick.rating} />
         </div>
         <div className="grid md:grid-cols-[240px_1fr]">
-          <div className="h-56 flex items-center justify-center bg-gradient-to-b from-surface-raised to-surface border-b md:border-b-0 md:border-r border-border">
+          <div className="relative h-56 flex items-center justify-center bg-gradient-to-b from-surface-raised to-surface border-b md:border-b-0 md:border-r border-border">
             {pick.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={pick.image} alt={pick.name} className="max-h-full max-w-full object-contain p-6" />
+              <Image src={productImageSrc(pick.image, 224)} unoptimized={skipOptimizer(pick.image)} alt={pick.name} fill sizes="224px" priority className="object-contain p-6" />
             ) : null}
           </div>
           <div className="flex flex-col justify-center gap-3 p-5">

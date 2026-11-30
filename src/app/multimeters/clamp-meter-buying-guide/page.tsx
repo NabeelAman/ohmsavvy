@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { productImageSrc, skipOptimizer } from "@/lib/images";
 import { ContentLinks } from "@/components/ContentLinks";
 import Link from "@/components/AppLink";
 import { Button } from "@/components/ui/Button";
@@ -60,9 +62,8 @@ export default function ClampMeterBuyingGuidePage() {
         <div className="rounded-lg border border-border bg-surface-raised overflow-hidden">
           <div className="h-1.5 bg-accent" />
           {pick.image ? (
-            <div className="h-32 flex items-center justify-center bg-surface p-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={pick.image} alt={pick.name} className="h-full object-contain" />
+            <div className="relative h-32 bg-surface">
+                <Image src={productImageSrc(pick.image, 160)} unoptimized={skipOptimizer(pick.image)} alt={pick.name} fill sizes="160px" loading="eager" className="object-contain p-3" />
             </div>
           ) : (
             <div className="relative h-32">

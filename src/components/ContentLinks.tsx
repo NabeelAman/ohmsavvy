@@ -44,6 +44,20 @@ function relatedGuides(guides: ContentEntry[], current?: string): ContentEntry[]
   return [...top, ...rest.slice(0, ROTATING)];
 }
 
+/**
+ * Comparison cards: the closest topical match first, then a per-page rotation, so every
+ * comparison collects inbound links (before, every page showed the same first three).
+ */
+function relatedComparisons(all: ContentEntry[], current?: string): ContentEntry[] {
+  if (!current) return all.slice(0, COMPARISON_LIMIT);
+  const words = slugWords(current);
+  const score = (c: ContentEntry) => [...slugWords(c.href)].filter((w) => words.has(w)).length;
+  const ranked = all.map((c, i) => ({ c, i, s: score(c) })).sort((x, y) => y.s - x.s || x.i - y.i);
+  const top = ranked[0] && ranked[0].s > 0 ? [ranked[0].c] : [];
+  const rest = all.filter((c) => !top.includes(c)).sort((x, y) => hash(current + x.href) - hash(current + y.href));
+  return [...top, ...rest].slice(0, COMPARISON_LIMIT);
+}
+
 function SectionHeader({ label, viewAll }: { label: string; viewAll?: { href: string; text: string } }) {
   return (
     <div className="flex items-baseline justify-between gap-4 mb-4">
@@ -76,7 +90,7 @@ export function ContentLinks({ category, current }: { category: Category; curren
   const allReviews = grouped.review ?? [];
   const allComparisons = grouped.comparison ?? [];
   const reviews = allReviews.filter(notCurrent).slice(0, REVIEW_LIMIT);
-  const comparisons = allComparisons.filter(notCurrent).slice(0, COMPARISON_LIMIT);
+  const comparisons = relatedComparisons(allComparisons.filter(notCurrent), current);
 
   if (guides.length + reviews.length + comparisons.length === 0) return null;
 

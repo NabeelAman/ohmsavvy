@@ -16,6 +16,7 @@ import { SpecValue } from "./ui/SpecValue";
 import { Stars } from "./ui/Stars";
 import { PhotoPlaceholder } from "./PhotoPlaceholder";
 import { categoryOfPick, pickByName } from "@/lib/catalog";
+import { lastUpdated } from "@/lib/page-updated";
 
 export type ComparisonSide = {
   /** Verified Pick from the category's main article — the only source of product facts. */
@@ -171,7 +172,7 @@ export function ProductComparison({ comparison }: { comparison: ProductCompariso
       mainEntityOfPage: url,
       ...(a.pick.image || b.pick.image ? { image: [a.pick.image, b.pick.image].filter(Boolean) } : {}),
       datePublished: comparison.published,
-      dateModified: comparison.updated ?? comparison.published,
+      dateModified: lastUpdated(comparison.path, comparison.updated ?? comparison.published),
       author: AUTHOR_JSON_LD,
       publisher: { "@type": "Organization", name: "OhmSavvy", url: SITE },
     });
@@ -212,7 +213,7 @@ export function ProductComparison({ comparison }: { comparison: ProductCompariso
         <p className="mt-4 text-xs text-muted">
           By <Link prefetch={false} href={AUTHOR.path} rel="author" className="font-medium underline underline-offset-2 hover:text-accent">{AUTHOR.name}</Link>
           {" · "}
-          <time dateTime={comparison.updated ?? comparison.published}>Updated {formatDate(comparison.updated ?? comparison.published)}</time>
+          <time dateTime={lastUpdated(comparison.path, comparison.updated ?? comparison.published)}>Updated {formatDate(lastUpdated(comparison.path, comparison.updated ?? comparison.published))}</time>
           {" · "}
           <Link prefetch={false} href="/how-we-research" className="whitespace-nowrap underline underline-offset-2 hover:text-accent">How we research</Link>
         </p>

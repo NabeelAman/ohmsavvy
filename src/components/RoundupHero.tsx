@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "@/components/AppLink";
 import { content, type Category } from "@/lib/content";
 import { productImageSrc, skipOptimizer } from "@/lib/images";
-import { AUTHOR } from "@/lib/author";
+import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
+import { lastUpdated } from "@/lib/page-updated";
 import type { Pick } from "./ReviewArticle";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
@@ -51,6 +52,19 @@ export function RoundupHero({
   picks: Pick[];
 }) {
   const tone = TONE[category];
+  // Visible date and Article schema agree with the sitemap (see lib/page-updated).
+  const updatedDate = lastUpdated(path, updated);
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: heading,
+    description,
+    url: `${SITE}${path}`,
+    mainEntityOfPage: `${SITE}${path}`,
+    dateModified: updatedDate,
+    author: AUTHOR_JSON_LD,
+    publisher: { "@type": "Organization", name: "OhmSavvy", url: SITE },
+  };
   const top = picks[0];
   const topReview = reviewHrefFor(top.name);
   const tested = picks.filter((p) => p.handsOnTested).length;
@@ -74,6 +88,7 @@ export function RoundupHero({
   return (
     <section className="relative overflow-hidden border-b border-border bg-surface-raised">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd).replace(/</g, "\\u003c") }} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top_left,black_15%,transparent_65%)]"
@@ -112,7 +127,7 @@ export function RoundupHero({
                 </span>
               </span>
               <span className="text-muted">
-                Updated <time dateTime={updated}>{formatDate(updated)}</time>
+                Updated <time dateTime={updatedDate}>{formatDate(updatedDate)}</time>
               </span>
               <Link prefetch={false} href="/how-we-test" className="text-muted underline underline-offset-2 hover:text-accent">How we test</Link>
             </div>

@@ -7,4 +7,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"how-to-measure-voltage-on-a-floating-ground-circuit","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"multimeters","h":64,"c":"$Q2"}]]
-0:{"b":"epGiZ9lKqbf7BU1nYcg1V","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"XtWWrh1Lezasky2OLIwZA","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

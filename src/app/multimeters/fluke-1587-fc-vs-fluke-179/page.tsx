@@ -185,12 +185,12 @@ const comparison: ProductComparisonContent = {
         </p>
         <InfoCards
           items={[
-            { label: "1587 FC: megohms", desc: "50 to 1000 V DC test voltage, readings to 2 GΩ." },
-            { label: "1587 FC: PI/DAR", desc: "Timed ratio tests, trended in the Fluke Connect app." },
-            { label: "1587 FC: no 10 A", desc: "Current stops at 400 mA behind a 0.44 A fuse." },
-            { label: "179: 10 A input", desc: "Full 10 A current range the 1587 FC lacks entirely." },
-            { label: "179: lifetime warranty", desc: "Against the 1587 FC's 3-year (extendable to 5) warranty." },
-            { label: "Same CAT rating", desc: "CAT IV 600V / CAT III 1000V on both meters." },
+            { label: "1587 FC source voltage", desc: "Five steps from 50 V to 1000 V DC, reading up to 2 GΩ." },
+            { label: "1587 FC ratio tests", desc: "PI and DAR timed automatically, saved to Fluke Connect." },
+            { label: "1587 FC current ceiling", desc: "Stops at 400 mA, fused at 0.44 A — no 10 A range." },
+            { label: "179 current ceiling", desc: "Full 10 A input, a range the 1587 FC simply omits." },
+            { label: "179 warranty", desc: "Lifetime, versus the 1587 FC's 3-year (5 with registration)." },
+            { label: "Matching safety rating", desc: "Both meters are CAT IV 600V / CAT III 1000V rated." },
           ]}
         />
         <p className="text-muted leading-7 mt-4">
@@ -254,13 +254,14 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">Why the 179 can&apos;t stand in for an insulation tester</h2>
         <p className="text-muted leading-7 mb-4">
-          Good winding insulation still leaks a tiny current. Apply a known DC voltage between the copper and the
-          frame, measure that leakage, and Ohm&apos;s law gives the insulation resistance. The 1587 FC sources about
-          1 mA at the bottom of each insulation range (for example 1 mA into 1 MΩ at 1000 V) and reads far less
-          through healthy insulation. The 179&apos;s ohms function does something different: it drives a small
-          current at a low test voltage chosen not to damage components. Insulation that reads open at a few volts
-          can still break down at the 480 V a motor sees in service, plus whatever spikes ride on top of it — only a
-          test at or above working voltage reveals that weakness.
+          An insulation test works by forcing the question a running motor never has to answer at low voltage:
+          does the varnish and tape between the copper and the frame hold up under real stress? The 1587 FC pushes
+          as much as 1000 V DC across that barrier and reads the leakage path in megohms — roughly 1 mA at the
+          bottom of each range (1 mA into 1 MΩ at 1000 V, for instance), falling fast once the insulation is
+          actually sound. The 179 has no equivalent source. Its ohms function exists to measure a resistor or a
+          continuity path safely, so it deliberately stays at a voltage too low to stress anything — which means a
+          winding that reads perfectly open on the 179 can still arc over once it sees the 480 V (or more) it meets
+          in service.
         </p>
         <Figure caption={<>A winding-to-frame test on a disconnected three-phase motor. The 179 can probe the same two points but has no voltage source for the job. Reading shown is illustrative.</>}>
           <InsulationTestComparisonDiagram />
@@ -278,24 +279,26 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">PI and DAR: the 1587 FC&apos;s other advantage</h2>
         <p className="text-muted leading-7 mb-4">
-          A single megohm reading moves with temperature and humidity, so it&apos;s hard to judge alone. Ratio tests
-          fix that: clean, dry insulation keeps absorbing charge for minutes, so its resistance climbs over the test;
-          wet or contaminated insulation leaks steadily, so the reading stays flat.
+          One megohm reading, taken in isolation, doesn&apos;t tell you much — temperature and humidity shift it on
+          their own, independent of the insulation&apos;s actual condition. Timing the reading against itself gets
+          around that: insulation that&apos;s dry and sound keeps pulling in charge as the test runs, so the number
+          climbs steadily, while insulation that&apos;s wet or tracked just leaks at a constant rate and goes flat.
         </p>
         <FlowDiagram
           steps={[
-            { label: "De-energize and isolate", sub: "Lock out, lift the feeder, prove dead" },
-            { label: "Apply test voltage", sub: "e.g. 500 V for a 480 V motor (common practice)" },
-            { label: "DAR", sub: "60-second reading ÷ 30-second reading" },
-            { label: "PI", sub: "10-minute reading ÷ 1-minute reading" },
-            { label: "Discharge and log", sub: "Auto discharge; save to Fluke Connect" },
+            { label: "Lock out and verify dead", sub: "Isolate the circuit, lift the feeder, confirm no voltage" },
+            { label: "Select the test voltage", sub: "e.g. 500 V DC for a 480 V motor (common practice)" },
+            { label: "Read DAR", sub: "Ratio of the 60-second to the 30-second reading" },
+            { label: "Read PI", sub: "Ratio of the 10-minute to the 1-minute reading" },
+            { label: "Discharge, then log", sub: "Meter auto-discharges; result saved to Fluke Connect" },
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          A PI of 2.0 or more is the guideline commonly cited from IEEE 43 for most modern motor insulation classes;
-          follow your plant&apos;s or the motor maker&apos;s acceptance criteria where they exist. The 179 has no
-          equivalent function — Min/Max-Average on the 179 tracks a changing reading over a session, but it doesn&apos;t
-          time a ratio test or push a stress voltage through the insulation.
+          IEEE 43 guidance is commonly cited for a PI of 2.0 or better across most modern motor insulation classes —
+          check your plant&apos;s or the motor maker&apos;s own acceptance criteria where one exists. There&apos;s
+          nothing on the 179 that substitutes for this: its Min/Max-Average feature watches a reading change during
+          a session, but it has no timer tied to a ratio and no way to put a stress voltage across the insulation in
+          the first place.
         </p>
       </section>
 
@@ -351,15 +354,16 @@ const comparison: ProductComparisonContent = {
         </p>
       </section>
 
-      <Callout title="Safety: insulation testing puts high voltage on purpose">
-        An insulation tester generates up to 1000 V DC on its own, so treat the leads as live the whole time the test
-        runs. Before testing, de-energize the equipment, lock and tag it out, and prove it dead with a meter on a
-        known live source before and after. Disconnect the motor or cable at both ends so the test voltage can&apos;t
-        reach drives, capacitors, surge protectors or electronics, which it can destroy. Keep everyone clear of the
-        far end of a cable under test. Afterward, let the 1587 FC discharge the circuit (Fluke quotes under 0.5 s for
-        1 µF or less; long cables can hold more) and confirm zero volts before touching conductors. The 30 V lockout
-        is a backstop, not a substitute for lockout/tagout. If the equipment is part of a service or utility feed,
-        call a qualified electrician.
+      <Callout title="The 1587 FC makes its own high voltage — plan around that">
+        Running an insulation test means the meter itself puts up to 1000 V DC on the leads, so handle them as a
+        live circuit from the moment the test starts until well after it ends. Lock out and tag the equipment first,
+        and confirm zero volts on it with a meter and a known live source before you connect the 1587 FC at all.
+        Disconnect both ends of the motor or cable under test — drives, surge protectors, capacitors and other
+        electronics on the line can be destroyed by the test voltage, and anyone near the far end of a long cable
+        run should stay clear while the test is in progress. When it&apos;s done, let the meter&apos;s auto-discharge finish
+        (Fluke states under 0.5 s for 1 µF of capacitance, more for a long cable run) and verify zero volts again
+        before anyone touches a conductor. Treat the 30 V inhibit as a safety backstop, not a replacement for proper
+        lockout/tagout, and bring in a qualified electrician for anything tied to a service or utility feed.
       </Callout>
     </>
   ),

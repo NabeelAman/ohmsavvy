@@ -99,7 +99,14 @@ export function ContentLinks({ category, current }: { category: Category; curren
   return (
     <section className="border-t border-border bg-surface-raised">
       <div className="mx-auto max-w-6xl px-6 py-14 space-y-12">
-        <p className="text-2xl font-semibold">More {label} guides and reviews</p>
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="text-2xl font-semibold">More {label} guides and reviews</p>
+          {current !== `/${category}` && (
+            <Link href={`/${category}`} className="py-1 text-sm font-medium text-accent hover:underline whitespace-nowrap">
+              {label[0].toUpperCase() + label.slice(1)} hub →
+            </Link>
+          )}
+        </div>
 
         {guides.length > 0 && (
           <div>

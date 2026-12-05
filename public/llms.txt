@@ -1,0 +1,39 @@
+# OhmSavvy
+
+> OhmSavvy (ohmsavvy.com) is an independent US buying-guide and how-to site for electronics test tools: multimeters, clamp meters, soldering irons and oscilloscopes. Product specs come only from manufacturer datasheets/manuals or the official Amazon listing. A rating of 4.8 means the product was bought and tested hands-on by the owner. OhmSavvy earns Amazon Associates commissions; this does not change rankings.
+
+## Buying guides
+- [Best multimeters](https://ohmsavvy.com/multimeters/best-multimeters): ranked multimeter picks for every budget and use
+- [Best multimeter for electricians](https://ohmsavvy.com/multimeters/best-multimeter-for-electricians): CAT III/IV-rated meters for trade work
+- [Best multimeter for automotive](https://ohmsavvy.com/multimeters/best-multimeter-for-automotive): meters for car electrical diagnosis
+- [Best multimeter for home use](https://ohmsavvy.com/multimeters/best-multimeter-for-home-use): simple, safe meters for household jobs
+- [Best multimeter for beginners](https://ohmsavvy.com/multimeters/best-multimeter-for-beginners): easy first meters
+- [Best multimeter under $100](https://ohmsavvy.com/multimeters/best-multimeter-under-100): budget picks
+- [Multimeter buying guide](https://ohmsavvy.com/multimeters/multimeter-buying-guide): what specs and safety ratings matter
+- [Clamp meter buying guide](https://ohmsavvy.com/multimeters/clamp-meter-buying-guide): choosing a clamp meter
+- [Best soldering irons](https://ohmsavvy.com/soldering-irons/best-soldering-irons): soldering stations and irons ranked
+- [Best beginner oscilloscopes](https://ohmsavvy.com/oscilloscopes/best-beginner-oscilloscopes): entry-level scopes ranked
+
+## Reviews and comparisons
+- [Fluke 117 review](https://ohmsavvy.com/multimeters/fluke-117-review): hands-on tested
+- [Fluke 115 review](https://ohmsavvy.com/multimeters/fluke-115-review): hands-on tested
+- [Fluke 115 vs Fluke 117](https://ohmsavvy.com/multimeters/fluke-115-vs-fluke-117)
+- [Fluke 117 vs Fluke 87V](https://ohmsavvy.com/multimeters/fluke-117-vs-fluke-87v)
+- [Multimeter reviews](https://ohmsavvy.com/multimeters/reviews) and [comparisons](https://ohmsavvy.com/multimeters/comparisons)
+- [Soldering iron reviews](https://ohmsavvy.com/soldering-irons/reviews) and [comparisons](https://ohmsavvy.com/soldering-irons/comparisons)
+- [Oscilloscope reviews](https://ohmsavvy.com/oscilloscopes/reviews) and [comparisons](https://ohmsavvy.com/oscilloscopes/comparisons)
+
+## How-to and troubleshooting guides
+- [How to use a multimeter](https://ohmsavvy.com/multimeters/how-to-use-a-multimeter)
+- [How to test a capacitor with a multimeter](https://ohmsavvy.com/multimeters/how-to-test-a-capacitor-with-a-multimeter)
+- [How to test an alternator with a multimeter](https://ohmsavvy.com/multimeters/how-to-test-an-alternator-with-a-multimeter)
+- [How to test a 12V battery under load](https://ohmsavvy.com/multimeters/how-to-test-a-12v-battery-under-load)
+- [Why does a circuit breaker keep tripping?](https://ohmsavvy.com/multimeters/why-does-a-circuit-breaker-keep-tripping)
+- [All multimeter guides](https://ohmsavvy.com/multimeters/guides), [soldering guides](https://ohmsavvy.com/soldering-irons/guides), [oscilloscope guides](https://ohmsavvy.com/oscilloscopes/guides)
+
+## About
+- [How we test](https://ohmsavvy.com/how-we-test)
+- [How we research](https://ohmsavvy.com/how-we-research)
+- [Editorial policy](https://ohmsavvy.com/editorial-policy)
+- [Affiliate disclosure](https://ohmsavvy.com/affiliate-disclosure)
+- [Sitemap](https://ohmsavvy.com/sitemap.xml)

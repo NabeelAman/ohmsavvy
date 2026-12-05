@@ -1,4 +1,5 @@
 import lastMod from "@/lib/sitemap-lastmod.json";
+import publishedJson from "@/lib/page-published.json";
 
 const LAST_MOD = lastMod as Record<string, string>;
 
@@ -15,4 +16,14 @@ export function lastUpdated(path: string | undefined, fallback?: string): string
   if (!fromGit) return fallback;
   if (!fallback) return fromGit;
   return fromGit > fallback ? fromGit : fallback;
+}
+
+const PUBLISHED = publishedJson as Record<string, string>;
+
+/**
+ * Article datePublished for pages that don't declare a `published` date: the day the page's file was first
+ * committed (scripts/update-sitemap-lastmod.mjs writes src/lib/page-published.json from git before every deploy).
+ */
+export function firstPublished(path: string | undefined): string | undefined {
+  return path ? PUBLISHED[path] : undefined;
 }

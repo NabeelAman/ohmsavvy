@@ -74,6 +74,8 @@ export const metadata: Metadata = {
   },
   other: {
     "google-adsense-account": ADSENSE_CLIENT,
+    // Pinterest website claim for the OhmSavvy business account (2026-12-05).
+    "p:domain_verify": "aeadd2ff868b8a93c58eb5cba2a86bd1",
   },
 };
 

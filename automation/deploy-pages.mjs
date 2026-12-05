@@ -70,6 +70,7 @@ try { run("npx next build", BUILD); } catch (e) {
 if (!existsSync(resolve(BUILD, "out", "index.html"))) throw new Error("Build produced no out/index.html.");
 // Translated pages are exported as lang="en" (the root layout owns <html>); give them their own language.
 log(run(`node automation/fix-locale-lang.mjs "${resolve(BUILD, "out")}"`, BUILD));
+log(run(`node automation/trailing-slash-stubs.mjs "${resolve(BUILD, "out")}"`, BUILD));
 
 // 3. Copy into gh-pages and push.
 run("git checkout -q --detach origin/gh-pages", PAGES);

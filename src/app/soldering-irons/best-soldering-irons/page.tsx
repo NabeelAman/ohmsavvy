@@ -383,7 +383,7 @@ export default function BestSolderingIronsPage() {
         heading="Best Soldering Irons and Stations of 2026"
         description="The best soldering iron for most people is the Hakko FX-888DX, an ESD-safe 100W station with T18 tips and a 50–480°C range. For portable work, the USB-C Pinecil V2 is our pick. Every iron below is ranked on published power, temperature range, control and ESD safety."
         updated="2026-10-21"
-        picks={picks}
+        picks={picks.filter((p) => !p.unavailable).slice(0, 10)}
       />
       <section className="mx-auto max-w-6xl px-6 pt-12">
         <div className="max-w-4xl space-y-8">
@@ -528,6 +528,7 @@ export default function BestSolderingIronsPage() {
       <ReviewArticle sources={SOLDERING_TOPICS}
         hideByline
         picks={picks}
+        maxRanked={10}
         faqs={faqs}
         advice={advice}
         howWeChose="We compared power, heat-up time, temperature control, and tip availability, weighing portable irons and bench stations against how often and where you will actually solder."

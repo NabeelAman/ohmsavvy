@@ -574,7 +574,7 @@ export default function BestMultimetersPage() {
         heading="Best Multimeters: Find the One That Fits Your Work"
         description="The best multimeter for most people is the Fluke 117: True RMS, CAT III 600V, LoZ and built-in non-contact voltage, and we have tested it ourselves. On a budget, the UNI-T UT139C keeps True RMS and CAT III 600V for far less; below, every pick is compared on safety rating, accuracy and value."
         updated="2026-10-21"
-        picks={picks}
+        picks={picks.filter((p) => !p.unavailable).slice(0, 10)}
       />
       <section className="mx-auto max-w-6xl px-6 pt-12">
         <div className="max-w-4xl space-y-8">
@@ -723,6 +723,7 @@ export default function BestMultimetersPage() {
       <ReviewArticle sources={MULTIMETER_TOPICS}
         hideByline
         picks={picks}
+        maxRanked={10}
         faqs={faqs}
         advice={advice}
         howWeChose="We started from the multimeters most often recommended by electricians and hobbyists, then compared CAT safety rating, True RMS, resolution, and extras like NCV and low-impedance mode against the work each kind of buyer actually does."

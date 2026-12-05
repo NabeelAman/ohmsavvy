@@ -976,7 +976,7 @@ export default function BestOscilloscopesPage() {
         heading="Best Beginner Oscilloscopes: Which One Should You Buy?"
         description="For most beginners the best oscilloscope is the Rigol DS1054Z: four 50 MHz channels, a 7-inch screen and years of tutorials, and we have tested it. Want 12-bit detail and a touchscreen? The Rigol DHO804 is the step up. Below, bandwidth, sample rate and channels explained simply, with picks for every budget."
         updated="2026-10-21"
-        picks={picks}
+        picks={picks.filter((p) => !p.unavailable).slice(0, 10)}
       />
       <section className="mx-auto max-w-6xl px-6 pt-12">
         <div className="max-w-4xl space-y-8">
@@ -1162,6 +1162,7 @@ export default function BestOscilloscopesPage() {
       <ReviewArticle sources={SCOPE_TOPICS}
         hideByline
         picks={picks}
+        maxRanked={10}
         faqs={faqs}
         advice={advice}
         howWeChose="We compared bandwidth, channel count, and sample rate against the signals beginners and hobbyists actually measure, from audio-range work to microcontroller debugging."

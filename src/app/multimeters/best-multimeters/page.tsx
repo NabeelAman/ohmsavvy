@@ -212,8 +212,11 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Value Auto-Ranging",
+    // Photo: meters.uni-trend.com's own UT139C image went unreachable (site-wide outage, checked 2026-12-05,
+    // not just this one path) — swapped to the Amazon main image of the exact ASIN B081RBJ94W, which shows
+    // "UT139C" and "6000 Counts True RMS Multimeter" on the device, confirmed by downloading and viewing it.
     name: "UNI-T UT139C",
-    image: "https://meters.uni-trend.com/wp-content/uploads/2022/04/UT139C_1.jpg",
+    image: "https://m.media-amazon.com/images/I/71FOsMCiCGS._SX425_.jpg",
     rating: 4.4,
     bottomLine: "True RMS and auto-ranging at a price that undercuts most of this list.",
     verdict:

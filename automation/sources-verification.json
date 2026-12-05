@@ -1,7 +1,7 @@
 {
- "checked": "2026-11-30T21:16:21.689Z",
+ "checked": "2026-12-05T15:39:15.945Z",
  "total": 122,
- "ok": 122,
+ "ok": 117,
  "results": [
   {
    "url": "https://webstore.iec.ch/en/publication/59769",
@@ -13,7 +13,7 @@
    "title": "IEC 61010-1:2010+AMD1:2016 CSV | IEC",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:20.098Z"
+   "checkedAt": "2026-12-05T15:16:18.096Z"
   },
   {
    "url": "https://webstore.iec.ch/en/publication/4285",
@@ -25,7 +25,7 @@
    "title": "IEC 61010-2-030:2010 | IEC",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:21.382Z"
+   "checkedAt": "2026-12-05T15:16:19.804Z"
   },
   {
    "url": "https://webstore.iec.ch/en/publication/75916",
@@ -37,7 +37,7 @@
    "title": "IEC 61010-2-033:2023 | IEC",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:22.653Z"
+   "checkedAt": "2026-12-05T15:16:21.691Z"
   },
   {
    "url": "https://webstore.iec.ch/en/publication/75917",
@@ -49,7 +49,7 @@
    "title": "IEC 61010-2-032:2023 | IEC",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:24.054Z"
+   "checkedAt": "2026-12-05T15:16:23.295Z"
   },
   {
    "url": "https://webstore.iec.ch/en/publication/81135",
@@ -61,7 +61,7 @@
    "title": "IEC 61010-031:2022 CMV | IEC",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:25.362Z"
+   "checkedAt": "2026-12-05T15:16:24.866Z"
   },
   {
    "url": "https://media.fluke.com/51012112-8f43-4aa7-a30a-b2e3016e8f2f_original%20file.pdf",
@@ -73,7 +73,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:26.985Z"
+   "checkedAt": "2026-12-05T15:16:26.540Z"
   },
   {
    "url": "https://www.osha.gov/electrical",
@@ -85,7 +85,7 @@
    "title": "Electrical - Overview | Occupational Safety and Health Administration",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:28.673Z"
+   "checkedAt": "2026-12-05T15:16:28.276Z"
   },
   {
    "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
@@ -97,7 +97,7 @@
    "title": "1910.333 - Selection and use of work practices. | Occupational Safety and Health Administration",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:30.147Z"
+   "checkedAt": "2026-12-05T15:16:29.746Z"
   },
   {
    "url": "https://www.nfpa.org/product/nfpa-70e-standard/p0070ecode",
@@ -105,11 +105,11 @@
    "status": 200,
    "final": "https://www.nfpa.org/product/nfpa-70e-standard/p0070ecode",
    "type": "text/html; charset=utf-8",
-   "bytes": 356347,
+   "bytes": 345537,
    "title": "NFPA 70E, Standard for Electrical Safety in the Workplace",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:33.556Z"
+   "checkedAt": "2026-12-05T15:16:32.235Z"
   },
   {
    "url": "https://www.electronics.org/news-release/ipc-releases-j-revisions-two-leading-standards-electronics-assembly",
@@ -117,11 +117,11 @@
    "status": 200,
    "final": "https://www.electronics.org/news-release/ipc-releases-j-revisions-two-leading-standards-electronics-assembly",
    "type": "text/html; charset=utf-8",
-   "bytes": 90049,
+   "bytes": 92838,
    "title": "IPC Releases “J” Revisions to Two Leading Standards for Electronics Assembly | electronics.org",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:35.865Z"
+   "checkedAt": "2026-12-05T15:16:35.158Z"
   },
   {
    "url": "https://www.electronics.org/TOC/IPC-A-610J_TOC.pdf",
@@ -133,7 +133,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:37.680Z"
+   "checkedAt": "2026-12-05T15:16:36.926Z"
   },
   {
    "url": "https://www.osha.gov/lead",
@@ -145,7 +145,7 @@
    "title": "Lead - Overview | Occupational Safety and Health Administration",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:39.448Z"
+   "checkedAt": "2026-12-05T15:16:39.039Z"
   },
   {
    "url": "https://www.hse.gov.uk/pubns/indg249.htm",
@@ -157,7 +157,7 @@
    "title": "Controlling health risks from rosin (colophony)-based solder flux fume - HSE",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:40.917Z"
+   "checkedAt": "2026-12-05T15:16:40.608Z"
   },
   {
    "url": "https://www.kleintools.com/catalog/multimeters/digital-multimeter-auto-ranging-600v",
@@ -165,11 +165,11 @@
    "status": 200,
    "final": "https://www.kleintools.com/catalog/multimeters/digital-multimeter-auto-ranging-600v",
    "type": "text/html; charset=utf-8",
-   "bytes": 123791,
+   "bytes": 123544,
    "title": "Digital Multimeter, Auto-Ranging, 600V - MM400 | Klein Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:42.332Z"
+   "checkedAt": "2026-12-05T15:16:42.389Z"
   },
   {
    "url": "https://data.kleintools.com/sites/all/product_assets/documents/instructions/klein/MM400_1390110ART_WEB.pdf",
@@ -181,7 +181,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:45.525Z"
+   "checkedAt": "2026-12-05T15:16:45.463Z"
   },
   {
    "url": "https://www.kleintools.com/product/MM450",
@@ -189,11 +189,11 @@
    "status": 200,
    "final": "https://www.kleintools.com/catalog/multimeters/slim-digital-multimeter-trms-auto-ranging-600v-temp",
    "type": "text/html; charset=utf-8",
-   "bytes": 126671,
+   "bytes": 126424,
    "title": "Slim Digital Multimeter, TRMS Auto-Ranging, 600V, Temp - MM450 | Klein Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:47.703Z"
+   "checkedAt": "2026-12-05T15:16:47.162Z"
   },
   {
    "url": "https://data.kleintools.com/sites/all/product_assets/documents/instructions/klein/MM450%20Instructions_web.pdf",
@@ -205,7 +205,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:50.854Z"
+   "checkedAt": "2026-12-05T15:16:50.279Z"
   },
   {
    "url": "https://www.kleintools.com/product/MM420",
@@ -213,11 +213,11 @@
    "status": 200,
    "final": "https://www.kleintools.com/catalog/multimeters/digital-multimeter-auto-ranging-600v-0",
    "type": "text/html; charset=utf-8",
-   "bytes": 127434,
+   "bytes": 127187,
    "title": "Digital Multimeter, Auto-Ranging, 600V - MM420 | Klein Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:53.073Z"
+   "checkedAt": "2026-12-05T15:16:52.333Z"
   },
   {
    "url": "https://www.kleintools.com/product/MM720",
@@ -225,11 +225,11 @@
    "status": 200,
    "final": "https://www.kleintools.com/catalog/multimeters/digital-multimeter-trms-auto-ranging-1000v-temp-low-impedance",
    "type": "text/html; charset=utf-8",
-   "bytes": 120208,
+   "bytes": 119961,
    "title": "Digital Multimeter, TRMS Auto-Ranging, 1000V, Temp, Low Impedance - MM720 | Klein Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:55.127Z"
+   "checkedAt": "2026-12-05T15:16:54.279Z"
   },
   {
    "url": "https://data.kleintools.com/sites/all/product_assets/documents/instructions/klein/MM720_Manual_Web.pdf",
@@ -241,7 +241,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:49:58.394Z"
+   "checkedAt": "2026-12-05T15:16:57.545Z"
   },
   {
    "url": "https://www.kleintools.com/product/MM325",
@@ -249,11 +249,11 @@
    "status": 200,
    "final": "https://www.kleintools.com/catalog/multimeters/digital-multimeter-manual-ranging-600v-0",
    "type": "text/html; charset=utf-8",
-   "bytes": 126839,
+   "bytes": 126592,
    "title": "Digital Multimeter, Manual-Ranging, 600V - MM325 | Klein Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:00.134Z"
+   "checkedAt": "2026-12-05T15:16:59.528Z"
   },
   {
    "url": "https://data.kleintools.com/sites/all/product_assets/documents/instructions/klein/MM325%20Instructions_web.pdf",
@@ -265,7 +265,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:10.449Z"
+   "checkedAt": "2026-12-05T15:17:02.580Z"
   },
   {
    "url": "https://www.kleintools.com/product/MM460S",
@@ -273,11 +273,11 @@
    "status": 200,
    "final": "https://www.kleintools.com/catalog/multimeters/smart-digital-multimeter-600v-acdc-auto-ranging",
    "type": "text/html; charset=utf-8",
-   "bytes": 119480,
+   "bytes": 119233,
    "title": "Smart Digital Multimeter, 600V AC/DC Auto-Ranging - MM460S | Klein Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:12.061Z"
+   "checkedAt": "2026-12-05T15:17:04.186Z"
   },
   {
    "url": "https://www.kleintools.com/product/CL445",
@@ -285,11 +285,11 @@
    "status": 200,
    "final": "https://www.kleintools.com/catalog/clamp-meters/hvac-clamp-meter-0",
    "type": "text/html; charset=utf-8",
-   "bytes": 127957,
+   "bytes": 127710,
    "title": "HVAC Clamp Meter - CL445 | Klein Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:14.192Z"
+   "checkedAt": "2026-12-05T15:17:05.766Z"
   },
   {
    "url": "https://www.milwaukeetool.com/products/details/400-amp-clamp-meter/2235-20",
@@ -301,7 +301,7 @@
    "title": "400 Amp Clamp Meter | Milwaukee Tool",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:17.753Z"
+   "checkedAt": "2026-12-05T15:17:09.126Z"
   },
   {
    "url": "https://www.southwire.com/tools-equipment/test-measurement/14070t-multimeter-techpro-trms/p/63018240",
@@ -309,11 +309,11 @@
    "status": 200,
    "final": "https://www.southwire.com/tools-equipment/test-measurement/14070t-multimeter-techpro-trms/p/63018240",
    "type": "text/html;charset=UTF-8",
-   "bytes": 87168,
+   "bytes": 87167,
    "title": "14070T, MULTIMETER TECHPRO TRMS | Southwire",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:19.740Z"
+   "checkedAt": "2026-12-05T15:17:11.263Z"
   },
   {
    "url": "https://www.southwire.com/tools-equipment/test-measurement/16030a-multimeter-autoselect/p/63019140",
@@ -321,11 +321,11 @@
    "status": 200,
    "final": "https://www.southwire.com/tools-equipment/test-measurement/16030a-multimeter-autoselect/p/63019140",
    "type": "text/html;charset=UTF-8",
-   "bytes": 80254,
+   "bytes": 80253,
    "title": "16030A, MULTIMETER AUTOSELECT | Southwire",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:21.427Z"
+   "checkedAt": "2026-12-05T15:17:12.945Z"
   },
   {
    "url": "https://www.craftsman.com/en-us/product/cmmt14171/600v-max-auto-digital-multimeter",
@@ -333,11 +333,11 @@
    "status": 200,
    "final": "https://www.craftsman.com/en-us/product/cmmt14171/600v-max-auto-digital-multimeter",
    "type": "text/html; charset=utf-8",
-   "bytes": 762615,
+   "bytes": 763222,
    "title": "600V Max Auto Digital Multimeter",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:22.833Z"
+   "checkedAt": "2026-12-05T15:17:14.353Z"
   },
   {
    "url": "https://www.extech.com/products/ex330/",
@@ -345,11 +345,11 @@
    "status": 200,
    "final": "https://www.extech.com/products/ex330/",
    "type": "text/html; charset=utf-8",
-   "bytes": 253439,
+   "bytes": 253425,
    "title": "Extech EX330: 12 Function Mini MultiMeter &#x2B; Non-Contact Voltage Detector | Extech",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:25.411Z"
+   "checkedAt": "2026-12-05T15:17:16.855Z"
   },
   {
    "url": "https://www.extech.com/products/ex355/",
@@ -357,11 +357,11 @@
    "status": 200,
    "final": "https://www.extech.com/products/ex355/",
    "type": "text/html; charset=utf-8",
-   "bytes": 254490,
+   "bytes": 254550,
    "title": "Extech EX355: 12 Function True RMS Multimeter &#x2B; NCV | Extech",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:27.774Z"
+   "checkedAt": "2026-12-05T15:17:19.108Z"
   },
   {
    "url": "https://www.astroai.com/astroai-digital-multimeter-trms-6000-counts/ap/100019",
@@ -369,11 +369,11 @@
    "status": 200,
    "final": "https://www.astroai.com/astroai-digital-multimeter-trms-6000-counts/ap/100019",
    "type": "text/html; charset=utf-8",
-   "bytes": 425897,
+   "bytes": 424135,
    "title": "AstroAI DM6000AR Digital Multimeter 6000 Counts, Measures Voltage, Current, Resistance, Diodes, Continuity, Duty-Cycle Capacitance, Temperature, and More",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:31.870Z"
+   "checkedAt": "2026-12-05T15:17:22.155Z"
   },
   {
    "url": "https://www.astroai.com/digital-multimeter-2000-counts-am33d/ap/100071",
@@ -381,11 +381,11 @@
    "status": 200,
    "final": "https://www.astroai.com/digital-multimeter-2000-counts-am33d/ap/100071",
    "type": "text/html; charset=utf-8",
-   "bytes": 423195,
+   "bytes": 422340,
    "title": "AstroAI Digital Multimeter Tester 2000 Counts with DC AC Voltmeter and Ohm Volt Amp Meter; Measures Voltage, Current, Resistance, Continuity and Diode, Blue",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:35.216Z"
+   "checkedAt": "2026-12-05T15:17:24.795Z"
   },
   {
    "url": "https://www.brymen.com/PD02BM230_235.html",
@@ -397,7 +397,7 @@
    "title": "BRYMEN",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:36.973Z"
+   "checkedAt": "2026-12-05T15:17:26.865Z"
   },
   {
    "url": "http://www.brymen.com/images/ProductsList/BM230_List/BM230_Catalog.pdf",
@@ -409,67 +409,77 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:39.217Z"
+   "checkedAt": "2026-12-05T15:17:29.996Z"
   },
   {
    "url": "https://meters.uni-trend.com/product/ut139-series/",
-   "ok": true,
-   "status": 200,
-   "final": "https://meters.uni-trend.com/product/ut139-series/",
-   "type": "text/html; charset=UTF-8",
-   "bytes": 351711,
-   "title": "UT139 Series True RMS Digital Multimeters &#045; UNI-T Meters | Test &amp; Measurement Tools and Solutions",
-   "attempts": 1,
-   "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:44.144Z"
+   "ok": false,
+   "status": 0,
+   "final": "chrome-error://chromewebdata/",
+   "title": "Loading https://meters.uni-trend.com/product/ut139-series/",
+   "h1": "",
+   "attempts": 3,
+   "method": "playwright-chrome",
+   "httpGet": {
+    "status": 0
+   },
+   "checkedAt": "2026-12-05T15:20:11.289Z"
   },
   {
    "url": "https://meters.uni-trend.com/product/ut181a/",
-   "ok": true,
-   "status": 200,
-   "final": "https://meters.uni-trend.com/product/ut181a/",
-   "type": "text/html; charset=UTF-8",
-   "bytes": 351765,
-   "title": "UT181A True RMS Datalogging Multimeter &#045; UNI-T Meters | Test &amp; Measurement Tools and Solutions",
-   "attempts": 1,
-   "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:50.289Z"
+   "ok": false,
+   "status": 0,
+   "final": "chrome-error://chromewebdata/",
+   "title": "Loading https://meters.uni-trend.com/product/ut181a/",
+   "h1": "",
+   "attempts": 3,
+   "method": "playwright-chrome",
+   "httpGet": {
+    "status": 0
+   },
+   "checkedAt": "2026-12-05T15:22:51.868Z"
   },
   {
    "url": "https://meters.uni-trend.com/product/ut61plus-series/",
-   "ok": true,
-   "status": 200,
-   "final": "https://meters.uni-trend.com/product/ut61plus-series/",
-   "type": "text/html; charset=UTF-8",
-   "bytes": 357025,
-   "title": "UT61+ Series 1000V True RMS Digital Multimeters &#045; UNI-T Meters | Test &amp; Measurement Tools and Solutions",
-   "attempts": 1,
-   "method": "http-get",
-   "checkedAt": "2026-11-30T20:50:55.791Z"
+   "ok": false,
+   "status": 0,
+   "final": "chrome-error://chromewebdata/",
+   "title": "Loading https://meters.uni-trend.com/product/ut61plus-series/",
+   "h1": "",
+   "attempts": 3,
+   "method": "playwright-chrome",
+   "httpGet": {
+    "status": 0
+   },
+   "checkedAt": "2026-12-05T15:25:32.009Z"
   },
   {
    "url": "https://meters.uni-trend.com/product/ut620a/",
-   "ok": true,
-   "status": 200,
-   "final": "https://meters.uni-trend.com/product/ut620a/",
-   "type": "text/html; charset=UTF-8",
-   "bytes": 340735,
-   "title": "UT620A Digital Micro Ohm Meter &#045; UNI-T Meters | Test &amp; Measurement Tools and Solutions",
-   "attempts": 1,
-   "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:03.632Z"
+   "ok": false,
+   "status": 0,
+   "final": "chrome-error://chromewebdata/",
+   "title": "Loading https://meters.uni-trend.com/product/ut620a/",
+   "h1": "",
+   "attempts": 3,
+   "method": "playwright-chrome",
+   "httpGet": {
+    "status": 0
+   },
+   "checkedAt": "2026-12-05T15:28:12.381Z"
   },
   {
    "url": "https://meters.uni-trend.com/product/ut620cplus-micro-ohmmeter/",
-   "ok": true,
-   "status": 200,
-   "final": "https://meters.uni-trend.com/product/ut620cplus-micro-ohmmeter/",
-   "type": "text/html; charset=UTF-8",
-   "bytes": 338384,
-   "title": "UT620C+ Micro-ohmmeter &#045; UNI-T Meters | Test &amp; Measurement Tools and Solutions",
-   "attempts": 1,
-   "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:09.442Z"
+   "ok": false,
+   "status": 0,
+   "final": "chrome-error://chromewebdata/",
+   "title": "Loading https://meters.uni-trend.com/product/ut620cplus-micro-ohmmeter/",
+   "h1": "",
+   "attempts": 3,
+   "method": "playwright-chrome",
+   "httpGet": {
+    "status": 0
+   },
+   "checkedAt": "2026-12-05T15:30:52.948Z"
   },
   {
    "url": "https://www.fieldpiece.com/product/sc260-compact-clamp-meter-with-true-rms/",
@@ -477,11 +487,11 @@
    "status": 200,
    "final": "https://www.fieldpiece.com/product/sc260-compact-clamp-meter-with-true-rms/",
    "type": "text/html; charset=UTF-8",
-   "bytes": 172129,
+   "bytes": 172785,
    "title": "SC260 - 400A Compact Clamp Meter With True RMS | Fieldpiece Instruments",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:12.329Z"
+   "checkedAt": "2026-12-05T15:30:54.498Z"
   },
   {
    "url": "https://www.fieldpiece.com/product/sc480-wireless-power-clamp-meter/",
@@ -489,11 +499,11 @@
    "status": 200,
    "final": "https://www.fieldpiece.com/product/sc480-wireless-power-clamp-meter/",
    "type": "text/html; charset=UTF-8",
-   "bytes": 166994,
+   "bytes": 169369,
    "title": "SC480 - 600A Wireless Power Clamp Meter | Fieldpiece Instruments",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:13.686Z"
+   "checkedAt": "2026-12-05T15:30:56.773Z"
   },
   {
    "url": "https://www.hioki.com/us-en/products/testers/dmm-3/id_5777",
@@ -505,7 +515,7 @@
    "title": "DIGITAL MULTIMETER DT4256 | HIOKI",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:17.213Z"
+   "checkedAt": "2026-12-05T15:30:58.228Z"
   },
   {
    "url": "https://www.hioki.com/sites/default/files/2021-04/DT4251A981-04.pdf",
@@ -517,7 +527,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:22.299Z"
+   "checkedAt": "2026-12-05T15:31:05.313Z"
   },
   {
    "url": "https://www.ueitest.com/ECommerce/product/dl579/600a-dual-display-trms-clamp-w-tempcapacitance",
@@ -525,11 +535,11 @@
    "status": 200,
    "final": "https://www.ueitest.com/ECommerce/product/dl579/600a-dual-display-trms-clamp-w-tempcapacitance",
    "type": "text/html; charset=utf-8",
-   "bytes": 166789,
+   "bytes": 167002,
    "title": "DL579 - 600A DUAL DISPLAY TRMS CLAMP W/ TEMP/INRUSH | Kane USA",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:28.404Z"
+   "checkedAt": "2026-12-05T15:31:11.449Z"
   },
   {
    "url": "https://www.ueitest.com/ecommerce/site/content/PDFs/DL579/DL579_MAN_ENG_202153.pdf",
@@ -541,7 +551,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:51:48.015Z"
+   "checkedAt": "2026-12-05T15:31:38.270Z"
   },
   {
    "url": "https://www.innova.com/products/auto-ranging-dmm-3320",
@@ -556,7 +566,7 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T20:52:25.079Z"
+   "checkedAt": "2026-12-05T15:32:04.681Z"
   },
   {
    "url": "https://www.innova.com/products/automotive-dmm-3340",
@@ -571,7 +581,7 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T20:52:58.885Z"
+   "checkedAt": "2026-12-05T15:32:31.876Z"
   },
   {
    "url": "https://powerprobe.com/en/dm300auto-your-new-power-probe-automotive-multimeter/",
@@ -579,11 +589,11 @@
    "status": 200,
    "final": "https://powerprobe.com/en/dm300auto-your-new-power-probe-automotive-multimeter/",
    "type": "text/html; charset=UTF-8",
-   "bytes": 183388,
+   "bytes": 183072,
    "title": "DM300AUTO your new Power Probe Automotive Multimeter &#8211; Power Probe",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:53:00.326Z"
+   "checkedAt": "2026-12-05T15:32:33.178Z"
   },
   {
    "url": "https://kaiweets.com/products/ht118a-digital-multimeter",
@@ -598,7 +608,7 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T20:53:49.946Z"
+   "checkedAt": "2026-12-05T15:32:57.317Z"
   },
   {
    "url": "https://kaiweets.com/products/ht118e-20000-counts-digital-multimeter",
@@ -613,7 +623,7 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T20:54:15.947Z"
+   "checkedAt": "2026-12-05T15:33:21.955Z"
   },
   {
    "url": "https://kaiweets.com/products/ht208d-1000a-inrush-clamp-meter",
@@ -628,7 +638,7 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T20:57:18.150Z"
+   "checkedAt": "2026-12-05T15:33:45.908Z"
   },
   {
    "url": "https://www.rigolna.com/products/digital-oscilloscopes/1000z/",
@@ -636,11 +646,11 @@
    "status": 200,
    "final": "https://www.rigolna.com/products/digital-oscilloscopes/1000z/",
    "type": "text/html; charset=utf-8",
-   "bytes": 437593,
+   "bytes": 431069,
    "title": "1000Z | RIGOL",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:57:19.891Z"
+   "checkedAt": "2026-12-05T15:33:47.621Z"
   },
   {
    "url": "https://www.rigol.com/dam/global/downloads/brochures/en/data-sheet/oscilloscopes/DS1000Z_DataSheet_EN.pdf",
@@ -652,7 +662,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:57:26.941Z"
+   "checkedAt": "2026-12-05T15:33:49.169Z"
   },
   {
    "url": "https://www.rigol.com/dam/global/downloads/brochures/en/data-sheet/oscilloscopes/DS1000Z-E_DataSheet_EN.pdf",
@@ -664,7 +674,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:57:36.551Z"
+   "checkedAt": "2026-12-05T15:33:50.609Z"
   },
   {
    "url": "https://www.rigolna.com/products/digital-oscilloscopes/dho800/",
@@ -672,11 +682,11 @@
    "status": 200,
    "final": "https://www.rigolna.com/products/digital-oscilloscopes/dho800/",
    "type": "text/html; charset=utf-8",
-   "bytes": 362410,
+   "bytes": 361471,
    "title": "DHO800 | RIGOL",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:57:38.422Z"
+   "checkedAt": "2026-12-05T15:33:53.074Z"
   },
   {
    "url": "https://beyondmeasure.rigoltech.com/acton/attachment/1579/f-11201b15-e890-4a0d-ba67-cbbc4c525562/1/-/-/-/-/DHO800_DataSheet_EN.pdf",
@@ -688,7 +698,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:15.423Z"
+   "checkedAt": "2026-12-05T15:33:55.926Z"
   },
   {
    "url": "https://www.rigolna.com/products/digital-oscilloscopes/dho900/",
@@ -696,11 +706,11 @@
    "status": 200,
    "final": "https://www.rigolna.com/products/digital-oscilloscopes/dho900/",
    "type": "text/html; charset=utf-8",
-   "bytes": 361413,
+   "bytes": 361100,
    "title": "DHO900 | RIGOL",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:17.637Z"
+   "checkedAt": "2026-12-05T15:33:57.647Z"
   },
   {
    "url": "https://beyondmeasure.rigoltech.com/acton/attachment/1579/f-bea3b849-2334-4a6c-8bb3-ed67dc16b97f/1/-/-/-/-/DHO900_DataSheet_EN.pdf",
@@ -712,7 +722,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:23.938Z"
+   "checkedAt": "2026-12-05T15:33:59.428Z"
   },
   {
    "url": "https://siglentna.com/digital-oscilloscopes/sds1000x-e-series-super-phosphor-oscilloscopes/",
@@ -720,11 +730,11 @@
    "status": 200,
    "final": "https://siglentna.com/digital-oscilloscopes/sds1000x-e-series-super-phosphor-oscilloscopes/",
    "type": "text/html; charset=UTF-8",
-   "bytes": 138156,
+   "bytes": 138178,
    "title": "SDS1000X-E Super Phosphor Oscilloscopes | Siglent SDS1000X",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:26.191Z"
+   "checkedAt": "2026-12-05T15:34:01.552Z"
   },
   {
    "url": "https://siglentna.com/download/22005/",
@@ -736,7 +746,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:49.319Z"
+   "checkedAt": "2026-12-05T15:34:09.980Z"
   },
   {
    "url": "https://siglentna.com/digital-oscilloscopes/sds1000x-u/",
@@ -744,11 +754,11 @@
    "status": 200,
    "final": "https://siglentna.com/digital-oscilloscopes/sds1000x-u/",
    "type": "text/html; charset=UTF-8",
-   "bytes": 144217,
+   "bytes": 144233,
    "title": "SDS1000X-U Digital Oscilloscopes | Siglent Oscilloscopes",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:51.622Z"
+   "checkedAt": "2026-12-05T15:34:12.069Z"
   },
   {
    "url": "https://siglentna.com/download/19383/",
@@ -760,7 +770,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:56.183Z"
+   "checkedAt": "2026-12-05T15:34:17.077Z"
   },
   {
    "url": "https://siglentna.com/digital-oscilloscopes/sds1000cml-series-digital-storage-oscilloscope/",
@@ -768,11 +778,11 @@
    "status": 200,
    "final": "https://siglentna.com/digital-oscilloscopes/sds1000cml-series-digital-storage-oscilloscopes/",
    "type": "text/html; charset=UTF-8",
-   "bytes": 122840,
+   "bytes": 122862,
    "title": "SDS1000CML+ Digital Oscilloscopes | Siglent SDS1102CML+",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:58:59.063Z"
+   "checkedAt": "2026-12-05T15:34:19.671Z"
   },
   {
    "url": "https://siglentna.com/digital-oscilloscopes/sds800x-hd-digital-storage-oscilloscope/",
@@ -780,11 +790,11 @@
    "status": 200,
    "final": "https://siglentna.com/digital-oscilloscopes/sds800x-hd-digital-storage-oscilloscope/",
    "type": "text/html; charset=UTF-8",
-   "bytes": 128659,
+   "bytes": 128681,
    "title": "SDS800X HD Digital Storage Oscilloscope - Siglent",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:59:00.810Z"
+   "checkedAt": "2026-12-05T15:34:21.362Z"
   },
   {
    "url": "https://siglentna.com/download/42432/",
@@ -796,7 +806,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T20:59:05.680Z"
+   "checkedAt": "2026-12-05T15:34:25.432Z"
   },
   {
    "url": "https://www.keysight.com/content/dam/keysight/en/doc/ungate/data-sheets/5992-3484.pdf",
@@ -808,7 +818,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:16.023Z"
+   "checkedAt": "2026-12-05T15:34:27.095Z"
   },
   {
    "url": "https://www.hantek.com/products/detail/17182",
@@ -820,7 +830,7 @@
    "title": "DSO2000 Series| Qingdao Hantek Electronic Co., Ltd. |Oscilloscope | Digital oscilloscope | Waveform generator | Multimeter | DC power supply | Data acquisition system | Spectrum analyzer",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:20.093Z"
+   "checkedAt": "2026-12-05T15:34:29.068Z"
   },
   {
    "url": "https://www.hantek.com/uploadpic/hantek/files/20250326/DSO2000%20Series%20Digital%20Storage%20Oscilloscope%20User%20Manual20250326154940.pdf",
@@ -832,7 +842,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:21.656Z"
+   "checkedAt": "2026-12-05T15:34:30.412Z"
   },
   {
    "url": "https://www.hantek.com/products/detail/96",
@@ -844,7 +854,7 @@
    "title": "DSO5102P| Qingdao Hantek Electronic Co., Ltd. |Oscilloscope | Digital oscilloscope | Waveform generator | Multimeter | DC power supply | Data acquisition system | Spectrum analyzer",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:25.528Z"
+   "checkedAt": "2026-12-05T15:34:31.639Z"
   },
   {
    "url": "https://www.hantek.com/product/datasheet/dso5000p_datasheet.pdf",
@@ -856,7 +866,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:26.848Z"
+   "checkedAt": "2026-12-05T15:34:32.943Z"
   },
   {
    "url": "https://www.hantek.com/products/detail/118",
@@ -868,7 +878,7 @@
    "title": "Hantek6022BE| Qingdao Hantek Electronic Co., Ltd. |Oscilloscope | Digital oscilloscope | Waveform generator | Multimeter | DC power supply | Data acquisition system | Spectrum analyzer",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:28.959Z"
+   "checkedAt": "2026-12-05T15:34:34.189Z"
   },
   {
    "url": "https://www.hantek.com/uploadpic/hantek/files/20210609/Hantek6022BE_Manual_EN.pdf",
@@ -880,7 +890,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:30.265Z"
+   "checkedAt": "2026-12-05T15:34:35.496Z"
   },
   {
    "url": "https://www.hantek.com/products/detail/13174",
@@ -892,7 +902,7 @@
    "title": "Hantek2000 Series | Qingdao Hantek Electronic Co., Ltd. |Oscilloscope | Digital oscilloscope | Waveform generator | Multimeter | DC power supply | Data acquisition system | Spectrum analyzer",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:32.585Z"
+   "checkedAt": "2026-12-05T15:34:36.717Z"
   },
   {
    "url": "https://api.e.hantek.com/upload/2018/10/10/Hantek2000%C2%A0Series%C2%A0Handheld%C2%A0Scopemeter%C2%A0Manual_EN%C2%A0V1.1.pdf",
@@ -904,7 +914,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:35.587Z"
+   "checkedAt": "2026-12-05T15:34:40.081Z"
   },
   {
    "url": "https://www.hantek.com/products/detail/13169",
@@ -916,7 +926,7 @@
    "title": "Hantek1008B| Qingdao Hantek Electronic Co., Ltd. |Oscilloscope | Digital oscilloscope | Waveform generator | Multimeter | DC power supply | Data acquisition system | Spectrum analyzer",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:37.908Z"
+   "checkedAt": "2026-12-05T15:34:41.347Z"
   },
   {
    "url": "https://www.hantek.com/products/detail/13170",
@@ -928,7 +938,7 @@
    "title": "Hantek1008C| Qingdao Hantek Electronic Co., Ltd. |Oscilloscope | Digital oscilloscope | Waveform generator | Multimeter | DC power supply | Data acquisition system | Spectrum analyzer",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:40.008Z"
+   "checkedAt": "2026-12-05T15:34:42.581Z"
   },
   {
    "url": "https://www.picotech.com/oscilloscope/2000/picoscope-2000-series",
@@ -936,11 +946,11 @@
    "status": 200,
    "final": "https://www.picotech.com/oscilloscope/2000/picoscope-2000-series",
    "type": "text/html; charset=UTF-8",
-   "bytes": 573186,
+   "bytes": 577676,
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:45.225Z"
+   "checkedAt": "2026-12-05T15:34:47.500Z"
   },
   {
    "url": "https://www.picotech.com/download/datasheets/picoscope-2000-series-data-sheet-en.pdf",
@@ -952,7 +962,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:00:47.603Z"
+   "checkedAt": "2026-12-05T15:34:49.520Z"
   },
   {
    "url": "https://files.digilent.com/datasheets/Analog-Discovery-3-Datasheet.pdf",
@@ -967,7 +977,7 @@
     "status": 403,
     "title": "Just a moment..."
    },
-   "checkedAt": "2026-11-30T21:15:40.519Z"
+   "checkedAt": "2026-12-05T15:35:06.152Z"
   },
   {
    "url": "https://www.fnirsi.com/products/dso-152",
@@ -975,26 +985,29 @@
    "status": 200,
    "final": "https://www.fnirsi.com/products/dso-152",
    "title": "FNIRSI DSO-152 200kHz Mini Pocket Oscilloscope, 2.5MS/s",
-   "h1": "",
+   "h1": "FNIRSI® DSO-152 200KHz 2.5MS/S Mini Pocket Handheld Digital DSO Oscilloscope",
    "attempts": 1,
    "method": "playwright-chrome",
    "httpGet": {
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T21:05:50.379Z"
+   "checkedAt": "2026-12-05T15:35:31.893Z"
   },
   {
    "url": "https://www.fnirsi.com/products/2c53t",
    "ok": true,
    "status": 200,
    "final": "https://www.fnirsi.com/products/2c53t",
-   "type": "text/html; charset=utf-8",
-   "bytes": 1541368,
-   "title": "FNIRSI 2C53T 50MHz 3-in-1 Oscilloscope &amp; Multimeter",
-   "attempts": 3,
-   "method": "http-get",
-   "checkedAt": "2026-11-30T21:05:59.980Z"
+   "title": "FNIRSI 2C53T 50MHz 3-in-1 Oscilloscope & Multimeter",
+   "h1": "FNIRSI® 2C53T 50MHz 250MS/S Handheld 3in1 Oscilloscope Multimeter Signal Generator",
+   "attempts": 1,
+   "method": "playwright-chrome",
+   "httpGet": {
+    "status": 429,
+    "title": "Too many requests"
+   },
+   "checkedAt": "2026-12-05T15:35:58.622Z"
   },
   {
    "url": "https://www.fnirsi.com/products/dso-tc3",
@@ -1002,21 +1015,6 @@
    "status": 200,
    "final": "https://www.fnirsi.com/products/dso-tc3",
    "title": "FNIRSI DSO-TC3 500kHz 3-in-1 Oscilloscope & Tester",
-   "h1": "FNIRSI® DSO-TC3 3-IN-1 Handheld 500KHz 10MS/S Digital Oscilloscopes Signal Generator Transistor Tester",
-   "attempts": 1,
-   "method": "playwright-chrome",
-   "httpGet": {
-    "status": 429,
-    "title": "Too many requests"
-   },
-   "checkedAt": "2026-11-30T21:06:27.270Z"
-  },
-  {
-   "url": "https://www.fnirsi.com/products/1014d",
-   "ok": true,
-   "status": 200,
-   "final": "https://www.fnirsi.com/products/1014d",
-   "title": "FNIRSI 1014D 100MHz 2-Channel Oscilloscope & DDS Generator",
    "h1": "",
    "attempts": 1,
    "method": "playwright-chrome",
@@ -1024,7 +1022,22 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T21:06:54.964Z"
+   "checkedAt": "2026-12-05T15:36:23.586Z"
+  },
+  {
+   "url": "https://www.fnirsi.com/products/1014d",
+   "ok": true,
+   "status": 200,
+   "final": "https://www.fnirsi.com/products/1014d",
+   "title": "FNIRSI 1014D 100MHz 2-Channel Oscilloscope & DDS Generator",
+   "h1": "FNIRSI® 1014D 2-IN-1 Dual Channel 100MHz 1GS/S Digital Oscilloscope Signal Generator",
+   "attempts": 1,
+   "method": "playwright-chrome",
+   "httpGet": {
+    "status": 429,
+    "title": "Too many requests"
+   },
+   "checkedAt": "2026-12-05T15:36:48.897Z"
   },
   {
    "url": "https://www.fnirsi.com/products/dso-510",
@@ -1039,22 +1052,19 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T21:07:57.974Z"
+   "checkedAt": "2026-12-05T15:37:13.671Z"
   },
   {
    "url": "https://www.fnirsi.com/products/dpos350p",
    "ok": true,
    "status": 200,
    "final": "https://www.fnirsi.com/products/dpos350p",
+   "type": "text/html; charset=utf-8",
+   "bytes": 1667194,
    "title": "FNIRSI DPOS350P 350MHz 4-in-1 Tablet Oscilloscope",
-   "h1": "",
    "attempts": 1,
-   "method": "playwright-chrome",
-   "httpGet": {
-    "status": 429,
-    "title": "Too many requests"
-   },
-   "checkedAt": "2026-11-30T21:08:24.226Z"
+   "method": "http-get",
+   "checkedAt": "2026-12-05T15:37:15.481Z"
   },
   {
    "url": "https://hanmatek.com/products/hanmatek-dos1102-110mhz-2ch-oscilloscope",
@@ -1069,7 +1079,7 @@
     "status": 429,
     "title": "Too many requests"
    },
-   "checkedAt": "2026-11-30T21:08:53.996Z"
+   "checkedAt": "2026-12-05T15:37:43.609Z"
   },
   {
    "url": "https://hakkousa.com/fx-888dx.html",
@@ -1077,14 +1087,14 @@
    "status": 200,
    "final": "https://hakkousa.com/fx-888dx.html",
    "type": "text/html; charset=UTF-8",
-   "bytes": 928399,
+   "bytes": 965075,
    "title": "FX-888DX",
    "method": "http-get",
    "httpGet": {
     "status": 403,
     "title": "Just a moment..."
    },
-   "checkedAt": "2026-11-30T21:16:01.280Z"
+   "checkedAt": "2026-12-05T15:38:03.695Z"
   },
   {
    "url": "https://hakkousa.com/fx888d-digital-soldering-station.html",
@@ -1092,14 +1102,14 @@
    "status": 200,
    "final": "https://hakkousa.com/fx888d-digital-soldering-station.html",
    "type": "text/html; charset=UTF-8",
-   "bytes": 725636,
+   "bytes": 762310,
    "title": "FX-888D Digital Soldering Station",
    "method": "http-get",
    "httpGet": {
     "status": 403,
     "title": "Just a moment..."
    },
-   "checkedAt": "2026-11-30T21:16:20.484Z"
+   "checkedAt": "2026-12-05T15:38:23.399Z"
   },
   {
    "url": "https://pine64.org/documentation/Pinecil/",
@@ -1111,7 +1121,7 @@
    "title": "Pinecil - PINE64",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:12:05.310Z"
+   "checkedAt": "2026-12-05T15:38:25.055Z"
   },
   {
    "url": "https://pine64.org/documentation/Pinecil/Further_information/Specifications/",
@@ -1123,7 +1133,7 @@
    "title": "Specifications — Pinecil — PINE64",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:12:06.728Z"
+   "checkedAt": "2026-12-05T15:38:26.473Z"
   },
   {
    "url": "https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na-120v",
@@ -1131,11 +1141,11 @@
    "status": 200,
    "final": "https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na-120v",
    "type": "text/html; charset=utf-8",
-   "bytes": 446046,
+   "bytes": 446255,
    "title": "WE1010NA 120V | Weller Tools",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:12:08.835Z"
+   "checkedAt": "2026-12-05T15:38:28.426Z"
   },
   {
    "url": "https://yihua-soldering.com/product-1-3-1-hot-air-rework-station-en/147662/",
@@ -1147,7 +1157,7 @@
    "title": "SMD Hot Air Rework Station with Soldering Iron | 862BD+ | YiHua",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:12:11.347Z"
+   "checkedAt": "2026-12-05T15:38:30.888Z"
   },
   {
    "url": "https://www.yihua-soldering.com/9-1-yihua-926led-iii-926led-iv-digital-soldering-iron-station.html",
@@ -1159,7 +1169,7 @@
    "title": "Digital Soldering Iron Station | Soldering Equipment Supplier | Yihua",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:12:13.886Z"
+   "checkedAt": "2026-12-05T15:38:33.410Z"
   },
   {
    "url": "https://www.yihua-soldering.com/9-3-yihua-936a-ii-939d-iii-constant-temperature-soldering-station.html",
@@ -1171,7 +1181,7 @@
    "title": "Constant Temperature Soldering Station | Soldering Equipment Manufacturer | Yihua",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:12:15.392Z"
+   "checkedAt": "2026-12-05T15:38:34.911Z"
   },
   {
    "url": "https://xtronicusa.com/X-Tronic-Model-3020-XTS-LED-Soldering-Station-p74220205",
@@ -1183,7 +1193,7 @@
    "title": "X-Tronic - Model 3020-XTS LED Soldering Station | X-Tronic USA | Soldering Technology",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:38.195Z"
+   "checkedAt": "2026-12-05T15:38:37.526Z"
   },
   {
    "url": "https://xtronicusa.com/support/manuals/22-x-tronic-3020-xts-instructions/file",
@@ -1195,7 +1205,7 @@
    "title": "",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:40.944Z"
+   "checkedAt": "2026-12-05T15:38:40.149Z"
   },
   {
    "url": "https://www.fluke.com/en-in/product/electrical-testing/digital-multimeters/fluke-101",
@@ -1207,7 +1217,7 @@
    "title": "Fluke 101 Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:42.233Z"
+   "checkedAt": "2026-12-05T15:38:41.471Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-106",
@@ -1215,11 +1225,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-106",
    "type": "text/html; charset=UTF-8",
-   "bytes": 299264,
+   "bytes": 349586,
    "title": "Fluke 106 Palm-sized Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:43.804Z"
+   "checkedAt": "2026-12-05T15:38:42.959Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/pocket-107",
@@ -1227,11 +1237,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/pocket-107",
    "type": "text/html; charset=UTF-8",
-   "bytes": 337562,
+   "bytes": 387882,
    "title": "Fluke 107 Mini Multimeter | Best Pocket Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:45.169Z"
+   "checkedAt": "2026-12-05T15:38:44.278Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-113",
@@ -1239,11 +1249,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-113",
    "type": "text/html; charset=UTF-8",
-   "bytes": 326157,
+   "bytes": 376460,
    "title": "Fluke 113 Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:46.487Z"
+   "checkedAt": "2026-12-05T15:38:45.585Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-114",
@@ -1251,11 +1261,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-114",
    "type": "text/html; charset=UTF-8",
-   "bytes": 332272,
+   "bytes": 375323,
    "title": "Fluke 114 True-RMS Electrical Multimeter CAT III 600 V | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:47.882Z"
+   "checkedAt": "2026-12-05T15:38:46.883Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-115",
@@ -1263,11 +1273,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-115",
    "type": "text/html; charset=UTF-8",
-   "bytes": 348657,
+   "bytes": 398977,
    "title": "Fluke 115 True-RMS Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:49.156Z"
+   "checkedAt": "2026-12-05T15:38:48.213Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-116",
@@ -1275,11 +1285,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-116",
    "type": "text/html; charset=UTF-8",
-   "bytes": 346381,
+   "bytes": 396699,
    "title": "Best HVAC Multimeter - Fluke 116 Digital HVAC Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:50.489Z"
+   "checkedAt": "2026-12-05T15:38:49.524Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-117",
@@ -1287,11 +1297,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-117",
    "type": "text/html; charset=UTF-8",
-   "bytes": 351393,
+   "bytes": 401643,
    "title": "Fluke 117 Multimeter For Electricians | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:51.842Z"
+   "checkedAt": "2026-12-05T15:38:50.856Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-117-323-kit",
@@ -1299,11 +1309,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-117-323-kit",
    "type": "text/html; charset=UTF-8",
-   "bytes": 315850,
+   "bytes": 366170,
    "title": "Fluke 117/323 Electricians Combo Kit, Digital Multimeter and Clamp Meter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:53.133Z"
+   "checkedAt": "2026-12-05T15:38:52.167Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-15b-plus",
@@ -1311,11 +1321,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-15b-plus",
    "type": "text/html; charset=UTF-8",
-   "bytes": 291961,
+   "bytes": 342283,
    "title": "Fluke 15B+ Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:54.457Z"
+   "checkedAt": "2026-12-05T15:38:53.452Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-17b-plus",
@@ -1323,11 +1333,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-17b-plus",
    "type": "text/html; charset=UTF-8",
-   "bytes": 291903,
+   "bytes": 342223,
    "title": "Fluke 17B+ Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:55.751Z"
+   "checkedAt": "2026-12-05T15:38:54.749Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-179",
@@ -1335,11 +1345,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-179",
    "type": "text/html; charset=UTF-8",
-   "bytes": 347756,
+   "bytes": 418822,
    "title": "Fluke 179 True-RMS Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:57.036Z"
+   "checkedAt": "2026-12-05T15:38:56.040Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-175",
@@ -1347,11 +1357,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-175",
    "type": "text/html; charset=UTF-8",
-   "bytes": 332058,
+   "bytes": 382380,
    "title": "Fluke 175 True-RMS Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:14:59.071Z"
+   "checkedAt": "2026-12-05T15:38:57.326Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-177",
@@ -1359,11 +1369,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-177",
    "type": "text/html; charset=UTF-8",
-   "bytes": 339937,
+   "bytes": 390258,
    "title": "Multimeter | Fluke 177 True-RMS Digital Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:00.793Z"
+   "checkedAt": "2026-12-05T15:38:58.641Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-287",
@@ -1371,11 +1381,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-287",
    "type": "text/html; charset=UTF-8",
-   "bytes": 373943,
+   "bytes": 424195,
    "title": "Fluke 287 True-RMS Electronics Logging Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:02.088Z"
+   "checkedAt": "2026-12-05T15:38:59.947Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-289",
@@ -1383,11 +1393,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-289",
    "type": "text/html; charset=UTF-8",
-   "bytes": 381804,
+   "bytes": 432123,
    "title": "Fluke 289 True-RMS Industrial Data Logging Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:03.376Z"
+   "checkedAt": "2026-12-05T15:39:01.278Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v",
@@ -1395,11 +1405,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v",
    "type": "text/html; charset=UTF-8",
-   "bytes": 366440,
+   "bytes": 416692,
    "title": "Fluke 87V Industrial Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:04.661Z"
+   "checkedAt": "2026-12-05T15:39:02.591Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-88v",
@@ -1407,11 +1417,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-88v",
    "type": "text/html; charset=UTF-8",
-   "bytes": 339180,
+   "bytes": 389500,
    "title": "Fluke 88V Deluxe Automotive Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:05.932Z"
+   "checkedAt": "2026-12-05T15:39:03.921Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/clamp-meters/fluke-323",
@@ -1419,11 +1429,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/clamp-meters/fluke-323",
    "type": "text/html; charset=UTF-8",
-   "bytes": 343288,
+   "bytes": 393535,
    "title": "Fluke Clamp Meter 323 | True-RMS Digital Clamp Meter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:07.224Z"
+   "checkedAt": "2026-12-05T15:39:05.224Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/clamp-meters/fluke-902-fc",
@@ -1431,11 +1441,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/clamp-meters/fluke-902-fc",
    "type": "text/html; charset=UTF-8",
-   "bytes": 350257,
+   "bytes": 389556,
    "title": "HVAC Clamp Meters | Fluke 902 FC True-RMS HVAC Clamp Meter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:08.515Z"
+   "checkedAt": "2026-12-05T15:39:06.608Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/clamp-meters/393-fc",
@@ -1443,11 +1453,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/clamp-meters/393-fc",
    "type": "text/html; charset=UTF-8",
-   "bytes": 344882,
+   "bytes": 395209,
    "title": "393 FC Solar Clamp Meter CAT III 1500 V | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:09.802Z"
+   "checkedAt": "2026-12-05T15:39:07.960Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/basic-testers/fluke-t5-600",
@@ -1455,11 +1465,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/basic-testers/fluke-t5-600",
    "type": "text/html; charset=UTF-8",
-   "bytes": 335546,
+   "bytes": 385865,
    "title": "Fluke T5-600 Voltmeter, Continuity and Current Tester | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:11.087Z"
+   "checkedAt": "2026-12-05T15:39:09.280Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/electrical-testing/insulation-testers/fluke-1587-fc",
@@ -1467,11 +1477,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/electrical-testing/insulation-testers/fluke-1587-fc",
    "type": "text/html; charset=UTF-8",
-   "bytes": 378908,
+   "bytes": 420191,
    "title": "Fluke 1587 FC Insulation Tester Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:12.382Z"
+   "checkedAt": "2026-12-05T15:39:10.601Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-789",
@@ -1479,11 +1489,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-789",
    "type": "text/html; charset=UTF-8",
-   "bytes": 354140,
+   "bytes": 404611,
    "title": "Fluke 789 ProcessMeter™ | Ultimate Electrician Tool | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:13.670Z"
+   "checkedAt": "2026-12-05T15:39:11.890Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-771",
@@ -1491,11 +1501,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-771",
    "type": "text/html; charset=UTF-8",
-   "bytes": 307881,
+   "bytes": 358203,
    "title": "Fluke 771 Milliamp Clamp Meter | 4 20 mA Multimeter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:14.959Z"
+   "checkedAt": "2026-12-05T15:39:13.214Z"
   },
   {
    "url": "https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-772",
@@ -1503,11 +1513,11 @@
    "status": 200,
    "final": "https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-772",
    "type": "text/html; charset=UTF-8",
-   "bytes": 311319,
+   "bytes": 361642,
    "title": "Loop Meter | Fluke 772 Milliamp Process 4 20ma Clamp Meter | Fluke",
    "attempts": 1,
    "method": "http-get",
-   "checkedAt": "2026-11-30T21:15:16.255Z"
+   "checkedAt": "2026-12-05T15:39:14.506Z"
   }
  ]
 }

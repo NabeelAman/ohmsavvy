@@ -2036,17 +2036,6 @@
       "notes": "trending 2026-11-12: None of the listed products, except Fluke 323 and Fluke 117/323 Kit, are specifically designed for measuring DC current with a clamp meter. The Fluke 323 is the only clamp meter listed that explicitly mentions measuring current without breaking the circuit, but it does not specify DC current capability. The Fluke 117/323 Kit includes the Fluke 323, making it the best option for measuring DC current if it indeed supports DC, but this is not explicitly stated in the data provided."
     },
     {
-      "keyword": "best soldering station for professional",
-      "category": "soldering-irons",
-      "type": "remix",
-      "status": "pending",
-      "targetPicks": [
-        "Weller WE1010NA",
-        "YIHUA 862BD+"
-      ],
-      "notes": "trending 2026-11-12 (autocomplete score 31): The Weller WE1010NA and YIHUA 862BD+ both offer professional-grade features such as high power, precise temperature control, and versatility for various soldering tasks, making them suitable for professional use."
-    },
-    {
       "keyword": "best clamp meter for earth leakage",
       "category": "multimeters",
       "type": "remix",
@@ -2182,46 +2171,11 @@
       "notes": "trending 2026-11-28 (autocomplete score 19): Both the Q-MING 60W Kit and the Miniware TS101 offer sufficient power and temperature control for general soldering tasks, making them suitable for guitar work which typically requires precise and controlled soldering."
     },
     {
-      "keyword": "best multimeter for electronics work",
-      "category": "multimeters",
-      "type": "remix",
-      "status": "pending",
-      "targetPicks": [
-        "Fluke 115",
-        "AstroAI DM6000AR",
-        "UNI-T UT139C"
-      ],
-      "notes": "trending 2026-11-28 (autocomplete score 10): The Fluke 115 offers reliable, auto-ranging features suitable for general electronics work, the AstroAI DM6000AR is ideal for microcontroller and electronics projects with high accuracy, and the UNI-T UT139C provides True RMS accuracy at a budget-friendly price."
-    },
-    {
-      "keyword": "best multimeter for general use",
-      "category": "multimeters",
-      "type": "remix",
-      "status": "pending",
-      "targetPicks": [
-        "Fluke 115",
-        "KAIWEETS KM200s",
-        "UNI-T UT139C"
-      ],
-      "notes": "trending 2026-11-29 (autocomplete score 10): The Fluke 115 offers reliable, auto-ranging features suitable for general electrical and electronics work with a CAT III 600V safety rating. The KAIWEETS KM200s provides basic functionality at a lower price point, ideal for home use and beginners. The UNI-T UT139C offers True RMS accuracy and auto-ranging at a budget-friendly price, making it a versatile choice for general use."
-    },
-    {
       "keyword": "best multimeter for kids",
       "category": "multimeters",
       "type": "remix",
       "status": "skip-no-fit",
       "notes": "trending 2026-11-29: None of the multimeters listed are specifically designed or marketed for use by children. They are all intended for professional or hobbyist use, and lack features that would make them safe or appropriate for children."
-    },
-    {
-      "keyword": "best soldering iron for occasional use",
-      "category": "soldering-irons",
-      "type": "remix",
-      "status": "pending",
-      "targetPicks": [
-        "Q-MING 60W Kit",
-        "Pinecil V2"
-      ],
-      "notes": "trending 2026-11-29 (autocomplete score 18): The Q-MING 60W Kit is explicitly designed for beginners and occasional use, offering a straightforward dial control and a complete starter kit. The Pinecil V2, while geared towards portability, offers rapid heat-up times and digital temperature control, making it suitable for quick, occasional soldering tasks."
     },
     {
       "keyword": "best multimeter for aviation",

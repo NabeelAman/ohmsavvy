@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Affiliate Disclosure",
+  title: "Affiliate Disclosure: Amazon Links and Ads",
   description:
     "How OhmSavvy is funded: Amazon Associates commissions and Google display ads, how our affiliate links are marked, and why commissions never change our picks.",
   path: "/affiliate-disclosure",

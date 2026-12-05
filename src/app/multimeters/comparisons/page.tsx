@@ -3,7 +3,7 @@ import { CategoryListing } from "@/components/CategoryListing";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Multimeter Comparisons",
+  title: "Multimeter Comparisons: Head-to-Head Matchups",
   description: "Multimeter head-to-heads built around the one spec that actually decides most purchases: CAT safety rating versus the work you'll actually use the meter for.",
   path: "/multimeters/comparisons",
 });

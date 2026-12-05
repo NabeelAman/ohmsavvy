@@ -1,5 +1,6 @@
 import Link from "@/components/AppLink";
 import {
+  BarChart,
   Callout,
   DataTable,
   Figure,
@@ -39,9 +40,11 @@ export default function HowToTriggerAnOscilloscopePage() {
       category="oscilloscopes"
       intro={
         <>
-          Learning how to trigger an oscilloscope is what turns a smeared, drifting trace into a
-          waveform that sits still long enough to measure. The trigger tells the scope exactly
-          where in the signal each capture should line up. This guide covers edge triggering,
+          To trigger an oscilloscope, set the trigger source to the channel you are probing, choose
+          Edge with a rising or falling slope, and put the trigger level about halfway up the
+          waveform; the scope then lines up every capture on that crossing, so the trace stands
+          still. Use Auto mode while you find the signal, and Normal or Single to hold rare or
+          one-off events. This guide covers edge triggering,
           level and slope, the Auto, Normal and Single modes, holdoff, and a quick fix list for
           the most common &quot;my waveform won&apos;t stop moving&quot; problems.
         </>
@@ -62,6 +65,7 @@ export default function HowToTriggerAnOscilloscopePage() {
       }}
       toc={[
         { id: "why-waveform-rolls", label: "Why an untriggered waveform rolls" },
+        { id: "how-trigger-works", label: "How an oscilloscope trigger works" },
         { id: "trigger-controls", label: "The trigger controls" },
         { id: "trigger-source", label: "Pick the trigger source" },
         { id: "edge-and-slope", label: "Edge trigger and slope" },
@@ -73,6 +77,14 @@ export default function HowToTriggerAnOscilloscopePage() {
         { id: "triggering-in-measurement", label: "How triggering fits in" },
       ]}
       faq={[
+        {
+          q: "What is the trigger level on an oscilloscope?",
+          a: "The trigger level is the voltage the signal must cross, in the chosen direction, for the scope to start a capture. It appears on screen as a marker or dashed line. Set it between the lowest and highest point of the waveform, ideally near the middle of a steep edge. A level outside the signal means there is no crossing to find, so the trace rolls in Auto or freezes in Normal.",
+        },
+        {
+          q: "What is the difference between auto and normal trigger mode?",
+          a: "In Auto mode the scope triggers on valid events but, if none arrive within a short timeout, it captures anyway, so you always see a trace, even a flat DC level. In Normal mode it updates only on a valid trigger and otherwise keeps the last capture on screen. Use Auto to find a signal and Normal for infrequent events that Auto would bury under untriggered sweeps.",
+        },
         {
           q: "Why does my oscilloscope show Auto instead of Trig'd?",
           a: "On scopes with a status indicator, a reading of Auto in Auto mode generally means no valid trigger event has been found, so the scope is capturing on its own timer and the trace is not locked. Check that the source is the channel you are probing and that the level sits between the top and bottom of the signal. Once it locks, the status should change to Trig'd or similar.",
@@ -154,6 +166,54 @@ export default function HowToTriggerAnOscilloscopePage() {
       >
         <ScopeScreen wave="sine" cycles={2} amplitude={3} triggerLevel={0} labels={{ left: "CH1 1 V/div", right: "1 ms/div" }} />
       </Figure>
+
+      <section>
+        <h2 id="how-trigger-works" className="text-xl font-semibold mb-3">How an oscilloscope trigger works</h2>
+        <p className="text-muted leading-7 mb-4">
+          Inside a digital scope, the trigger is a comparator that watches the incoming samples and
+          fires when the signal crosses the trigger level in the chosen direction. That instant
+          becomes time zero for the capture. Because the scope is recording continuously into
+          memory, it can keep samples from before the trigger as well as after, which is why you can
+          see what led up to an event, not just what followed it.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          On many scopes the trigger point sits at the center of the screen by default, so half the
+          window is pre-trigger and half post-trigger. At 1 ms/div on a 10-division screen, that is
+          5 ms of history and 5 ms after the edge. Turning the horizontal position knob moves the
+          trigger point left or right: slide it to the left edge when you care about what happens
+          after an event, such as a supply ramping up, and to the right when you want the lead-up to
+          a fault.
+        </p>
+        <Figure
+          caption={
+            <>
+              One capture around a trigger event. The comparator fires where the signal crosses the
+              trigger level on a rising edge (T). Samples to the left are pre-trigger history kept
+              in memory; samples to the right are post-trigger. With the trigger point centered on a
+              10-division screen at 1 ms/div, each side covers 5 ms.
+            </>
+          }
+        >
+          <svg viewBox="0 0 320 150" className="w-full h-auto" role="img" aria-label="Timeline of one oscilloscope capture showing the trigger level, the rising-edge trigger point at the center, and the pre-trigger and post-trigger halves of the window">
+            <rect x="10" y="10" width="300" height="100" rx="4" className="fill-[#0f1a14]" />
+            <line x1="10" y1="60" x2="310" y2="60" stroke="#2c4a3a" strokeWidth="1" />
+            <line x1="10" y1="45" x2="310" y2="45" stroke="#ffd56b" strokeWidth="1" strokeDasharray="4 3" />
+            <text x="14" y="41" fontSize="9" fill="#ffd56b">trigger level</text>
+            <polyline
+              fill="none"
+              stroke="#7CFC9A"
+              strokeWidth="1.8"
+              points="10,90 60,90 60,30 110,30 110,90 160,90 160,30 210,30 210,90 260,90 260,30 310,30"
+            />
+            <line x1="160" y1="10" x2="160" y2="110" stroke="#ffd56b" strokeWidth="1" />
+            <circle cx="160" cy="45" r="4" fill="#ffd56b" />
+            <text x="166" y="24" fontSize="10" fill="#ffd56b">T</text>
+            <text x="85" y="128" fontSize="10" textAnchor="middle" className="fill-foreground">Pre-trigger: 5 div = 5 ms</text>
+            <text x="235" y="128" fontSize="10" textAnchor="middle" className="fill-foreground">Post-trigger: 5 div = 5 ms</text>
+            <text x="160" y="145" fontSize="9" textAnchor="middle" className="fill-muted">Time zero = the rising crossing of the trigger level</text>
+          </svg>
+        </Figure>
+      </section>
 
       <section>
         <h2 id="trigger-controls" className="text-xl font-semibold mb-3">The trigger controls, in plain terms</h2>
@@ -249,7 +309,9 @@ export default function HowToTriggerAnOscilloscopePage() {
       <section>
         <StepHeading n={4} id="trigger-mode">Choose Auto, Normal or Single mode</StepHeading>
         <p className="text-muted leading-7 mb-4">
-          The mode decides what the scope does while no trigger event is happening. Most scopes
+          <strong className="text-foreground">Normal vs Auto in one line:</strong> Auto always draws
+          something, triggering when it can and free-running when it can&apos;t, while Normal draws
+          only when a real trigger event happens. The mode decides what the scope does while no trigger event is happening. Most scopes
           default to Auto, which is the right choice while you&apos;re still finding the signal.
           Switch to Normal or Single once you know what you&apos;re looking for.
         </p>
@@ -306,6 +368,30 @@ export default function HowToTriggerAnOscilloscopePage() {
           the scope will lock on the first edge of every burst. For simple sine and square waves
           you can leave holdoff at its minimum.
         </p>
+        <p className="text-muted leading-7 mt-4 mb-4">
+          A worked example with illustrative numbers: a burst of 8 pulses spaced 1 µs apart lasts
+          about 8 µs, and the burst repeats every 100 µs. Holdoff is timed from the trigger, which
+          lands on the first pulse, so any holdoff longer than 8 µs and shorter than 100 µs skips
+          the seven later edges and still re-arms before the next burst starts. A setting of around
+          20 µs leaves plenty of margin on both sides.
+        </p>
+        <Figure
+          caption={
+            <>
+              Choosing holdoff for the example burst: it must be longer than the burst (8 µs) and
+              shorter than the repeat period (100 µs). 20 µs sits safely between the two.
+              Illustrative values; read your own signal&apos;s timing from the screen first.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "Burst length (minimum holdoff)", value: 8, display: "8 µs" },
+              { label: "Holdoff setting", value: 20, display: "20 µs", highlight: true },
+              { label: "Repeat period (maximum holdoff)", value: 100, display: "100 µs" },
+            ]}
+          />
+        </Figure>
       </section>
 
       <section>

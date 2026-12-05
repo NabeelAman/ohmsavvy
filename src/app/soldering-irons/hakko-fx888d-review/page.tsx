@@ -6,6 +6,7 @@
 //   ±1 °C idle stability, ESD safe, five presets, rotary dial, parameter lock, station 1.2 kg.
 // Weller WE1010NA per https://www.weller-tools.com/us/en/industrial-soldering/products/soldering-stations/we1010na-120v
 //   (checked 2026-10-26): 85 W station, 70 W WEP 70 iron.
+// Solder setpoints in the temperature FAQ are standard, hedged starting values matching /soldering-irons/soldering-iron-temperature-by-metal.
 // Correction 2026-10-26: the old page called the WE1010NA a 70W station like the FX888D; Weller rates it 85W (70W iron).
 import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
@@ -25,6 +26,7 @@ const review: ProductReviewContent = {
   pick: picks.find((p) => p.name === "Hakko FX888D")!,
   category: "soldering-irons",
   heading: "Hakko FX888D Review",
+  intro: "The Hakko FX888D is a 70W digital soldering station with a 65W iron, ESD-safe construction and T18 tips, long used for electronics and repair work. Hakko has discontinued it and Amazon lists it as currently unavailable; its replacement, the FX-888DX, takes the same T18 tips and is the model to buy new. This review covers what the FX888D does well and how it compares, for owners and for anyone weighing the FX-888DX.",
   productType: "Soldering station",
   intendedBuyer: "Serious hobbyists and repair technicians",
   imageAlt: "Hakko FX888D digital soldering station handpiece",
@@ -41,6 +43,10 @@ const review: ProductReviewContent = {
   ],
   tradeOffs: "The FX888D's thermal performance depends on owning a genuine unit, and Hakko no longer makes it. Counterfeits exist on third-party marketplaces, so if you're shopping new today, the FX-888DX from an authorized seller is the safer route to the same tips and handpiece.",
   assessment: [
+    {
+      heading: "Hakko FX888D at a glance, and what to buy now",
+      body: "The Hakko FX888D is a digital bench soldering station for electronics work: a 70W, 120 VAC station driving a 65W, 26 VAC iron, with adjustable digital temperature control, ESD-safe construction (tip-to-ground under 2 ohms) and Hakko's T18 tips. Hakko has discontinued it and Amazon lists it as currently unavailable, so it is a station to keep using if you own one, not one to buy new. Its replacement, the FX-888DX, keeps the 65W iron and T18 tips and adds a 100W station, a 50–480 °C published range, five presets and a parameter lock.",
+    },
     {
       heading: "Power and ESD safety",
       body: "Hakko rates the station at 70W with a 65W iron and digital, adjustable temperature control, and lists it as ESD safe with a tip-to-ground resistance under 2 ohms. Hakko gives no absolute heat-up time, so we don't quote one.",
@@ -120,6 +126,10 @@ const review: ProductReviewContent = {
       question: "How many watts is the Hakko FX888D?",
       answer: "Hakko rates the station at 70W on 120 VAC and the iron at 65W on 26 VAC. The iron figure is the one that heats the tip; the station figure covers the transformer and control electronics as well. Its replacement, the FX-888DX, raises the station to 100W while keeping a 65W iron.",
     },
+    {
+      question: "What temperature should I set a Hakko FX888D to?",
+      answer: "Hakko's FX888D temperature range isn't in our sources, so go by the solder. Widely used starting points are about 300–330°C (572–626°F) for 60/40 or 63/37 leaded solder and about 340–370°C for lead-free Sn-Ag-Cu. Raise it 10–20°C, or fit a larger tip, if a joint takes more than a few seconds to wet; lower it if flux scorches.",
+    },
   ],
   roundup: {
     label: "See all soldering iron picks",
@@ -133,6 +143,18 @@ const review: ProductReviewContent = {
     {
       label: "Weller WE1010 vs Hakko FX-888DX",
       href: "/soldering-irons/weller-we1010-vs-hakko-fx-888dx",
+    },
+    {
+      label: "Pinecil V2 vs Hakko FX-888DX",
+      href: "/soldering-irons/pinecil-v2-vs-hakko-fx-888dx",
+    },
+    {
+      label: "Hakko FX-888DX vs YIHUA 939D+",
+      href: "/soldering-irons/hakko-fx-888dx-vs-yihua-939d-plus",
+    },
+    {
+      label: "Soldering iron temperature by metal",
+      href: "/soldering-irons/soldering-iron-temperature-by-metal",
     },
     {
       label: "Soldering iron tip care",

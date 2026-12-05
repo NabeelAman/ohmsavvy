@@ -27,6 +27,8 @@ export type ProductReviewContent = {
   pick: Pick;
   category: Category;
   heading: string;
+  /** Optional answer-first paragraph shown directly under the H1, before the Pick's bottomLine. */
+  intro?: string;
   /** e.g. "Digital multimeter" — shown in the summary card. */
   productType: string;
   intendedBuyer: string;
@@ -106,6 +108,7 @@ export function ProductReview({ review }: { review: ProductReviewContent }) {
       <Eyebrow>REVIEW · {CATEGORY_LABELS[review.category].toUpperCase()}</Eyebrow>
 
       <h1 className="text-3xl sm:text-4xl leading-tight">{review.heading}</h1>
+      {review.intro && <p className="mt-4 text-lg text-muted leading-7 max-w-3xl">{review.intro}</p>}
       <p className="mt-4 text-lg text-muted leading-7 max-w-3xl">{pick.bottomLine}</p>
       {updated && (
         <p className="mt-4 text-xs text-muted">

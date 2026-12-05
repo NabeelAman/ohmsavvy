@@ -876,6 +876,43 @@ const fourChannelRows: string[][] = [
   ["Rigol DHO914S", "125 MHz", "1.25 GSa/s", "312.5 MSa/s", "12-bit"],
 ];
 
+// Quick-answer table for "which oscilloscope should I buy": every spec is copied from the Picks above.
+const starterRows: string[][] = [
+  ["First bench scope, general hobby work", "Rigol DS1054Z", "4 channels, 50 MHz, 1 GSa/s, 7-inch display; hands-on tested"],
+  ["Want finer detail on ripple and audio", "Rigol DHO804", "4 channels, 70 MHz, 12-bit, 7-inch touchscreen, USB-C power; hands-on tested"],
+  ["Projects will get faster", "Siglent SDS1104X-E", "4 channels, 100 MHz, 500 MSa/s per channel with all on; hands-on tested"],
+  ["Only ever two signals, more bandwidth", "Rigol DS1102Z-E", "2 channels, 100 MHz, serial decoding included"],
+  ["Small bench, want a signal source too", "Hantek DSO2D10", "2 channels, 100 MHz, built-in 25 MHz generator"],
+  ["Student or embedded developer with a laptop", "Digilent Analog Discovery 3", "14-bit scope, 2-channel generator, 16 logic lines, ±5V supplies"],
+  ["Car, field or meter-plus-scope in one", "FNIRSI 2C53T", "2-channel 50 MHz handheld with a 19,999-count True RMS meter"],
+  ["Just curious, smallest budget", "FNIRSI DSO152", "Pocket single-channel 200 kHz scope for learning waveforms"],
+];
+
+// Buying advice for "what oscilloscope do I need", "which oscilloscope to buy" and budget-cap searches.
+// Values come from the Picks above; the 5x bandwidth rule is the standard rule of thumb.
+const advice = [
+  {
+    heading: "What oscilloscope do I need? Start from your fastest signal",
+    body:
+      "List the projects you plan for the next couple of years and note the fastest clock or edge in each. Multiply by about five for bandwidth: a 1 MHz signal needs 5 MHz, a 10 MHz SPI clock about 50 MHz, a 16 MHz microcontroller clock about 80 MHz. Then check the sample rate with all the channels you need switched on, because the DS1054Z drops to 250 MSa/s per channel with three or four on while the SDS1104X-E keeps 500 MSa/s.",
+  },
+  {
+    heading: "Bench, handheld or USB: choose the form first",
+    body:
+      "A benchtop scope gives the biggest screen, the most channels and front-panel knobs that make learning easier, which is why the top of this list is benchtop. Handhelds such as the FNIRSI 2C53T run on a battery and add a multimeter, but record only 1 Kpts. USB scopes like the PicoScope 2204A and Analog Discovery 3 use your computer's screen and polished software, and need the laptop every time you measure.",
+  },
+  {
+    heading: "Shopping with a budget cap such as $500 or $1,000",
+    body:
+      "We don't list prices because they change daily, so shop by tier and check the live Amazon figure. Pocket and handheld scopes sit at the bottom. Two-channel benchtops like the Hantek DSO2D10 and Rigol DS1102Z-E come next, then four-channel scopes such as the DS1054Z, DHO804 and SDS1104X-E. Higher-bandwidth 12-bit models like the DHO914S and DHO924S sit above them. Whatever the cap, four channels at modest bandwidth usually serve a beginner better than two at high bandwidth.",
+  },
+  {
+    heading: "Budget for probes and a first project",
+    body:
+      "Benchtop scopes ship with passive probes, but check how many: you want one per channel you plan to use. Compensate each probe on the scope's calibration output before your first measurement, because a badly compensated probe rounds or overshoots square waves. A simple first project, such as checking a PWM signal's duty cycle from an Arduino, teaches triggering, timebase and cursors in one evening.",
+  },
+];
+
 const faqs = [
   {
     question: "How much bandwidth do I actually need?",
@@ -917,6 +954,16 @@ const faqs = [
     answer:
       "There isn't one best oscilloscope for everyone, because bandwidth, channels and budget depend on the work. For most people starting out, a four-channel digital scope such as the Rigol DHO804, Siglent SDS1104X-E or Rigol DS1054Z, all three of which we have bought and tested, is the best balance. The ranking on this page orders all of them for beginners and hobbyists.",
   },
+  {
+    question: "Is an entry-level oscilloscope good enough for Arduino and Raspberry Pi projects?",
+    answer:
+      "Yes. A 50 to 100 MHz benchtop such as the Rigol DS1054Z or Hantek DSO2D10 shows PWM, servo pulses, UART, I2C and SPI clearly, and most bench picks here decode serial buses. Where it runs short is very fast GPIO toggling on a Raspberry Pi or high-speed SPI, where edges need more bandwidth. A pocket 200 kHz scope like the FNIRSI DSO152 is too slow for anything but PWM and audio.",
+  },
+  {
+    question: "What is the best oscilloscope for students?",
+    answer:
+      "If you already carry a laptop, the Digilent Analog Discovery 3 replaces a whole lab bench: a 14-bit two-channel scope, a two-channel generator, 16 logic lines and ±5V supplies through free software. It needs a computer and its full 30+ MHz needs the BNC adapter. Students with desk space are better served by a four-channel benchtop such as the Rigol DS1054Z, which is quicker to operate with physical knobs.",
+  },
 ];
 
 export default function BestOscilloscopesPage() {
@@ -927,12 +974,33 @@ export default function BestOscilloscopesPage() {
         label="Oscilloscopes"
         path="/oscilloscopes/best-beginner-oscilloscopes"
         heading="Best Beginner Oscilloscopes: Which One Should You Buy?"
-        description="Bandwidth, sample rate, and channel count explained simply, with picks that won't overwhelm a first-time buyer — or leave you needing to upgrade in six months."
+        description="For most beginners the best oscilloscope is the Rigol DS1054Z: four 50 MHz channels, a 7-inch screen and years of tutorials, and we have tested it. Want 12-bit detail and a touchscreen? The Rigol DHO804 is the step up. Below, bandwidth, sample rate and channels explained simply, with picks for every budget."
         updated="2026-10-21"
         picks={picks}
       />
       <section className="mx-auto max-w-6xl px-6 pt-12">
         <div className="max-w-4xl space-y-8">
+          <div className="space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-semibold">Which oscilloscope should a beginner buy?</h2>
+            <p className="text-muted leading-7">
+              Buy a four-channel benchtop scope if you can: the Rigol DS1054Z is the proven starter, the DHO804 adds
+              12-bit resolution, and the Siglent SDS1104X-E doubles the bandwidth to 100 MHz. All three are scopes we
+              have bought and tested. Pick a handheld, pocket or USB scope only if portability or a laptop matters more
+              to you than screen size, channels and memory.
+            </p>
+            <DataTable head={["Your situation", "Start with", "What you get"]} rows={starterRows} />
+            <p className="text-muted leading-7">
+              A good starter oscilloscope for a hobbyist is simply one that covers your fastest signal with room to spare
+              and has enough channels to compare signals. A 16 MHz Arduino clock, for example, wants roughly 5 × 16 =
+              80 MHz to keep its edges square, while PWM, audio and I2C at 100 or 400 kHz look fine on any bench scope
+              here. The buying advice further down works through bandwidth, channels and budget step by step, and{" "}
+              <Link href="/oscilloscopes/50mhz-vs-100mhz-oscilloscope" className={linkClass}>
+                50 MHz vs 100 MHz
+              </Link>{" "}
+              settles the most common upgrade question.
+            </p>
+          </div>
+
           <div className="space-y-4">
             <h2 className="text-2xl sm:text-3xl font-semibold">Read the three headline specs before the rankings</h2>
             <p className="text-muted leading-7">
@@ -1095,6 +1163,7 @@ export default function BestOscilloscopesPage() {
         hideByline
         picks={picks}
         faqs={faqs}
+        advice={advice}
         howWeChose="We compared bandwidth, channel count, and sample rate against the signals beginners and hobbyists actually measure, from audio-range work to microcontroller debugging."
       />
       <ContentLinks category="oscilloscopes" />

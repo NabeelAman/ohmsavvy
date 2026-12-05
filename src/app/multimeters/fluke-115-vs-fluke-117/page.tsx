@@ -13,6 +13,9 @@
 // battery, 4 mm PVC-Insulated test lead, Quick Reference Guide". 117: "Fluke 117 Digital Multimeter, (1 pair) 4 mm
 // silicone test lead set, Holster, Quick reference guide" (its Models section lists a user manual instead). Both pages
 // list a 3-year warranty; the 115 page's Fluke staff answer confirms it is autoranging.
+// Added 2026-12-05: Fluke 177 figures (CAT IV 600V / CAT III 1000V, DC ±(0.09% + 2), 0.01 mA, lifetime warranty) and
+// Fluke 107 figures (142 × 69 × 28 mm, 200 g, 2-year warranty, duty cycle, not described as True RMS) per the Fluke
+// sources cited on /multimeters/fluke-177-vs-fluke-117 and /multimeters/fluke-107-vs-fluke-115.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, FlowDiagram, InfoCards, KeyIdea, MeterReadout } from "@/components/HowTo";
@@ -159,9 +162,9 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 117 vs Fluke 115",
   path,
   published: "2026-10-25",
-  updated: "2026-10-27",
+  updated: "2026-12-05",
   intro:
-    "The Fluke 117 and Fluke 115 have identical core specs: True RMS, CAT III 600V, a 6,000-count display with bar graph, 10A current, capacitance to 9,999 µF and frequency, all with the same accuracy. The 117 adds three features for electricians: VoltAlert non-contact voltage detection, a low-impedance (LoZ) input that suppresses ghost voltage, and AutoVolt automatic AC/DC selection. Same body, same battery, same 3-year warranty; the choice is whether you'll use those three extras.",
+    "Buy the Fluke 117 if you test building wiring and the Fluke 115 if you test equipment, controls or electronics: the 117 is a 115 plus three electrician features, VoltAlert non-contact voltage detection, a low-impedance (LoZ) input that suppresses ghost voltage, and AutoVolt automatic AC/DC selection. Everything else is identical on Fluke's datasheet: True RMS, CAT III 600V, a 6,000-count display with bar graph, 10A current, capacitance to 9,999 µF, frequency and the same accuracy, in the same 550 g case with the same 3-year warranty.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 117")!,
     reviewHref: "/multimeters/fluke-117-review",
@@ -205,6 +208,42 @@ const comparison: ProductComparisonContent = {
   ],
   sections: (
     <>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What&apos;s the difference between the Fluke 115 and 117?</h2>
+        <p className="text-muted leading-7 mb-4">
+          <span className="text-foreground font-medium">The one difference that matters is the LoZ input.</span> Only
+          the 117 can drop its volts input to about 3 kΩ, which tells a phantom voltage on a dead conductor from a real
+          supply in one reading; the 115 always measures at high impedance (&gt;5 MΩ on AC), so it shows a ghost voltage
+          as if it were real. VoltAlert and AutoVolt are conveniences on top of that. Measure for measure, the two
+          meters read the same numbers to the same accuracy.
+        </p>
+        <DataTable
+          head={["Question you're asking", "Fluke 115", "Fluke 117"]}
+          rows={[
+            ["Is that 40 V on a dead wire real?", "Can't tell without adding a load", "AutoVolt LoZ answers it"],
+            ["Is this cord or box live?", "Probe it or carry a pen tester", "VoltAlert, no leads needed"],
+            ["AC or DC on this terminal?", "You pick V AC or V DC", "AutoVolt picks for you"],
+            ["Volts, amps, ohms, µF, Hz", "Same ranges and accuracy", "Same ranges and accuracy"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If none of the first three rows describes your work, the 115 gives up nothing. If the first row is a regular
+          headache, the 117 is the one to buy. Shopping one step down or across the range? See{" "}
+          <Link href="/multimeters/fluke-114-vs-fluke-115" className={link}>
+            Fluke 114 vs 115
+          </Link>{" "}
+          (LoZ but no amps),{" "}
+          <Link href="/multimeters/fluke-107-vs-fluke-115" className={link}>
+            Fluke 107 vs 115
+          </Link>{" "}
+          (pocket meter vs full-size) and{" "}
+          <Link href="/multimeters/fluke-177-vs-fluke-117" className={link}>
+            Fluke 177 vs 117
+          </Link>{" "}
+          (CAT IV and tighter DC accuracy).
+        </p>
+      </section>
+
       <section>
         <h2 className="text-2xl font-semibold mb-4">At a glance</h2>
         <InfoCards
@@ -767,6 +806,21 @@ const comparison: ProductComparisonContent = {
       question: "Do the Fluke 115 and 117 come with the same test leads?",
       answer:
         "Not quite. Fluke lists 4 mm silicone leads for the 117 and 4 mm PVC-insulated leads for the 115. Silicone leads stay flexible in the cold and resist kinking, which suits an electrician who coils them into a pouch all day. Both work with any CAT III 600V rated replacement leads that use standard 4 mm plugs.",
+    },
+    {
+      question: "Fluke 114 vs 115: which one is the 117 closer to?",
+      answer:
+        "Both, in different ways. The 114 has the 117's AutoVolt and LoZ input but no current, capacitance or frequency. The 115 has the 117's 6A and 10A ranges, capacitance, frequency and diode test but no LoZ. The 117 combines the two and adds VoltAlert. All three share the same case, CAT III 600V rating and 3-year warranty.",
+    },
+    {
+      question: "Fluke 117 vs 177: what does the 177 add?",
+      answer:
+        "Per Fluke, the 177 is rated CAT IV 600V / CAT III 1000V against the 117's CAT III 600V, reads DC volts to ±(0.09% + 2) against ±(0.5% + 2), resolves 0.01 mA and carries a lifetime warranty instead of three years. It has no VoltAlert and no LoZ AutoVolt, so for daily branch-circuit work many electricians still prefer the 117.",
+    },
+    {
+      question: "Is the Fluke 107 a cheaper alternative to the 115?",
+      answer:
+        "For bench electronics, often yes. The 107 is a pocket meter, 142 × 69 × 28 mm and 200 g against the 115's 167 × 84 × 46 mm and 550 g, and it adds duty cycle. Fluke doesn't describe it as True RMS and gives it a 2-year warranty rather than three, so for mains AC on distorted loads the 115 or 117 is the better tool.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

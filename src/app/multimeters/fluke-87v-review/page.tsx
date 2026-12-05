@@ -12,6 +12,8 @@
 // cycle 99.9%. The page lists no on-meter memory or saved readings and doesn't compare the 87V with earlier 87 models.
 // Counts arithmetic (6,000 vs 19,999) is ours, on the published display specs. "Withstands spikes over 8000 V" per the
 // same 87V page, as cited on /multimeters/fluke-87v-vs-fluke-87v-max.
+// 87V MAX figures in the FAQ (IP67 vs IP30, 4 m drop, about 800 h on three AA vs 400 h, backlit keypad) per the fluke.com
+// 87V MAX page comparison table, as cited on /multimeters/fluke-87v-vs-fluke-87v-max (checked 2026-10-27).
 import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-multimeters/page";
@@ -30,6 +32,7 @@ const review: ProductReviewContent = {
   pick: picks.find((p) => p.name === "Fluke 87V")!,
   category: "multimeters",
   heading: "Fluke 87V Review",
+  intro: "The Fluke 87V is an industrial True RMS multimeter rated CAT III 1000V / CAT IV 600V, with ±(0.05% + 1) DC voltage accuracy, a 19,999-count high-resolution mode, 0.01 µA current resolution, a temperature input and a low-pass filter for motor drives. It's worth the price for plant, drive and HVAC work that needs those features; for residential wiring the cheaper Fluke 117 is the better fit. OhmSavvy bought and uses this meter; detailed bench results aren't published yet.",
   productType: "Digital multimeter",
   intendedBuyer: "Industrial technicians and professionals who use a meter daily",
   imageAlt: "Fluke 87V industrial digital multimeter",
@@ -47,6 +50,10 @@ const review: ProductReviewContent = {
   ],
   tradeOffs: "The 87V is among the most expensive meters in our guide. What the premium buys is safety headroom, resolution and a lifetime warranty. If neither the CAT IV rating nor the precision is a requirement of your work, that money is better spent elsewhere, and the cheaper 117 actually has two electrician features the 87V lacks.",
   assessment: [
+    {
+      heading: "Fluke 87V at a glance: what it is and key specs",
+      body: "The Fluke 87V is Fluke's industrial True RMS multimeter, rated CAT III 1000V and CAT IV 600V, and aimed at plant electricians, drive and controls technicians, and HVAC work that needs microamps and temperature. The headline figures from Fluke's spec tab: DC volts to 1000 V at ±(0.05% + 1), a 6,000-count display with a 19,999-count high-resolution mode, 0.01 µA DC current resolution up to 10 A, 50 MΩ resistance, 200 kHz frequency, temperature from -200 to 1090 °C (probe excluded), a drive low-pass filter, 250 µs Peak Capture and a lifetime warranty. It has no non-contact detector or LoZ mode."
+    },
     {
       heading: "Safety rating",
       body: "The 87V's dual rating — CAT III 1000V and CAT IV 600V — is the highest in our multimeter guide, matched only by the Fluke 179. CAT IV covers the origin of an installation, such as the service entrance and utility connection, which is where the Fluke 117's CAT III 600V rating stops being enough. The 1000V side matters for a different crowd: 480 V three-phase plant, DC bus voltages inside drives, and string-level solar work all sit closer to the old 600V ceiling than most people expect."
@@ -99,6 +106,14 @@ const review: ProductReviewContent = {
   ],
   faqs: [
     {
+      question: "What is the Fluke 87V used for?",
+      answer: "Industrial and commercial troubleshooting where a residential meter falls short: measuring 480 V three-phase and drive DC bus voltages under its CAT III 1000V rating, reading motor-side voltage on variable-frequency drives with the low-pass filter, checking flame-sensor and 4-20 mA loop currents with 0.01 µA resolution, taking temperatures with the included 80BK probe, and catching brief dropouts with Peak Capture."
+    },
+    {
+      question: "Fluke 87V or Fluke 87V MAX?",
+      answer: "Fluke gives them the same measuring core: ±(0.05% + 1) DC volts, 6,000 counts with a 19,999-count mode and the same safety ratings. The MAX adds IP67 sealing against dust and water (the 87V is IP30), a 4 m drop rating, about 800 hours on three AA cells versus 400 hours on a 9 V, and a backlit keypad. Pick the MAX for wet, dusty or outdoor sites."
+    },
+    {
       question: "Is the Fluke 87V worth it over the Fluke 117?",
       answer: "Only if your work needs what the 87V adds: CAT IV 600V / CAT III 1000V protection, 0.05% DC accuracy, the 19,999-count high-resolution mode, microamp resolution and the drive filter. For residential electrical work, the 117's CAT III 600V rating, True RMS, VoltAlert and LoZ cover the job for less money."
     },
@@ -147,6 +162,18 @@ const review: ProductReviewContent = {
     {
       label: "Fluke 87V vs Fluke 179",
       href: "/multimeters/fluke-87v-vs-fluke-179"
+    },
+    {
+      label: "Fluke 87V vs Fluke 87V MAX",
+      href: "/multimeters/fluke-87v-vs-fluke-87v-max"
+    },
+    {
+      label: "Fluke 115 vs Fluke 87V",
+      href: "/multimeters/fluke-115-vs-fluke-87v"
+    },
+    {
+      label: "Fluke 88V vs Fluke 87V",
+      href: "/multimeters/fluke-88v-vs-fluke-87v"
     },
     {
       label: "Best multimeters for 4-20 mA loop testing",

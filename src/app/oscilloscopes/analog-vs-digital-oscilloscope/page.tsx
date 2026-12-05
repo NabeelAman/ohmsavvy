@@ -1,5 +1,6 @@
 import Link from "@/components/AppLink";
 import {
+  BarChart,
   Callout,
   DataTable,
   Figure,
@@ -7,6 +8,7 @@ import {
   KeyIdea,
   ProductStrip,
   SamplingChart,
+  StepHeading,
 } from "@/components/HowTo";
 import { buildMetadata } from "@/lib/metadata";
 import { picks } from "../best-beginner-oscilloscopes/page";
@@ -36,24 +38,35 @@ export default function AnalogVsDigitalOscilloscopePage() {
       published="2026-10-21"
       intro={
         <>
-          The difference goes deeper than one being older than the other: an analog scope steers an
-          electron beam directly from the input signal in real time, with no sampling step at all, while
-          a digital scope converts the signal into discrete samples, stores them, and redraws the
-          waveform from that stored data. That one architectural difference is behind almost every
-          practical trade-off between the two.
+          An analog oscilloscope draws the signal live by steering an electron beam across a glowing
+          screen, with no sampling or memory, while a digital oscilloscope samples the signal, stores
+          it and redraws it from that data. For almost every buyer today a digital scope is the better
+          choice, because it can freeze, measure and save a capture; analog scopes are now mostly
+          second-hand instruments with a few niche strengths. That one architectural difference, beam
+          versus samples, is behind almost every practical trade-off between the two.
         </>
       }
       toc={[
-        { id: "how-analog-works", label: "How an analog (CRT) scope works" },
-        { id: "how-digital-works", label: "How a digital scope works" },
+        { id: "how-analog-works", label: "What is an analog oscilloscope?" },
+        { id: "how-digital-works", label: "What is a digital oscilloscope?" },
         { id: "sample-moments", label: "Continuous beam vs. discrete sample moments" },
         { id: "the-aliasing-trade-off", label: "The aliasing trade-off, unique to digital" },
         { id: "storage-crt-history", label: "Analog's one attempt at “freezing” a capture" },
         { id: "side-by-side", label: "Side-by-side comparison" },
         { id: "where-analog-still-has-an-edge", label: "Where analog still has a genuine edge" },
+        { id: "which-fits-your-job", label: "Which fits your situation" },
+        { id: "checking-used-analog", label: "Checking a used analog scope" },
         { id: "which-should-you-buy", label: "Which should you actually buy today" },
       ]}
       faq={[
+        {
+          q: "What is the difference between an analog and a digital oscilloscope?",
+          a: "An analog oscilloscope uses the input voltage to deflect an electron beam on a CRT, so the trace is drawn live with no sampling or memory. A digital oscilloscope samples the voltage with an analog-to-digital converter, stores the samples and draws them on an LCD. Digital adds frozen captures, automatic measurements and saving; analog avoids aliasing and shows signal variation as natural brightness differences.",
+        },
+        {
+          q: "Is an analogue oscilloscope the same as an analog oscilloscope?",
+          a: "Yes. Analogue is the British spelling and analog the American spelling of the same instrument: a CRT scope that draws the signal directly with an electron beam. Search results, manuals and listings use both words. Everything on this page applies to either spelling, including the advice to check calibration, the CRT and the switches before buying a used unit.",
+        },
         {
           q: "Can a digital scope ever fully replace what an analog scope shows?",
           a: "For the vast majority of modern work, yes — digital scopes have closed most of the practical gap, including emulating analog-style intensity grading through \"digital phosphor\" display modes. The one thing digital fundamentally can't offer is a true, zero-sampling real-time display with no aliasing risk whatsoever, though at sufficient sample rates this is rarely a practical limitation.",
@@ -89,7 +102,14 @@ export default function AnalogVsDigitalOscilloscopePage() {
       ]}
     >
       <section>
-        <h2 id="how-analog-works" className="text-xl font-semibold mb-3">How an analog (CRT) oscilloscope works</h2>
+        <h2 id="how-analog-works" className="text-xl font-semibold mb-3">What is an analog oscilloscope, and how does it work?</h2>
+        <p className="text-muted leading-7 mb-4">
+          An analog oscilloscope (spelled &quot;analogue&quot; in British English) is a scope that
+          displays the input voltage directly on a cathode-ray tube, without converting it to
+          numbers first. Inside are four main blocks: a vertical amplifier that scales the input to
+          the volts-per-division setting, a timebase that generates a steady left-to-right sweep, a
+          trigger circuit that starts each sweep at the same point on the signal, and the CRT itself.
+        </p>
         <p className="text-muted leading-7">
           An analog scope steers an electron beam directly: the input signal&apos;s voltage deflects the
           beam vertically while a timebase circuit sweeps it horizontally, striking a phosphor-coated
@@ -101,7 +121,16 @@ export default function AnalogVsDigitalOscilloscopePage() {
       </section>
 
       <section>
-        <h2 id="how-digital-works" className="text-xl font-semibold mb-3">How a digital storage oscilloscope works</h2>
+        <h2 id="how-digital-works" className="text-xl font-semibold mb-3">What is a digital oscilloscope, and how does it work?</h2>
+        <p className="text-muted leading-7 mb-4">
+          A digital oscilloscope, usually called a DSO (digital storage oscilloscope), measures the
+          input voltage at regular intervals with an analog-to-digital converter and shows the
+          result on an LCD. Two numbers describe that conversion: the sample rate, such as the 1
+          GSa/s (one billion samples per second) of the Rigol DS1054Z and Siglent SDS1104X-E, and the
+          vertical resolution, usually 8 bits (256 levels) on entry-level bench scopes and 12 bits
+          (4,096 levels) on models such as the Rigol DHO804. Mixed-signal scopes (MSOs) and
+          handheld and USB scopes are all digital too.
+        </p>
         <p className="text-muted leading-7">
           A digital scope&apos;s front end samples the incoming signal at discrete moments in time (the
           sample rate), converts each sample to a digital value, stores a sequence of them in memory,
@@ -171,6 +200,33 @@ export default function AnalogVsDigitalOscilloscopePage() {
         >
           <SamplingChart cycles={8} samples={9} label="Undersampled signal showing aliasing on a digital scope" />
         </Figure>
+        <p className="text-muted leading-7 mt-4 mb-4">
+          How much of a risk this is depends on samples per cycle, which is simply the sample rate
+          divided by the signal frequency. Take a 100 kHz signal as a worked example. The pocket
+          FNIRSI DSO152 samples at 2.5 MSa/s, so it gets 2,500,000 ÷ 100,000 = 25 samples per cycle:
+          enough for a recognizable sine, but a sharp square-wave edge falls between samples. A
+          bench scope at 1 GSa/s gets 10,000 samples per cycle of the same signal. With all four
+          channels on, the Rigol DS1054Z drops to 250 MSa/s, which still gives 2,500.
+        </p>
+        <Figure
+          caption={
+            <>
+              Samples per cycle of a 100 kHz signal at each scope&apos;s published sample rate
+              (sample rate ÷ 100,000). An analog scope has no sample rate, so this figure does not
+              apply to it. Sample rates per the makers&apos; datasheets.
+            </>
+          }
+        >
+          <BarChart
+            log
+            items={[
+              { label: "FNIRSI DSO152 (2.5 MSa/s)", value: 25, display: "25 per cycle" },
+              { label: "Rigol DS1054Z, 4 ch on (250 MSa/s)", value: 2500, display: "2,500 per cycle" },
+              { label: "Siglent SDS1104X-E, 4 ch on (500 MSa/s)", value: 5000, display: "5,000 per cycle" },
+              { label: "Bench DSO, 1 ch (1 GSa/s)", value: 10000, display: "10,000 per cycle", highlight: true },
+            ]}
+          />
+        </Figure>
       </section>
 
       <section>
@@ -209,6 +265,83 @@ export default function AnalogVsDigitalOscilloscopePage() {
           have improved.
         </Callout>
       </section>
+
+      <section>
+        <h2 id="which-fits-your-job" className="text-xl font-semibold mb-3">Analog or digital: which fits your situation?</h2>
+        <p className="text-muted leading-7 mb-4">
+          Most of the time the answer is digital, but the reason depends on the job. This table
+          matches common situations to the type that solves them and the setting or feature that
+          matters:
+        </p>
+        <DataTable
+          head={["Your situation", "Better fit", "Why", "What to check"]}
+          rows={[
+            ["You need to catch a one-off glitch or power-up event", "Digital", "Single-shot capture holds the event on screen; a standard analog scope shows it for a split second", "Single trigger mode and enough memory depth for the time window"],
+            ["You want numbers: frequency, rise time, duty cycle", "Digital", "Automatic measurements and cursors read them from the stored data", "Measurement list in the datasheet"],
+            ["You need screenshots or data for a report or forum post", "Digital", "Captures save to USB or a PC", "USB storage or LAN/USB connection"],
+            ["You want to see rare jitter or noise as a faint trace behind the main waveform", "Either", "Analog shows it naturally; many digital scopes emulate it with intensity grading", "Persistence or intensity-grading display mode"],
+            ["You teach or learn how a classic CRT scope works", "Analog", "The controls map directly onto the hardware", "Working CRT and a recent calibration"],
+            ["You are on a tight budget and found a cheap used analog unit", "Usually digital", "An entry-level DSO adds storage and measurements without age-related faults", "Run the checks below before paying for any used analog scope"],
+          ]}
+        />
+      </section>
+
+      <section>
+        <h2 id="checking-used-analog" className="text-xl font-semibold mb-3">How to check a used analog oscilloscope before you buy</h2>
+        <p className="text-muted leading-7 mb-4">
+          If you are still tempted by a second-hand analog unit, a few minutes with the scope
+          powered on will show the faults that usually come with age. You need nothing more than a
+          probe; the scope&apos;s own calibration output provides the test signal.
+        </p>
+        <StepHeading n={1} id="used-step-trace">Check the trace appears and focuses</StepHeading>
+        <p className="text-muted leading-7 mb-4">
+          Switch on, give the CRT a minute to warm up, set the trigger to Auto and find the trace
+          with the vertical position knob. Turn the focus and intensity controls: a healthy tube
+          gives a thin, sharp line. A trace that stays fuzzy, very dim at full intensity or shows a
+          burned spot in the middle of the screen points to a worn CRT, which is rarely worth
+          repairing.
+        </p>
+        <StepHeading n={2} id="used-step-cal">Measure the calibration signal</StepHeading>
+        <p className="text-muted leading-7 mb-4">
+          Connect the probe to the CAL terminal, which on many analog scopes outputs a square wave
+          of about 1 kHz at a fixed amplitude printed beside it. Count divisions: if the panel says
+          0.5 V and the trace is 5 divisions tall at 0.1 V/div (5 × 0.1 = 0.5 V), the vertical gain is
+          right. If one cycle spans 5 divisions at 0.2 ms/div (5 × 0.2 = 1 ms, so 1 kHz), the
+          timebase is right too. Errors of more than a few percent mean it needs calibration.
+        </p>
+        <StepHeading n={3} id="used-step-switches">Turn every switch through every position</StepHeading>
+        <p className="text-muted leading-7 mb-4">
+          Rotary switches for V/div and time/div get dirty with age. Click through each position
+          and watch for the trace jumping, vanishing or changing size at the wrong step. Do the same
+          on both channels and on the AC/GND/DC coupling switches.
+        </p>
+        <StepHeading n={4} id="used-step-trigger">Confirm the trigger locks</StepHeading>
+        <p className="text-muted leading-7 mb-4">
+          With the calibration square wave on screen, switch to Normal trigger and turn the level
+          knob slowly. The trace should lock solidly while the level sits inside the signal and
+          disappear once it leaves. A trace that never holds still points to a faulty trigger
+          circuit, which makes the scope frustrating to use.
+        </p>
+        <StepHeading n={5} id="used-step-bandwidth">Read the bandwidth on the front panel</StepHeading>
+        <p className="text-muted leading-7">
+          Most analog scopes print their rated bandwidth on the front, often in the tens of
+          megahertz. Apply the usual 3-to-5-times rule: a 20 MHz analog scope suits signals up to
+          roughly 4 to 7 MHz. If that is below what you need, a{" "}
+          <Link href="/oscilloscopes/50mhz-vs-100mhz-oscilloscope" className={link}>
+            50 MHz or 100 MHz digital scope
+          </Link>{" "}
+          is the more useful buy.
+        </p>
+      </section>
+
+      <Callout title="Safety: never open an analog scope's case">
+        A CRT oscilloscope runs its tube from an internal supply of several thousand volts, and
+        the tube and its capacitors can hold a dangerous charge long after the scope is unplugged.
+        Don&apos;t remove the cover to clean or repair it yourself; take a scope that needs internal
+        work to a qualified electronics repair technician. The probe ground clip on any
+        mains-powered scope, analog or digital, is tied to earth, so keep first measurements to
+        battery- or USB-powered circuits and never clip it onto a non-isolated mains circuit.
+      </Callout>
 
       <section>
         <h2 id="which-should-you-buy" className="text-xl font-semibold mb-3">Which should you actually buy today?</h2>

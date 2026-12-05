@@ -11,6 +11,9 @@
 //   capacitance 50.00 nF to 1000 µF; frequency 10 Hz to 100 kHz ±(0.1% + 3); duty cycle 1-99%; 6000 counts; backlit;
 //   2 × AAA, 200 h minimum; 142 × 69 × 28 mm; 200 g; 11 A fuse; IP 40; 1 m drop; CAT III 600 V; 2-year warranty;
 //   "not a true-RMS" (page FAQ).
+// - Added 2026-12-05: Fluke 101 130 × 65 × 27 mm, 160 g, 2 × AAA, no current input (fluke.com en-in 101 page and 101
+//   datasheet, as cited on /multimeters/fluke-107-vs-fluke-101); Fluke 115 True RMS, 6 A / 10 A, 550 g, 3-year warranty
+//   (Fluke 110 Series datasheet). Displayed readings in the current table are range/resolution arithmetic.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -89,9 +92,9 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 15B+ vs Fluke 107",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-05",
   intro:
-    "Fluke 15B+ vs Fluke 107 is an unusual trade: the smaller meter has the extra functions. The pocket 107 reads frequency and duty cycle, which the 15B+ can't, while the full-size 15B+ counters with microamp and milliamp current ranges and a reading up to 1000V. Neither is True RMS, and both carry CAT III 600V. Buy the 15B+ if small currents matter to you, and the 107 if signals and pocketability do.",
+    "Fluke 15B+ vs Fluke 107: buy the 15B+ if you measure small currents in µA or mA, and the 107 if you want frequency, duty cycle and a meter that fits a pocket. It is an unusual trade, because the smaller meter has the extra signal functions while the full-size 15B+ counters with six current ranges from 400.0 µA and a reading up to 1000V. Neither is True RMS, and both carry CAT III 600V.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 15B+")!,
     imageAlt: "Fluke 15B+ digital multimeter, front view",
@@ -132,6 +135,28 @@ const comparison: ProductComparisonContent = {
   ],
   sections: (
     <>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 107 vs 15B+: the one difference that matters</h2>
+        <p className="text-muted leading-7 mb-4">
+          <span className="text-foreground font-medium">It comes down to currents below about 10 mA.</span> The
+          107&apos;s smallest current step is 1 mA, so an 8 mA load shows as 0.008 A, a single significant digit. The
+          15B+ reads the same load as 8.00 mA on its 40.00 mA range, with 0.01 mA steps. If you never measure currents
+          that small, the 107&apos;s frequency, duty cycle and pocket size make it the better meter.
+        </p>
+        <DataTable
+          head={["Load current", "Fluke 107 shows", "Fluke 15B+ shows"]}
+          rows={[
+            ["2 A motor", "2.000 A", "2.000 A"],
+            ["150 mA board", "0.150 A", "150.0 mA"],
+            ["8 mA LED string", "0.008 A", "8.00 mA"],
+            ["300 µA sensor", "0.000 A", "300.0 µA"],
+          ]}
+        />
+        <p className="mt-3 text-xs text-muted leading-5">
+          Worked from each meter&apos;s published ranges and resolution; illustrative, not measured readings.
+        </p>
+      </section>
+
       <section>
         <h2 className="text-2xl font-semibold mb-4">What each one has that the other doesn&apos;t</h2>
         <div className="grid sm:grid-cols-2 gap-6">
@@ -283,6 +308,43 @@ const comparison: ProductComparisonContent = {
         </div>
       </section>
 
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Size: pocket 107 vs full-size 15B+</h2>
+        <p className="text-muted leading-7 mb-4">
+          The 107 is the pocket meter here: 142 × 69 × 28 mm and 200 g against the 15B+&apos;s 183 × 91 × 49.5 mm and
+          455 g. Multiply the dimensions out and the 15B+&apos;s bounding box is roughly three times the volume. If you
+          are weighing the even smaller Fluke 101 (130 × 65 × 27 mm, 160 g), note that it has no current input at all.
+        </p>
+        <DataTable
+          head={["Meter", "Dimensions", "Weight", "Battery"]}
+          rows={[
+            ["Fluke 101", "130 × 65 × 27 mm", "160 g", "2 × AAA"],
+            ["Fluke 107", "142 × 69 × 28 mm", "200 g", "2 × AAA, 200 h min"],
+            ["Fluke 15B+", "183 × 91 × 49.5 mm", "455 g", "2 × AA, 500 h min"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The bigger case pays for itself in AA runtime and the second fused current input. For the pocket-size
+          trade in detail, see{" "}
+          <Link href="/multimeters/fluke-107-vs-fluke-101" className={link}>
+            Fluke 107 vs 101
+          </Link>
+          ; if you are deciding between the 107 and a full-size True RMS meter, see{" "}
+          <Link href="/multimeters/fluke-107-vs-fluke-115" className={link}>
+            Fluke 107 vs 115
+          </Link>
+          . Single-meter details are in our{" "}
+          <Link href="/multimeters/fluke-15b-plus-review" className={link}>
+            Fluke 15B+ review
+          </Link>{" "}
+          and{" "}
+          <Link href="/multimeters/fluke-107-review" className={link}>
+            Fluke 107 review
+          </Link>
+          .
+        </p>
+      </section>
+
       <Callout title="Safety: current ranges are fused for a reason">
         The 15B+ protects its µA/mA input with a 440 mA fuse and its A input with an 11 A fuse; the 107 has the 11 A
         fuse only. Never connect either current input across a voltage source, always start on the highest range when
@@ -318,6 +380,16 @@ const comparison: ProductComparisonContent = {
       question: "Why does the 15B+ read 1000V but carry a 600V CAT III rating?",
       answer:
         "The measurement range and the safety category are different things. The 15B+ can display up to 1000V and is rated CAT II 1000V for equipment plugged into outlets, but only CAT III 600V for building wiring such as panels and feeders. Never use it above 600V on fixed installation circuits.",
+    },
+    {
+      question: "Fluke 107 vs 115: which is the better step from a 107?",
+      answer:
+        "If you're moving up from a 107 for mains work, the Fluke 115 adds True RMS, 6A and 10A ranges and a 3-year warranty in a 550 g case. It drops the 107's duty cycle and pocket size. If what you actually miss is small current, the 15B+ or 17B+ is the better step, since the 115 also lacks mA and µA ranges.",
+    },
+    {
+      question: "Is the Fluke 107 the same size as the Fluke 101?",
+      answer:
+        "No, the 101 is a little smaller. Fluke lists the 101 at 130 × 65 × 27 mm and 160 g, and the 107 at 142 × 69 × 28 mm and 200 g. Both are far smaller than the 15B+. The 101 saves that space by leaving out current measurement, the backlight and data hold.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

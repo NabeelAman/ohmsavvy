@@ -14,6 +14,10 @@
 // below 20 Ω; VoltAlert, AutoVolt, LoZ about 3 kΩ; no temperature (116 only); one 9V, 400 h typical; 167 × 84 × 46 mm;
 // 550 g; 3-year warranty. Fluke 117 spec tab (as cited on /multimeters/fluke-117-review): AutoVolt ±(2.0% + 3), LoZ about
 // 3 kΩ, 10.00 A with 20 A for 30 s. Ghost-voltage behavior as explained on /multimeters/fluke-117-review.
+// Added 2026-12-05: Fluke 177 (True RMS, CAT IV 600V / CAT III 1000V, DC ±(0.09% + 2), 0.01 mA, 420 g, lifetime warranty,
+// no LoZ/NCV/temperature) per the fluke.com 177 page as cited on /multimeters/fluke-177-vs-fluke-117; Fluke 116 600.0 µA
+// and K-type input, no 6 A/10 A, per the 110 Series datasheet. Average-responding error on distorted waveforms is a
+// standard engineering fact, hedged on the page.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
@@ -94,9 +98,9 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 17B+ vs Fluke 117",
   path,
   published: "2026-10-22",
-  updated: "2026-10-28",
+  updated: "2026-12-05",
   intro:
-    "Fluke 17B+ vs Fluke 117 splits Fluke's line into the electronics meter and the electrician's meter. The 17B+ carries more measurement functions: temperature with an included probe, frequency to 100 kHz, duty cycle, relative mode and a 1000V range. The 117 carries the safety-and-speed features: True RMS, VoltAlert non-contact detection, AutoVolt and a low-impedance mode, on a finer 6,000-count display.",
+    "Fluke 17B+ vs Fluke 117: buy the 117 if you work on live building wiring, and the 17B+ if you work on electronics, appliances or HVAC controls. The 117 carries the electrician's features, True RMS, VoltAlert non-contact detection, AutoVolt and a low-impedance mode, on a finer 6,000-count display; the 17B+ carries more measurement functions, temperature with an included probe, µA and mA ranges, frequency to 100 kHz, duty cycle and a 1000V range.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 17B+")!,
     imageAlt: "Fluke 17B+ digital multimeter, front view",
@@ -144,6 +148,35 @@ const comparison: ProductComparisonContent = {
   ],
   sections: (
     <>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 117 vs 17B+: the one difference that matters</h2>
+        <p className="text-muted leading-7 mb-4">
+          <span className="text-foreground font-medium">It is True RMS.</span> The 117 is True RMS on AC volts and
+          amps; Fluke makes no such claim for the 17B+. On a clean sine wave both read the same, but on the current
+          drawn by LED drivers, switch-mode supplies and drives, an average-responding meter can read well low, often
+          by tens of percent on very peaky waveforms. That one spec decides most electricians&apos; choice, and the
+          17B+&apos;s µA ranges and temperature probe decide it the other way for bench and HVAC work.
+        </p>
+        <DataTable
+          head={["Load on the leads", "Fluke 17B+", "Fluke 117"]}
+          rows={[
+            ["Clean 120 V receptacle", "Reads correctly", "Reads correctly"],
+            ["LED driver or switch-mode supply current", "Average-responding: can read low", "True RMS"],
+            ["Drive input (supply side)", "Average-responding: can read low", "True RMS"],
+            ["4–20 mA loop", "0.01 mA steps on 40.00 mA", "1 mA steps on 6.000 A"],
+            ["Thermocouple temperature", "−55 °C to 400 °C, probe included", "Not available"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The &quot;can read low&quot; rows describe how average-responding meters behave in general, not a measurement
+          of the 17B+. See our{" "}
+          <Link href="/multimeters/fluke-17b-plus-review" className={link}>
+            Fluke 17B+ review
+          </Link>{" "}
+          for the meter on its own.
+        </p>
+      </section>
+
       <section>
         <h2 className="text-2xl font-semibold mb-4">Fluke 17B+ vs 117 spec by spec</h2>
         <p className="text-muted leading-7 mb-4">
@@ -431,6 +464,44 @@ const comparison: ProductComparisonContent = {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">17B+, 117 or 177? Three similar model numbers</h2>
+        <p className="text-muted leading-7 mb-4">
+          Fluke&apos;s numbering trips people up: the 177 is not a 17B+ relative or a newer 117, but a member of the
+          170 Series. It is True RMS like the 117, reads to 1000 V like the 17B+, and adds a CAT IV 600V rating and a
+          lifetime warranty that neither of the others has. It has no VoltAlert, no LoZ input and no temperature.
+        </p>
+        <DataTable
+          head={["Spec", "Fluke 17B+", "Fluke 117", "Fluke 177"]}
+          rows={[
+            ["True RMS", "No claim", "Yes", "Yes"],
+            ["Safety rating", "CAT III 600V, CAT II 1000V", "CAT III 600V", "CAT IV 600V / CAT III 1000V"],
+            ["DC volts accuracy", "±(0.5% + 3)", "±(0.5% + 2)", "±(0.09% + 2)"],
+            ["Finest current step", "0.1 µA", "1 mA", "0.01 mA"],
+            ["NCV / LoZ", "No / No", "Yes / Yes", "No / No"],
+            ["Temperature", "Yes, probe included", "No", "No"],
+            ["Weight", "455 g", "550 g", "420 g"],
+            ["Warranty", "1 year", "3 years", "Lifetime"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If the CAT IV rating or lifetime warranty matters more than VoltAlert and LoZ, read{" "}
+          <Link href="/multimeters/fluke-177-vs-fluke-117" className={link}>
+            Fluke 177 vs Fluke 117
+          </Link>
+          . If you want temperature and microamps with True RMS, look at the Fluke 116, which has a 600.0 µA range
+          and a K-type input but no 6A or 10A ranges; see{" "}
+          <Link href="/multimeters/fluke-116-vs-fluke-117" className={link}>
+            Fluke 116 vs 117
+          </Link>
+          . The{" "}
+          <Link href="/multimeters/fluke-117-vs-fluke-15b-plus" className={link}>
+            Fluke 117 vs 15B+
+          </Link>{" "}
+          comparison shows the same split as this page, one model down.
+        </p>
+      </section>
+
       <Callout title="Safety: a 1000V range is not a 1000V rating for mains">
         The 17B+ measures up to 1000V, but its rating for building wiring is CAT III 600V, the same as the 117; the CAT II
         1000V rating in Fluke&apos;s datasheet covers lower-energy, plug-connected equipment. Neither meter
@@ -487,6 +558,11 @@ const comparison: ProductComparisonContent = {
       question: "Can the Fluke 17B+ tell ghost voltage from real voltage?",
       answer:
         "Not directly. Its voltage input is above 10 MΩ, so an unconnected conductor running beside live wires can show a coupled reading of tens of volts. The 117's AutoVolt position drops the input to about 3 kΩ, which pulls that phantom reading toward zero. On a 17B+, you would need a separate low-impedance tester or a known load to check.",
+    },
+    {
+      question: "What is the difference between the Fluke 117 and 177?",
+      answer:
+        "The 117 is the faster electrician's tool, with VoltAlert and a LoZ AutoVolt position. The 177 is the more capable meter: CAT IV 600V / CAT III 1000V, DC volts to ±(0.09% + 2), 0.01 mA current resolution, 420 g and a lifetime warranty, per Fluke. Both are True RMS. Neither measures temperature; in the 170 Series that is the 179.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

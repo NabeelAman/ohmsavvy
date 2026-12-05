@@ -16,6 +16,9 @@
 // - 15B+ per https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-15b-plus : 400.0 µA to
 //   10.00 A ranges, CAT III 600 V with 1000 V max to earth, 183 × 91 × 49.5 mm, 455 g, 2 AA.
 // - Fluke 117 facts (True RMS, non-contact voltage detection) per the Fluke 117 Pick.
+// - Added 2026-12-05: Fluke 101 130 × 65 × 27 mm, 160 g, no current jack (fluke.com en-in 101 page and 101 datasheet,
+//   as cited on /multimeters/fluke-107-vs-fluke-101); Fluke 115/117 167 × 84 × 46 mm, 550 g (Fluke 110 Series
+//   datasheet). Box volumes are L × W × D arithmetic.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, FlowDiagram, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -79,9 +82,9 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 106 vs Fluke 107",
   path,
   published: "2026-10-22",
-  updated: "2026-10-27",
+  updated: "2026-12-05",
   intro:
-    "Fluke 106 vs Fluke 107 is a choice between two meters that share one body. Both are 142 × 69 × 28 mm, 200 g, CAT III 600V and 6,000-count, and Fluke documents them in a single users manual. The difference is a short list of functions the 107 adds, so the right pick depends on whether you work on electronics or only on wiring.",
+    "Fluke 106 vs Fluke 107: buy the 107 if you will ever test a diode, an LED or a PWM signal, and the 106 only if your work is outlets, fuses and batteries. The two share one body (142 × 69 × 28 mm, 200 g, CAT III 600V, 6,000 counts) and identical accuracy; the 107 simply adds diode test, frequency, duty cycle, a backlight and data hold.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 106")!,
     imageAlt: "Fluke 106 palm-sized digital multimeter, front view",
@@ -122,6 +125,38 @@ const comparison: ProductComparisonContent = {
   ],
   sections: (
     <>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What&apos;s the difference between the Fluke 106 and 107?</h2>
+        <p className="text-muted leading-7 mb-4">
+          <span className="text-foreground font-medium">The one difference that matters is the diode test.</span> The
+          106 cannot read a forward voltage, so it can&apos;t confirm an LED, a rectifier or an alternator diode; the
+          107 can, on a 2.000 V range. Frequency, duty cycle and the backlight are the 107&apos;s other extras, but the
+          diode range is the one you can&apos;t work around with a 106. Every measurement the two share reads to the
+          same tolerance in Fluke&apos;s table.
+        </p>
+        <DataTable
+          head={["If you need to…", "Fluke 106", "Fluke 107"]}
+          rows={[
+            ["Check an outlet, battery or fuse", "Yes", "Yes"],
+            ["Measure up to 10 A in series", "Yes", "Yes"],
+            ["Test an LED or diode", "No", "Yes, 2.000 V range"],
+            ["Read a PWM fan or injector signal", "No", "Yes, Hz and duty cycle"],
+            ["Read the screen in a dark cabinet", "No backlight listed", "Backlight, 2 min auto-off"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          For the full single-meter write-ups, see our{" "}
+          <Link href="/multimeters/fluke-106-review" className={link}>
+            Fluke 106 review
+          </Link>{" "}
+          and{" "}
+          <Link href="/multimeters/fluke-107-review" className={link}>
+            Fluke 107 review
+          </Link>
+          .
+        </p>
+      </section>
+
       <section>
         <h2 className="text-2xl font-semibold mb-4">At a glance</h2>
         <InfoCards
@@ -365,6 +400,49 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 101 vs 106 vs 107 size: how small is small?</h2>
+        <p className="text-muted leading-7 mb-4">
+          The 106 and 107 are exactly the same size, 142 × 69 × 28 mm and 200 g. The Fluke 101 is the only smaller
+          Fluke in this family: 130 × 65 × 27 mm and 160 g, so it is 12 mm shorter, 4 mm narrower and 40 g lighter.
+          All three fit a shirt pocket; the full-size 115 and 117 don&apos;t.
+        </p>
+        <DataTable
+          head={["Meter", "Size (L × W × D)", "Box volume", "Weight", "Current ranges"]}
+          rows={[
+            ["Fluke 101", "130 × 65 × 27 mm", "≈228 cm³", "160 g", "None"],
+            ["Fluke 106", "142 × 69 × 28 mm", "≈274 cm³", "200 g", "4 A and 10 A"],
+            ["Fluke 107", "142 × 69 × 28 mm", "≈274 cm³", "200 g", "4 A and 10 A"],
+            ["Fluke 115 / 117", "167 × 84 × 46 mm", "≈645 cm³", "550 g", "6 A and 10 A"],
+            ["Fluke 15B+", "183 × 91 × 49.5 mm", "≈824 cm³", "455 g", "400 µA to 10 A"],
+          ]}
+        />
+        <div className="mt-4">
+          <Figure caption={<>Bounding-box volume (length × width × depth) from Fluke&apos;s published dimensions. Arithmetic, not a measurement of the molded case.</>}>
+            <BarChart
+              items={[
+                { label: "Fluke 101", value: 228, display: "≈228 cm³" },
+                { label: "Fluke 106 / 107", value: 274, display: "≈274 cm³", highlight: true },
+                { label: "Fluke 115 / 117", value: 645, display: "≈645 cm³" },
+                { label: "Fluke 15B+", value: 824, display: "≈824 cm³" },
+              ]}
+            />
+          </Figure>
+        </div>
+        <p className="text-muted leading-7 mt-4">
+          The extra 40 g on the 106 and 107 buys a current jack: the 101 has only two inputs and cannot measure amps at
+          all. Unless pocket size is the whole point, the 107 is the better small Fluke; our{" "}
+          <Link href="/multimeters/fluke-107-vs-fluke-101" className={link}>
+            Fluke 107 vs 101
+          </Link>{" "}
+          comparison covers the rest of that trade, and{" "}
+          <Link href="/multimeters/best-fluke-multimeters" className={link}>
+            best Fluke multimeters
+          </Link>{" "}
+          ranks the whole range.
+        </p>
+      </section>
+
+      <section>
         <h2 className="text-2xl font-semibold mb-4">What neither pocket Fluke does</h2>
         <ul className="space-y-3 text-muted leading-7">
           <li>
@@ -435,6 +513,21 @@ const comparison: ProductComparisonContent = {
       question: "Does the Fluke 106 have a backlight or data hold?",
       answer:
         "Fluke's US page for the 106 lists neither, and its product photo shows no backlight button, while the 107 page lists both a backlit display and data hold. If you take readings in a dark panel or somewhere you can't watch the screen, that alone can justify the 107, since every shared measurement is otherwise identical.",
+    },
+    {
+      question: "Is the Fluke 101 smaller than the Fluke 107?",
+      answer:
+        "Yes, slightly. Fluke lists the 101 at 130 × 65 × 27 mm and 160 g against 142 × 69 × 28 mm and 200 g for the 107. The difference is about 12 mm in length and 40 g. The 101 gets there by dropping the current jack, the backlight and data hold, so it can't measure amps at all.",
+    },
+    {
+      question: "What is the Fluke 107 multimeter used for?",
+      answer:
+        "It's a pocket meter for electronics, car electrics and light electrical checks: AC and DC volts to 600 V, 4 A and 10 A current, resistance, capacitance, continuity, diode test, and frequency with duty cycle for PWM signals. It is CAT III 600V rated but not True RMS, so it suits hobby and maintenance work rather than drive or LED-driver troubleshooting.",
+    },
+    {
+      question: "Fluke 117 vs 107: is the 117 worth the step up?",
+      answer:
+        "Only if you work on building wiring or distorted loads. The 117 adds True RMS, VoltAlert non-contact detection and a LoZ input, in a 550 g case against the 107's 200 g. The 107 keeps duty cycle, which Fluke doesn't list for the 117. For bench electronics and cars the 107 is enough; for an electrician's daily meter, the 117.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

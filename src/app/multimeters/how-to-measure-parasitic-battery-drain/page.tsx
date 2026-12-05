@@ -36,6 +36,7 @@ export default function HowToMeasureParasiticBatteryDrainPage() {
       title="How to Measure Parasitic Battery Drain"
       description={description}
       published="2026-10-21"
+      updated="2026-12-05"
       path="/multimeters/how-to-measure-parasitic-battery-drain"
       category="multimeters"
       intro={
@@ -70,10 +71,19 @@ export default function HowToMeasureParasiticBatteryDrainPage() {
         { id: "step-down-the-range", label: "Step down to the mA range" },
         { id: "acceptable-drain", label: "What counts as acceptable drain" },
         { id: "pull-fuses", label: "Find the circuit by pulling fuses" },
+        { id: "common-culprits", label: "Common causes of battery drain" },
         { id: "clamp-meter-alternative", label: "The clamp meter alternative" },
         { id: "which-meter", label: "Which meter to use" },
       ]}
       faq={[
+        {
+          q: "What is a normal parasitic draw on a car?",
+          a: "Most cars settle in the tens of milliamps once every module is asleep, and about 50 mA is a commonly quoted upper limit for a typical vehicle. Older, simpler cars often read lower, while some newer vehicles with many modules allow more. The service information for your car gives the real limit. Anything in the hundreds of milliamps after a long wait points to a fault.",
+        },
+        {
+          q: "How long should I wait before reading the parasitic draw?",
+          a: "Wait until the reading has dropped and stayed flat for several minutes. Some cars sleep within a few minutes of locking; others keep modules awake for an hour or more. The service information often states the time. If you read too early, a healthy car can look like it has a drain of several hundred milliamps, and opening a door restarts the clock.",
+        },
         {
           q: "Can a bad alternator cause parasitic drain?",
           a: "Yes. The alternator contains diodes that stop battery current flowing back into it, and a leaking diode lets current drain through it while the car is parked. Because the alternator output is often wired to the battery without passing through the fuse box, pulling fuses will not reveal it. Check it separately, following your service manual.",
@@ -337,6 +347,63 @@ export default function HowToMeasureParasiticBatteryDrainPage() {
           </Link>
           .
         </p>
+      </section>
+
+      <section>
+        <h2 id="common-culprits" className="text-xl font-semibold mb-3">
+          How to find a battery drain in a car: the usual culprits
+        </h2>
+        <p className="text-muted leading-7 mb-4">
+          Once the meter has shown a drain above spec and a fuse has narrowed it to one circuit, the cause is
+          usually one of a short list. Work down this table with the meter still in series, so you can watch
+          the reading fall the moment you find it.
+        </p>
+        <DataTable
+          head={["Symptom", "Likely cause", "How to check", "Fix or who to call"]}
+          rows={[
+            ["Drain drops when the interior or trunk fuse is pulled", "Glovebox, trunk or vanity lamp stuck on", "Look for light through the gaps; feel the bulb for warmth", "Adjust or replace the switch"],
+            ["Drain on the radio or accessory fuse", "Dash camera, aftermarket stereo or amplifier wired to constant power", "Unplug the accessory and watch the meter", "Rewire it to a switched feed or add a cutoff"],
+            ["Drain never settles, stays at hundreds of mA", "A module that will not go to sleep", "Watch for a relay click or a warm module; scan for codes", "Dealer or auto electrician with a scan tool"],
+            ["No fuse makes a difference", "Leaking alternator diode or an unfused battery feed", "Unplug the alternator's main output (as the manual directs) and watch the meter", "Replace or repair the alternator"],
+            ["Drain appears only some nights", "Door, hood or trunk switch waking the car", "Tap or wiggle each latch while watching the meter", "Replace the faulty latch switch"],
+            ["Drain normal, battery still goes flat", "Weak battery or poor charging", "Load test the battery; check charging voltage", "Replace the battery or repair the charging system"],
+          ]}
+        />
+        <Figure caption="Illustrative sleep curve: current falls in steps as modules shut down, then settles. Read the drain only on the flat part at the end.">
+          <svg
+            viewBox="0 0 340 170"
+            className="w-full h-auto"
+            role="img"
+            aria-label="Illustrative graph of parked-car current against time: about 850 milliamps just after the meter is connected, stepping down to about 300 milliamps, then 120 milliamps, then settling at about 30 milliamps once all modules are asleep, which is where the reading should be taken"
+          >
+            <g className="stroke-foreground" strokeWidth="1.2" fill="none">
+              <line x1="44" y1="16" x2="44" y2="134" />
+              <line x1="44" y1="134" x2="326" y2="134" />
+            </g>
+            <path
+              d="M44 30 L96 30 L96 97 L150 97 L150 120 L206 120 L206 130 L320 130"
+              className="stroke-accent"
+              strokeWidth="2.2"
+              fill="none"
+            />
+            <rect x="214" y="122" width="104" height="12" className="fill-accent" opacity="0.15" />
+            <g fontSize="9" className="fill-muted">
+              <text x="38" y="33" textAnchor="end">850</text>
+              <text x="38" y="100" textAnchor="end">300</text>
+              <text x="38" y="123" textAnchor="end">120</text>
+              <text x="38" y="137" textAnchor="end">30</text>
+              <text x="12" y="80" transform="rotate(-90 12 80)" textAnchor="middle">mA</text>
+              <text x="185" y="150" textAnchor="middle">time after locking the car</text>
+            </g>
+            <g fontSize="9.5" className="fill-foreground">
+              <text x="100" y="24">modules awake</text>
+              <text x="210" y="112">read here: settled</text>
+            </g>
+            <text x="185" y="164" fontSize="9" textAnchor="middle" className="fill-muted">
+              Illustrative values; step times vary from minutes to an hour or more
+            </text>
+          </svg>
+        </Figure>
       </section>
 
       <section>

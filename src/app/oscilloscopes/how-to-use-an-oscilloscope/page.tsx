@@ -8,9 +8,11 @@ import {
   HowToShell,
   InfoCards,
   KeyIdea,
+  ProbeDiagram,
   ProductStrip,
   ScopeScreen,
   StepHeading,
+  BarChart,
 } from "@/components/HowTo";
 import { buildMetadata } from "@/lib/metadata";
 import { picks } from "../best-beginner-oscilloscopes/page";
@@ -40,8 +42,11 @@ export default function HowToUseAnOscilloscopePage() {
       published="2026-10-20"
       intro={
         <>
-          Learning how to use an oscilloscope is mostly about four controls: vertical scale, horizontal
-          scale, trigger, and measurements. This guide walks through a complete first session, from
+          To use an oscilloscope, connect the probe to channel 1 with both the probe switch and the
+          channel menu set to 10x, clip it onto the scope&apos;s test signal, press Autoset, then adjust
+          volts per division, time per division and the edge trigger until a steady waveform fills
+          the screen. After that, it is mostly about four controls: vertical scale, horizontal scale,
+          trigger, and measurements. This guide walks through a complete first session, from
           plugging in the probe to reading a stable waveform, using the test signal built into almost
           every scope so you can practice without touching a real circuit.
         </>
@@ -72,10 +77,20 @@ export default function HowToUseAnOscilloscopePage() {
         { id: "set-the-trigger", label: "Set the trigger" },
         { id: "first-measurements", label: "Take your first measurements" },
         { id: "real-circuit", label: "Move to a real circuit" },
+        { id: "using-the-probe", label: "How to use the probe" },
+        { id: "troubleshooting-table", label: "First-session problems and fixes" },
         { id: "starting-settings", label: "Quick reference: starting settings" },
         { id: "which-scope", label: "Which scope to practice on" },
       ]}
       faq={[
+        {
+          q: "How do you use an oscilloscope probe?",
+          a: "Push the BNC connector onto a channel input and twist to lock it, set the probe switch and the channel's probe ratio to the same value (usually 10x), then compensate the probe on the scope's test output. Clip the ground lead to the circuit's ground first, then touch or hook the tip onto the point you want to see. Keep the ground lead short for fast signals.",
+        },
+        {
+          q: "What is the basic operation of an oscilloscope?",
+          a: "The scope repeatedly measures the voltage at the probe tip and draws it as a line, with voltage up the screen and time across it. You set how many volts and how much time each grid square represents, and the trigger lines up every capture at the same point on the signal so it stands still. Measurements are then read from the grid, cursors or the Measure menu.",
+        },
         {
           q: "Should I use 1x or 10x on my oscilloscope probe?",
           a: "Use 10x for most measurements. It loads the circuit far less and lets the scope see higher frequencies through the probe. The 1x setting is mainly for very small signals, where the extra sensitivity helps. Whichever you choose, set the channel's probe ratio in the scope menu to match, or every voltage reading will be off by a factor of ten.",
@@ -394,6 +409,90 @@ export default function HowToUseAnOscilloscopePage() {
           </Link>{" "}
           is quicker.
         </p>
+      </section>
+
+      <section>
+        <h2 id="using-the-probe" className="text-xl font-semibold mb-3">How to use an oscilloscope probe without distorting the signal</h2>
+        <p className="text-muted leading-7 mb-4">
+          Use the probe on 10x, keep its ground connection as short as possible, and compensate it
+          once on the scope&apos;s test output before you trust a square-wave edge. Those three habits
+          prevent most of the misleading pictures beginners see. The reason 10x is the default comes
+          down to what the probe does inside: a resistor in the probe body and the scope&apos;s own
+          input form a divider.
+        </p>
+        <Figure
+          caption={
+            <>
+              A standard 10x passive probe: a 9 MΩ resistor in the probe and the scope&apos;s 1 MΩ input
+              divide the signal by 10, and the adjustable capacitor is the compensation trimmer. On
+              1x, the 9 MΩ resistor is bypassed and the circuit sees only the 1 MΩ input. Values are
+              the common standard; check your probe&apos;s label.
+            </>
+          }
+        >
+          <ProbeDiagram />
+        </Figure>
+        <p className="text-muted leading-7 mt-4 mb-4">
+          That divider means the circuit under test sees about 10 MΩ on 10x but only about 1 MΩ on
+          1x, and the difference shows up as reading error on any point with a high source
+          resistance. As a worked example, take a signal coming from a 100 kΩ source, such as the
+          middle of a voltage divider. On 1x the scope reads 1 MΩ ÷ (1 MΩ + 100 kΩ) ≈ 91% of the
+          true value, about 9% low. On 10x it reads 10 MΩ ÷ (10 MΩ + 100 kΩ) ≈ 99%, about 1% low.
+          The 1x setting also typically limits the probe to a few megahertz of bandwidth, because
+          the cable capacitance is no longer divided down.
+        </p>
+        <Figure
+          caption={
+            <>
+              Approximate reading error from DC loading at three source resistances, 1x (1 MΩ) vs
+              10x (10 MΩ). Error = source ÷ (source + input resistance). Illustrative arithmetic;
+              at higher frequencies the probe&apos;s capacitance adds further loading.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "10 kΩ source, 1x", value: 0.99, display: "≈1.0% low" },
+              { label: "10 kΩ source, 10x", value: 0.1, display: "≈0.1% low" },
+              { label: "100 kΩ source, 1x", value: 9.1, display: "≈9.1% low" },
+              { label: "100 kΩ source, 10x", value: 1.0, display: "≈1.0% low", highlight: true },
+              { label: "1 MΩ source, 1x", value: 50, display: "50% low" },
+              { label: "1 MΩ source, 10x", value: 9.1, display: "≈9.1% low" },
+            ]}
+          />
+        </Figure>
+        <p className="text-muted leading-7 mt-4">
+          The ground lead matters as much as the tip. A long ground clip forms a loop that can
+          add ringing to fast edges, so for anything quicker than a few megahertz, swap it for the
+          short ground spring that comes with many probes. Our guide on{" "}
+          <Link href="/oscilloscopes/why-does-connecting-an-oscilloscope-probe-change-the-signal" className={link}>
+            why connecting a probe changes the signal
+          </Link>{" "}
+          goes further into loading, and{" "}
+          <Link href="/oscilloscopes/how-to-connect-an-oscilloscope-probe-correctly" className={link}>
+            how to connect a probe correctly
+          </Link>{" "}
+          covers grounding in detail.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="troubleshooting-table" className="text-xl font-semibold mb-3">First-session problems and fixes</h2>
+        <p className="text-muted leading-7 mb-4">
+          If the screen doesn&apos;t match what the steps above describe, find the symptom here.
+          Each row lists the check to make before changing anything else.
+        </p>
+        <DataTable
+          head={["Symptom", "Likely cause", "How to check", "Fix"]}
+          rows={[
+            ["Flat line at the zero marker", "Probe tip or ground not connected, or channel off", "Touch the tip to the test output and look for the channel indicator", "Reseat the hook and ground clip; switch the channel on"],
+            ["Readings exactly 10 times too small or large", "Probe switch and channel ratio don't match", "Compare the switch on the probe with the channel menu", "Set both to 10x (or both to 1x)"],
+            ["Waveform rolls or smears sideways", "Trigger source or level wrong", "Check the trigger source channel and where the T marker sits", "Source on your channel, level at mid-signal"],
+            ["Square-wave corners overshoot or look rounded", "Probe not compensated", "View the test output at a fast time/div", "Turn the probe's trimmer until the tops are flat"],
+            ["Top of the waveform cut off", "V/div too small or trace positioned off screen", "Look for the trace running past the top graticule line", "Increase V/div or move the trace down"],
+            ["Fuzzy, thick trace", "Noise pickup, or a long ground lead on a fast signal", "Shorten the ground; try the probe's ground spring", "Use the ground spring, or the scope's bandwidth limit if fine detail isn't needed"],
+          ]}
+        />
       </section>
 
       <section>

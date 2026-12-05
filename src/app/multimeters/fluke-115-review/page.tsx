@@ -28,6 +28,7 @@ const review: ProductReviewContent = {
   pick: picks.find((p) => p.name === "Fluke 115")!,
   category: "multimeters",
   heading: "Fluke 115 Review",
+  intro: "The Fluke 115 is an auto-ranging True RMS multimeter for field service technicians, rated CAT III 600V, that measures volts, amps up to 10 A, resistance, continuity, capacitance and frequency on a 6,000-count display. It differs from the Fluke 117 only in leaving out VoltAlert non-contact detection, AutoVolt and the LoZ input, so it suits equipment and electronics work better than daily panel work. OhmSavvy bought and uses this meter; detailed bench results aren't published yet.",
   productType: "Digital multimeter",
   intendedBuyer: "Field technicians and general electrical/electronics work",
   imageAlt: "Fluke 115 digital multimeter",
@@ -42,6 +43,14 @@ const review: ProductReviewContent = {
   ],
   tradeOffs: "The 115 and 117 share the same core True RMS accuracy, CAT III 600V rating, and 6,000-count display. The 117 adds NCV detection and AutoVolt/LoZ for electrician-specific work; the 115 is the more general-purpose field meter and typically costs less.",
   assessment: [
+    {
+      heading: "What is the Fluke 115 used for? The short answer",
+      body: "The Fluke 115 is a True RMS, CAT III 600V digital multimeter for everyday field service: checking AC and DC voltage up to 600 V, finding breaks with the continuity beeper, measuring resistance, diodes and capacitance, and reading current up to 10 A. Typical jobs are tracing a dead outlet or appliance, testing a motor, heater or control circuit, confirming a battery or charger, and checking an electronic board's supply rails. Its key numbers per Fluke: 6,000 counts, ±(0.5% + 2) on DC volts, 40 MΩ resistance, 9,999 µF capacitance, 50 kHz frequency and a 3-year warranty. It is not built for microamp, temperature or CAT IV work.",
+    },
+    {
+      heading: "Fluke 115 vs 117: the difference in one paragraph",
+      body: "Measurement for measurement, the two are the same meter: the same body, the same 6,000-count display, the same voltage, current, resistance, capacitance and frequency ranges, and the same CAT III 600V rating. The 117 adds three electrician features: VoltAlert non-contact voltage detection, AutoVolt automatic AC/DC selection and a low-impedance (LoZ) input that drains ghost voltage on unused conductors. The 115 has none of them, and the leads differ too (PVC on the 115, silicone on the 117, per Fluke's in-the-box lists). Pick the 117 if you open panels and junction boxes most days; pick the 115 if your work is equipment, controls and electronics.",
+    },
     {
       heading: "Safety and accuracy",
       body: "CAT III 600V and True RMS put the 115 on equal footing with the 117 for household panels, fixed building wiring, and general electrical troubleshooting. Auto-ranging and a 6,000-count backlit display keep operation quick and readable.",
@@ -140,6 +149,10 @@ const review: ProductReviewContent = {
     {
       question: "What comes in the box with the Fluke 115?",
       answer: "Per Fluke's product page: the meter, a holster, an installed 9 V battery, a pair of 4 mm PVC-insulated test leads and a quick reference guide. No temperature probe or alligator clips are included. If you want silicone leads or clips, Fluke and third-party sets rated for at least CAT III 600V are the ones to pair with it."
+    },
+    {
+      question: "Fluke 115 or Fluke 117: which should I buy?",
+      answer: "Decide by where your probes go. If you regularly work inside breaker panels, junction boxes and lighting circuits, the 117's VoltAlert and LoZ save time and prevent misreads from ghost voltage, so it earns its higher price. If you mostly test motors, HVAC controls, appliances and electronics, the 115 gives the same accuracy, ranges and CAT III 600V protection for less."
     }
   ],
   roundup: {
@@ -158,6 +171,18 @@ const review: ProductReviewContent = {
     {
       label: "Fluke 87V review",
       href: "/multimeters/fluke-87v-review",
+    },
+    {
+      label: "Fluke 115 vs Fluke 87V",
+      href: "/multimeters/fluke-115-vs-fluke-87v",
+    },
+    {
+      label: "Fluke 116 vs Fluke 115",
+      href: "/multimeters/fluke-116-vs-fluke-115",
+    },
+    {
+      label: "Best Fluke multimeters",
+      href: "/multimeters/best-fluke-multimeters",
     },
     {
       label: "Best multimeter for electricians",

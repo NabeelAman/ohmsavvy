@@ -50,9 +50,14 @@ export function GuideListing({ category, intro, path }: { category: Category; in
       "@type": "CollectionPage",
       name: `${c.noun} Guides`,
       url: `${SITE}${path}`,
-      hasPart: [start, ...buying, ...useCases, ...howTos]
-        .filter((e): e is ContentEntry => !!e)
-        .map((e) => ({ "@type": "Article", headline: e.title, url: `${SITE}${e.href}` })),
+      // One ItemList of links, not 80+ bare Article stubs (headline + url only, which validators flag as incomplete).
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: total,
+        itemListElement: [start, ...buying, ...useCases, ...howTos]
+          .filter((e): e is ContentEntry => !!e)
+          .map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.title, url: `${SITE}${e.href}` })),
+      },
     },
     {
       "@context": "https://schema.org",

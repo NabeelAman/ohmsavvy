@@ -13,10 +13,10 @@ import { buildMetadata } from "@/lib/metadata";
 import { picks } from "../best-soldering-irons/page";
 
 const description =
-  "How to clean flux residue after soldering electronics: when rosin, no-clean and water-soluble flux need removing, IPA brush technique and white residue fixes.";
+  "How to clean flux from a PCB after soldering: which rosin, no-clean and water-soluble residues need removing, the IPA brush-and-wipe method, white haze fixes.";
 
 export const metadata = buildMetadata({
-  title: "Clean Flux Residue After Soldering Electronics",
+  title: "How to Clean Flux From a PCB After Soldering",
   description,
   path: "/soldering-irons/how-to-clean-flux-residue-after-soldering-electronics",
 });
@@ -30,14 +30,19 @@ const link = "text-accent hover:underline";
 export default function HowToCleanFluxResidueAfterSolderingElectronicsPage() {
   return (
     <HowToShell
-      title="How to Clean Flux Residue After Soldering Electronics"
+      title="How to Clean Flux Residue From a PCB After Soldering"
       description={description}
       path="/soldering-irons/how-to-clean-flux-residue-after-soldering-electronics"
       category="soldering-irons"
       published="2026-10-22"
+      updated="2026-12-05"
       intro={
         <>
-          The brown, sticky or glassy film left around fresh joints is spent flux. Sometimes it is harmless
+          To clean flux from a PCB, unplug the board, wet the residue with 99% isopropyl alcohol or a
+          flux remover, scrub it loose with a stiff ESD-safe brush, and wipe it off with a lint-free cloth
+          while the solvent is still wet, then let the board dry fully before power. Water-soluble flux is
+          the exception: it comes off with warm deionized water, not alcohol. The brown, sticky or glassy
+          film left around fresh joints is spent flux. Sometimes it is harmless
           and sometimes it is corrosive, and the difference depends almost entirely on which flux you used.
           Before you decide how to clean flux residue after soldering electronics, identify the flux type,
           because that tells you whether cleaning is mandatory, optional, or best avoided. Then the job is
@@ -77,6 +82,14 @@ export default function HowToCleanFluxResidueAfterSolderingElectronicsPage() {
           a: "Dip a stiff-bristle brush or cotton swab in isopropyl alcohol (90%+ for rosin flux, deionized water for water-soluble flux), scrub the residue around each joint, then wipe with a lint-free cloth or let it air-dry. Repeat for stubborn rosin residue — it often takes two or three passes. Let the board dry fully before powering it on.",
         },
         {
+          q: "What can I use to clean flux if I don't have isopropyl alcohol?",
+          a: "A purpose-made flux remover spray is the best substitute, and it often works faster on baked rosin than alcohol does. Avoid acetone and similar strong solvents, which can attack plastic parts, connector housings and some board markings, and avoid 70% rubbing alcohol because of its water content. For water-soluble flux, warm deionized water is the correct cleaner anyway.",
+        },
+        {
+          q: "Is flux residue conductive, and can it damage a board?",
+          a: "Mild rosin (R and RMA) and properly heated no-clean residue are generally insulating and stable, which is why many boards ship with no-clean residue left on. Water-soluble and activated fluxes are the risk: their residues can absorb moisture and become conductive or corrosive over time, causing leakage, green corrosion or intermittent faults. Those should always be removed soon after soldering.",
+        },
+        {
           q: "Do I have to clean no-clean flux?",
           a: "Usually not. No-clean flux is formulated so that its residue is benign once fully heated, and many manufacturers ship boards with it left on. Clean it when the residue is cosmetically unacceptable, when a conformal coating has to stick, or around high-impedance circuits where any surface film might matter, and clean it completely if you start.",
         },
@@ -90,7 +103,7 @@ export default function HowToCleanFluxResidueAfterSolderingElectronicsPage() {
         },
         {
           q: "Is water-soluble flux cleaned with alcohol or water?",
-          a: "With water, as its name suggests. Its residues are aggressive and need removing soon after soldering, typically with warm deionised water and a brush, followed by thorough drying. Alcohol alone does not reliably remove it.",
+          a: "With water, as its name suggests. Its residues are aggressive and need removing soon after soldering, typically with warm deionized water and a brush, followed by thorough drying. Alcohol alone does not reliably remove it.",
         },
         {
           q: "How long should a board dry after cleaning?",
@@ -122,7 +135,7 @@ export default function HowToCleanFluxResidueAfterSolderingElectronicsPage() {
             ["Rosin, mild (R, RMA)", "Amber, hard when cool", "Recommended, often optional", "IPA or flux remover"],
             ["Rosin, activated (RA)", "Amber, more active", "Should be cleaned", "IPA or flux remover"],
             ["No-clean", "Light, thin film", "Optional; all or nothing", "Matched flux remover"],
-            ["Water-soluble (OA)", "Often clear, corrosive", "Required, promptly", "Warm deionised water"],
+            ["Water-soluble (OA)", "Often clear, corrosive", "Required, promptly", "Warm deionized water"],
           ]}
         />
       </section>
@@ -142,7 +155,7 @@ export default function HowToCleanFluxResidueAfterSolderingElectronicsPage() {
           For rosin and most no-clean residue you need 99% isopropyl alcohol in a pump dispenser or a
           dedicated flux remover spray, an ESD-safe brush with fairly stiff bristles, and lint-free wipes.
           Cotton swabs work in a pinch but shed fibers that catch on pins. Disconnect power and remove any
-          battery first; you should never clean a board that is energised.
+          battery first; you should never clean a board that is energized.
         </p>
       </section>
 
@@ -269,14 +282,15 @@ export default function HowToCleanFluxResidueAfterSolderingElectronicsPage() {
       <section>
         <h2 id="troubleshooting" className="text-xl font-semibold mb-3">Troubleshooting</h2>
         <DataTable
-          head={["Symptom", "Likely cause", "Fix"]}
+          head={["Symptom", "Likely cause", "How to check", "Fix"]}
           rows={[
-            ["White haze after IPA", "Solvent evaporated before wiping", "Re-wet and wipe wet; or use flux remover"],
-            ["Board feels tacky", "No-clean residue partly dissolved", "Clean fully with matched remover"],
-            ["Residue reappears under parts", "Flux trapped beneath and seeping out", "Flush from the edges, more solvent"],
-            ["Green or white crust on joints", "Corrosive flux left uncleaned", "Clean thoroughly; reflow damaged joints"],
-            ["Lint stuck to pins", "Cotton swabs or paper towel", "Brush off; switch to lint-free wipes"],
-            ["Circuit misbehaves after cleaning", "Liquid still trapped under parts", "Dry longer before power"],
+            ["White haze after IPA", "Solvent evaporated before wiping", "Haze sits where the alcohol dried, not on the joints", "Re-wet and wipe wet; or use flux remover"],
+            ["Board feels tacky", "No-clean residue partly dissolved", "Touch a gloved fingertip near the joints", "Clean fully with matched remover"],
+            ["Residue reappears under parts", "Flux trapped beneath and seeping out", "Look under chips at a low angle with a light", "Flush from the edges, more solvent"],
+            ["Green or white crust on joints", "Corrosive flux left uncleaned", "Magnify the joints; check the flux type on the label", "Clean thoroughly; reflow damaged joints"],
+            ["Lint stuck to pins", "Cotton swabs or paper towel", "Magnifier on fine-pitch pins", "Brush off; switch to lint-free wipes"],
+            ["Brown residue won't dissolve", "Flux charred by too much heat or dwell", "Residue is dark and glassy rather than amber", "Dedicated flux remover and repeated brushing; lower the iron temperature next time"],
+            ["Circuit misbehaves after cleaning", "Liquid still trapped under parts", "Check under connectors and switches", "Dry longer before power"],
           ]}
         />
       </section>

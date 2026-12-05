@@ -1,26 +1,45 @@
-import Image from "next/image";
-import { productImageSrc, skipOptimizer } from "@/lib/images";
-import { ContentLinks } from "@/components/ContentLinks";
 import Link from "@/components/AppLink";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
-import { BarChart, DataTable, Figure } from "@/components/HowTo";
-import { FaqAccordion } from "@/components/FaqAccordion";
+import {
+  BarChart,
+  Callout,
+  DataTable,
+  Figure,
+  HowToShell,
+  KeyIdea,
+  MeterReadout,
+  ProductStrip,
+  StepHeading,
+} from "@/components/HowTo";
+
+const description =
+  "How to find an open or shorted wire with continuity mode, test automotive wiring safely, and the resistance-measurement principle that makes both possible.";
 
 export const metadata = buildMetadata({
   title: "How to Test Electrical Wires With a Multimeter",
-  description: "How to find an open or shorted wire with continuity mode, test automotive wiring safely, and the resistance-measurement principle that makes both possible.",
+  description,
   path: "/multimeters/how-to-test-electrical-wires-with-a-multimeter",
   image: picks.find((p) => p.name === "Klein Tools MM400")?.image,
 });
 
 const pick = picks.find((p) => p.name === "Klein Tools MM400")!;
+const fluke117 = picks.find((p) => p.name === "Fluke 117")!;
+const fluke115 = picks.find((p) => p.name === "Fluke 115")!;
+const craftsman = picks.find((p) => p.name === "Craftsman CMMT14171")!;
 
 const faqs = [
   {
     q: "How do I tell if a wire is hot with a multimeter?",
     a: "Set the meter to AC volts, put the black probe on a known ground such as the bare ground wire or a grounded metal box, and touch the red probe to the wire's bare end. About 120 V in a US home means the wire is hot; near 0 V means it is not. Check the meter on a known live outlet first so a dead meter can't fool you.",
+  },
+  {
+    q: "How do I check if there is current in a wire with a multimeter?",
+    a: "Strictly, a voltage test shows whether a wire is live, while current only flows when a load is switched on. To measure current with a multimeter you must break the circuit and put the meter in series on its amps jack, which suits low-voltage DC work. On household wiring, use a clamp meter around one conductor instead, or simply check for voltage.",
+  },
+  {
+    q: "How do I ohm out a wire with a multimeter?",
+    a: "Ohming out a wire means measuring its resistance end to end. Kill the power, disconnect at least one end, short the probe tips to note lead resistance, then touch one probe to each end on the lowest ohms range. A sound wire reads within a fraction of an ohm of the shorted-leads value; OL means it is broken somewhere along the run.",
   },
   {
     q: "What is the main cause of electrical wire failure?",
@@ -40,68 +59,65 @@ const faqs = [
   },
 ];
 
-/** Numbered step heading, matching the other how-to guides. */
-function StepHeading({ n, children }: { n: number; children: React.ReactNode }) {
-  return (
-    <h2 className="flex items-center gap-3 text-xl font-semibold mb-3">
-      <span className="shrink-0 flex items-center justify-center w-7 h-7 rounded-full bg-accent text-accent-foreground font-display text-sm">
-        {n}
-      </span>
-      {children}
-    </h2>
-  );
-}
-
-/** Safety/warning callout, using the warm warn-bg token reserved for exactly this. */
-function Callout({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="rounded-lg border border-accent/30 bg-warn-bg p-5">
-      <p className="flex items-center gap-2 font-display text-sm font-semibold text-accent mb-2">
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M10 2.5l8 14.5H2L10 2.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M10 8v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          <circle cx="10" cy="14.5" r="0.9" fill="currentColor" />
-        </svg>
-        {title}
-      </p>
-      <div className="text-muted leading-7">{children}</div>
-    </div>
-  );
-}
+const link = "text-accent hover:underline";
 
 export default function HowToTestElectricalWiresWithAMultimeterPage() {
   return (
-    <>
-      <article className="mx-auto max-w-4xl px-6 py-16">
-        <Eyebrow>HOW-TO GUIDE</Eyebrow>
-        <div className="grid sm:grid-cols-[1fr_260px] gap-8 items-start">
-          <div>
-            <h1 className="text-3xl sm:text-4xl leading-tight">How to Test Electrical Wires With a Multimeter</h1>
-            <p className="mt-5 text-lg text-muted leading-7">
-              Most wire problems come down to one of two faults: an open (a break somewhere along
-              the run) or a short (an unintended connection to another wire or ground). A multimeter
-              finds both, and the same continuity-mode technique works whether you&apos;re tracing a
-              wire in household wiring or troubleshooting a digital multimeter on a car.
-            </p>
-          </div>
-          <div className="rounded-lg border border-border bg-surface-raised shadow-sm overflow-hidden">
-            <div className="h-1.5 bg-accent" />
-            {pick.image ? (
-              <div className="relative h-40 bg-surface">
-                <Image src={productImageSrc(pick.image, 160)} unoptimized={skipOptimizer(pick.image)} alt="A digital multimeter used for continuity testing" fill sizes="160px" loading="eager" className="object-contain p-4" />
-              </div>
-            ) : null}
-            <p className="px-4 py-3 text-xs text-muted leading-5">
-              Any meter with a continuity or resistance mode can do this — see our{" "}
-              <Link href="/multimeters/best-multimeters" className="text-accent hover:underline">
-                full multimeter roundup
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-12 space-y-10">
+    <HowToShell
+      title="How to Test Electrical Wires With a Multimeter"
+      description={description}
+      path="/multimeters/how-to-test-electrical-wires-with-a-multimeter"
+      category="multimeters"
+      published="2026-10-20"
+      updated="2026-12-05"
+      intro={
+        <>
+          To test a wire with a multimeter, switch the power off, disconnect at least one end, set the
+          meter to continuity or ohms and touch one probe to each end: a beep and a reading near 0 Ω mean
+          the wire is intact, while OL means it is broken. To check for a short, probe from the wire to
+          ground or to its neighbor instead, where OL is the good result. Most wire problems come down to
+          one of those two faults, an open or a short, and the same technique works on household wiring
+          and on a car.
+        </>
+      }
+      aside={{
+        image: pick.image,
+        alt: "A digital multimeter used for continuity testing",
+        caption: (
+          <>
+            Any meter with a continuity or resistance mode can do this — see our{" "}
+            <Link href="/multimeters/best-multimeters" className={link}>
+              full multimeter roundup
+            </Link>
+            .
+          </>
+        ),
+      }}
+      toc={[
+        { id: "open-wire", label: "Find an open wire" },
+        { id: "short", label: "Find a short to another wire or ground" },
+        { id: "resistance", label: "How resistance makes this work" },
+        { id: "ohm-out", label: "How to ohm out a wire" },
+        { id: "car-wiring", label: "Check car wiring" },
+        { id: "house-wiring", label: "Is the wire hot?" },
+        { id: "long-wire", label: "Testing a long wire" },
+        { id: "causes", label: "Why wires fail: symptoms and fixes" },
+        { id: "meters", label: "Meters for wire testing" },
+      ]}
+      faq={faqs}
+      next={[
+        {
+          href: "/multimeters/how-to-use-a-multimeter",
+          title: "How to Use a Multimeter",
+          desc: "Voltage, resistance, continuity, and safe current measurement, from the basics up.",
+        },
+        {
+          href: "/multimeters/best-multimeter-for-automotive",
+          title: "Best Multimeter for Automotive",
+          desc: "Verified picks with the RPM, dwell, and duty-cycle modes automotive diagnostics actually use.",
+        },
+      ]}
+    >
           <Callout title="De-energize the circuit before you test">
             Continuity and resistance mode send the meter&apos;s own small test current through the
             probes, and that only gives a meaningful reading — or a safe one — on a circuit with no
@@ -124,7 +140,7 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           </p>
 
           <section>
-            <StepHeading n={1}>Finding an open wire with continuity mode</StepHeading>
+            <StepHeading n={1} id="open-wire">Finding an open wire with continuity mode</StepHeading>
             <p className="text-muted leading-7">
               With the circuit de-energized, set the dial to continuity mode and touch one probe to
               each end of the wire you&apos;re testing. A beep (and a near-zero reading) means the
@@ -136,7 +152,7 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           </section>
 
           <section>
-            <StepHeading n={2}>Finding a short to another wire or to ground</StepHeading>
+            <StepHeading n={2} id="short">Finding a short to another wire or to ground</StepHeading>
             <p className="text-muted leading-7">
               A short shows up the opposite way: continuity (a beep) where you don&apos;t expect any.
               With the circuit still de-energized and the suspect wire disconnected at both ends,
@@ -148,7 +164,7 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           </section>
 
           <section>
-            <StepHeading n={3}>How resistance measurement actually makes this work</StepHeading>
+            <StepHeading n={3} id="resistance">How resistance measurement actually makes this work</StepHeading>
             <p className="text-muted leading-7">
               Continuity mode is really just resistance mode with a beeper threshold built in, and
               the underlying multimeter resistance measurement principle is the same either way: the
@@ -222,7 +238,45 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           </section>
 
           <section>
-            <StepHeading n={4}>Testing a digital multimeter on a car</StepHeading>
+            <StepHeading n={4} id="ohm-out">How to ohm out a wire with a multimeter</StepHeading>
+            <p className="text-muted leading-7 mb-4">
+              &quot;Ohming out&quot; a wire means reading its actual resistance instead of trusting the
+              beep. Set the meter to its lowest ohms range, touch the probe tips together and note the
+              figure (or press REL to zero it), then probe the two ends of the de-energized,
+              disconnected wire. Subtract the lead figure and compare the result with the copper
+              values in the chart above, scaled for length.
+            </p>
+            <DataTable
+              head={["Reading (leads subtracted)", "What it means", "Next step"]}
+              rows={[
+                ["Under about 0.5 Ω on a household or car run", "Sound conductor and connections", "Look elsewhere for the fault"],
+                ["1 – 20 Ω", "Corroded splice, loose terminal or broken strands", "Wiggle the wire and joints while watching the number"],
+                ["Changes as the wire is flexed", "Intermittent break inside the insulation", "Replace that section"],
+                ["OL", "Open circuit: the wire is broken", "Split the run at a midpoint to find the break"],
+              ]}
+            />
+            <div className="mt-4 grid sm:grid-cols-2 gap-4 items-center">
+              <Figure caption="Illustrative reading: shorted test leads, the figure to subtract.">
+                <MeterReadout value="0.3" unit="Ω" mode="Ω  leads shorted" />
+              </Figure>
+              <Figure caption="Illustrative reading: a 50 ft run of 14 AWG, about 0.13 Ω of copper plus the leads.">
+                <MeterReadout value="0.4" unit="Ω" mode="Ω  wire end to end" />
+              </Figure>
+            </div>
+            <p className="mt-4 text-muted leading-7">
+              The thresholds in the table are practical rules of thumb, not a standard. The arithmetic
+              behind the example: 14 AWG is about 0.25 Ω per 100 ft, so 50 ft is about 0.13 Ω, and a
+              handheld meter with 0.1 Ω resolution shows that as 0.1 Ω more than the shorted-leads
+              figure. More detail on the ohms range itself is in{" "}
+              <Link href="/multimeters/how-to-measure-resistance-in-ohms-with-a-digital-multimeter" className={link}>
+                how to measure resistance with a digital multimeter
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section>
+            <StepHeading n={5} id="car-wiring">How to check car wiring with a multimeter</StepHeading>
             <p className="text-muted leading-7 mb-4">
               Automotive electrical systems are 12V DC nominal, which is far less dangerous than
               household mains, but the same continuity principle applies, with a few things specific
@@ -249,11 +303,27 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
                 chassis itself as the ground return path, which can create unexpected continuity
                 paths if you don&apos;t isolate the wire you&apos;re actually testing.
               </li>
+              <li>
+                <strong className="text-foreground">Checking a powered circuit</strong> — continuity
+                can&apos;t show a wire that is intact but corroded inside. With the circuit switched on
+                and working, measure DC volts from the battery positive post to the load&apos;s feed
+                terminal, then from the load&apos;s ground to the battery negative. Each reading is the
+                voltage lost in that side of the wiring; a few tenths of a volt is typical, while a volt
+                or more points to a bad connector or ground. Our{" "}
+                <Link href="/multimeters/how-to-check-voltage-drop-on-a-car" className={link}>
+                  voltage drop guide
+                </Link>{" "}
+                covers the limits circuit by circuit, and{" "}
+                <Link href="/multimeters/how-to-test-a-fuse-with-a-multimeter" className={link}>
+                  testing a fuse with a multimeter
+                </Link>{" "}
+                covers blade fuses in detail.
+              </li>
             </ul>
           </section>
 
           <section>
-            <StepHeading n={5}>Checking house wiring: is the wire hot?</StepHeading>
+            <StepHeading n={6} id="house-wiring">Checking house wiring: is the wire hot?</StepHeading>
             <p className="text-muted leading-7 mb-4">
               Continuity finds breaks in dead wiring; to see whether a wire is live, you switch to
               voltage. This is the test for an outlet that stopped working, a switch box with unlabeled
@@ -290,7 +360,7 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           </section>
 
           <section>
-            <StepHeading n={6}>Testing a long wire for continuity</StepHeading>
+            <StepHeading n={7} id="long-wire">Testing a long wire for continuity</StepHeading>
             <p className="text-muted leading-7">
               When the two ends of a wire are in different rooms or at opposite ends of a trailer, your
               probe leads can&apos;t reach both. Use the wire&apos;s neighbor as a return path: with
@@ -311,7 +381,7 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3">Why wires fail: symptoms and fixes</h2>
+            <h2 id="causes" className="text-xl font-semibold mb-3">Why wires fail: symptoms and fixes</h2>
             <DataTable
               head={["Symptom", "Likely cause", "How to check", "Fix or who to call"]}
               rows={[
@@ -336,51 +406,56 @@ export default function HowToTestElectricalWiresWithAMultimeterPage() {
           </Callout>
 
           <section>
-            <h2 className="text-xl font-semibold mb-4">Frequently asked questions</h2>
-            <FaqAccordion items={faqs} />
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "FAQPage",
-                  mainEntity: faqs.map((f) => ({
-                    "@type": "Question",
-                    name: f.q,
-                    acceptedAnswer: { "@type": "Answer", text: f.a },
-                  })),
-                }),
-              }}
-            />
-          </section>
-
-          <section className="pt-2">
-            <h2 className="text-xl font-semibold mb-4">Where to go next</h2>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <Link
-                href="/multimeters/how-to-use-a-multimeter"
-                className="group rounded-lg border border-border bg-surface p-5 hover:border-accent transition-colors"
-              >
-                <p className="font-medium group-hover:text-accent transition-colors">How to Use a Multimeter →</p>
-                <p className="mt-1 text-sm text-muted leading-6">
-                  Voltage, resistance, continuity, and safe current measurement, from the basics up.
-                </p>
+            <h2 id="meters" className="text-xl font-semibold mb-3">Meters for wire testing</h2>
+            <p className="text-muted leading-7 mb-4">
+              Every digital multimeter has a continuity or ohms range, so the meter matters most for
+              the live-voltage checks: a CAT III rating for household circuits, and on an
+              electrician&apos;s meter a low-impedance mode that clears ghost voltage from
+              disconnected wires. For car wiring, a meter with automotive modes saves swapping tools.
+              Compare more options in{" "}
+              <Link href="/multimeters/best-multimeters" className={link}>
+                our best multimeters roundup
+              </Link>{" "}
+              and the{" "}
+              <Link href="/multimeters/how-to-test-continuity-with-a-multimeter" className={link}>
+                continuity testing guide
               </Link>
-              <Link
-                href="/multimeters/best-multimeter-for-automotive"
-                className="group rounded-lg border border-border bg-surface p-5 hover:border-accent transition-colors"
-              >
-                <p className="font-medium group-hover:text-accent transition-colors">Best Multimeter for Automotive →</p>
-                <p className="mt-1 text-sm text-muted leading-6">
-                  Verified picks with the RPM, dwell, and duty-cycle modes automotive diagnostics
-                  actually use.
-                </p>
-              </Link>
+              .
+            </p>
+            <KeyIdea title="Read the number, not just the beep">
+              A beep only says the resistance is under the meter&apos;s threshold. On a suspect run,
+              read the ohms value and compare it with what the copper should be: a few tenths of an
+              ohm is a good wire, several ohms is a bad connection hiding behind a beep.
+            </KeyIdea>
+            <div className="mt-6">
+              <ProductStrip
+                title="Meters from our reviews"
+                items={[
+                  {
+                    name: "Fluke 117",
+                    image: fluke117.image,
+                    alt: "Fluke 117 True RMS digital multimeter",
+                    href: "/multimeters/fluke-117-review",
+                    note: "True RMS, CAT III 600V, with non-contact voltage detection and a LoZ mode for ghost voltage. Hands-on tested.",
+                  },
+                  {
+                    name: "Fluke 115",
+                    image: fluke115.image,
+                    alt: "Fluke 115 True RMS digital multimeter",
+                    href: "/multimeters/fluke-115-review",
+                    note: "True RMS, CAT III 600V and a 6,000-count display, without the 117's NCV and LoZ. Hands-on tested.",
+                  },
+                  {
+                    name: "Craftsman CMMT14171",
+                    image: craftsman.image,
+                    alt: "Craftsman CMMT14171 automotive digital multimeter",
+                    href: "/multimeters/craftsman-cmmt14171-review",
+                    note: "True RMS and CAT III 600V, plus RPM, dwell and duty cycle for car wiring work.",
+                  },
+                ]}
+              />
             </div>
           </section>
-        </div>
-      </article>
-      <ContentLinks category="multimeters" current="/multimeters/how-to-test-electrical-wires-with-a-multimeter" />
-    </>
+    </HowToShell>
   );
 }

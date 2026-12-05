@@ -1,5 +1,10 @@
 import Link from "@/components/AppLink";
+// Specs added 2026-12-05: Fluke 117 DC volts ±(0.5% + 2), 6,000 counts, 6.000 V range (Fluke 110 Series datasheet, as
+// cited on /multimeters/fluke-115-vs-fluke-117); Rigol DS1054Z 8-bit, 1 GSa/s (Rigol DS1000Z datasheet); FNIRSI 2C53T
+// 50 MHz, 2 ch, 19,999-count True RMS meter, 50 kHz generator, 300 g, 1 Kpts, 2.8-inch screen (FNIRSI 2C53T Pick, per
+// fnirsi.com). Scope ±3% of full scale is a hedged typical value, not a Rigol figure; error figures are arithmetic.
 import {
+  BarChart,
   Callout,
   DataTable,
   Figure,
@@ -34,16 +39,18 @@ export default function OscilloscopeVsMultimeterPage() {
       title="When to Use an Oscilloscope vs a Multimeter"
       description={description}
       published="2026-10-20"
+      updated="2026-12-05"
       path="/oscilloscopes/oscilloscope-vs-multimeter"
       category="oscilloscopes"
       intro={
         <>
-          Oscilloscope vs multimeter is less a contest than a question of which job you are doing.
-          A multimeter gives you one accurate number for a value that holds still: a battery
-          voltage, a resistor, a current draw. An oscilloscope draws a signal as it changes over
-          time, so you can see switching, ripple, noise and timing. This guide shows which tool
-          fits which measurement, where they overlap, and why most electronics benches end up with
-          both.
+          Oscilloscope vs multimeter: use a multimeter when you need one accurate number for a value
+          that holds still, such as a battery voltage, a resistor or a current draw, and an
+          oscilloscope when you need to see how a signal changes over time. A meter is typically
+          several times more accurate on steady DC, while a scope is the only one of the two that
+          shows switching, ripple, noise and timing. This guide shows which tool fits which
+          measurement, how their accuracy compares, where they overlap, and why most electronics
+          benches end up with both.
         </>
       }
       aside={{
@@ -69,6 +76,8 @@ export default function OscilloscopeVsMultimeterPage() {
         { id: "multimeter-jobs", label: "Jobs for the multimeter" },
         { id: "oscilloscope-jobs", label: "Jobs for the oscilloscope" },
         { id: "overlap", label: "Where the two tools overlap" },
+        { id: "accuracy", label: "Multimeter vs oscilloscope accuracy" },
+        { id: "scope-as-meter", label: "Can a scope be used as a multimeter?" },
         { id: "why-both", label: "Why most benches have both" },
         { id: "choosing-a-scope", label: "Choosing a scope for your meter" },
       ]}
@@ -92,6 +101,14 @@ export default function OscilloscopeVsMultimeterPage() {
         {
           q: "What does a multimeter show when measuring a PWM signal?",
           a: "On DC volts a meter typically settles near the average of the waveform, which is the high level multiplied by the duty cycle: a 5 V signal high 20% of the time averages about 1 V. The exact reading depends on how the meter filters a fast-changing input. It tells you nothing about the pulse height, frequency or edges, which only the scope shows.",
+        },
+        {
+          q: "Is a multimeter more accurate than an oscilloscope?",
+          a: "For steady DC voltage, yes, usually by several times. The Fluke 117 is specified at ±(0.5% + 2 counts) of the reading, while entry-level scopes commonly specify DC gain accuracy as a few percent of full scale. On a 3.3 V rail that works out to roughly ±19 mV for the meter against ±120 mV or more for a typical scope. The scope wins on anything that changes quickly.",
+        },
+        {
+          q: "Why is a DMM more accurate than an oscilloscope?",
+          a: "Because they are optimized for opposite jobs. A DMM typically takes a few slow, high-resolution readings per second and averages out noise, quoting accuracy as a percentage of the reading. A scope samples very fast, usually at 8 bits, and quotes gain accuracy as a percentage of full scale. Speed and bandwidth cost precision, so scopes trade one for the other.",
         },
       ]}
       next={[
@@ -340,6 +357,100 @@ export default function OscilloscopeVsMultimeterPage() {
             />
           </div>
         </Figure>
+      </section>
+
+      <section>
+        <h2 id="accuracy" className="text-xl font-semibold mb-3">Multimeter vs oscilloscope accuracy: why the DMM wins on DC</h2>
+        <p className="text-muted leading-7 mb-4">
+          A digital multimeter (DMM) is more accurate than an oscilloscope on a steady voltage
+          because it is built for one number, not for speed. A handheld meter typically averages
+          its input over a long, slow conversion with thousands of counts of resolution and states
+          accuracy as a percentage of the reading. A scope digitizes hundreds of millions of samples
+          a second, usually at 8 bits, and states DC gain accuracy as a percentage of full scale, so
+          its error stays the same size however small your signal is on screen.
+        </p>
+        <DataTable
+          head={["", "Fluke 117 (DMM)", "Rigol DS1054Z (scope)"]}
+          rows={[
+            ["Resolution", "6,000 counts", "8 bits = 256 levels across the screen"],
+            ["Accuracy stated as", "% of reading + counts", "% of full scale (check the datasheet)"],
+            ["DC volts spec", "±(0.5% + 2) per Fluke", "Typically a few % of full scale on entry-level scopes"],
+            ["Speed", "A few readings per second", "Up to 1 GSa/s per Rigol"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4 mb-4">
+          Worked example for a 3.30 V logic rail. On the Fluke 117&apos;s 6.000 V range the allowed
+          error is 0.5% of 3.30 V (16.5 mV) plus 2 counts of 1 mV, so about ±19 mV. A scope with an
+          assumed ±3% of full scale gain spec, set to 0.5 V/div so eight divisions span 4 V, allows
+          ±120 mV; left at 1 V/div (an 8 V span) it allows ±240 mV. The 8-bit step alone is
+          4 V ÷ 256 ≈ 16 mV at 0.5 V/div, nearly the meter&apos;s entire error band.
+        </p>
+        <Figure
+          caption={
+            <>
+              Allowed error on a 3.30 V DC reading. The meter figure uses Fluke&apos;s published
+              117 spec; the scope figures assume a ±3% of full scale gain spec, which is common but
+              varies by model. Arithmetic, not measurements. Lower is better.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "Fluke 117, 6 V range", value: 19, display: "±19 mV", highlight: true },
+              { label: "Scope at 0.5 V/div", value: 120, display: "±120 mV" },
+              { label: "Scope at 1 V/div", value: 240, display: "±240 mV" },
+            ]}
+          />
+        </Figure>
+        <p className="text-muted leading-7 mt-4">
+          The practical rule: read the number from the meter and the shape from the scope, and fill
+          as much of the scope screen as possible when you do want a scope voltage. When the two
+          disagree on AC, the cause is usually RMS against peak-to-peak or a non-sine waveform, not
+          accuracy; our guide to{" "}
+          <Link
+            href="/oscilloscopes/why-does-an-oscilloscope-show-different-voltage-readings-from-a-multimeter"
+            className={linkCls}
+          >
+            why a scope and a multimeter show different readings
+          </Link>{" "}
+          works through each cause, and{" "}
+          <Link href="/oscilloscopes/how-to-set-volts-per-division-on-an-oscilloscope" className={linkCls}>
+            setting volts per division
+          </Link>{" "}
+          shows how to get the most resolution from the screen.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="scope-as-meter" className="text-xl font-semibold mb-3">Can you use an oscilloscope as a multimeter?</h2>
+        <p className="text-muted leading-7 mb-4">
+          Only for voltage and frequency. A scope&apos;s automatic measurements give mean (DC), RMS
+          and frequency readings that stand in for a meter&apos;s volts and Hz modes, with the lower
+          DC accuracy shown above. It has no resistance, continuity, diode or capacitance function,
+          and it reads current only through a shunt resistor or a current probe.
+        </p>
+        <DataTable
+          head={["Meter function", "On a bench scope?", "How"]}
+          rows={[
+            ["DC volts", "Yes, less precisely", "Mean or average measurement"],
+            ["AC volts", "Yes", "RMS measurement (the scope computes it from the trace)"],
+            ["Frequency", "Yes", "Frequency or period measurement"],
+            ["Current", "Indirectly", "Volts across a known shunt, or a current probe"],
+            ["Resistance, continuity", "No", "Use the meter"],
+            ["Diode test, capacitance", "No", "Use the meter"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If you want an &quot;o-scope multimeter&quot; in one box, handheld 3-in-1 instruments
+          exist. The{" "}
+          <Link href="/oscilloscopes/fnirsi-2c53t-vs-fnirsi-1014d" className={linkCls}>
+            FNIRSI 2C53T
+          </Link>
+          , for example, combines a 50 MHz two-channel scope with a 19,999-count True RMS multimeter
+          and a 50 kHz generator in a 300 g handheld, per FNIRSI. The trade-off is a basic scope
+          side, with 1 Kpts of memory and a 2.8-inch screen, so a dedicated bench scope plus a
+          separate meter remains the stronger pair.
+        </p>
       </section>
 
       <section>

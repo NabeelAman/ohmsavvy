@@ -9,6 +9,8 @@
 //   30,000 wfm/s; decode Parallel, RS232/UART, I2C, SPI (no CAN/LIN). Rigol's product page lists memory as 12 Mpts standard
 //   (24 Mpts optional) and decode as options, while the data sheet lists 24 Mpts and decode without an option label.
 // Bandwidth, channels and sample rate per the Pick in ../best-beginner-oscilloscopes/page.
+// X-E vs X-U differences per Siglent's note https://siglentna.com/application-note/differences_xe_vs_xu/ (as cited on
+//   /oscilloscopes/siglent-sds1104x-u-vs-siglent-sds1104x-e, checked 2026-11-07). 20 kHz audio band is a standard value.
 import { ContentLinks } from "@/components/ContentLinks";
 import { ProductReview, type ProductReviewContent } from "@/components/ProductReview";
 import { picks } from "../best-beginner-oscilloscopes/page";
@@ -27,6 +29,7 @@ const review: ProductReviewContent = {
   pick: picks.find((p) => p.name === "Siglent SDS1104X-E")!,
   category: "oscilloscopes",
   heading: "Siglent SDS1104X-E Review",
+  intro: "The Siglent SDS1104X-E is a 100MHz, four-channel bench oscilloscope with a 1 GSa/s sample rate, up to 14 Mpts of memory, 100,000 waveforms per second and I2C, SPI, UART, CAN and LIN decoding included as standard. It is the step up from the 50MHz Rigol DS1054Z for hobbyists and embedded developers whose signals are getting faster. OhmSavvy bought and uses this scope; detailed bench results aren't published yet.",
   productType: "Oscilloscope",
   intendedBuyer: "Intermediate hobbyists who expect their projects to grow",
   imageAlt: "Siglent SDS1104X-E 4-channel digital oscilloscope",
@@ -44,6 +47,14 @@ const review: ProductReviewContent = {
   ],
   tradeOffs: "It costs more than the Rigol DS1054Z. For that you get double the bandwidth and a better-regarded interface, at the same channel count and maximum sample rate (with a higher per-channel rate when three or four channels are on), plus standard serial decoding that includes CAN and LIN. That's worth it if any of those things is a genuine priority for you.",
   assessment: [
+    {
+      heading: "SDS1104X-E at a glance: key specs and who it suits",
+      body: "The Siglent SDS1104X-E is a 100MHz, four-channel bench oscilloscope sampling at up to 1 GSa/s (500 MSa/s per channel with all four on), with 7 Mpts of memory per channel (14 Mpts interleaved), 100,000 waveforms per second, a 7-inch 800 × 480 screen and standard I2C, SPI, UART/RS232, CAN and LIN trigger and decode. It runs from 100–240 V AC and draws up to 50 W. It suits hobbyists and students who have outgrown a basic scope, embedded developers debugging buses, and anyone who wants four channels with 100MHz of headroom. Complete beginners on a tight budget, or anyone measuring fine ripple who would benefit from more than 8 bits, should look elsewhere.",
+    },
+    {
+      heading: "SDS1104X-E vs SDS1104X-U: what the E adds",
+      body: "Siglent sells a cut-down sibling, the SDS1104X-U, with the same 100MHz, four channels, 1 GSa/s peak, capture rate and screen. Siglent's own comparison note lists what the X-E keeps that the X-U drops: two ADCs instead of one (so 500 MSa/s rather than 250 MSa/s per channel with four on), two memory modules, a 500 µV/div most-sensitive scale against 1 mV/div, a 1 Mpt FFT against 128 kpt, an on-screen Bode plot with external generator control, web browser control and the optional 16-channel MSO. If you'll use four channels at once or want the logic option later, the E is the one to buy.",
+    },
     {
       heading: "Bandwidth",
       body: "100MHz is double the Rigol DS1054Z's 50MHz. By the 3–5× rule of thumb, it's comfortable on signals up to roughly 20–33MHz, which covers many hobby microcontroller clocks and serial buses.",
@@ -123,6 +134,10 @@ const review: ProductReviewContent = {
       question: "Can the SDS1104X-E work as a logic analyzer?",
       answer: "Only with an option. Siglent offers a 16-channel MSO add-on for the four-channel SDS1000X-E models, which adds digital inputs alongside the four analog channels. Out of the box it has four analog channels only, which is still enough to decode an I2C or SPI bus directly from the analog inputs using the standard decode feature.",
     },
+    {
+      question: "Is the SDS1104X-E a good oscilloscope for car audio?",
+      answer: "It has far more bandwidth than audio needs (the audible band ends around 20 kHz), and four channels let you watch a head-unit signal and several amplifier outputs together to spot clipping. It's a mains bench scope (100–240 V AC, up to 50 W), so in a vehicle it needs an inverter. On bridged amplifier outputs, don't clip the probe ground to a speaker terminal; probe both terminals and use CH1 − CH2 math.",
+    },
   ],
   roundup: {
     label: "See all beginner oscilloscope picks",
@@ -136,6 +151,18 @@ const review: ProductReviewContent = {
     {
       label: "Rigol DHO804 vs Siglent SDS1104X-E",
       href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e",
+    },
+    {
+      label: "Siglent SDS1104X-U vs SDS1104X-E",
+      href: "/oscilloscopes/siglent-sds1104x-u-vs-siglent-sds1104x-e",
+    },
+    {
+      label: "How to find signal clipping on an oscilloscope",
+      href: "/oscilloscopes/how-to-find-signal-clipping-on-an-oscilloscope",
+    },
+    {
+      label: "Subtracting two signals with scope math",
+      href: "/oscilloscopes/how-to-use-oscilloscope-math-functions-to-subtract-two-signals",
     },
     {
       label: "What is oscilloscope bandwidth?",

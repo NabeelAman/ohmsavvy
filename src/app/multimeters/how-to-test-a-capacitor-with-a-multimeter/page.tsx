@@ -34,7 +34,7 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
       title="How to Test a Capacitor With a Multimeter (and Why the Reading Looks Wrong)"
       description={description}
       published="2026-10-20"
-      updated="2026-10-26"
+      updated="2026-12-05"
       path="/multimeters/how-to-test-a-capacitor-with-a-multimeter"
       category="multimeters"
       intro={
@@ -65,6 +65,7 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         { id: "types", label: "Types, failure causes and visual signs" },
         { id: "causes", label: "Why a capacitor reading looks wrong" },
         { id: "steps", label: "Step-by-step test" },
+        { id: "symbol", label: "The capacitor symbol on a multimeter dial" },
         { id: "voltmeter", label: "Testing with the voltmeter range" },
         { id: "analog", label: "Testing with an analog multimeter" },
         { id: "in-circuit", label: "In-circuit readings and parallel parts" },
@@ -78,6 +79,10 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
         {
           q: "Can you test a capacitor with a voltmeter?",
           a: "Only partly. A plain voltmeter has no capacitance range, so it can't give you a microfarad value. What it can do: charge the capacitor briefly through a resistor and watch the voltage climb toward the source voltage, then discharge it and watch the voltage drop — a cap that won't hold a charge at all, or that reads zero resistance to charge, is shorted or open. For an actual value against tolerance, you need a meter with a capacitance (F) range.",
+        },
+        {
+          q: "Do I need a capacitor checker, or is a multimeter enough?",
+          a: "For most home and hobby repairs, a multimeter with a capacitance range is enough: it reads value against tolerance on anything from about 1 nF up to its top range. A dedicated capacitor checker or LCR meter is worth buying when you work on small picofarad parts, need tighter accuracy, or want ESR readings on electrolytics, which an ordinary multimeter cannot give you.",
         },
         {
           q: "Can a capacitor read the correct microfarads and still be bad?",
@@ -313,6 +318,25 @@ export default function HowToTestACapacitorWithAMultimeterPage() {
             for this to show anything, so it only works on larger values.
           </p>
         </div>
+      </section>
+
+      <section id="symbol" className="scroll-mt-28">
+        <h2 className="text-xl font-semibold mb-3">What is the capacitor symbol on a multimeter?</h2>
+        <p className="text-muted leading-7 mb-4">
+          The capacitance setting is marked with the capacitor schematic symbol: two short parallel bars
+          (–||–), or one straight and one curved bar (–|(–) borrowed from the polarized-capacitor symbol.
+          Some dials print a plain F, nF or µF instead. On many meters it shares a dial position with
+          resistance or diode test, so you turn to that position and press the SELECT or FUNC button until the
+          display shows nF or µF.
+        </p>
+        <p className="text-muted leading-7">
+          If none of those marks is on the dial, the meter has no capacitance range, and you are left with the
+          voltmeter and ohms checks below, which catch shorts, opens and heavy leakage but give no value. A
+          stand-alone capacitor checker or LCR meter does that one job more precisely than a general meter, and
+          better units add pF ranges and ESR. For appliance and board repair, a multimeter whose capacitance
+          range reaches a few thousand microfarads covers most parts; the meters at the bottom of this page
+          are examples.
+        </p>
       </section>
 
       <section id="voltmeter" className="scroll-mt-28">

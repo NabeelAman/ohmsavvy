@@ -93,9 +93,9 @@ const comparison: ProductComparisonContent = {
   heading: "Pinecil V2 vs TS101 Soldering Iron",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-05",
   intro:
-    "Pinecil V2 vs TS101 soldering iron is the classic portable-iron decision: both are smart, OLED-equipped irons that run from USB-C Power Delivery or a DC supply. The Pinecil has a clearly published power ceiling of 88W at 24V; the Miniware TS101 brings motion-sensing sleep, a Boost button and a 65W adapter in its kit, but Miniware's wattage figures conflict.",
+    "Pinecil V2 vs TS101: buy the Pinecil V2 if you already own a 60W-plus USB-C PD charger or a 24V supply, and the Miniware TS101 if you want a complete kit that ships with its own 65W adapter. Both are smart, OLED-equipped irons that run from USB-C Power Delivery or DC; the Pinecil has a clearly published ceiling of 88W at 24V, while the TS101 adds motion-sensing sleep, a Boost button and TS100 tip compatibility, but Miniware's wattage figures conflict.",
   a: {
     pick: picks.find((p) => p.name === "Pinecil V2")!,
     reviewHref: "/soldering-irons/pinecil-v2-review",
@@ -137,6 +137,43 @@ const comparison: ProductComparisonContent = {
   ],
   sections: (
     <>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Pinecil V2 vs Miniware TS101: the one difference that matters</h2>
+        <p className="text-muted leading-7 mb-4">
+          <span className="text-foreground font-medium">The deciding question is what you will plug it into.</span>{" "}
+          The TS101 kit is ready to solder out of the box because Miniware includes a 65W USB-C adapter; the Pinecil V2
+          is the iron alone, so its real performance depends on the charger or 24V supply you already own. Tip
+          temperatures, screens and size are close enough that the power source, not the iron, sets your experience.
+        </p>
+        <DataTable
+          head={["What you already have", "Pick", "What you'll get"]}
+          rows={[
+            ["A 20V / 3A (60W) USB-C PD laptop charger", "Pinecil V2", "Up to about 60W with nothing else to buy"],
+            ["A 24V DC bench supply with a DC5525 plug", "Pinecil V2", "The full 88W Pine64 rating"],
+            ["Only a phone charger (9V PD at most)", "TS101", "It runs from 9V; the Pinecil needs 12V"],
+            ["Nothing suitable", "TS101 kit", "Iron, B2 tip and 65W adapter in one box"],
+            ["A drawer of TS100 tips", "TS101", "Miniware lists TS100 tips as compatible"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          A handy check before you order the Pinecil: read the small print on your charger. If it lists
+          &quot;20V⎓3A&quot; or higher, you have the right supply. If it only lists 5V and 9V, the TS101 kit is the
+          easier route. Weighing other portable irons too? See{" "}
+          <Link href="/soldering-irons/fnirsi-hs-02a-vs-pinecil-v2" className={link}>
+            FNIRSI HS-02A vs Pinecil V2
+          </Link>{" "}
+          and{" "}
+          <Link href="/soldering-irons/ts101-vs-fnirsi-hs-02a" className={link}>
+            TS101 vs FNIRSI HS-02A
+          </Link>
+          , or{" "}
+          <Link href="/soldering-irons/miniware-ts101-vs-hakko-fx-601" className={link}>
+            TS101 vs Hakko FX-601
+          </Link>{" "}
+          if a corded iron is still on the table.
+        </p>
+      </section>
+
       <section>
         <h2 className="text-2xl font-semibold mb-4">Power input: what each iron runs from</h2>
         <p className="text-muted leading-7 mb-4">
@@ -307,6 +344,21 @@ const comparison: ProductComparisonContent = {
       question: "Which is better for a beginner?",
       answer:
         "The TS101 kit is simpler to start with because the charger is included and motion-sensing sleep protects the tip. If you already have a capable USB-C laptop charger, the Pinecil V2 is the more economical way in. Either needs a stand, solder and flux; our best soldering iron for beginners guide covers the rest.",
+    },
+    {
+      question: "Is the Pinecil V2 better than the Miniware TS101?",
+      answer:
+        "Neither wins outright. The Pinecil V2 has the clearer power figure, 88W at 24V per Pine64, plus open-source IronOS firmware and a 28 g weight. The TS101 is the more complete purchase, with a 65W adapter, motion-sensing sleep and a Boost button. If you own a 60W USB-C PD charger, choose the Pinecil; if you don't, the TS101 kit.",
+    },
+    {
+      question: "Which Pinecil version does the Amazon listing sell?",
+      answer:
+        "Check before you buy. Pine64's Amazon listing text still describes the original Pinecil, with 65W and a 12–21V barrel jack, while the V2 is rated 12–24V and 88W on Pine64's own spec page. Look at the version named in the listing title and photos; the specs on this page are for the V2.",
+    },
+    {
+      question: "Can the TS101 reach the same temperature as the Pinecil V2?",
+      answer:
+        "Miniware lists 50–400°C for the TS101. Pine64's specification page doesn't state a temperature range for the Pinecil V2, so there is no published figure to compare. For leaded and lead-free solder on electronics, most work sits well inside 400°C, so the ceiling rarely decides between these two irons.",
     },
   ],
   roundup: { label: "See the full soldering iron roundup", href: "/soldering-irons/best-soldering-irons" },

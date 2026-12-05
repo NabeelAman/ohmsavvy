@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
-import { BarChart, DataTable, Figure } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea, StepHeading } from "@/components/HowTo";
 
 export const metadata = buildMetadata({
   title: "Oscilloscope Buying Guide",
@@ -20,6 +20,14 @@ const featured = ["Rigol DS1054Z", "FNIRSI DSO152", "Siglent SDS1104X-E"].map(
 );
 
 const faqs = [
+  {
+    q: "What should I look for when buying an oscilloscope?",
+    a: "Check four specs against your fastest signal: bandwidth of 3 to 5 times its frequency, a per-channel sample rate of at least 5 times the bandwidth, enough channels to view related signals together, and memory depth for the time window you need at full speed. Then weigh the display, included probes, trigger types and serial decoding. Price and extras come last.",
+  },
+  {
+    q: "Is a 12-bit oscilloscope worth it for a beginner?",
+    a: "It helps when you look at small changes on a larger signal, such as ripple on a supply rail. An 8-bit scope splits its vertical range into 256 steps and a 12-bit scope into 4,096, so at 8 V full scale one step is about 31 mV versus about 2 mV. For logic signals and general learning, 8 bits is fine; for power-supply and audio work, 12 bits is a real advantage.",
+  },
   {
     q: "Which oscilloscope should I buy?",
     a: "For a first scope, prioritize bandwidth at least 5–10x your highest signal frequency, at least 2 channels, and enough memory depth to not drop samples at a useful time window. The Rigol DS1054Z covers general electronics, Arduino and automotive work at that level and is our top-rated beginner pick; see the full comparison below for options matched to narrower budgets or specific work.",
@@ -59,6 +67,13 @@ export default function OscilloscopeBuyingGuidePage() {
       <Eyebrow>BUYING GUIDE</Eyebrow>
       <h1 className="text-3xl sm:text-4xl leading-tight">Oscilloscope Buying Guide</h1>
       <p className="mt-5 text-lg text-muted leading-7">
+        When buying an oscilloscope, start from the fastest signal you will measure: choose bandwidth
+        3 to 5 times its frequency, a per-channel sample rate at least 5 times that bandwidth, and
+        enough channels to see related signals together. For most beginners that points to a 50 to
+        100 MHz, four-channel digital bench scope; a pocket scope only makes sense for slow signals
+        or field work.
+      </p>
+      <p className="mt-4 text-muted leading-7">
         An oscilloscope&apos;s spec sheet is denser than a multimeter&apos;s or soldering iron&apos;s — bandwidth,
         sample rate, channel count, and memory depth all interact with each other, and getting one
         badly mismatched to your work means either overpaying or genuinely not being able to see
@@ -95,6 +110,108 @@ export default function OscilloscopeBuyingGuidePage() {
 
       <div className="mt-12 space-y-10">
         <section>
+          <h2 id="how-to-choose" className="text-xl font-semibold mb-3">How to choose an oscilloscope in six steps</h2>
+          <p className="text-muted leading-7 mb-4">
+            Choosing an oscilloscope goes faster if you work from your signals to the spec sheet,
+            not the other way round. Run through these steps with a real project in mind; the
+            sections further down explain each spec in more depth.
+          </p>
+          <StepHeading n={1} id="choose-step-signal">Write down the fastest signal you expect to measure</StepHeading>
+          <p className="text-muted leading-7 mb-4">
+            Note its frequency, and for digital signals its edge speed. A 16 MHz microcontroller
+            clock, a 400 kHz I2C bus, a 20 kHz audio signal and a 100 kHz switching regulator are
+            typical hobby examples. If you are not sure yet, plan for the microcontroller clock,
+            because it is usually the fastest thing on a hobby bench.
+          </p>
+          <StepHeading n={2} id="choose-step-bandwidth">Multiply by 3 to 5 to get the bandwidth</StepHeading>
+          <p className="text-muted leading-7 mb-4">
+            For the 16 MHz clock: 16 × 3 = 48 MHz and 16 × 5 = 80 MHz, so a 50 MHz scope is the
+            minimum and a 70 to 100 MHz scope shows its edges more faithfully. For the 20 kHz audio
+            signal, 60 to 100 kHz is enough, which is why a pocket scope with 200 kHz of bandwidth
+            can handle audio but not the clock. Our{" "}
+            <Link href="/oscilloscopes/50mhz-vs-100mhz-oscilloscope" className="text-accent hover:underline">
+              50 MHz vs 100 MHz comparison
+            </Link>{" "}
+            covers the most common decision at this step.
+          </p>
+          <StepHeading n={3} id="choose-step-sample-rate">Check the sample rate with all the channels you will use</StepHeading>
+          <p className="text-muted leading-7 mb-4">
+            Look for the per-channel figure in the datasheet, not just the headline. Aim for at
+            least five samples per cycle at the scope&apos;s bandwidth: a 100 MHz scope needs 500
+            MSa/s or more on each channel you plan to use at once. Our{" "}
+            <Link href="/oscilloscopes/oscilloscope-sample-rate-explained" className="text-accent hover:underline">
+              sample rate explainer
+            </Link>{" "}
+            shows why the headline number shrinks as you switch channels on.
+          </p>
+          <StepHeading n={4} id="choose-step-channels">Count the signals you need to see together</StepHeading>
+          <p className="text-muted leading-7 mb-4">
+            Input against output is two channels. An SPI bus (clock, data out, data in, chip select)
+            is four. A three-rail power supply sequence is three. Buy for the largest number you
+            can foresee, because adding channels later means buying another scope.
+          </p>
+          <StepHeading n={5} id="choose-step-memory">Work out the time window you need at full speed</StepHeading>
+          <p className="text-muted leading-7 mb-4">
+            Memory depth ÷ sample rate gives the longest capture at that rate. At 1 GSa/s, 24 Mpts
+            lasts 24,000,000 ÷ 1,000,000,000 = 24 ms, while 1 Kpts lasts just 1 µs. If you need to
+            capture a whole serial message or a power-up sequence, deep memory matters more than an
+            extra few megahertz of bandwidth. See{" "}
+            <Link href="/oscilloscopes/oscilloscope-memory-depth-explained" className="text-accent hover:underline">
+              memory depth explained
+            </Link>
+            .
+          </p>
+          <StepHeading n={6} id="choose-step-form">Pick bench, handheld or USB, then compare models</StepHeading>
+          <p className="text-muted leading-7">
+            With bandwidth, sample rate, channels and memory fixed, choose the form factor that fits
+            where you work, and only then compare individual models in our{" "}
+            <Link href="/oscilloscopes/best-beginner-oscilloscopes" className="text-accent hover:underline">
+              beginner oscilloscope comparison
+            </Link>
+            . Treat extras such as a built-in generator, serial decoding or a touchscreen as
+            tie-breakers.
+          </p>
+        </section>
+
+        <section>
+          <h2 id="match-scope-to-work" className="text-xl font-semibold mb-3">Match the scope to the work you do</h2>
+          <p className="text-muted leading-7 mb-4">
+            The most common buying mistake is a mismatch between the scope and the job. This table
+            starts from what you plan to do and shows where the six steps above usually land. The
+            example scopes are from our roundup; specs per each maker&apos;s datasheet.
+          </p>
+          <DataTable
+            head={["Your work", "Fastest typical signal", "Bandwidth to look for", "Channels", "Example scope"]}
+            rows={[
+              ["Audio, guitar pedals, slow sensors", "Up to about 20 kHz", "100 kHz or more", "1–2", "FNIRSI DSO152 (200 kHz, 1 ch)"],
+              ["Arduino and microcontroller projects", "16 MHz clock, PWM, I2C/UART", "50–100 MHz", "2–4", "Rigol DS1054Z (50 MHz, 4 ch)"],
+              ["Electronics repair and power supplies", "Switching edges, ripple", "70–100 MHz, 12-bit helps for ripple", "2–4", "Rigol DHO804 (70 MHz, 4 ch, 12-bit)"],
+              ["Faster digital and switching work", "Sharp edges of a few ns", "100–200 MHz", "2–4", "Siglent SDS1104X-E (100 MHz, 4 ch)"],
+              ["Car diagnostics away from the bench", "Sensor and injector signals", "Tens of MHz, battery powered", "2", "A handheld two-channel scope"],
+            ]}
+          />
+          <div className="mt-5">
+            <KeyIdea title="Buy for your signals, not the spec sheet">
+              Bandwidth beyond 5 times your fastest signal, and features you will never switch on,
+              add cost without letting you see more. A scope that is matched to your work on
+              bandwidth, per-channel sample rate, channels and memory depth will feel capable for
+              years.
+            </KeyIdea>
+          </div>
+          <div className="mt-5">
+            <Callout title="Plan for safe measurements before you buy">
+              On a mains-powered bench scope, every channel&apos;s probe ground is tied to earth
+              through the power cord, so clipping a ground lead onto a non-isolated mains circuit
+              creates a short that can cause damage, fire or injury. If you plan to work on
+              mains-powered equipment, budget for a differential probe or an isolation transformer
+              for the device under test, or choose an isolated-channel scope rated for the job, and
+              check the CAT rating of the probes. When in doubt, leave mains-side repairs to a
+              qualified technician or electrician.
+            </Callout>
+          </div>
+        </section>
+
+        <section>
           <h2 className="text-xl font-semibold mb-3">Bandwidth: the most important number, and the most misunderstood</h2>
           <p className="text-muted leading-7">
             Bandwidth is the frequency at which an oscilloscope&apos;s measured amplitude starts
@@ -107,7 +224,7 @@ export default function OscilloscopeBuyingGuidePage() {
           </p>
           <div className="mt-4 grid sm:grid-cols-2 gap-4">
             <div className="rounded-lg border border-border bg-surface-raised shadow-sm p-4">
-              <svg viewBox="0 0 160 70" className="w-full h-auto text-muted" aria-hidden="true">
+              <svg viewBox="0 0 160 70" className="w-full h-auto text-muted" role="img" aria-label="Square wave with sharp edges, as shown by a scope with adequate bandwidth">
                 <path d="M5 50 L5 15 L55 15 L55 50 L75 50 L75 15 L125 15 L125 50 L145 50 L145 15 L155 15" fill="none" stroke="currentColor" strokeWidth="1.8" />
               </svg>
               <p className="mt-2 text-xs text-muted leading-5 text-center">
@@ -115,7 +232,7 @@ export default function OscilloscopeBuyingGuidePage() {
               </p>
             </div>
             <div className="rounded-lg border border-border bg-surface-raised shadow-sm p-4">
-              <svg viewBox="0 0 160 70" className="w-full h-auto text-muted" aria-hidden="true">
+              <svg viewBox="0 0 160 70" className="w-full h-auto text-muted" role="img" aria-label="The same square wave with rounded edges, as shown by a scope with too little bandwidth">
                 <path d="M5 50 C 20 50, 30 15, 55 15 C 70 15, 80 50, 75 50 C 90 50, 105 15, 125 15 C 140 15, 150 50, 155 50" fill="none" stroke="currentColor" strokeWidth="1.8" />
               </svg>
               <p className="mt-2 text-xs text-muted leading-5 text-center">

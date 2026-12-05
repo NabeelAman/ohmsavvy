@@ -117,6 +117,32 @@ const faqs = [
     answer:
       "Hobbyists choose between bench digital storage oscilloscopes like the ten here, handheld and pocket scopes that run on batteries, USB scopes that use a PC as the display, and mixed-signal models that add logic channels. Analog scopes still turn up secondhand but lack storage, measurements and decoding. For a home bench, a four-channel digital scope gives the most capability per dollar.",
   },
+  {
+    question: "Is a DIY oscilloscope kit worth building for a home lab?",
+    answer:
+      "As a soldering project and a lesson in how sampling works, yes. As your lab's measuring instrument, usually not: build-it-yourself kit scopes are typically single-channel with bandwidth in the hundreds of kilohertz, enough for audio and slow sensors but not microcontroller clock edges. Build one for fun, then rely on a bench scope such as the 100 MHz Hantek DSO2D10 or a four-channel Rigol for real debugging.",
+  },
+  {
+    question: "Which home lab oscilloscope suits an electronics student?",
+    answer:
+      "A student usually needs two things: four channels to follow lab exercises that compare several nodes, and a scope that is easy to learn. The Rigol DS1054Z has years of tutorials behind it and four 50 MHz channels; the DHO804 adds 12-bit resolution and a touchscreen. If course work includes filters and amplifiers, the DHO914S's generator and Bode plot save buying a separate function generator.",
+  },
+];
+
+// Quick-answer and budget-tier tables: every spec is copied from fitNotes and tableRows on this page.
+// Tiers are by feature set, not price; no prices are quoted because they change daily.
+const whichScopeRows: string[][] = [
+  ["A bit of everything, with no other instruments yet", "Rigol DHO914S", "Four 12-bit channels, 125 MHz, 25 MHz generator with Bode plot"],
+  ["Audio, power supplies and hobby microcontrollers", "Rigol DHO804", "Four 12-bit channels at 70 MHz, USB-C powered; hands-on tested"],
+  ["Mostly digital buses and timing", "Siglent SDS1104X-E", "100 MHz, 100,000 wfm/s and free serial decoding; hands-on tested"],
+  ["Faster switching and logic edges", "Siglent SDS1202X-E", "200 MHz on two channels with standard decode"],
+  ["Learning on the smallest budget", "Hantek DSO2D10", "100 MHz plus a 25 MHz generator in one compact unit"],
+];
+
+const budgetTierRows: string[][] = [
+  ["Entry", "Hantek DSO2D10, Hantek DSO2D15, Rigol DHO802", "A built-in generator (Hantek) or 12-bit resolution (DHO802) on two channels"],
+  ["Middle", "Rigol DS1054Z, Rigol DHO804, Siglent SDS1104X-E, Rigol DS1104Z-S Plus", "Four analog channels; 12-bit on the DHO804; a two-output generator on the DS1104Z-S Plus"],
+  ["Upper", "Rigol DHO914, Rigol DHO914S, Siglent SDS1202X-E", "125 to 200 MHz, 50 Mpts on the DHO900 models, logic channel support"],
 ];
 
 const tableRows = [
@@ -190,6 +216,23 @@ export default function BestOscilloscopeForHomeElectronicsLabPage() {
       />
 
       <section className="mx-auto max-w-4xl px-6 pt-10 space-y-8">
+        <div className="space-y-4">
+          <h2 className="font-display text-2xl">Which oscilloscope should you buy for a home lab?</h2>
+          <p className="text-muted leading-7">
+            For most home labs the best oscilloscope is the Rigol DHO914S: four 12-bit channels at 125 MHz, up to 50
+            Mpts and a built-in 25 MHz generator with Bode plot, so one instrument covers audio, power and
+            microcontroller work. If you don&apos;t need the generator, the Rigol DHO804 gives you four 12-bit channels
+            at 70 MHz for less, and it is one of the three scopes here we have bought and tested.
+          </p>
+          <DataTable head={["What you mostly build", "Pick", "Why"]} rows={whichScopeRows} />
+          <p className="text-muted leading-7">
+            Still unsure what you need? Answer three questions in order. How many signals do you watch at once (two or
+            four channels)? What is the fastest signal you expect, multiplied by about five (bandwidth)? Do you look at
+            small ripple and noise on larger signals (12-bit)? The first row of the table that matches all three
+            answers is your scope.
+          </p>
+        </div>
+
         <div className="space-y-4 text-muted leading-7">
           <p>
             The scope on a home bench rarely gets a single job. It might check the ripple on a bench supply, follow a
@@ -304,6 +347,29 @@ export default function BestOscilloscopeForHomeElectronicsLabPage() {
               best oscilloscopes for beginners
             </Link>
             , which includes cheaper handheld and USB options.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="font-display text-2xl">Shopping to a budget cap, such as $500 or $1,000</h2>
+          <p className="text-muted leading-7">
+            We don&apos;t print prices because Amazon&apos;s change daily, so the honest way to shop to a cap is by tier:
+            decide which features you can&apos;t give up, then check the live price of the first scope in that tier
+            against your budget. Two-channel Hantek and Rigol models make up the entry tier, the four-channel DHO804,
+            SDS1104X-E and DS1054Z form the middle, and the 125 MHz DHO900 pair and 200 MHz SDS1202X-E sit at the top of
+            this list.
+          </p>
+          <DataTable head={["Tier", "Scopes on this list", "What the step up buys"]} rows={budgetTierRows} />
+          <p className="text-muted leading-7">
+            If an entry-level scope is all the budget allows, the{" "}
+            <Link href="/oscilloscopes/hantek-dso2d10-review" className="text-accent underline">
+              Hantek DSO2D10 review
+            </Link>{" "}
+            covers the cheapest bench option here in detail, and{" "}
+            <Link href="/oscilloscopes/rigol-dho804-vs-rigol-dho802" className="text-accent underline">
+              Rigol DHO804 vs DHO802
+            </Link>{" "}
+            shows what two extra channels add at the same 12-bit resolution.
           </p>
         </div>
 

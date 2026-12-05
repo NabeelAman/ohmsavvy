@@ -10,6 +10,8 @@ import { SCOPE_TOPICS } from "@/lib/sources";
 // decode Parallel, RS232/UART, I2C, SPI, USB host/device + LAN, 100-240 V AC 50 W max, no generator (-S models only).
 // Conflict: https://www.rigol.com/intl/products/oscilloscope/DS1000Z.html says 12M standard / 24M optional memory and
 // lists bus triggering/decoding as options; the datasheet lists 24 Mpts and decoding with no option label (checked 2026-10-24).
+// DS1102Z-E (100MHz, 2 ch, same screen, 30,000 wfm/s and decode list) per rigolna.com and the DS1000Z-E datasheet, as
+// cited on /oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z (checked 2026-10-24).
 // Siglent SDS1104X-E 100,000 wfm/s and 500 MSa/s per channel with all on per https://siglentna.com/download/22005/.
 
 export const metadata = buildMetadata({
@@ -24,6 +26,7 @@ const review: ProductReviewContent = {
   pick: picks.find((p) => p.name === "Rigol DS1054Z")!,
   category: "oscilloscopes",
   heading: "Rigol DS1054Z Review",
+  intro: "The Rigol DS1054Z is a 50MHz, four-channel digital oscilloscope with a 1 GSa/s sample rate and a 7-inch screen, and it remains a sound first bench scope for Arduino, audio and general hobby electronics. Its limits are the 50MHz bandwidth, which is comfortable up to roughly 10–17MHz signals, and menus that take some learning. OhmSavvy bought and uses this scope; detailed bench results aren't published yet.",
   productType: "Oscilloscope",
   intendedBuyer: "Hobbyists, students, and general electronics work",
   imageAlt: "Rigol DS1054Z 4-channel digital oscilloscope",
@@ -40,6 +43,10 @@ const review: ProductReviewContent = {
   ],
   tradeOffs: "50MHz of bandwidth is modest. It covers most beginner and hobby work, but if your projects are heading toward faster signals, the 100MHz Siglent SDS1104X-E gives more headroom from the factory.",
   assessment: [
+    {
+      heading: "Rigol DS1054Z at a glance: specs and quick verdict",
+      body: "The Rigol DS1054Z is a 50MHz, four-channel digital bench oscilloscope with a 1 GSa/s maximum sample rate, a 7-inch 800 × 480 display and up to 30,000 waveforms per second, per Rigol's DS1000Z datasheet. Memory is 24 Mpts in the datasheet but 12 Mpts standard (24 Mpts optional) on Rigol's product page. The ADC is 8-bit with a 12-bit high-resolution mode, decoding covers parallel, RS232/UART, I2C and SPI, and it connects over USB and LAN from a 100–240 V AC supply. The quick verdict: still a sound first bench scope for Arduino, audio and general hobby work; step up to a 100MHz model if your signals run past about 10–17MHz.",
+    },
     {
       heading: "Channels and display",
       body: "Four channels at this price are rare, and the 7-inch 800 × 480 display makes it practical to view several signals at once. Four inputs let you watch an SPI bus whole (clock, chip select, and both data lines) or follow a signal through three stages of an amplifier alongside its input."
@@ -110,6 +117,14 @@ const review: ProductReviewContent = {
     {
       question: "How much memory does the Rigol DS1054Z have?",
       answer: "Rigol's own sources differ. The DS1000Z datasheet lists 24 Mpts, while the current product page lists 12 Mpts standard with 24 Mpts as an option. Either way it is deep memory for a beginner scope, enough to keep the sample rate high over captures lasting several milliseconds or more, which matters when you record serial bursts and zoom in later."
+    },
+    {
+      question: "What can you do with a Rigol DS1054Z?",
+      answer: "See signals a multimeter can't: PWM duty cycle from a microcontroller, ripple on a power-supply rail, clipping in an audio amplifier, or the timing between a clock and three data lines at once. With UART, I2C and SPI decoding you can read the bytes on a bus under the waveform, and with LAN or USB you can save screenshots and captures to a computer."
+    },
+    {
+      question: "Rigol DS1054Z or DS1102Z-E?",
+      answer: "Both sit in Rigol's DS1000Z family with the same 7-inch screen, 1 GSa/s peak, up to 30,000 waveforms per second and UART, I2C, SPI and parallel decoding. The DS1102Z-E trades two channels for bandwidth: 100MHz on two inputs against the DS1054Z's 50MHz on four. Choose by whether you need more signals at once or faster ones."
     }
   ],
   roundup: {
@@ -128,6 +143,18 @@ const review: ProductReviewContent = {
     {
       label: "Rigol DHO804 vs DS1054Z",
       href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z"
+    },
+    {
+      label: "Rigol DS1102Z-E vs DS1054Z",
+      href: "/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z"
+    },
+    {
+      label: "50MHz vs 100MHz oscilloscope",
+      href: "/oscilloscopes/50mhz-vs-100mhz-oscilloscope"
+    },
+    {
+      label: "Best oscilloscope for Arduino projects",
+      href: "/oscilloscopes/best-oscilloscope-for-arduino-projects"
     },
     {
       label: "What is oscilloscope bandwidth?",

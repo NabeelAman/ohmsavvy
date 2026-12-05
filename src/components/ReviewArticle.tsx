@@ -128,7 +128,13 @@ export function ReviewArticle({
   advice,
   hideByline = false,
   sources,
+  maxRanked,
 }: {
+  /**
+   * Rank and fully review only the first N available picks. The rest are listed briefly under "More options we
+   * considered" (link to their review, no buy buttons), which keeps long master roundups focused and light.
+   */
+  maxRanked?: number;
   /** True when the page header already shows the byline (RoundupHero); the disclosure still renders. */
   hideByline?: boolean;
   picks: Pick[];
@@ -143,7 +149,9 @@ export function ReviewArticle({
   sources?: SourceTopic[];
 }) {
   // Products Amazon no longer sells are left out of the ranking and listed separately.
-  const picks = allPicks.filter((p) => !p.unavailable);
+  const available = allPicks.filter((p) => !p.unavailable);
+  const picks = maxRanked ? available.slice(0, maxRanked) : available;
+  const considered = maxRanked ? available.slice(maxRanked) : [];
   const retired = allPicks.filter((p) => p.unavailable);
 
   // Rating markup only for hands-on tested picks; see src/lib/structured-data.ts.
@@ -456,6 +464,35 @@ export function ReviewArticle({
                   ))}
                 </div>
               </Reveal>
+            </section>
+          )}
+
+          {considered.length > 0 && (
+            <section id="more-options" className="mt-16 scroll-mt-36 rounded-lg border border-border bg-surface p-5">
+              <h2 className="text-lg font-semibold">More options we considered</h2>
+              <p className="mt-2 text-sm text-muted leading-6">
+                These made our research list but not the top {picks.length}. Each is still sold on Amazon; follow the
+                review link for full specs and who it suits.
+              </p>
+              <ul className="mt-4 space-y-3 text-sm leading-6">
+                {considered.map((p) => {
+                  const href = reviewHrefFor(p.name);
+                  return (
+                    <li key={p.name} className="min-w-0">
+                      <span className="font-medium text-foreground">{p.name}</span>
+                      <span className="text-muted"> — {p.bottomLine}</span>
+                      {href && (
+                        <>
+                          {" "}
+                          <Link prefetch={false} href={href} className="whitespace-nowrap text-accent hover:underline">
+                            Read the review
+                          </Link>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             </section>
           )}
 

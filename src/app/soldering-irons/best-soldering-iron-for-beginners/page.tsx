@@ -39,6 +39,17 @@ const comparisonRows: string[][] = [
   ["10", "Miniware TS101", "OLED", "Motion-sensing sleep", "Not stated", "65W USB-C adapter"],
 ];
 
+// Station vs pen table: facts from the X-Tronic 3020-XTS and Liouhoum 80W Picks (maker site and official listings).
+const stationVsPenRows: string[][] = [
+  ["Temperature readout", "Blue LED, °C/°F, 200–480°C", "LCD, °C/°F, 180–480°C"],
+  ["Temperature control", "PID, ±2°C static", "Buttons with temperature memory and calibration"],
+  ["Idle safety", "Sleeps and cools down after 10 minutes", "Drops temperature after 5 minutes on the stand"],
+  ["ESD safe", "Yes", "No rating"],
+  ["In the kit", "Helping hands, silicone mat, 5 tips, 50 g solder, brass cleaner", "5 tips, rosin-core solder, flux, sponge, basic stand"],
+  ["Support", "3-year warranty, US-based brand", "24-month replacement from the seller"],
+  ["Best if you", "Expect to solder regularly", "Want to try soldering for the least money"],
+];
+
 const lookFor = [
   {
     label: "A temperature you can read",
@@ -91,6 +102,16 @@ const faqs = [
     question: "Is a cheap soldering iron kit good enough to learn on?",
     answer:
       "It can be, if it has a readable temperature, a stable stand and tips you can replace. The Liouhoum 80W kit shows the actual temperature and sleeps after five minutes, which covers the essentials. Plain dial irons like the Q-MING 60W Kit work too, but you learn the right setting by feel. Stations such as the X-Tronic 3020-XTS add sleep, ESD safety and a warranty.",
+  },
+  {
+    question: "What is the best soldering station for beginners?",
+    answer:
+      "The X-Tronic 3020-XTS, because it combines a clear temperature readout, PID control, ESD safety and a 10-minute sleep with cool-down, and its kit includes helping hands and a mat. The YIHUA 926 III is a more compact alternative with an adjustable 5, 10 or 30 minute sleep. For a classroom or makerspace shared by several learners, the Weller WE1010NA's password lock keeps settings where the instructor left them.",
+  },
+  {
+    question: "What wattage soldering iron should a beginner buy?",
+    answer:
+      "Around 60 to 80W with temperature control suits nearly all beginner work, from kits and pin headers to joining wires. Every top-five pick here falls in or near that range, such as the 60W Q-MING and 80W Liouhoum pens and the X-Tronic station's 60W iron. Higher wattage mainly helps heat recover on big joints; it does not make the tip hotter than the temperature you set.",
   },
 ];
 
@@ -247,6 +268,29 @@ export default function BestSolderingIronForBeginnersPage() {
               />
             </Figure>
           </div>
+        </div>
+
+        <div className="space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-semibold">Starter soldering station or inexpensive pen iron?</h2>
+          <p className="text-muted leading-7">
+            The best soldering station for beginners is the X-Tronic 3020-XTS, and the best inexpensive starter iron is
+            the Liouhoum 80W kit. The station costs more but adds ESD safety, PID control holding ±2°C, a fuller kit and a
+            3-year warranty; the pen iron keeps the two features a learner needs most, a temperature readout and auto
+            sleep, at the lowest price on this list. Choose by how often you expect to solder in the first year.
+          </p>
+          <DataTable head={["", "X-Tronic 3020-XTS (station)", "Liouhoum 80W kit (pen iron)"]} rows={stationVsPenRows} />
+          <p className="text-muted leading-7">
+            Power is rarely the deciding factor for a beginner: anything from about 60 to 80W with temperature control
+            handles kits, headers and wires. Our guide to{" "}
+            <Link href="/soldering-irons/what-wattage-soldering-iron-do-i-need" className={linkClass}>
+              what wattage soldering iron you need
+            </Link>{" "}
+            explains when more helps, and the{" "}
+            <Link href="/soldering-irons/best-soldering-iron-for-diy-electronics" className={linkClass}>
+              best soldering iron for DIY electronics
+            </Link>{" "}
+            ranks irons for the projects that usually come next.
+          </p>
         </div>
 
         <div className="space-y-4">

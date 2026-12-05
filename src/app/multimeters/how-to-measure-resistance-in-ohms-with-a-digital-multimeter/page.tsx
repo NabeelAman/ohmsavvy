@@ -61,6 +61,7 @@ export default function HowToMeasureResistanceInOhmsPage() {
       title="How to Measure Resistance in Ohms With a Digital Multimeter"
       description={description}
       published="2026-10-22"
+      updated="2026-12-05"
       path="/multimeters/how-to-measure-resistance-in-ohms-with-a-digital-multimeter"
       category="multimeters"
       intro={
@@ -97,6 +98,7 @@ export default function HowToMeasureResistanceInOhmsPage() {
         { id: "color-code", label: "Check against the color code" },
         { id: "tolerance", label: "Is it within tolerance?" },
         { id: "in-circuit", label: "Why in-circuit readings mislead" },
+        { id: "wrong-readings", label: "Wrong readings: causes and fixes" },
         { id: "ohms-law", label: "Ohm's law: calculating resistance" },
         { id: "what-readings-mean", label: "What an ohm reading means" },
         { id: "which-meter", label: "Which meter to use" },
@@ -125,6 +127,14 @@ export default function HowToMeasureResistanceInOhmsPage() {
         {
           q: "How do you calculate resistance?",
           a: "Divide voltage by current: R = V ÷ I. A part with 12 V across it carrying 0.5 A has 24 Ω. If you know power instead, R = V² ÷ P, so a 1,500 W heater on 120 V is about 9.6 Ω when hot. Resistors in series add; two in parallel combine as (R1 × R2) ÷ (R1 + R2).",
+        },
+        {
+          q: "Can you measure resistance with a voltmeter?",
+          a: "Not directly, because a voltmeter has no test current of its own. You can work it out on a powered circuit instead: measure the voltage across the part and the current through it, then divide, R = V ÷ I. With 6 V across a part carrying 0.2 A, that is 30 Ω. This is how you find a heater or bulb's resistance at operating temperature.",
+        },
+        {
+          q: "How do I test ohms on a multimeter that only has numbered ranges?",
+          a: "On a manual meter, each Ω position is labeled with its maximum, such as 200, 2k, 20k, 200k and 2M. Choose the lowest one above the value you expect; a 1 in the left digit, or OL, means over range, so move up one step. If the value is unknown, start at the top range and work down until the display shows the most digits.",
         },
         {
           q: "What is a good ohm reading on a multimeter?",
@@ -171,6 +181,12 @@ export default function HowToMeasureResistanceInOhmsPage() {
 
       <section>
         <h2 id="units-and-prefixes" className="text-xl font-semibold mb-3">Ω, kΩ and MΩ: reading the units</h2>
+        <p className="text-muted leading-7 mb-4">
+          To read ohms on a multimeter, read the number and then the unit symbol beside it: Ω means ohms as
+          shown, kΩ means multiply by 1,000, and MΩ means multiply by 1,000,000. So 2.20 kΩ is 2,200 Ω, and OL
+          means the value is above the range, or the circuit is open. The ohm symbol itself is the Greek letter
+          omega (Ω), which also marks the resistance position on the dial.
+        </p>
         <p className="text-muted leading-7 mb-4">
           The most common resistance mistake is misreading the prefix. An auto-ranging meter moves the decimal point
           and changes the unit as the value changes, so always read the small unit symbol beside the number.
@@ -346,6 +362,28 @@ export default function HowToMeasureResistanceInOhmsPage() {
           resistance are a similar size to the value itself. Null the leads and press hard; for precise milliohm
           work, a dedicated low-resistance meter is the proper tool.
         </p>
+      </section>
+
+      <section>
+        <h2 id="wrong-readings" className="text-xl font-semibold mb-3">
+          When the ohms reading looks wrong: causes and fixes
+        </h2>
+        <p className="text-muted leading-7 mb-4">
+          Most strange resistance readings come from the setup, not the part. Before you condemn a component,
+          find your symptom in the left column and work across. Each fix takes seconds, and it saves replacing
+          parts that were fine all along.
+        </p>
+        <DataTable
+          head={["Symptom", "Likely cause", "How to check", "Fix"]}
+          rows={[
+            ["Reads OL on a part that should conduct", "Range too low, or the part is open", "Step up the range; probe a known resistor", "Replace the part if it still reads OL"],
+            ["Number drifts or jumps around", "Leftover voltage or a charging capacitor", "Switch to DC volts across the same points", "Remove power, discharge, then measure again"],
+            ["Reading lower than the marked value", "Parallel path on the board, or your fingers", "Lift one leg; hold probes by the grips", "Measure the part out of circuit"],
+            ["Low values read about 0.2 – 0.5 Ω high", "Lead and contact resistance", "Short the probe tips together", "Press REL with the tips shorted"],
+            ["Different reading when probes are swapped", "Diode or transistor junction in the path", "Reverse the probes and compare", "Isolate the resistor before measuring"],
+            ["Display shows 0.000 or very few digits", "Range far too high on a manual meter", "Look at the range printed on the dial", "Step down until just before OL"],
+          ]}
+        />
       </section>
 
       <section>

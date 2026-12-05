@@ -40,8 +40,9 @@ export default function WhatIsAnOscilloscopePage() {
       published="2026-10-20"
       intro={
         <>
-          An oscilloscope is an instrument that draws a graph of voltage over time, so you can see
-          what an electrical signal is actually doing instead of reading a single number. Where a
+          An oscilloscope (often shortened to &quot;scope&quot; or &quot;o-scope&quot;) is an
+          electronic test instrument that draws a graph of voltage over time, so you can see what an
+          electrical signal is actually doing instead of reading a single number. Where a
           multimeter tells you &quot;this point is at 3.3 V&quot;, a scope shows you whether that
           3.3 V is steady, rippling, switching on and off thousands of times a second, or
           occasionally dropping out. This guide explains what the screen shows, the main types of
@@ -63,6 +64,7 @@ export default function WhatIsAnOscilloscopePage() {
         ),
       }}
       toc={[
+        { id: "oscilloscope-definition", label: "Oscilloscope definition and basics" },
         { id: "what-a-scope-shows", label: "What an oscilloscope shows" },
         { id: "front-panel-controls", label: "The controls on the front panel" },
         { id: "scope-vs-meter", label: "What a scope reveals that a meter can't" },
@@ -70,9 +72,18 @@ export default function WhatIsAnOscilloscopePage() {
         { id: "types-of-oscilloscope", label: "The main types of oscilloscope" },
         { id: "specs-that-matter", label: "The specs that matter" },
         { id: "what-scopes-are-used-for", label: "What oscilloscopes are used for" },
+        { id: "problems-a-scope-solves", label: "Problems a scope helps you solve" },
         { id: "do-you-need-one", label: "Do you need one?" },
       ]}
       faq={[
+        {
+          q: "What does an oscilloscope do?",
+          a: "It measures a voltage thousands to billions of times a second and plots the results as a line against time. That lets you see a signal's size, how often it repeats, the shape of its edges, and any noise or brief dropouts. Engineers, technicians and hobbyists use it to confirm that a circuit is producing the signal it should, and to find out why it isn't.",
+        },
+        {
+          q: "What is an o-scope?",
+          a: "O-scope and scope are informal names for an oscilloscope, common on workbenches, in forums and in repair shops. They mean the same instrument: a device that graphs voltage against time. You will also see DSO, short for digital storage oscilloscope, which is the type almost every new scope is today, and MSO for a mixed-signal model that adds digital logic channels.",
+        },
         {
           q: "Can an oscilloscope measure current?",
           a: "Not directly: a scope input measures voltage. To see current, the usual method is to measure the voltage across a small resistor of known value placed in the current path and divide by its resistance (I = V / R), or to use a current probe made for oscilloscopes. On a mains-powered scope, remember the probe ground clip is earthed, so place the resistor where the ground clip can safely connect.",
@@ -107,6 +118,42 @@ export default function WhatIsAnOscilloscopePage() {
         },
       ]}
     >
+      <section>
+        <h2 id="oscilloscope-definition" className="text-xl font-semibold mb-3">Oscilloscope definition and the basics in one minute</h2>
+        <p className="text-muted leading-7 mb-4">
+          <strong className="text-foreground">Definition:</strong> an oscilloscope is a measuring
+          instrument that displays how a voltage changes over time as a trace on a grid, with voltage
+          on the vertical axis and time on the horizontal axis. The name comes from
+          &quot;oscillation&quot; plus &quot;-scope&quot; (an instrument for viewing): it was built
+          to let engineers look at signals that swing back and forth too quickly for a needle or a
+          digital readout to follow.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          Three ideas cover most oscilloscope basics. First, the screen is a graph you scale yourself:
+          one knob sets how many volts each square is worth, another sets how much time each square
+          spans. Second, the trigger picks the moment each capture starts, so a repeating signal stays
+          still. Third, the probe connects the scope to the circuit and usually divides the signal by
+          ten. Get those three right and the rest is reading the picture. Because most screens are 10
+          divisions wide and 8 tall, the settings translate directly into how much signal fits on
+          screen:
+        </p>
+        <DataTable
+          head={["Setting", "Full screen covers", "What fits"]}
+          mono={[0, 1]}
+          rows={[
+            ["0.5 V/div", "8 × 0.5 = 4 V tall", "A 3.3 V logic signal with a little room to spare"],
+            ["2 V/div", "8 × 2 = 16 V tall", "A 12 V car or LED-strip supply and its spikes"],
+            ["100 µs/div", "10 × 100 µs = 1 ms wide", "One cycle of a 1 kHz square wave"],
+            ["1 ms/div", "10 × 1 ms = 10 ms wide", "10 cycles of a 1 kHz signal, or half a cycle of 50 Hz hum"],
+            ["10 ns/div", "10 × 10 ns = 100 ns wide", "One cycle of a 10 MHz clock"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The table assumes a 10 × 8 grid; a few handheld and PC scopes use a different number of
+          divisions, so check the screen of the one you use.
+        </p>
+      </section>
+
       <section>
         <h2 id="what-a-scope-shows" className="text-xl font-semibold mb-3">What an oscilloscope shows you</h2>
         <p className="text-muted leading-7 mb-4">
@@ -414,6 +461,62 @@ export default function WhatIsAnOscilloscopePage() {
           <li>Repair work: confirming whether a stage of a circuit is producing the signal it should.</li>
           <li>Learning electronics: seeing capacitors charge, filters roll off and oscillators start.</li>
         </ul>
+      </section>
+
+      <section>
+        <h2 id="problems-a-scope-solves" className="text-xl font-semibold mb-3">Problems a scope helps you solve</h2>
+        <p className="text-muted leading-7 mb-4">
+          Most people go looking for an oscilloscope because a meter reading looked fine but the
+          circuit still misbehaved. These are common cases where the trace shows the cause and a
+          meter can&apos;t:
+        </p>
+        <DataTable
+          head={["Problem", "Likely cause a scope can show", "How to check on the scope", "Next step"]}
+          rows={[
+            [
+              "LED or motor driven by PWM flickers or runs rough",
+              "Wrong PWM frequency or duty cycle, or missing pulses",
+              "Trigger on the PWM pin and read period and pulse width",
+              "Fix the timer setting in code, then re-measure duty cycle",
+            ],
+            [
+              "Board resets at random although the meter reads a steady 5 V",
+              "Short dips on the supply rail when a load switches on",
+              "Single-shot trigger on a falling edge just below the rail voltage",
+              "Add bulk capacitance or a stronger supply; check wiring resistance",
+            ],
+            [
+              "Audio amplifier sounds harsh at high volume",
+              "Clipping: the tops of the waveform are flattened",
+              "Feed a sine wave in and watch the output with two channels",
+              "Lower the gain, or find the stage whose supply limit causes the clipping",
+            ],
+            [
+              "Serial device (UART, I2C) not responding",
+              "No data on the line, wrong baud rate, or slow, rounded edges",
+              "Probe the data line, trigger on the first edge, measure bit width",
+              "Correct the baud rate or the pull-up resistor value",
+            ],
+            [
+              "Switching power supply runs hot or whines",
+              "Large ripple or ringing on the output or switch node",
+              "AC-couple the output and measure ripple peak to peak",
+              "Check the output capacitors; low-voltage side only unless properly isolated",
+            ],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          For the last row, our guide to{" "}
+          <Link href="/oscilloscopes/how-to-measure-ripple-voltage-with-an-oscilloscope" className={linkCls}>
+            measuring ripple voltage with an oscilloscope
+          </Link>{" "}
+          walks through the settings, and{" "}
+          <Link href="/oscilloscopes/how-to-measure-pwm-duty-cycle-with-an-oscilloscope" className={linkCls}>
+            measuring PWM duty cycle
+          </Link>{" "}
+          covers the first. A 9600-baud UART line, as a worked example, has bits 1 ÷ 9600 ≈ 104 µs
+          wide, so at 100 µs/div each bit spans about one division.
+        </p>
       </section>
 
       <Callout title="One safety point to know before you buy">

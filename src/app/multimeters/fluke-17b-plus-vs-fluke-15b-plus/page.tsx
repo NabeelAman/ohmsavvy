@@ -15,6 +15,9 @@
 // 15B+ in the box: TL75 leads, 2 AA. 17B+ in the box: TL75 leads, Type-K probe, 2 AA.
 // Added 2026-11-28 per the fluke.com 17B+ page: "AC/DC voltage measurement up to 1000V" with a CAT III 600 V rating
 // (IEC 61010-1, IEC61010-2-030), and the box list (Fluke 17B+, TL75 leads, Type-K probe, 2 AA) names no carrying case.
+// Added 2026-12-05: 15B+ ranges in the "what can it test" table per the fluke.com 15B+ page (400.0 µA to 10.00 A, 400.0 Ω
+// to 40.00 MΩ, 40 nF to 1000 µF, diode 2.000 V, 440 mA and 11 A fuses). Temperature tolerances are arithmetic on the
+// 17B+ spec above.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
@@ -113,9 +116,9 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 17B+ vs Fluke 15B+",
   path,
   published: "2026-10-22",
-  updated: "2026-10-28",
+  updated: "2026-12-05",
   intro:
-    "Fluke 17B+ vs Fluke 15B+ is a comparison of two meters built on one platform. They share the case, the CAT III 600V / CAT II 1000V rating, the 4,000-count backlit display and the µA-to-10A current ranges, so the decision rests entirely on the functions the 17B+ adds and the 15B+ leaves out: temperature, frequency, duty cycle, MIN MAX, relative mode and a hazardous-voltage LED.",
+    "Fluke 17B+ vs Fluke 15B+: buy the 17B+ if you will ever measure temperature, frequency or duty cycle, and the 15B+ if volts, amps, ohms, diodes and capacitance are all you need. They are one meter on one platform, sharing the case, the CAT III 600V / CAT II 1000V rating, the 4,000-count backlit display, the µA-to-10A current ranges and every shared accuracy figure; the 17B+ adds temperature, frequency, duty cycle, MIN MAX, relative mode and a hazardous-voltage LED.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 17B+")!,
     imageAlt: "Fluke 17B+ digital multimeter, front view",
@@ -158,6 +161,69 @@ const comparison: ProductComparisonContent = {
   ],
   sections: (
     <>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 15B+ vs 17B+: the one difference that matters</h2>
+        <p className="text-muted leading-7 mb-4">
+          <span className="text-foreground font-medium">It is the temperature probe.</span> The 17B+ ships with a
+          Type K probe and reads −55 °C to 400 °C; the 15B+ has no temperature position at all, so adding it later
+          means a second instrument. Frequency, duty cycle and MIN MAX are useful, but temperature is the extra most
+          buyers notice first, on HVAC supply air, a fridge, a heater or a hot component.
+        </p>
+        <DataTable
+          head={["Typical check", "Fluke 15B+", "Fluke 17B+", "Tolerance on the 17B+"]}
+          rows={[
+            ["Fridge compartment, about 4 °C", "Not possible", "Yes", "±2 °C (0 to 50 °C band)"],
+            ["Freezer, about −18 °C", "Not possible", "Yes", "±(9% + 2 °C) ≈ ±3.6 °C"],
+            ["Hot transformer, about 80 °C", "Not possible", "Yes", "±(2% + 1 °C) ≈ ±2.6 °C"],
+            ["Volts, amps, ohms, µF on the same job", "Yes", "Yes", "Identical specs on both"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Tolerances are worked from Fluke&apos;s published temperature spec (meter only; the probe adds its own error),
+          not measured. If you are sure you will never need a temperature reading, frequency or duty cycle, the 15B+
+          gives up nothing else. Single-meter details are in our{" "}
+          <Link href="/multimeters/fluke-15b-plus-review" className={link}>
+            Fluke 15B+ review
+          </Link>{" "}
+          and{" "}
+          <Link href="/multimeters/fluke-17b-plus-review" className={link}>
+            Fluke 17B+ review
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What can the Fluke 15B+ test?</h2>
+        <p className="text-muted leading-7 mb-4">
+          The 15B+ tests AC and DC voltage up to 1000 V, AC and DC current from 400.0 µA to 10.00 A, resistance to
+          40.00 MΩ, capacitance from 40 nF to 1,000 µF, continuity (beeps below 70 Ω) and diodes. It does not test
+          temperature, frequency or duty cycle, and Fluke doesn&apos;t describe it as True RMS. In practice that list
+          covers most household and bench jobs:
+        </p>
+        <DataTable
+          head={["Test", "15B+ function", "Works?"]}
+          rows={[
+            ["Receptacle voltage", "V AC", "Yes, CAT III 600V for building wiring"],
+            ["AA, 9 V or car battery", "V DC", "Yes"],
+            ["Fuse or heater element", "Continuity, Ω", "Yes"],
+            ["Car parasitic drain in mA", "mA range, separate fused jack", "Yes"],
+            ["Sensor standby current in µA", "400.0 µA range", "Yes, 0.1 µA steps"],
+            ["Motor run capacitor", "Capacitance to 1,000 µF", "Yes"],
+            ["LED or rectifier diode", "Diode test, 2.000 V", "Yes"],
+            ["Generator frequency, PWM duty", "None", "No: 17B+ or 107"],
+            ["Thermocouple temperature", "None", "No: 17B+"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If frequency and duty cycle are the only gaps you care about and you would rather carry a pocket meter, see{" "}
+          <Link href="/multimeters/fluke-15b-plus-vs-fluke-107" className={link}>
+            Fluke 15B+ vs Fluke 107
+          </Link>
+          .
+        </p>
+      </section>
+
       <section>
         <h2 className="text-2xl font-semibold mb-4">The functions only the 17B+ has</h2>
         <p className="text-muted leading-7 mb-4">
@@ -509,6 +575,16 @@ const comparison: ProductComparisonContent = {
       question: "Is the Fluke 17B+ worth the money over a no-name meter?",
       answer:
         "For many buyers, yes. You get Fluke's published accuracy, µA-to-10 A current ranges, temperature, frequency, duty cycle and MIN MAX, with a CAT III 600V rating from a maker that publishes full spec tables. The trade-offs are no True RMS and a one-year warranty. If you measure electronic loads often, a True RMS meter is the better spend.",
+    },
+    {
+      question: "Can I add a temperature probe to the Fluke 15B+ later?",
+      answer:
+        "No. The 15B+ has no temperature position on its dial, so a Type K probe gives at best a small millivolt reading on the volts range that you'd have to convert yourself, not a temperature. Fluke lists temperature as a 17B+ function, and the 17B+ ships with its own Type K probe. If temperature is even a maybe, buying the 17B+ up front is simpler than adding a second meter.",
+    },
+    {
+      question: "What can't the Fluke 15B+ test?",
+      answer:
+        "Temperature, frequency and duty cycle are missing, and Fluke doesn't describe it as True RMS, so readings on LED drivers, dimmers and drive outputs can be off. It also has no MIN MAX or relative mode. For volts to 1000 V, current from 400.0 µA to 10 A, resistance, capacitance, continuity and diodes it matches the 17B+ spec for spec.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

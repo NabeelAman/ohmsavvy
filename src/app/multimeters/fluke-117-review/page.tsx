@@ -28,6 +28,7 @@ const review: ProductReviewContent = {
   pick: picks.find((p) => p.name === "Fluke 117")!,
   category: "multimeters",
   heading: "Fluke 117 Review",
+  intro: "The Fluke 117 is a CAT III 600V True RMS multimeter made for electricians, adding VoltAlert non-contact voltage detection, AutoVolt AC/DC selection and a LoZ ghost-voltage mode to the core of the Fluke 115. It reads to 600 V, 10 A, 40 MΩ, 9,999 µF and 50 kHz on a 6,000-count display, with a 3-year warranty. OhmSavvy bought and uses this meter; detailed bench results aren't published yet.",
   productType: "Digital multimeter",
   intendedBuyer: "Electricians and serious hobbyists doing real electrical work",
   imageAlt: "Fluke 117 digital multimeter",
@@ -45,6 +46,14 @@ const review: ProductReviewContent = {
   ],
   tradeOffs: "You pay a premium over mid-range meters like the Klein Tools MM400 for Fluke's well-documented reliability and the electrician-specific trio of VoltAlert, AutoVolt and LoZ, not for a higher safety rating or extra resolution. Its 6,000-count display and 0.5% DC accuracy are matched on paper by budget meters such as the UNI-T UT139C.",
   assessment: [
+    {
+      heading: "Fluke 117 specifications at a glance",
+      body: "The Fluke 117 is Fluke's electrician's True RMS multimeter, rated CAT III 600V. From Fluke's spec tab: a 6,000-count display updating 4 times a second with a 33-segment bar graph at 32 per second; DC volts ±(0.5% + 2) and AC volts ±(1.0% + 3) from 45 to 500 Hz, up to 600 V; current on 6.000 A and 10.00 A ranges, AC and DC, with 20 A allowed for 30 seconds; resistance to 40.00 MΩ; capacitance to 9,999 µF; frequency to 50.00 kHz; Min/Max/Average; backlight. On top of that sit VoltAlert non-contact detection, AutoVolt and LoZ. It measures 167 × 84 × 46 mm, weighs 550 g, runs about 400 hours on one 9 V battery and carries a 3-year warranty."
+    },
+    {
+      heading: "What's the difference between the Fluke 115 and 117?",
+      body: "Only the electrician features. Fluke builds both in the same housing with the same display, ranges, accuracy and CAT III 600V rating, then gives the 117 VoltAlert, AutoVolt and a LoZ input that the 115 lacks. In practice that means the 117 can warn you a cable is live before you touch it, reads AC or DC from one dial position, and won't be fooled by induced ghost voltage on a dead conductor. Fluke also ships the 117 with silicone leads rather than the 115's PVC set. If you never work on building wiring, those extras sit unused and the 115 is the better value."
+    },
     {
       heading: "Safety rating: what CAT III 600V covers",
       body: "CAT III 600V is the rating for distribution-level work inside a building: breaker panels, feeders, fixed wiring, hard-wired motors and lighting circuits. It is the category a residential or light-commercial electrician lives in. What it doesn't cover is the origin of the installation, such as the meter base, service drop or an outdoor feed between buildings; those are CAT IV locations, and that is the line where the 87V or Fluke 179 earns its extra cost. For everyone working downstream of the main breaker, the 117's rating is the correct one rather than a compromise."
@@ -97,6 +106,10 @@ const review: ProductReviewContent = {
     }
   ],
   faqs: [
+    {
+      question: "What is the Fluke 117 used for?",
+      answer: "It's built for residential and light-commercial electrical work: confirming outlets, switches and lighting circuits are live or dead, checking voltage at breaker panels, tracing which conductor in a box is energized, and measuring motor or appliance current up to 10 A. VoltAlert gives a no-contact first check, and LoZ stops induced ghost voltage from looking like a live circuit."
+    },
     {
       question: "Is the Fluke 117 good for home electrical work?",
       answer: "Yes. CAT III 600V covers panels and branch circuits, True RMS handles the distorted current drawn by LED drivers and electronics, and VoltAlert gives a quick live-or-dead check. If you only test a battery or an outlet a few times a year, though, a cheaper meter from our home-use guide will do the same basic jobs."
@@ -158,6 +171,18 @@ const review: ProductReviewContent = {
     {
       label: "Best multimeter for electricians",
       href: "/multimeters/best-multimeter-for-electricians"
+    },
+    {
+      label: "Fluke 117 vs Fluke 179",
+      href: "/multimeters/fluke-117-vs-fluke-179"
+    },
+    {
+      label: "Fluke 116 vs Fluke 117",
+      href: "/multimeters/fluke-116-vs-fluke-117"
+    },
+    {
+      label: "CAT III vs CAT IV multimeters",
+      href: "/multimeters/cat-iii-vs-cat-iv-multimeter"
     }
   ],
 };

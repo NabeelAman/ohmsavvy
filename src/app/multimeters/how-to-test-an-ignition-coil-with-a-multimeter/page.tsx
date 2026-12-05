@@ -94,7 +94,7 @@ export default function HowToTestAnIgnitionCoilWithAMultimeterPage() {
       path="/multimeters/how-to-test-an-ignition-coil-with-a-multimeter"
       category="multimeters"
       published="2026-10-24"
-      updated="2026-10-25"
+      updated="2026-12-05"
       intro={
         <>
           To test an ignition coil with a multimeter, unplug it and measure the resistance of its two
@@ -125,6 +125,7 @@ export default function HowToTestAnIgnitionCoilWithAMultimeterPage() {
         { id: "coil-types", label: "Identify the coil type" },
         { id: "how-a-coil-works", label: "How the two windings work" },
         { id: "the-numbers", label: "The numbers behind a spark" },
+        { id: "resistance-ranges", label: "Typical resistance by coil type" },
         { id: "primary-resistance", label: "Measure primary resistance" },
         { id: "secondary-resistance", label: "Measure secondary resistance" },
         { id: "power-and-ground", label: "Check power and ground at the plug" },
@@ -139,6 +140,14 @@ export default function HowToTestAnIgnitionCoilWithAMultimeterPage() {
         {
           q: "What resistance should an ignition coil have?",
           a: "It depends on the coil. As a general pattern, the primary winding reads low, often under a couple of ohms, and the secondary reads much higher, usually several thousand ohms. The service manual or coil maker gives the actual range for your part and the temperature it applies at, and that figure is the one to compare against, not a generic chart.",
+        },
+        {
+          q: "How do you test a 2-pin ignition coil with a multimeter?",
+          a: "Unplug it, zero the leads on the lowest ohms range and measure across the two connector pins: that is the primary, and a typical reading is a fraction of an ohm to about one ohm. Then measure from the spring inside the boot to the pin the manual names for the secondary, typically several kilohms. Compare both with the manual's range; OL on the primary means an open winding.",
+        },
+        {
+          q: "How do I test a small engine coil, like a lawn mower's?",
+          a: "Most small engines use a magneto coil mounted beside the flywheel rather than a car-style coil. The meter method is the same: ohms across the primary, then from the spark plug lead to the core or ground for the secondary, compared with the engine maker's figures. Many makers prefer a spark tester at the set gap, because a magneto coil can read fine and still fail when hot.",
         },
         {
           q: "Can I test a coil-on-plug coil with a multimeter?",
@@ -317,6 +326,37 @@ export default function HowToTestAnIgnitionCoilWithAMultimeterPage() {
           correctly can still fail, because the spark may need many kilovolts to jump a worn plug gap, and
           an ohmmeter applies only a volt or so. Measuring resistance proves the copper is continuous; it
           says nothing about the insulation at full voltage.
+        </p>
+      </section>
+
+      <section>
+        <h2 id="resistance-ranges" className="text-xl font-semibold mb-3">
+          How to check ignition coil resistance: typical ranges by coil type
+        </h2>
+        <p className="text-muted leading-7 mb-4">
+          Yes, you can test most ignition coils with a multimeter: unplug the coil, measure ohms across the
+          primary pins, then from the high-voltage output to the secondary return, and compare both numbers
+          with the service manual. The table below shows where to put the probes on each coil type and the
+          kind of numbers that are typical, so you can tell a sane reading from an open or shorted winding
+          before you look up the exact figure.
+        </p>
+        <DataTable
+          head={["Coil type", "Primary probe points", "Typical primary", "Secondary probe points", "Typical secondary"]}
+          rows={[
+            ["Canister (distributor)", "+ and − terminals", "About 0.5 – 2 Ω", "Center tower to + or − terminal", "Several kΩ, often 5 – 15 kΩ"],
+            ["Waste-spark coil pack", "Primary pins for that coil pair", "Often under 1 – 2 Ω", "Between the two paired towers", "Several kΩ, often 5 – 15 kΩ"],
+            ["Coil-on-plug, 2 pins", "The two connector pins", "Often 0.3 – 1 Ω", "Boot spring to the pin the manual names", "Several kΩ, or OL if it has a diode"],
+            ["Coil-on-plug, 3 – 4 pins", "Not meaningful (driver built in)", "No useful figure", "Usually not measurable", "Check power and ground instead"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          These are typical figures for common coil designs, not a specification for any vehicle. Two quick
+          sanity checks help when the manual is not to hand: an OL on a primary winding means an open circuit
+          whatever the spec, and a primary that reads the same as your shorted test leads points to shorted
+          turns. For a two-pin coil, a primary in the fraction-of-an-ohm range with a secondary in kilohms is
+          the healthy pattern. If the secondary reads OL, check the manual before condemning the coil: a
+          coil with a high-voltage diode inside can block an ohmmeter even when it is healthy, and then a
+          spark tester or swap test is the only fair judge.
         </p>
       </section>
 

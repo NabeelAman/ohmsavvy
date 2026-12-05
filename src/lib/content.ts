@@ -1323,7 +1323,7 @@ export const content: ContentEntry[] = [
   {
     category: "soldering-irons",
     type: "how-to-guide",
-    title: "How to Choose Solder Wire Diameter",
+    title: "Best Solder Wire Diameter for Electronics",
     description: "Thinner for fine SMD control, thicker for faster feed on bigger joints",
     href: "/soldering-irons/solder-wire-diameter-guide",
   },
@@ -2615,7 +2615,7 @@ export const content: ContentEntry[] = [
   {
     category: "soldering-irons",
     type: "how-to-guide",
-    title: "How to Clean Flux Residue After Soldering Electronics",
+    title: "How to Clean Flux From a PCB After Soldering",
     description: "Which fluxes need cleaning, and the IPA brush method",
     href: "/soldering-irons/how-to-clean-flux-residue-after-soldering-electronics",
   },

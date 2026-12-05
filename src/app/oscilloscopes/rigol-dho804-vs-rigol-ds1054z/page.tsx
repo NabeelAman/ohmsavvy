@@ -11,6 +11,8 @@
 //   (DS1054Z: DC to 50 MHz, calculated rise time 7 ns; 1 GSa/s single, 500 MSa/s dual, 250 MSa/s three/four channels;
 //   analog vertical resolution 8 bits; 1 mV/div to 10 V/div; 30,000 wfms/s; up to 60,000-frame recording;
 //   7.0-inch 800 × 480; USB host/device, LAN, Aux out; max input CAT I 300 Vrms; 313.1 × 160.8 × 122.4 mm, 3.2 kg).
+// - DHO814 (added 2026-12-05) per the Rigol DHO814 Pick (rigolna.com DHO800 page): 100 MHz, 4 channels, 12-bit,
+//   1.25 GSa/s, 25 Mpts, 1 Mwfms/s UltraAcquire, 7-inch 1024 × 600 touchscreen; dimensions/weight not stated.
 // Quantization and record-time figures below are arithmetic on those specs, not measurements.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
@@ -71,9 +73,9 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DHO804 vs Rigol DS1054Z",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-05",
   intro:
-    "Rigol DHO804 vs Rigol DS1054Z is old favorite against new generation. Both are four-channel Rigol scopes for hobbyists and students. The DHO804 moves to 12-bit vertical resolution, 70 MHz, a 1024 × 600 touchscreen and USB-C power; the DS1054Z keeps the familiar 8-bit, 50 MHz platform with optional serial decoding and a large community behind it.",
+    "Rigol DHO804 vs DS1054Z: for a new purchase, buy the DHO804, which gives you 12-bit resolution, 70 MHz, standard serial decoding and a touchscreen in a scope weighing about half as much. Choose the DS1054Z only if you are following a course or tutorial set built around it, or prefer its physical knobs and menus; it remains a capable 8-bit, 50 MHz four-channel scope with a large community behind it.",
   a: {
     pick: picks.find((p) => p.name === "Rigol DHO804")!,
     imageAlt: "Rigol DHO804 12-bit four-channel oscilloscope, front panel",
@@ -119,6 +121,31 @@ const comparison: ProductComparisonContent = {
   ],
   sections: (
     <>
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">DHO804 vs DS1054Z: the one difference that matters</h2>
+        <p className="text-muted leading-7 mb-4">
+          <span className="text-foreground font-medium">It is the 12-bit converter.</span> Bandwidth, sample rate
+          and decoding all favor the DHO804 too, but by margins a hobbyist rarely hits; the jump from 256 to 4,096
+          vertical levels changes what you can see on almost every small analog signal. The worked case below shows
+          why.
+        </p>
+        <DataTable
+          head={["Viewing 20 mV of ripple on a 12 V rail, DC coupled at 2 V/div", "DS1054Z (8-bit)", "DHO804 (12-bit)"]}
+          rows={[
+            ["Screen span (8 divisions)", "16 V", "16 V"],
+            ["One vertical step (span ÷ levels)", "16 V ÷ 256 ≈ 62.5 mV", "16 V ÷ 4,096 ≈ 3.9 mV"],
+            ["Ripple in steps", "Under one step: flat line", "About 5 steps: visible"],
+            ["Usual fix", "AC coupling and zoom in", "Works either way"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Arithmetic on Rigol&apos;s published resolution, not a measurement; noise sets the practical floor on both.
+          On the DS1054Z you can still see that ripple by switching to AC coupling and a millivolt scale, which is the
+          standard technique. The difference is that the DHO804 lets you watch the rail and its ripple together,
+          which matters when you&apos;re checking a supply as it powers up or as the load changes.
+        </p>
+      </section>
+
       <section>
         <h2 className="text-2xl font-semibold mb-4">At a glance</h2>
         <InfoCards
@@ -264,6 +291,39 @@ const comparison: ProductComparisonContent = {
         </p>
       </section>
 
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Where the DHO814 fits</h2>
+        <p className="text-muted leading-7 mb-4">
+          The DHO814 is the 100 MHz version of the same four-channel DHO800 scope: 12-bit, 1.25 GSa/s, 25 Mpts, up to
+          1,000,000 waveforms per second in UltraAcquire and the same 7-inch 1024 × 600 touchscreen, per Rigol. If 70
+          MHz feels tight next to a DS1054Z upgrade, it is the model to look at; Rigol&apos;s page doesn&apos;t state
+          its dimensions or weight.
+        </p>
+        <DataTable
+          head={["Model", "Bandwidth", "Resolution", "Channels", "Decoding"]}
+          rows={[
+            ["Rigol DS1054Z", "50 MHz", "8-bit", "4", "Optional"],
+            ["Rigol DHO804", "70 MHz", "12-bit", "4", "Standard"],
+            ["Rigol DHO814", "100 MHz", "12-bit", "4", "Standard (DHO800 series)"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Compare it directly in{" "}
+          <Link href="/oscilloscopes/rigol-dho814-vs-rigol-dho804" className={link}>
+            Rigol DHO814 vs DHO804
+          </Link>{" "}
+          and{" "}
+          <Link href="/oscilloscopes/rigol-ds1054z-vs-rigol-dho814" className={link}>
+            DS1054Z vs DHO814
+          </Link>
+          , or see how the DHO804 stacks up against Siglent&apos;s four-channel rival in{" "}
+          <Link href="/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" className={link}>
+            DHO804 vs SDS1104X-E
+          </Link>
+          .
+        </p>
+      </section>
+
       <Callout title="Safety: neither scope is for direct mains measurement">
         Both datasheets give a maximum input of CAT I 300 Vrms on the 1 MΩ input, which rules out probing mains wiring
         directly. The probe&apos;s ground clip is tied to earth through the power cord on the DS1054Z, so clipping it to
@@ -301,6 +361,16 @@ const comparison: ProductComparisonContent = {
       question: "Is the DS1054Z 8-bit or 12-bit?",
       answer:
         "8-bit. Rigol's DS1000Z datasheet lists 8 bits of vertical resolution for the analog channels, and a High Resolution acquisition mode that averages samples to reach up to 12 bits on repetitive signals. The DHO804 is 12-bit natively, which helps on single-shot captures and small signals where averaging isn't possible.",
+    },
+    {
+      question: "Should I upgrade from a DS1054Z to a DHO804?",
+      answer:
+        "Upgrade if you regularly look at small analog signals, supply ripple or serial buses: 12 bits, standard I2C/SPI/UART/CAN decoding and HDMI are real gains. If your work is mostly digital edges under 20 MHz and you already own the decode option, the DS1054Z still covers it, and the upgrade is more about the touchscreen and lighter 1.78 kg body.",
+    },
+    {
+      question: "Is the DHO814 worth it over the DHO804?",
+      answer:
+        "Only if you need more than 70 MHz. Rigol lists the DHO814 at 100 MHz with the same 12-bit converter, 1.25 GSa/s, 25 Mpts and touchscreen as the DHO804. For Arduino, audio and power-supply work 70 MHz is usually enough; for faster SPI clocks or sharper edges, the extra bandwidth gives more margin.",
     },
   ],
   roundup: { label: "See the full oscilloscope roundup", href: "/oscilloscopes/best-beginner-oscilloscopes" },

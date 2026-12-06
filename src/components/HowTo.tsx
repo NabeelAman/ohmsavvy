@@ -4,6 +4,7 @@ import type { Category } from "@/lib/content";
 import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
 import { productImageSrc, skipOptimizer } from "@/lib/images";
 import { categoryOfPick, pickByName } from "@/lib/catalog";
+import { lastUpdated } from "@/lib/page-updated";
 import { ContentLinks } from "./ContentLinks";
 import { PhotoPlaceholder } from "./PhotoPlaceholder";
 import { Button } from "./ui/Button";
@@ -57,6 +58,8 @@ export function HowToShell({
 }) {
   const hub = CATEGORY_HUB[category];
   const url = `${SITE}${path}`;
+  // Same date the sitemap reports for this page (see lib/page-updated).
+  const modified = lastUpdated(path, updated ?? published);
   const graph: Record<string, unknown>[] = [
     {
       "@type": "Article",
@@ -64,9 +67,10 @@ export function HowToShell({
       description,
       url,
       mainEntityOfPage: url,
-      ...(aside?.image ? { image: [aside.image] } : {}),
+      // No product photo on the page: the page's own share image (buildMetadata's default og:image).
+      image: [aside?.image ?? `${SITE}/og-default.jpg`],
       datePublished: published,
-      dateModified: updated ?? published,
+      dateModified: modified,
       author: AUTHOR_JSON_LD,
       publisher: { "@type": "Organization", name: "OhmSavvy", url: SITE },
     },
@@ -112,7 +116,7 @@ export function HowToShell({
             <p className="mt-4 text-xs text-muted">
               By <Link prefetch={false} href={AUTHOR.path} rel="author" className="font-medium underline underline-offset-2 hover:text-accent">{AUTHOR.name}</Link>
               {" · "}
-              <time dateTime={updated ?? published}>Updated {formatDate(updated ?? published)}</time>
+              <time dateTime={modified}>Updated {formatDate(modified)}</time>
               {" · "}
               <Link prefetch={false} href="/how-we-research" className="whitespace-nowrap underline underline-offset-2 hover:text-accent">How we research</Link>
             </p>
@@ -257,7 +261,7 @@ export function DataTable({ head, rows, mono = [] }: { head: string[]; rows: str
         <thead>
           <tr className="bg-surface-raised border-b border-border text-left">
             {head.map((h) => (
-              <th key={h} className="py-2.5 px-4 font-display text-xs text-muted uppercase">
+              <th key={h} scope="col" className="py-2.5 px-4 font-display text-xs text-muted uppercase">
                 {h}
               </th>
             ))}

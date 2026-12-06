@@ -3,7 +3,7 @@ import { CategoryListing } from "@/components/CategoryListing";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Oscilloscope Comparisons",
+  title: "Oscilloscope Comparisons: Head-to-Head Matchups",
   description: "Oscilloscope comparisons built around bandwidth headroom, channel count, and the compact-combo trade-offs that actually decide which scope earns bench space.",
   path: "/oscilloscopes/comparisons",
 });

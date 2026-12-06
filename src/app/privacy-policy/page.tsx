@@ -3,7 +3,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Privacy Policy",
+  title: "Privacy Policy: Cookies, Analytics and Ads",
   description: "What data OhmSavvy collects, the cookies used for analytics, advertising and Amazon affiliate links, and how to opt out of personalized ads.",
   path: "/privacy-policy",
 });

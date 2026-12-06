@@ -97,7 +97,10 @@ export function ContentLinks({ category, current }: { category: Category; curren
   const label = CATEGORY_LABELS[category];
 
   return (
-    <section className="border-t border-border bg-surface-raised">
+    // <aside>, not <section>: this block repeats on hundreds of pages, so mark it as related
+    // navigation rather than part of the page's own content. (It renders inside the layout's
+    // <main>, which wraps every page; the visual design is unchanged.)
+    <aside aria-label={`More ${label} guides and reviews`} className="border-t border-border bg-surface-raised">
       <div className="mx-auto max-w-6xl px-6 py-14 space-y-12">
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-2xl font-semibold">More {label} guides and reviews</p>
@@ -164,6 +167,6 @@ export function ContentLinks({ category, current }: { category: Category; curren
           </div>
         )}
       </div>
-    </section>
+    </aside>
   );
 }

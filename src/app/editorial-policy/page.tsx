@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { trustStats } from "@/lib/trust-stats";
 
 export const metadata = buildMetadata({
-  title: "Editorial Policy",
+  title: "Editorial Policy: How We Choose and Rate Tools",
   description:
     "OhmSavvy's editorial policy: how picks are chosen and rated, how we're funded, how every fact is checked, how often pages change and how corrections work.",
   path: "/editorial-policy",

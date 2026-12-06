@@ -4,7 +4,7 @@ import { ListingGuide } from "@/components/ListingGuide";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Oscilloscope Reviews",
+  title: "Oscilloscope Reviews: Bandwidth and Sample Rate",
   description: "Oscilloscope reviews weighed on bandwidth, sample rate, and channel count against the signals you're likely to debug, not spec-sheet bragging rights.",
   path: "/oscilloscopes/reviews",
 });

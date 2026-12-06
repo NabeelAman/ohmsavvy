@@ -3,7 +3,7 @@ import { CategoryListing } from "@/components/CategoryListing";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Multimeter Reviews",
+  title: "Multimeter Reviews: CAT Rating and True RMS",
   description: "Multimeter reviews built around CAT safety rating and True RMS accuracy first, then features — with an honest list of who should buy something else instead.",
   path: "/multimeters/reviews",
 });

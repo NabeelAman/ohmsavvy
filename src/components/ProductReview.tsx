@@ -5,6 +5,7 @@ import { comparisonsFor, reviewHrefFor, type Category } from "@/lib/content";
 import lastMod from "@/lib/sitemap-lastmod.json";
 import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
 import { testedProductLd } from "@/lib/structured-data";
+import { firstPublished } from "@/lib/page-updated";
 import type { Faq, Pick } from "./ReviewArticle";
 import { Sources } from "./Sources";
 import type { SourceTopic } from "@/lib/sources";
@@ -86,6 +87,7 @@ export function ProductReview({ review }: { review: ProductReviewContent }) {
       description: pick.bottomLine,
       ...(pageUrl ? { url: pageUrl, mainEntityOfPage: pageUrl } : {}),
       ...(pick.image ? { image: [pick.image] } : {}),
+      ...(firstPublished(reviewHref) ? { datePublished: firstPublished(reviewHref) } : {}),
       ...(updated ? { dateModified: updated } : {}),
       author: AUTHOR_JSON_LD,
       publisher: { "@type": "Organization", name: "OhmSavvy", url: "https://ohmsavvy.com" },

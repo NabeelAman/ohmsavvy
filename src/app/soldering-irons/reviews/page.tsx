@@ -4,7 +4,7 @@ import { ListingGuide } from "@/components/ListingGuide";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Soldering Iron Reviews",
+  title: "Soldering Iron Reviews: Heat-Up and Recovery",
   description: "Soldering iron reviews focused on heat-up time, thermal recovery under load, and temperature stability — the specs that actually change how a repair goes.",
   path: "/soldering-irons/reviews",
 });

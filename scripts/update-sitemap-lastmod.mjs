@@ -1,4 +1,6 @@
-// Regenerates src/lib/sitemap-lastmod.json from each page's own git history.
+// Regenerates src/lib/sitemap-lastmod.json (last real content change) and
+// src/lib/page-published.json (the day each page was first committed, the Article
+// datePublished for pages that declare no `published` date) from git history.
 // automation/deploy-pages.mjs runs this inside its build worktree before every
 // build, so the live sitemap is always current; run it by hand (and commit the
 // JSON) only if you want local builds to match.
@@ -56,22 +58,59 @@ const routes = [
   ...localeRoutes,
 ];
 
+// Site-wide mechanical commits that touched hundreds of pages without changing what
+// a reader sees. They must not count as a content change, or every page they touched
+// reports the same lastmod (the 2026-11-10 prefetch/static-export refactor stamped 559
+// pages). Add a commit here when a refactor rewrites many pages but not their content.
+const SKIP_COMMITS = [
+  "f68c30d04", // 2026-11-10 "Light version": prefetch={false} on every Link (static-export migration), 559 pages
+  "5b6efa8d3", // 2026-10-29 og:image metadata on 74 comparison pages (no visible change)
+  "edd63feba", // 2026-10-18 Open Graph metadata fix on 43 pages (no visible change)
+];
+const skip = (sha) => SKIP_COMMITS.some((p) => sha.startsWith(p));
+
 // One pass over the history instead of one `git log` per page: the first time a
-// file appears (newest commit first) is its last change.
+// file appears (newest commit first, skip list ignored) is its last change; the
+// oldest "A" (added) entry is the day the page was first published at that path.
 const lastChange = new Map();
+const firstAdded = new Map();
 let date = "";
-for (const line of execSync('git log --format=@%cI --name-only -- src/app', { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\n")) {
-  if (line.startsWith("@")) date = line.slice(1);
-  else if (line && !lastChange.has(line)) lastChange.set(line, date);
+let sha = "";
+for (const line of execSync("git log --no-renames --format=@%H@%cI --name-status -- src/app", { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }).split("\n")) {
+  if (line.startsWith("@")) [, sha, date] = line.split("@");
+  else if (line) {
+    const [status, file] = line.split("\t");
+    if (!file) continue;
+    if (status === "A") firstAdded.set(file, date);
+    if (!skip(sha) && !lastChange.has(file)) lastChange.set(file, date);
+  }
 }
 
+// A date the page declares itself (`updated="YYYY-MM-DD"`, `updated: "..."`, or
+// `published`) wins when it is later than git's, so <lastmod> never trails the
+// dateModified the page puts in its own schema.
+const declaredDate = (file) =>
+  [...fs.readFileSync(file, "utf8").matchAll(/\b(?:updated|published)\s*[=:]\s*\{?\s*["'](\d{4}-\d{2}-\d{2})["']/g)]
+    .map((m) => m[1])
+    .sort()
+    .pop();
+
 const result = {};
+const published = {};
 const skipped = [];
 for (const { route, file } of routes) {
-  const iso = lastChange.get(file);
-  if (fs.existsSync(file) && iso) result[route === "" ? "/" : route] = iso;
-  else skipped.push(route || "/");
+  const key = route === "" ? "/" : route;
+  let iso = lastChange.get(file) ?? firstAdded.get(file);
+  if (!fs.existsSync(file) || !iso) {
+    skipped.push(route || "/");
+    continue;
+  }
+  const declared = declaredDate(file);
+  if (declared && declared > iso.slice(0, 10)) iso = declared;
+  result[key] = iso;
+  if (firstAdded.has(file)) published[key] = firstAdded.get(file).slice(0, 10);
 }
 
 fs.writeFileSync("src/lib/sitemap-lastmod.json", JSON.stringify(result, null, 1) + "\n");
-console.log(`Wrote ${Object.keys(result).length} entries to src/lib/sitemap-lastmod.json${skipped.length ? ` (no committed page.tsx, skipped: ${skipped.join(", ")})` : ""}`);
+fs.writeFileSync("src/lib/page-published.json", JSON.stringify(published, null, 1) + "\n");
+console.log(`Wrote ${Object.keys(result).length} entries to src/lib/sitemap-lastmod.json and ${Object.keys(published).length} to src/lib/page-published.json${skipped.length ? ` (no committed page.tsx, skipped: ${skipped.join(", ")})` : ""}`);

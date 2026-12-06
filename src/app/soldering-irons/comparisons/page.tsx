@@ -4,7 +4,7 @@ import { ListingGuide } from "@/components/ListingGuide";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Soldering Iron Comparisons",
+  title: "Soldering Iron Comparisons, Side by Side",
   description: "Soldering iron comparisons centered on the trade-off that matters per pair: heat-up speed, ESD-safe construction, or a complete kit versus a bare iron.",
   path: "/soldering-irons/comparisons",
 });

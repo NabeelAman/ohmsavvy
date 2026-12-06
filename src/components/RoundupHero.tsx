@@ -3,7 +3,7 @@ import Link from "@/components/AppLink";
 import { content, type Category } from "@/lib/content";
 import { productImageSrc, skipOptimizer } from "@/lib/images";
 import { AUTHOR, AUTHOR_JSON_LD } from "@/lib/author";
-import { lastUpdated } from "@/lib/page-updated";
+import { firstPublished, lastUpdated } from "@/lib/page-updated";
 import type { Pick } from "./ReviewArticle";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
@@ -61,6 +61,8 @@ export function RoundupHero({
     description,
     url: `${SITE}${path}`,
     mainEntityOfPage: `${SITE}${path}`,
+    ...(picks[0]?.image ? { image: [picks[0].image] } : {}),
+    ...(firstPublished(path) ? { datePublished: firstPublished(path) } : {}),
     dateModified: updatedDate,
     author: AUTHOR_JSON_LD,
     publisher: { "@type": "Organization", name: "OhmSavvy", url: SITE },

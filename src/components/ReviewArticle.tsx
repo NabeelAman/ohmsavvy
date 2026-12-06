@@ -305,19 +305,19 @@ export function ReviewArticle({
                 <table className="w-full min-w-[44rem] text-sm">
                   <thead>
                     <tr className="border-b border-border bg-surface-raised text-left">
-                      <th className="sticky left-0 z-10 bg-surface-raised py-3 pl-4 pr-4 font-display text-xs text-muted uppercase">
+                      <th scope="col" className="sticky left-0 z-10 bg-surface-raised py-3 pl-4 pr-4 font-display text-xs text-muted uppercase">
                         Model
                       </th>
-                      <th className="py-3 pr-4 font-display text-xs text-muted uppercase">Award</th>
-                      <th className="py-3 pr-4 font-display text-xs text-muted uppercase">Rating</th>
+                      <th scope="col" className="py-3 pr-4 font-display text-xs text-muted uppercase">Award</th>
+                      <th scope="col" className="py-3 pr-4 font-display text-xs text-muted uppercase">Rating</th>
                       {picks[0]?.specs
                         .filter((s) => s.label !== "Best for")
                         .map((s) => (
-                          <th key={s.label} className="py-3 pr-4 font-display text-xs text-muted uppercase">
+                          <th key={s.label} scope="col" className="py-3 pr-4 font-display text-xs text-muted uppercase">
                             {s.label}
                           </th>
                         ))}
-                      <th className="py-3 pr-4"></th>
+                      <th scope="col" className="relative py-3 pr-4"><span className="sr-only">Price on Amazon</span></th>
                     </tr>
                   </thead>
                   <tbody>

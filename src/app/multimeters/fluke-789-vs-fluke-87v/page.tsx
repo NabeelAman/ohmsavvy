@@ -54,7 +54,7 @@ const link = "text-accent hover:underline";
 /** One mini loop sketch per mode: who supplies the power, who sets the current, where the meter sits. */
 function LoopModesDiagram() {
   const panels = [
-    { x: 6, title: "789: Source", sub: "Meter powers and sets mA", dev: "Passive input (PLC AI, I/P)", supply: false, meterSets: true },
+    { x: 6, title: "789: Source", sub: "Meter powers and sets mA", dev: "Passive analog input (PLC, I/P)", supply: false, meterSets: true },
     { x: 186, title: "789: Simulate", sub: "Meter sets mA, loop powers it", dev: "Live loop, transmitter removed", supply: true, meterSets: true },
     { x: 6, y: 120, title: "789: Loop power", sub: "Meter powers, transmitter sets mA", dev: "Transmitter on the bench", supply: false, meterSets: false },
     { x: 186, y: 120, title: "87V: Measure", sub: "Loop powers, transmitter sets mA", dev: "Transmitter in the field", supply: true, meterSets: false },

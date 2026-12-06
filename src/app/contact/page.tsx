@@ -4,7 +4,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Contact Us",
+  title: "Contact Us: Corrections, Review Requests and PR",
   description: "Get in touch with OhmSavvy: report a spec error, suggest a product to review, or ask about one of our multimeter, soldering iron or oscilloscope guides.",
   path: "/contact",
 });

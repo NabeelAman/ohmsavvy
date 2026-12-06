@@ -5,17 +5,19 @@
   --surface: #FFFFFF;
   --surface-raised: #FBFAF8;
   --foreground: #1A1D21;
-  --muted: #6B6F76;
+  --muted: #646870;
   --border: #E3E0DA;
-  --accent: #C77D1E;
+  /* Light-theme text colors darkened 2026-12-06 to reach WCAG AA 4.5:1 on every light surface
+     (was #C77D1E: 3.3:1 on white; axe color-contrast failed on the home page). */
+  --accent: #975A0E;
   --accent-foreground: #FFFFFF;
-  --signal: #2F9E6E;
+  --signal: #1A7550;
   --signal-bg: #E6F4ED;
   --warn-bg: #FBF0E3;
-  --cat-multimeters: #C77D1E;
-  --cat-soldering: #C14E2E;
+  --cat-multimeters: #975A0E;
+  --cat-soldering: #B0442A;
   --cat-soldering-bg: #FBEAE4;
-  --cat-oscilloscopes: #1E7FB8;
+  --cat-oscilloscopes: #1A6FA3;
   --cat-oscilloscopes-bg: #E4F1F8;
 }
 
@@ -109,4 +111,11 @@ details[open] > .faq-answer {
 }
 @media (prefers-reduced-motion: reduce) {
   details[open] > .faq-answer { animation: none; }
+}
+
+/* Links inside running text get an underline, so they are not told apart by colour alone
+   (axe link-in-text-block). Card and button links wrap their text rather than sit in a <p>. */
+:where(main p) a:not([class*="rounded"]) {
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
 }

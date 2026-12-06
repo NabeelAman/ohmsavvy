@@ -261,7 +261,7 @@ export function DataTable({ head, rows, mono = [] }: { head: string[]; rows: str
         <thead>
           <tr className="bg-surface-raised border-b border-border text-left">
             {head.map((h) => (
-              <th key={h} className="py-2.5 px-4 font-display text-xs text-muted uppercase">
+              <th key={h} scope="col" className="py-2.5 px-4 font-display text-xs text-muted uppercase">
                 {h}
               </th>
             ))}

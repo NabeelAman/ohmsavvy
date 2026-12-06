@@ -239,9 +239,9 @@ export function ProductComparison({ comparison }: { comparison: ProductCompariso
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-surface-raised border-b border-border text-left">
-                  <th className="py-3 px-4 font-display text-xs text-muted uppercase"></th>
-                  <th className="py-3 px-4 font-display text-xs text-muted uppercase">{a.pick.name}</th>
-                  <th className="py-3 px-4 font-display text-xs text-muted uppercase">{b.pick.name}</th>
+                  <th scope="col" className="relative py-3 px-4 font-display text-xs text-muted uppercase"><span className="sr-only">Spec</span></th>
+                  <th scope="col" className="py-3 px-4 font-display text-xs text-muted uppercase">{a.pick.name}</th>
+                  <th scope="col" className="py-3 px-4 font-display text-xs text-muted uppercase">{b.pick.name}</th>
                 </tr>
               </thead>
               <tbody>

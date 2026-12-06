@@ -1,10 +1,17 @@
 User-Agent: *
 Allow: /
 
-User-Agent: GPTBot
-Disallow: /
-
+User-Agent: OAI-SearchBot
 User-Agent: ChatGPT-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: ClaudeBot
+User-Agent: Google-Extended
+Allow: /
+
+User-Agent: GPTBot
 Disallow: /
 
 User-Agent: CCBot
@@ -37,13 +44,7 @@ Disallow: /
 User-Agent: BLEXBot
 Disallow: /
 
-User-Agent: ClaudeBot
-Disallow: /
-
 User-Agent: anthropic-ai
-Disallow: /
-
-User-Agent: Google-Extended
 Disallow: /
 
 User-Agent: meta-externalagent

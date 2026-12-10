@@ -80,9 +80,9 @@ export const picks: Pick[] = [
   {
     badge: "Best Budget",
     name: "Q-MING 60W Kit",
-    // Temperature dial with °C markings is visible on the handle in the listing main photo; range 200–450°C per the listing text.
-    // Main photo of this exact Amazon listing (ASIN in ctaHref), verified by eye.
-    image: "https://m.media-amazon.com/images/I/716mcSHUCjS._AC_SL1500_.jpg",
+    // Range 200–450°C per the listing text.
+    // Photo: no maker photo found (no Q-MING maker site exists). Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
+    image: "",
     rating: 4.3,
     bottomLine: "A genuinely complete starter kit — easy first purchase for anyone new to soldering.",
     verdict:
@@ -159,8 +159,9 @@ export const picks: Pick[] = [
   {
     badge: "Best Portable Smart Iron",
     // Specs per Miniware's Amazon listing (B0BF63H4ZC); Miniware's own site was unreachable. Maximum wattage figures conflict, so none is quoted.
+    // Photo: maker image from e-design.com.cn (Miniware's maker site; miniware.com.cn redirects there), shows "TS101" moulded on the grey (sold) and blue handles, verified by eye.
     name: "Miniware TS101",
-    image: "https://m.media-amazon.com/images/I/514HV-4EdgL._AC_SL1000_.jpg",
+    image: "https://gcdn.meidianbang.cn/comdata/70212/product/20241010103216CDD11687FE6B481A_s.jpg",
     rating: 4.4,
     bottomLine: "A portable smart iron with an OLED screen, USB-C PD or DC input and TS100 tip compatibility.",
     verdict:
@@ -178,10 +179,10 @@ export const picks: Pick[] = [
   {
     badge: "Best Budget Station",
     // Specs per the official Amazon listing (B082F1WKP9) and yihua-soldering.com (926LED-III page): 90–480°C, PID, LED display, °C/°F, calibration, sleep 5/10/30 min, 900M-series tips. Listing says 60W; YIHUA's page says 130W max / 18W rated, so we quote the listing's 60W.
-    // Photo: main image of this exact ASIN, "YIHUA 926 LED III" printed on the station, verified by eye. Amazon-buyable 2026-10-24.
+    // Photo: yihua-soldering.com only shows the 926 LED III in orange; this ASIN ships the black version, so no exact-variant maker photo exists. Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
     // Named "YIHUA 926 III" after Amazon's part number; the unit itself is printed "926 LED III".
     name: "YIHUA 926 III",
-    image: "https://m.media-amazon.com/images/I/71yimJ+NaFL._AC_SL1500_.jpg",
+    image: "",
     rating: 4.3,
     bottomLine: "A compact PID station with sleep and calibration, sold as a full kit with helping hands and six tips.",
     verdict:
@@ -199,9 +200,9 @@ export const picks: Pick[] = [
   {
     badge: "Best Budget Kit with Long Warranty",
     // Specs per xtronicusa.com (3020-XTS page) and the official Amazon listing (B079VVHPPS): 75W station (60W iron + 15W iron control board), 200–480°C, PID, ±2°C static, ESD safe, 10-min sleep with auto cool-down, 110V only, 3-year warranty.
-    // Photo: main image of this exact ASIN, "X-TRONIC 3000 SERIES MODEL#3020-XTS" printed on the station, verified by eye. Amazon-buyable 2026-10-24.
+    // Photo: maker image from xtronicusa.com (3020-XTS kit with 5 extra tips, Ecwid CDN), shows "X-TRONIC 3000 SERIES MODEL#3020-XTS SOLDERING IRON CONTROLLER" on the station, verified by eye.
     name: "X-Tronic 3020-XTS",
-    image: "https://m.media-amazon.com/images/I/71-yGGkqc1L._AC_SL1500_.jpg",
+    image: "https://d2j6dbq0eux0bg.cloudfront.net/images/809120/products/214468099/2427509796.jpg",
     rating: 4.4,
     bottomLine: "An ESD-safe PID station from a US-based brand, with a 3-year warranty and a 10-minute sleep timer.",
     verdict:
@@ -219,9 +220,9 @@ export const picks: Pick[] = [
   {
     badge: "Best Value ESD-Safe Station",
     // Specs per the official Amazon listing (B08RBPHJNQ): "75W equivalent", 200–480°C, PID, ESD safe, °C/°F, calibration, built-in transformer, 907E iron, 900M tips, 110–127V. Listing Wattage row says 120W (conflict). yihua-soldering.com 939D+ page (220V model): ±1°C static, 200–450°C.
-    // Photo: main image of this exact ASIN, "YIHUA 939D+" and "ESD SAFE" printed on the station, "907E" on the iron, verified by eye. Amazon-buyable 2026-10-24.
+    // Photo: yihua-soldering.com's 939D+ page shows an older W.E.P-branded 220V unit, not this YIHUA-branded green station, so no matching maker photo exists. Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
     name: "YIHUA 939D+",
-    image: "https://m.media-amazon.com/images/I/714BoB7wVqL._AC_SL1500_.jpg",
+    image: "",
     rating: 4.4,
     bottomLine: "A transformer-based, ESD-safe station with a metal front panel and a detachable iron, at a hobby price.",
     verdict:
@@ -239,9 +240,9 @@ export const picks: Pick[] = [
   {
     badge: "Cheapest Digital Kit",
     // Specs per the official Amazon listing (B08PZBPXLZ; no maker site found): 80W, 110–120V, 180–480°C, LCD, °C/°F, temperature memory, calibration, 5-min auto sleep, ceramic core, 24-month replacement. "Heats up in 10 seconds" is the listing's own claim.
-    // Photo: main image of this exact ASIN; no brand or model printed on the iron, used under the exact-ASIN rule; verified by eye. Amazon-buyable 2026-10-24.
+    // Photo: no maker site or maker photo exists for Liouhoum. Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
     name: "Liouhoum 80W Soldering Iron Kit",
-    image: "https://m.media-amazon.com/images/I/71NB0ncAkvL._AC_SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "A digital-readout pen iron with auto sleep for about the price of a spool of solder.",
     verdict:
@@ -259,9 +260,9 @@ export const picks: Pick[] = [
   {
     badge: "Best High-Power Smart Iron",
     // Specs per fnirsi.com (HS-02 page, covers HS-02A/B) and the official Amazon listing (B0DBLMH1HS): 100W max, 9–20V USB-C PD/QC, 100–450°C, 0.96" IPS, 3 presets, calibration, sleep/auto-off/child lock, 6 tips (K, KU, JS, I, C2, B), 100W adapter in kit, 61 g. Tinning time: FNIRSI site 2 s, listing 3 s.
-    // Photo: main image of this exact ASIN, "HS-02A" on the iron's screen and FNIRSI on iron and adapter, verified by eye. Amazon-buyable 2026-10-24.
+    // Photo: maker image from fnirsi.com (HS-02 product page), shows "HS-02A" on the iron's screen with stand, cable and case, verified by eye (the Amazon kit also adds the 100W adapter and 6 tips).
     name: "FNIRSI HS-02A",
-    image: "https://m.media-amazon.com/images/I/71hG7yeK8mL._AC_SL1500_.jpg",
+    image: "https://www.fnirsi.com/cdn/shop/files/fnirsi-hs-02-intelligent-soldering-ironsoldering-assemblyfnirsifnirsi-6745707.jpg?v=1751710001",
     rating: 4.4,
     bottomLine: "A 100W USB-C smart iron with a color screen, three presets and a 100W charger in the box.",
     verdict:

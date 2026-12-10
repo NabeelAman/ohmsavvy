@@ -45,6 +45,14 @@
       1200
     ]
   },
+  "https://d2j6dbq0eux0bg.cloudfront.net/images/809120/products/214468099/2427509796.jpg": {
+    "h": "387373249eb3",
+    "w": [
+      256,
+      384,
+      640
+    ]
+  },
   "https://data.kleintools.com/sites/all/product_assets/hires/klein/mm400_photo.jpg": {
     "h": "891dbde25b38",
     "w": [
@@ -57,6 +65,13 @@
   },
   "https://e42.psgsm.net/tb.com/p/916295/480/digital-oscilloscope-fnirsi-dso152-2.jpg": {
     "h": "b7585e4dc388",
+    "w": [
+      256,
+      384
+    ]
+  },
+  "https://gcdn.meidianbang.cn/comdata/70212/product/20241010103216CDD11687FE6B481A_s.jpg": {
+    "h": "53d0c5085ca9",
     "w": [
       256,
       384
@@ -609,6 +624,16 @@
   },
   "https://www.fnirsi.com/cdn/shop/files/fnirsi-2c53t-50mhz-250mss-handheld-3in1-oscilloscope-multimeter-signal-generatordigital-oscilloscopefnirsifnirsi-3123073.jpg": {
     "h": "69faab31d962",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://www.fnirsi.com/cdn/shop/files/fnirsi-hs-02-intelligent-soldering-ironsoldering-assemblyfnirsifnirsi-6745707.jpg?v=1751710001": {
+    "h": "2c3a7b008282",
     "w": [
       256,
       384,

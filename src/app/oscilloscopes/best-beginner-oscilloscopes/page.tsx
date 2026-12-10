@@ -115,9 +115,11 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 2-Channel Rigol",
-    // Specs per rigolna.com and the DS1000Z-E datasheet (24 Mpts standard per the datasheet; the series page says 12M standard). Photo: Amazon listing B08J3SDBDT, panel reads "DS1102Z-E".
+    // Specs per rigolna.com and the DS1000Z-E datasheet (24 Mpts standard per the datasheet; the series page says 12M
+    // standard). Photo: maker image from mall.rigol.com/oscilloscope/ds1102z-e.html (Rigol's official store), shows
+    // "RIGOL DS1102 Z-E OSCILLOSCOPE".
     name: "Rigol DS1102Z-E",
-    image: "https://m.media-amazon.com/images/I/710w1XllKOL._SL1500_.jpg",
+    image: "https://alc-sh-ecdata.oss-cn-shanghai.aliyuncs.com/78d38ab6c71be0e71f5a5591548010fd.jpg",
     rating: 4.4,
     bottomLine: "Rigol's two-channel, 100 MHz benchtop with deep memory, for people who never need a third or fourth channel.",
     verdict:
@@ -153,9 +155,11 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Basic Benchtop",
-    // Specs per siglentna.com (SDS1000CML+ series). Siglent's Amazon listing says 1 Mpts memory; Siglent NA says 2 Mpts long-memory / 40 Kpts normal. Photo: Amazon listing B01J1MQC3G.
+    // Specs per siglentna.com (SDS1000CML+ series). Siglent's Amazon listing says 1 Mpts memory; Siglent NA says 2
+    // Mpts long-memory / 40 Kpts normal. Photo: maker image from siglent.com/products-overview/sds1000cml, shows
+    // "SIGLENT SDS 1102CML+ Digital Storage Oscilloscope 100MHz 1GSa/s".
     name: "Siglent SDS1102CML+",
-    image: "https://m.media-amazon.com/images/I/81yeXZHp8TL._SL1500_.jpg",
+    image: "https://www.siglent.com/wp-content/uploads/2025/09/SDSCML-1.png",
     rating: 4.2,
     bottomLine: "A simple 100 MHz, two-channel benchtop with a frequency counter and pass/fail testing, but shallow memory.",
     verdict:
@@ -172,11 +176,10 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 3-in-1 Handheld",
-    // Specs per hantek.com (Hantek2000 series page). Photo: the main image of the exact Amazon
-    // listing (ASIN B0DYVD4YF6), checked by eye on 2026-12-01: "Hantek2D72 Handheld Oscilloscope"
-    // is printed on the unit. hantek.com's own image times out in browsers (hotlink protection).
+    // Specs per hantek.com (Hantek2000 series page). Photo: maker image from
+    // hantek.com/products/handheld-oscilloscope/Hantek2000, shows "Hantek Hantek2D72 Handheld Oscilloscope".
     name: "Hantek 2D72",
-    image: "https://m.media-amazon.com/images/I/61wMfgdjuwL._SL1500_.jpg",
+    image: "https://www.hantek.com/uploadpic/hantek/image/20200610/20200610083644_864886636.jpg",
     rating: 4.3,
     bottomLine: "A handheld oscilloscope, multimeter and signal generator in one: 70 MHz, two channels, battery powered.",
     verdict:
@@ -250,9 +253,11 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 2-Channel 12-bit",
-    // Specs per Rigol's DHO800 datasheet (overview table). Photo: main image of the exact Amazon listing (B0CGHQ2STR, sold by RIGOL Official Store), panel reads "RIGOL DHO802 70MHz ... 1.25GSa/s 12bit". Amazon-buyable (In Stock) 2026-10-24.
+    // Specs per Rigol's DHO800 datasheet (overview table). Amazon-buyable (In Stock) 2026-10-24. Photo: maker image
+    // from mall.rigol.com/oscilloscope/dho802.html (Rigol's official store), shows "RIGOL DHO802 70MHz DIGITAL
+    // OSCILLOSCOPE 1.25GSa/s 12bit".
     name: "Rigol DHO802",
-    image: "https://m.media-amazon.com/images/I/71mCK9OyjBL._SL1500_.jpg",
+    image: "https://alc-sh-ecdata.oss-cn-shanghai.aliyuncs.com/512c4a0a9a7897d1da9a2d86e6823745.png?x-oss-process=image/resize,w_1200,h_1200",
     rating: 4.6,
     bottomLine: "The two-channel DHO800: 12-bit resolution, a 7-inch touchscreen and USB-C power for a lower price than the four-channel DHO804.",
     verdict:
@@ -269,9 +274,12 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Basic 100MHz Bench",
-    // Specs per Hantek's DSO5000P datasheet and product page (record length: datasheet says 24K, product page and launch notice say 40K). Photo: gallery image of the exact Amazon listing (B071P97RLC), panel reads "Hantek DSO5102P" with a 100MHz 1GSa/s badge; the main listing image showed a 70MHz badge and was rejected. Amazon-buyable 2026-10-24 (sold by a third-party seller, fulfilled by Amazon).
+    // Specs per Hantek's DSO5000P datasheet and product page (record length: datasheet says 24K, product page and
+    // launch notice say 40K). Amazon-buyable 2026-10-24 (sold by a third-party seller, fulfilled by Amazon). Photo:
+    // maker image from hantek.com/products/oscilloscope/DSO5000P, shows "Hantek DSO5102P 2 CHANNEL DIGITAL STORAGE
+    // OSCILLOSCOPE".
     name: "Hantek DSO5102P",
-    image: "https://m.media-amazon.com/images/I/719BJF8XiCL._SL1500_.jpg",
+    image: "https://www.hantek.com/uploadpic/hantek/image/20200606/20200606100121_212640283.jpg",
     rating: 4.2,
     bottomLine: "A plain two-channel, 100 MHz mains benchtop with a 7-inch screen, for straightforward bench measurements.",
     verdict:
@@ -327,9 +335,10 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 3-in-1 Pocket Tester",
-    // Specs per fnirsi.com (DSO-TC3 page) and the DSO-TC3 manual V1.9. Photo: main image of the exact Amazon listing (B0BV9X733J, sold by FNIRSI's store), panel reads "FNIRSI DSO-TC3". Amazon-buyable (In Stock) 2026-10-24.
+    // Specs per fnirsi.com (DSO-TC3 page) and the DSO-TC3 manual V1.9. Amazon-buyable (In Stock) 2026-10-24. Photo:
+    // maker image from fnirsi.com/products/dso-tc3, shows "FNIRSI DSO-TC3".
     name: "FNIRSI DSO-TC3",
-    image: "https://m.media-amazon.com/images/I/71uPS5nk2nL._SL1500_.jpg",
+    image: "https://www.fnirsi.com/cdn/shop/files/fnirsi-dso-tc3-3-in-1-handheld-500khz-10mss-digital-oscilloscopes-signal-generator-transistor-testerdigital-oscilloscopefnirsifnirsi-3937133.jpg",
     rating: 4.1,
     bottomLine: "A battery-powered pocket scope, component tester and signal generator in one small box.",
     verdict:
@@ -346,9 +355,11 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Budget Scope + Generator",
-    // Specs per fnirsi.com (1014D specification table); FNIRSI's page says both 12 and 14 standard generator signals, the spec table and Amazon say 14. Photo: main image of the exact Amazon listing (B097T5NRTZ, sold by FNIRSI's store), panel label reads "FNIRSI-1014D ... 100MHz 1GSa/s". Amazon-buyable (In Stock) 2026-10-24.
+    // Specs per fnirsi.com (1014D specification table); FNIRSI's page says both 12 and 14 standard generator signals,
+    // the spec table and Amazon say 14. Amazon-buyable (In Stock) 2026-10-24. Photo: maker image from
+    // fnirsi.com/products/1014d, shows "FNIRSI-1014D Dual channel digital storage oscilloscope 100MHz 1 GSa/s".
     name: "FNIRSI 1014D",
-    image: "https://m.media-amazon.com/images/I/71L+POCNTVL._AC_SL1500_.jpg",
+    image: "https://www.fnirsi.com/cdn/shop/files/fnirsi-1014d-2-in-1-dual-channel-100mhz-1gss-digital-oscilloscope-signal-generatordigital-oscilloscopefnirsifnirsi-2564419.jpg",
     rating: 4.3,
     bottomLine: "A two-channel 100 MHz benchtop with a built-in signal generator at an entry-level price.",
     verdict:
@@ -520,9 +531,12 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 150 MHz Budget Bench",
-    // Specs per hantek.com DSO2000 series page (products/detail/17182), DSO2D15 column. Photo: main image of the exact Amazon listing (B08Y6KVMSV, DSO2D15 with an extra P4100 probe), panel reads "Hantek DSO2D15 ... 150MHz/1GSa/s 25MHz/200MSa/s". Amazon-buyable (In Stock) 2026-10-24 (third-party seller, shipped by Amazon).
+    // Specs per hantek.com DSO2000 series page (products/detail/17182), DSO2D15 column. Amazon-buyable (In Stock)
+    // 2026-10-24 (third-party seller, shipped by Amazon). Photo: maker image from
+    // hantek.com/products/oscilloscope/DSO2000, shows "Hantek DSO2D15 DIGITAL STORAGE OSCILLOSCOPE ... 150MHz/1GSa/s
+    // 25MHz/200MSa/s".
     name: "Hantek DSO2D15",
-    image: "https://m.media-amazon.com/images/I/81hiRS9DwNL._SL1500_.jpg",
+    image: "https://www.hantek.com/uploadpic/hantek/image/20231222/20231222103847_618059155.jpg",
     rating: 4.4,
     bottomLine: "The 150 MHz version of Hantek's DSO2000 bench scope, with a 25 MHz generator and serial decoding.",
     verdict:
@@ -539,9 +553,12 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Budget Handheld + Meter",
-    // Specs per HANMATEK's HO dual-channel series user manual V1.0.1 (linked from hanmatek.com/pages/manuals-center); HANMATEK doesn't state ADC bits. Photo: main image of the exact Amazon listing (B08VRDG94N, HANMATEK store byline), panel reads "HANMATEK HO52 Handheld oscilloscope". Amazon-buyable (In Stock) 2026-10-24.
+    // Specs per HANMATEK's HO dual-channel series user manual V1.0.1 (linked from hanmatek.com/pages/manuals-center);
+    // HANMATEK doesn't state ADC bits. Amazon-buyable (In Stock) 2026-10-24. Photo: maker image from
+    // hanmatek.com/products/hanmatek-handheld-50mhz-2ch-oscilloscope-multimeter-ho52-3-5tft-backlit-memory, shows
+    // "HANMATEK HO52 Handheld oscilloscope".
     name: "HANMATEK HO52",
-    image: "https://m.media-amazon.com/images/I/71NKZspZ+uL._AC_SL1500_.jpg",
+    image: "https://hanmatek.com/cdn/shop/files/hantek-2-in-1-handheld-oscilloscope-portable-testing-tool.jpg",
     rating: 4.1,
     bottomLine: "A low-cost two-channel 50 MHz handheld scope with a built-in 20,000-count multimeter.",
     verdict:
@@ -577,9 +594,12 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Budget 110 MHz Bench",
-    // Specs per the HANMATEK DOS1102 user manual, section 5 (linked from hanmatek.com/pages/manuals-center); Amazon says "500 MS/s x2", the panel and maker page say 1GSa/s (the manual: 500 MS/s per channel); ADC bits not stated. Photo: main image of the exact Amazon listing (B0833YFNKP, HANMATEK store byline), panel reads "HANMATEK DOS1102 110MHz 1GSa/s". Amazon-buyable (In Stock) 2026-10-24.
+    // Specs per the HANMATEK DOS1102 user manual, section 5 (linked from hanmatek.com/pages/manuals-center); Amazon
+    // says "500 MS/s x2", the panel and maker page say 1GSa/s (the manual: 500 MS/s per channel); ADC bits not stated.
+    // Amazon-buyable (In Stock) 2026-10-24. Photo: maker image from
+    // hanmatek.com/products/hanmatek-dos1102-110mhz-2ch-oscilloscope, shows "HANMATEK DOS1102 110MHz 1GSa/s".
     name: "HANMATEK DOS1102",
-    image: "https://m.media-amazon.com/images/I/7183T+Sk7+L._SL1500_.jpg",
+    image: "https://hanmatek.com/cdn/shop/files/haimmatek-digital-oscilloscope-110mhz-2-channel-with-probes.jpg",
     rating: 4.1,
     bottomLine: "A slim, low-cost two-channel 110 MHz benchtop with a 7-inch screen and simple controls.",
     verdict:
@@ -682,13 +702,12 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 4-Channel 100MHz Touchscreen",
-    // Specs per rigolna.com/products/digital-oscilloscopes/dho800: 100MHz, 4 channels, 12-bit, 1.25GSa/s, 25Mpts,
-    // 1 Mwfms/s (UltraAcquire), 7" 1024x600 touchscreen. Rigol's page doesn't list dimensions/weight. Photo: main
-    // image of the exact Amazon listing (B0H1HVQRBF, sold by reseller "GuliTech"; page content confirms genuine
-    // RIGOL branding), front panel reads "DHO814 100MHz DIGITAL OSCILLOSCOPE 1.25GSa/s 12bit UltraVision".
-    // Amazon-buyable (in stock) 2026-10-24.
+    // Specs per rigolna.com/products/digital-oscilloscopes/dho800: 100MHz, 4 channels, 12-bit, 1.25GSa/s, 25Mpts, 1
+    // Mwfms/s (UltraAcquire), 7" 1024x600 touchscreen. Rigol's page doesn't list dimensions/weight. Amazon-buyable (in
+    // stock) 2026-10-24. Photo: maker image from rigolna.com/products/digital-oscilloscopes/dho800, shows "RIGOL
+    // DHO814 100MHz DIGITAL OSCILLOSCOPE 1.25GSa/s 12bit".
     name: "Rigol DHO814",
-    image: "https://m.media-amazon.com/images/I/8163kHjbcCL._SX522_.jpg",
+    image: "https://www.rigolna.com/images/products/DHO800.jpg",
     rating: 4.6,
     bottomLine: "Four channels, 12-bit resolution and a touchscreen, one step up from the DHO804 in bandwidth.",
     verdict:
@@ -706,11 +725,11 @@ export const picks: Pick[] = [
   {
     badge: "Best 200MHz Two-Channel Rigol",
     // Specs per the official Amazon listing title and bullets (B0H1J12LDJ; manufacturer RIGOL TECHNOLOGIES CO., LTD.,
-    // sold by reseller "GuliTech"): 200MHz, 2 channels, 1GSa/s, 24Mpts max memory, 30,000 wfms/s capture rate. Photo:
-    // main image of this exact ASIN, front panel reads "DS1202 Z-E OSCILLOSCOPE ... 2 Channel 200MHz 1GSa/s".
-    // Amazon-buyable (in stock) 2026-10-24.
+    // sold by reseller "GuliTech"): 200MHz, 2 channels, 1GSa/s, 24Mpts max memory, 30,000 wfms/s capture rate.
+    // Amazon-buyable (in stock) 2026-10-24. Photo: maker image from
+    // rigol.com/intl/products/oscilloscope/DS1000Z-E.html, shows "RIGOL DS1202 Z-E OSCILLOSCOPE".
     name: "Rigol DS1202Z-E",
-    image: "https://m.media-amazon.com/images/I/61zg5mfgK6L._SX522_.jpg",
+    image: "https://www.rigol.com/dam/jcr:bdcbca3a-0e88-4bda-9503-d8e4091f4e7b/DS1000Z-E-front.png",
     rating: 4.5,
     bottomLine: "The 200 MHz version of Rigol's DS1000Z-E platform, for two-channel work that outgrows the DS1102Z-E.",
     verdict:
@@ -756,10 +775,10 @@ export const picks: Pick[] = [
     // Specs per the official Amazon listing (B0F6K8H5CT, manufacturer FNIRSI): 350MHz/1GSa/s 2-channel digital
     // phosphor scope, 50,000 wfm/s refresh, 1ns rise time, 8-16 bit high-res mode; 50MHz/10MHz DDS generator;
     // 200kHz-350MHz FFT spectrum analyzer; 100Hz-50MHz frequency response analyzer; 7" 1024x600 touchscreen.
-    // Photo: main image of this exact ASIN, bezel reads "FNIRSI DPOS350P ... 350MHz 1GSa/s". Amazon-buyable
-    // (In Stock) 2026-10-24.
+    // Amazon-buyable (In Stock) 2026-10-24. Photo: maker image from fnirsi.com/products/dpos350p, shows "FNIRSI
+    // DPOS350P ... 350MHz 1GSa/s".
     name: "FNIRSI DPOS350P",
-    image: "https://m.media-amazon.com/images/I/71eXjoCayNL._SX425_.jpg",
+    image: "https://www.fnirsi.com/cdn/shop/files/fnirsi_dpos350p_4-in-1_350mhz_1gsps_tablet_oscilloscope_signal_generator_spectrum_analyzer_frequency_response_analyzer_multifunction_devices_main.webp",
     rating: 4.3,
     bottomLine: "A four-in-one bench tool: 350MHz scope, generator, spectrum analyzer and frequency response analyzer.",
     verdict:
@@ -795,14 +814,14 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 250MHz 4-Channel with Logic Analysis",
-    // Specs per rigolna.com/products/digital-oscilloscopes/dho900: 250MHz, 4 channels, 12-bit, 1.25GSa/s, 50Mpts,
-    // 1 Mwfms/s (UltraAcquire). 16 digital channels require the separate PLA2216 logic probe (not confirmed bundled
-    // with this listing). Rigol's page doesn't mention a built-in AWG for this model, though the Amazon title adds
-    // "with AWG" for this specific ASIN -- noting the discrepancy rather than assuming one claim is wrong. Photo:
-    // main image of the exact Amazon listing (B0H1HPY519, sold by reseller "GuliTech"), front panel reads "DHO924S
-    // 250MHz DIGITAL OSCILLOSCOPE 1.25GSa/s 12bit UltraVision". Amazon-buyable (in stock) 2026-10-25.
+    // Specs per rigolna.com/products/digital-oscilloscopes/dho900: 250MHz, 4 channels, 12-bit, 1.25GSa/s, 50Mpts, 1
+    // Mwfms/s (UltraAcquire). 16 digital channels require the separate PLA2216 logic probe (not confirmed bundled with
+    // this listing). Rigol's page doesn't mention a built-in AWG for this model, though the Amazon title adds "with
+    // AWG" for this specific ASIN -- noting the discrepancy rather than assuming one claim is wrong. Amazon-buyable
+    // (in stock) 2026-10-25. Photo: maker image from rigolna.com/products/digital-oscilloscopes/dho900, shows "RIGOL
+    // DHO924S 250MHz DIGITAL OSCILLOSCOPE 1.25GSa/s 12bit".
     name: "Rigol DHO924S",
-    image: "https://m.media-amazon.com/images/I/71rzu8hh4rL._SX522_.jpg",
+    image: "https://www.rigolna.com/images/products/DHO900.jpg",
     rating: 4.6,
     bottomLine: "250MHz and four channels with optional logic analysis, Rigol's step up from the DHO800 series.",
     verdict:
@@ -820,11 +839,11 @@ export const picks: Pick[] = [
   {
     badge: "Best 100MHz with Fast Capture Rate",
     // Specs per siglentna.com/digital-oscilloscopes/sds1000x-u: 100MHz, 4 channels, 1 GSa/s, up to 14 Mpts memory,
-    // 100,000 wfm/s (400,000 in sequence mode), 7" 800x480 display, I2C/SPI/UART/CAN/LIN decode. Photo: main image
-    // of the exact Amazon listing (B08PD3WKCZ, Siglent Store), front panel reads "SIGLENT SDS1104X-U ... 100 MHz
-    // 1GSa/s". Amazon-buyable (in stock) 2026-10-25.
+    // 100,000 wfm/s (400,000 in sequence mode), 7" 800x480 display, I2C/SPI/UART/CAN/LIN decode. Amazon-buyable (in
+    // stock) 2026-10-25. Photo: maker image from siglentna.com/product/sds1104x-u, shows "SIGLENT SDS1104X-U Digital
+    // Storage Oscilloscope 100 MHz 1 GSa/s".
     name: "Siglent SDS1104X-U",
-    image: "https://m.media-amazon.com/images/I/61O2t0a-EPS._SX425_.jpg",
+    image: "https://siglentna.com/wp-content/uploads/2020/11/SDS1000XU_2.png",
     rating: 4.5,
     bottomLine: "A 100MHz four-channel scope with a very fast waveform capture rate for catching rare glitches.",
     verdict:
@@ -842,13 +861,12 @@ export const picks: Pick[] = [
   {
     badge: "Best 100MHz 12-bit High-Definition",
     // Specs per siglentna.com/digital-oscilloscopes/sds800x-hd-digital-storage-oscilloscope: 100MHz, 4 channels,
-    // 12-bit, 2 GSa/s, 50 Mpts per channel, 7" 1024x600 capacitive touchscreen. 16 digital channels available with
-    // the optional SLA1016 logic probe. I2C/SPI/UART/CAN/LIN decode listed for the SDS800X HD series overall.
-    // Photo: main image of the exact Amazon listing (B0CZJSPQCB, Siglent Store); the unit's case shows no printed
-    // model number (owner-approved: unlabeled-but-buyable units may use the exact-ASIN photo). Amazon-buyable (16
-    // in stock) 2026-10-25.
+    // 12-bit, 2 GSa/s, 50 Mpts per channel, 7" 1024x600 capacitive touchscreen. 16 digital channels available with the
+    // optional SLA1016 logic probe. I2C/SPI/UART/CAN/LIN decode listed for the SDS800X HD series overall.
+    // Amazon-buyable (16 in stock) 2026-10-25. Photo: maker image from siglentna.com/product/sds814x-hd, shows
+    // "SIGLENT SDS814X HD 100 MHz 2 GSa/s 12-bit Digital Storage Oscilloscope".
     name: "Siglent SDS814X HD",
-    image: "https://m.media-amazon.com/images/I/71eXcOMiFML._SX425_.jpg",
+    image: "https://siglentna.com/wp-content/uploads/2024/02/SDS814X-HD-1024x670.png",
     rating: 4.6,
     bottomLine: "A 12-bit, 100MHz scope with 2 GSa/s sampling and a 1024x600 touchscreen.",
     verdict:

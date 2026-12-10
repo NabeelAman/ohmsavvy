@@ -24,7 +24,7 @@ export const metadata = buildMetadata({
   description:
     "FNIRSI 1013D Plus vs FNIRSI 1014D: the same 100 MHz, 1 GSa/s scope class as a battery touchscreen tablet or a mains benchtop with a signal generator.",
   path: "/oscilloscopes/fnirsi-1013d-plus-vs-fnirsi-1014d",
-  image: "https://m.media-amazon.com/images/I/71L+POCNTVL._AC_SL1500_.jpg",
+  image: "https://www.fnirsi.com/cdn/shop/files/fnirsi-1014d-2-in-1-dual-channel-100mhz-1gss-digital-oscilloscope-signal-generatordigital-oscilloscopefnirsifnirsi-2564419.jpg",
 });
 
 const link = "text-accent hover:underline";

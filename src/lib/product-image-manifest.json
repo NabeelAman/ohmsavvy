@@ -1,4 +1,22 @@
 {
+  "https://alc-sh-ecdata.oss-cn-shanghai.aliyuncs.com/512c4a0a9a7897d1da9a2d86e6823745.png?x-oss-process=image/resize,w_1200,h_1200": {
+    "h": "2010c3398243",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://alc-sh-ecdata.oss-cn-shanghai.aliyuncs.com/78d38ab6c71be0e71f5a5591548010fd.jpg": {
+    "h": "812b32b46a4e",
+    "w": [
+      256,
+      384,
+      640
+    ]
+  },
   "https://assets.craftsman.com/NAG/PRODUCT/IMAGES/HIRES/WHITEBG/CMMT14171_1_1680.webp": {
     "h": "beacce7b250a",
     "w": [
@@ -72,6 +90,22 @@
   },
   "https://gcdn.meidianbang.cn/comdata/70212/product/20241010103216CDD11687FE6B481A_s.jpg": {
     "h": "53d0c5085ca9",
+    "w": [
+      256,
+      384
+    ]
+  },
+  "https://hanmatek.com/cdn/shop/files/haimmatek-digital-oscilloscope-110mhz-2-channel-with-probes.jpg": {
+    "h": "3b5b7c04eb37",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
+  "https://hanmatek.com/cdn/shop/files/hantek-2-in-1-handheld-oscilloscope-portable-testing-tool.jpg": {
+    "h": "b493033b04ab",
     "w": [
       256,
       384
@@ -583,6 +617,25 @@
       384
     ]
   },
+  "https://siglentna.com/wp-content/uploads/2020/11/SDS1000XU_2.png": {
+    "h": "f11e6c841851",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://siglentna.com/wp-content/uploads/2024/02/SDS814X-HD-1024x670.png": {
+    "h": "2b6de6def602",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
   "https://ueeshop.ly200-cdn.com/u_file/UPAY/UPAY521/2305/15/products/862BD800x8001-0f91.jpg": {
     "h": "47656f6ee4c0",
     "w": [
@@ -622,8 +675,28 @@
       384
     ]
   },
+  "https://www.fnirsi.com/cdn/shop/files/fnirsi-1014d-2-in-1-dual-channel-100mhz-1gss-digital-oscilloscope-signal-generatordigital-oscilloscopefnirsifnirsi-2564419.jpg": {
+    "h": "d39985d5cea8",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
   "https://www.fnirsi.com/cdn/shop/files/fnirsi-2c53t-50mhz-250mss-handheld-3in1-oscilloscope-multimeter-signal-generatordigital-oscilloscopefnirsifnirsi-3123073.jpg": {
     "h": "69faab31d962",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://www.fnirsi.com/cdn/shop/files/fnirsi-dso-tc3-3-in-1-handheld-500khz-10mss-digital-oscilloscopes-signal-generator-transistor-testerdigital-oscilloscopefnirsifnirsi-3937133.jpg": {
+    "h": "837b159beb87",
     "w": [
       256,
       384,
@@ -642,6 +715,42 @@
       1200
     ]
   },
+  "https://www.fnirsi.com/cdn/shop/files/fnirsi_dpos350p_4-in-1_350mhz_1gsps_tablet_oscilloscope_signal_generator_spectrum_analyzer_frequency_response_analyzer_multifunction_devices_main.webp": {
+    "h": "c46c4de3b5b9",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://www.hantek.com/uploadpic/hantek/image/20200606/20200606100121_212640283.jpg": {
+    "h": "dc7ed3d685cf",
+    "w": [
+      256,
+      384,
+      640
+    ]
+  },
+  "https://www.hantek.com/uploadpic/hantek/image/20200610/20200610083644_864886636.jpg": {
+    "h": "b7b65e03b7af",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
+  "https://www.hantek.com/uploadpic/hantek/image/20231222/20231222103847_618059155.jpg": {
+    "h": "55ca57ba3b2d",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
   "https://www.hioki.com/system/files/image/2021-06/DT4256_1__0.png": {
     "h": "9a03ac5001f2",
     "w": [
@@ -653,6 +762,44 @@
   },
   "https://www.milwaukeetool.com/--/web-images/sc/95924a2af12d4059acb29134f9a5c6fa?hash=8de461cf918be65701f0851f17c988fd&lang=en": {
     "h": "52f5142e4358",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://www.rigol.com/dam/jcr:bdcbca3a-0e88-4bda-9503-d8e4091f4e7b/DS1000Z-E-front.png": {
+    "h": "134c4b229b5d",
+    "w": [
+      256,
+      384,
+      640
+    ]
+  },
+  "https://www.rigolna.com/images/products/DHO800.jpg": {
+    "h": "3480b402127e",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://www.rigolna.com/images/products/DHO900.jpg": {
+    "h": "c6ea2507a899",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://www.siglent.com/wp-content/uploads/2025/09/SDSCML-1.png": {
+    "h": "bf89e727ee0a",
     "w": [
       256,
       384,

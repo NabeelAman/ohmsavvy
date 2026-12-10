@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "The best oscilloscopes for automotive diagnostics, ranked for sensor, injector and CAN work: handheld 3-in-1s, an 8-channel PC scope and deep-memory picks.",
   path: "/oscilloscopes/best-oscilloscopes-for-automotive-diagnostics",
-  image: "https://m.media-amazon.com/images/I/81oGP+JFe2L._SL1500_.jpg",
 });
 
 const names = guidePicks("/oscilloscopes/best-oscilloscopes-for-automotive-diagnostics");

@@ -78,7 +78,7 @@ export const picks: Pick[] = [
     name: "Hantek DSO2D10",
     // Specs per hantek.com (DSO2D10): 100MHz, 2 channels, 1 GSa/s, 7-inch 800×480, 1-channel 25 MHz generator.
     // Main photo of this exact Amazon listing (ASIN in ctaHref), verified by eye.
-    image: "https://m.media-amazon.com/images/I/71YBWhiO8sL._SL1200_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.3,
     bottomLine: "An oscilloscope and waveform generator in one unit — practical for space-limited benches.",
     verdict:
@@ -97,7 +97,7 @@ export const picks: Pick[] = [
     badge: "Best 12-bit Upgrade",
     // Specs per rigolna.com (DHO800 series page and datasheet). Photo: main image of the exact Amazon listing (B0CGHQHQN7), panel reads "DHO804".
     name: "Rigol DHO804",
-    image: "https://m.media-amazon.com/images/I/71FtRIGVfLL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.8,
     bottomLine: "Four channels, 12-bit resolution and a 7-inch touchscreen in a compact body that runs from USB-C power.",
     verdict:
@@ -138,7 +138,7 @@ export const picks: Pick[] = [
     badge: "Best 200MHz Value",
     // Specs per siglentna.com (SDS1000X-E series). Photo: Amazon listing B06XZML6RD, panel reads "SDS1202X-E".
     name: "Siglent SDS1202X-E",
-    image: "https://m.media-amazon.com/images/I/811dT41e3HL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.5,
     bottomLine: "200 MHz on two channels with a fast 100,000 wfm/s update rate and standard serial decoding.",
     verdict:
@@ -217,7 +217,7 @@ export const picks: Pick[] = [
     badge: "Best Compact USB Scope",
     // Specs per picotech.com (PicoScope 2000 series page and datasheet). Photo: main image of the exact Amazon listing (B00GZMRZ3M); the case reads "PicoScope 2000 Series".
     name: "PicoScope 2204A",
-    image: "https://m.media-amazon.com/images/I/71qPziZzn9L._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.3,
     bottomLine: "A pocket USB scope with Pico's polished software: serial decoding, spectrum analysis and a built-in generator.",
     verdict:
@@ -299,7 +299,7 @@ export const picks: Pick[] = [
     // Specs per OWON's SDS1000 series product page and technical specification. No photo: neither the exact Amazon listing (B0781CXRP5) nor OWON's page shows a unit marked "SDS1102" (the main image is an SDS1022), so no image is used. Amazon-buyable (In Stock) 2026-10-24.
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): gallery image of the exact listing B0781CXRP5: an SDS1000-series front panel with a blank model badge (no model printed). The main image and other gallery shots show an SDS1022, so they are not used.
     name: "OWON SDS1102",
-    image: "https://m.media-amazon.com/images/I/71YwuIjb8CL._AC_SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.2,
     bottomLine: "A slim, light two-channel 100 MHz benchtop with a 7-inch screen and simple controls.",
     verdict:
@@ -318,7 +318,7 @@ export const picks: Pick[] = [
     badge: "Best Isolated USB Scope",
     // Specs per OWON's VDS series product page and datasheet (the Amazon bullets quote series-level figures that don't apply to this model; OWON lists 25 MHz, 100 MSa/s and 5K for the VDS1022I). Photo: main image of the exact Amazon listing (B07PRT5WMJ), device reads "VDS1022I". Amazon-buyable 2026-10-24.
     name: "OWON VDS1022I",
-    image: "https://m.media-amazon.com/images/I/51LzXAylxDL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.1,
     bottomLine: "A small, USB-powered two-channel PC oscilloscope with an isolated USB connection, for laptop-based work.",
     verdict:
@@ -378,7 +378,7 @@ export const picks: Pick[] = [
     badge: "Best 125 MHz 12-bit",
     // Specs per Rigol's DHO900 datasheet (linked from rigolna.com/products/digital-oscilloscopes/dho900/). Photo: main image of the exact Amazon listing (B0CGHQC6ZP, sold by RIGOL Official Store), panel reads "RIGOL DHO914 125MHz ... 1.25GSa/s 12bit". Amazon-buyable (In Stock) 2026-10-24.
     name: "Rigol DHO914",
-    image: "https://m.media-amazon.com/images/I/71PMXGKRYFL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.6,
     bottomLine: "Four 12-bit channels at 125 MHz with 16 logic inputs built in, in a compact USB-C powered body.",
     verdict:
@@ -397,7 +397,7 @@ export const picks: Pick[] = [
     badge: "Best 12-bit Scope + Generator",
     // Specs per Rigol's DHO900 datasheet (generator and Bode plot on S models only, datasheet footnote 7). Photo: main image of the exact Amazon listing (B0CGHRL266, sold by RIGOL Official Store), panel reads "RIGOL DHO914S 125MHz ... 1.25GSa/s 12bit" with the GI generator key. Amazon-buyable (In Stock) 2026-10-24.
     name: "Rigol DHO914S",
-    image: "https://m.media-amazon.com/images/I/71XnyEAt3lL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.6,
     bottomLine: "The DHO914 plus a built-in 25 MHz signal generator and Bode plot, for a one-box home lab.",
     verdict:
@@ -416,7 +416,7 @@ export const picks: Pick[] = [
     badge: "Best 4-Channel Scope + Generator",
     // Specs per Rigol's MSO1000Z/DS1000Z datasheet and rigolna.com/products/digital-oscilloscopes/1000z/ (memory conflicts: datasheet 24 Mpts standard, series page 12 Mpts standard / 24 Mpts optional; series page lists decoding as optional). Photo: main image of the exact Amazon listing (B08JGZ218X), panel reads "RIGOL DS1104 Z Plus ... 4 Channel 100MHz 1GSa/s"; "-S" isn't printed but the generator "Source" key is visible. Amazon-buyable 2026-10-24 (third-party seller).
     name: "Rigol DS1104Z-S Plus",
-    image: "https://m.media-amazon.com/images/I/81h2yjJL3KL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.5,
     bottomLine: "A four-channel 100 MHz classic with a two-channel 25 MHz signal generator built in.",
     verdict:
@@ -435,7 +435,7 @@ export const picks: Pick[] = [
     badge: "Best Budget 2-Channel Decoder",
     // Specs per hantek.com DSO2000 series page (products/detail/17182): DSO2C10 column shows no generator. Photo: main image of the exact Amazon listing (B09GY871QK), panel reads "Hantek DSO2C10 2 CHANNEL ... 100MHz 1GSa/s"; the shared front panel still carries WAVE GEN/GEN OUT labels. Amazon-buyable (In Stock) 2026-10-24 (third-party seller).
     name: "Hantek DSO2C10",
-    image: "https://m.media-amazon.com/images/I/71e+o7BkUgS._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.3,
     bottomLine: "The DSO2D10 without the signal generator: two 100 MHz channels with deep memory and serial decoding.",
     verdict:
@@ -454,7 +454,7 @@ export const picks: Pick[] = [
     badge: "Best 3-in-1 Handheld",
     // Specs per OWON's HDS200 series page (owon.com.hk/products_owon_hds200_series_digital_oscilloscope), HDS2202S column. Photo: main image of the exact Amazon listing (B0BJVK6RV7), unit reads "OWON HDS2202S 200MHz Handheld oscilloscope". Amazon-buyable (In Stock) 2026-10-24 (third-party seller, shipped by Amazon).
     name: "OWON HDS2202S",
-    image: "https://m.media-amazon.com/images/I/81oGP+JFe2L._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.3,
     bottomLine: "A battery handheld that combines a 200 MHz two-channel scope, a 20,000-count multimeter and a 25 MHz generator.",
     verdict:
@@ -474,7 +474,7 @@ export const picks: Pick[] = [
     // Specs per Pico Technology's PicoScope 2000 Series datasheet (picotech.com). No photo: the exact Amazon listing (B06WLNVPFK, sold by Tequipment) has one image, marked only "PicoScope 2000 Series", so no image is used. Amazon-buyable 2026-10-24 (low stock).
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B06WLNVPFK, case marked "PicoScope 2000 Series".
     name: "PicoScope 2206B",
-    image: "https://m.media-amazon.com/images/I/61CNc5QvSrL._SL1024_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.4,
     bottomLine: "A pocket-sized 50 MHz USB scope with 32 MS of memory and a built-in AWG, run from PicoScope 7 on your PC.",
     verdict:
@@ -494,7 +494,7 @@ export const picks: Pick[] = [
     // Specs per hantek.com/products/detail/31 (6022BE column; the page's memory row doesn't clearly assign a figure to this model). No photo: no image on the exact Amazon listing (B0728HBNDV) shows "6022BE" printed on the unit, so no image is used. Amazon-buyable 2026-10-24 (third-party seller, shipped by Amazon).
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B0728HBNDV (Hantek-branded unit and kit; largest size Amazon serves).
     name: "Hantek 6022BE",
-    image: "https://m.media-amazon.com/images/I/41rNXlk06yS._SL500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.0,
     bottomLine: "A very low-cost two-channel 20 MHz USB oscilloscope for learning on a Windows PC.",
     verdict:
@@ -514,7 +514,7 @@ export const picks: Pick[] = [
     // Specs per fnirsi.com/products/1013d ("1013D Plus" is FNIRSI's style option for the 1013D sold with a P4100 100X probe; FNIRSI doesn't state ADC bits or the two-channel sample rate, and quotes memory as "240 Kbit"). No photo: the exact Amazon listing (B0BHHYMVKV, sold by FNIRSI's store) shows no model number on the unit, so no image is used. Amazon-buyable (In Stock) 2026-10-24.
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B0BHHYMVKV, FNIRSI tablet with the P4100 probe.
     name: "FNIRSI 1013D Plus",
-    image: "https://m.media-amazon.com/images/I/71BTGjz4+vL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.1,
     bottomLine: "A battery-powered tablet oscilloscope with a 7-inch touchscreen, sold with a 100X high-voltage probe.",
     verdict:
@@ -577,7 +577,7 @@ export const picks: Pick[] = [
     badge: "Best 70 MHz 3-in-1 Handheld",
     // Specs per OWON's HDS200 spec sheet (files.owon.com.cn/specifications/HDS200.pdf) and owon.com.hk HDS200 series page (the web table's column alignment is unclear; the PDF and Amazon both give 250 MSa/s). Photo: main image of the exact Amazon listing (B094FR78JB, sold by SmartTek, OWON Store byline), unit reads "OWON HDS272S Handheld oscilloscope". Amazon-buyable 2026-10-24.
     name: "OWON HDS272S",
-    image: "https://m.media-amazon.com/images/I/71glhlGTTiL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.2,
     bottomLine: "A two-channel 70 MHz handheld with a 20,000-count meter and a 25 MHz signal generator.",
     verdict:
@@ -619,7 +619,7 @@ export const picks: Pick[] = [
     // Specs per hantek.com/products/detail/13169 and the Hantek1008 manual Appendix A (100 kHz bandwidth is stated in the manual only; Hantek's 1008A/B/C pages share one spec table, including an ignition probe the Amazon kit photo doesn't show). No photo: the exact Amazon listing (B01EZWJRGG, Hantek Store byline) shows a case printed only "Hantek", so no image is used. Amazon-buyable 2026-10-24.
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B01EZWJRGG, Hantek case and 8-lead kit.
     name: "Hantek 1008B",
-    image: "https://m.media-amazon.com/images/I/81kCq2iP-ML._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 3.9,
     bottomLine: "An eight-channel, 12-bit USB scope for slow automotive and sensor signals, run from a Windows PC.",
     verdict:
@@ -638,7 +638,7 @@ export const picks: Pick[] = [
     badge: "Best Pocket Mixed-Signal Scope",
     // Specs per Miniware's DS213 product page (miniware.com.cn, via the Wayback Machine capture of 2023-05-28; the live site is down) plus the exact Amazon listing (B09XXBBRPF) for bandwidth and display, which Miniware's page omits. Photo: main image of that listing, bezel reads "MINIWARE" and "DS213". Amazon-buyable (In Stock) 2026-10-24 (third-party seller, shipped by Amazon).
     name: "MINIWARE DS213",
-    image: "https://m.media-amazon.com/images/I/51NO8mufcrL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.0,
     bottomLine: "A 129 g pocket scope with two analog and two digital channels plus a built-in signal generator.",
     verdict:
@@ -662,7 +662,7 @@ export const picks: Pick[] = [
     // photo shows any printed model number, so no image is used either way. Amazon-buyable (In Stock) 2026-10-24.
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B0DKK5VB79 (no model printed on the unit; note the listing's own "How to Choose" graphic labels this column "DSO-153", a naming conflict in the seller's material).
     name: "FNIRSI DSO-510",
-    image: "https://m.media-amazon.com/images/I/71YG8qoWwDL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.0,
     bottomLine: "A 1-channel pocket scope with a built-in signal generator, though its own listing disputes its name.",
     verdict:
@@ -685,7 +685,7 @@ export const picks: Pick[] = [
     // "Plus" in the title refers to the bundled carrying case, matching this listing's included components).
     // Amazon-buyable (In Stock) 2026-10-24.
     name: "WESTOBiG 2C53P Plus",
-    image: "https://m.media-amazon.com/images/I/71Dfjwf0NiL._SX425_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.2,
     bottomLine: "A 3-in-1 scope/multimeter/generator handheld bundled with a carrying case.",
     verdict:
@@ -755,7 +755,7 @@ export const picks: Pick[] = [
     // printed only "Hantek" with no model number, so no image is used. Amazon-buyable (in stock) 2026-10-24.
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B00BSR98KW, Hantek case and kit.
     name: "Hantek 1008C",
-    image: "https://m.media-amazon.com/images/I/71WqrOzevjL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.0,
     bottomLine: "The top tier of Hantek's shared 1008 automotive USB scope hardware, with more diagnostic software.",
     verdict:
@@ -797,7 +797,7 @@ export const picks: Pick[] = [
     badge: "Best Name-Brand Trainer Scope",
     // Specs per Keysight's InfiniiVision 1000 X-Series data sheet 5992-3484EN (Nov 2024) and keysight.com (two N2142A probes, 3-year warranty). Photo: main image of the exact Amazon listing (B08F6DYVHB), panel reads "KEYSIGHT EDUX1052G ... 50 MHz 1 GSa/s" (Amazon serves it at 500 x 375 only). Amazon-buyable 2026-10-24 from third-party sellers only; the listing's bullet points describe a different instrument and were not used.
     name: "Keysight EDUX1052G",
-    image: "https://m.media-amazon.com/images/I/41zCYgt7qCL._SL1500_.jpg",
+    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
     rating: 4.5,
     bottomLine: "Keysight's education scope: two 50 MHz channels, a 100,000 wfm/s update rate, a built-in 20 MHz generator, Bode plot and training signals.",
     verdict:

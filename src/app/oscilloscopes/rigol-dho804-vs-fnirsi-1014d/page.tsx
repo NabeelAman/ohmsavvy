@@ -12,7 +12,6 @@ export const metadata = buildMetadata({
   description:
     "Rigol DHO804 vs FNIRSI 1014D for beginners: four 12-bit channels and a touchscreen against 100 MHz, two channels and a built-in signal generator.",
   path: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d",
-  image: "https://m.media-amazon.com/images/I/71FtRIGVfLL._SL1500_.jpg",
 });
 
 const link = "text-accent hover:underline";

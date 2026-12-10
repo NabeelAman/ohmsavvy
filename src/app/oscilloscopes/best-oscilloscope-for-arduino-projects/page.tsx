@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "The best oscilloscope for Arduino projects and ESP32 boards: 10 scopes ranked on channels, serial decoding and bandwidth for I2C, SPI, UART and PWM debugging.",
   path: "/oscilloscopes/best-oscilloscope-for-arduino-projects",
-  image: "https://m.media-amazon.com/images/I/71FtRIGVfLL._SL1500_.jpg",
 });
 
 const names = guidePicks("/oscilloscopes/best-oscilloscope-for-arduino-projects");

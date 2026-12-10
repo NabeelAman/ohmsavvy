@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "The best oscilloscope for a home electronics lab: 10 bench scopes ranked on channels, 12-bit resolution, memory, built-in generators and room to grow.",
   path: "/oscilloscopes/best-oscilloscope-for-home-electronics-lab",
-  image: "https://m.media-amazon.com/images/I/71XnyEAt3lL._SL1500_.jpg",
 });
 
 const names = guidePicks("/oscilloscopes/best-oscilloscope-for-home-electronics-lab");

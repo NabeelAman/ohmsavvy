@@ -14,7 +14,6 @@ export const metadata = buildMetadata({
   description:
     "Siglent SDS1202X-E vs Hantek DSO2D10: both decode serial buses, but it's 200 MHz against 100 MHz and a built-in generator. Charts and verdict.",
   path: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10",
-  image: "https://m.media-amazon.com/images/I/811dT41e3HL._SL1500_.jpg",
 });
 
 const link = "text-accent hover:underline";

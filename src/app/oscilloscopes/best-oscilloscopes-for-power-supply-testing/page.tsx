@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "Our ranking of the best oscilloscopes for power supply testing: 12-bit resolution for ripple, deep memory for start-up and transients, and Bode plot for loops.",
   path: "/oscilloscopes/best-oscilloscopes-for-power-supply-testing",
-  image: "https://m.media-amazon.com/images/I/71XnyEAt3lL._SL1500_.jpg",
 });
 
 const names = guidePicks("/oscilloscopes/best-oscilloscopes-for-power-supply-testing");

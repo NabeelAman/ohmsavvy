@@ -23,7 +23,7 @@ export const metadata = buildMetadata({
   description:
     "Hantek DSO2D15 vs FNIRSI 1014D: 150 MHz with 8 Mpts, serial decoding and a 25 MHz generator against a 100 MHz scope with a 10 MHz generator.",
   path: "/oscilloscopes/hantek-dso2d15-vs-fnirsi-1014d",
-  image: "https://m.media-amazon.com/images/I/81hiRS9DwNL._SL1500_.jpg",
+  image: "https://www.hantek.com/uploadpic/hantek/image/20231222/20231222103847_618059155.jpg",
 });
 
 const link = "text-accent hover:underline";

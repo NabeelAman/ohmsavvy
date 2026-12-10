@@ -8,7 +8,7 @@ Read `PROJECT-STATUS.md`, `AGENTS.md` and `automation/CONTENT_STANDARDS.md` firs
 - When an existing Pick goes unavailable, don't delete or rename it (pages look it up by name). Set `unavailable: { note, alternative }` on the Pick: the roundup drops it from the ranking, review and comparison pages show a notice and send buy buttons to the alternative, and how-to product cards hide the buy button. Then swap it for the alternative wherever it's recommended. Examples: Hakko FX888D → FX-888DX, Southwire 14070T → Fluke 179 (2026-10-23).
 - Every product fact must come from the maker's own site/datasheet/manual or the official Amazon listing. Never reviews, forums, retailer copy or memory. If sources conflict, say so on the page; if a fact isn't published, write "Not stated".
 - Add a `// Specs per <source>` comment above any Pick you add or correct. Never rename a Pick or change its `image`: many pages look Picks up by exact name.
-- Photos: download and look at every new image and read the model printed on the device before using it. Amazon listing main photos are allowed only for the exact ASIN in `ctaHref`.
+- Photos: download and look at every new image and read the model printed on the device before using it. **Maker photos only** (owner decision 2026-12-11, Associates compliance): never use Amazon-hosted images (`m.media-amazon.com`) — Amazon allows its images only via SiteStripe or the product API. If no verified maker photo exists, leave `image: ""` (cards show a placeholder).
 - Every `ctaHref` carries `tag=ohmsavvy-20`.
 
 ## Ratings
@@ -28,7 +28,7 @@ Every informational article must fully solve the reader's problem, not just desc
 - **Facts and figures.** Use real numbers wherever they help: typical values, ranges, thresholds, worked examples with the arithmetic shown. Standard engineering values must be standard and hedged; product numbers only from Picks or the maker; label illustrative readings as illustrative. Never invent data or test results.
 - **Charts.** At least one chart (`BarChart`, `DataTable`, comparison table) built on the numbers in the article.
 - **Diagrams.** At least one inline-SVG diagram in a `Figure` (circuit, flow, signal, wiring, timeline) that explains the mechanism, plus `MeterReadout`/`ScopeScreen`/`FlowDiagram` where they fit.
-- **Images.** Product photos only from verified Picks (exact-ASIN Amazon photo or maker photo); everything else is an SVG diagram. Every image and diagram gets descriptive alt text / `aria-label`.
+- **Images.** Product photos only from verified Picks (maker photo; never Amazon-hosted); everything else is an SVG diagram. Every image and diagram gets descriptive alt text / `aria-label`.
 - **Everything else on every page:** `KeyIdea`, a safety `Callout` where mains, high voltage, batteries or heat are involved (escalate to an electrician/installer/911 as appropriate), 5+ FAQs (40–80 words, real search questions), links to related pages on disk, and a `ProductStrip` of suitable Picks with Amazon links (`tag=ohmsavvy-20`).
 - **Depth and uniqueness.** At least 1,100 words of page-specific prose; check neighbors on disk and give the page a distinct angle (link, don't repeat); `check-uniqueness` must pass. US spelling.
 

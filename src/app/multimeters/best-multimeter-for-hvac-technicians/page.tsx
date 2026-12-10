@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "The best multimeters for HVAC technicians, ranked on flame-sensor microamps, run-capacitor testing, temperature, LoZ, clamp current and CAT safety ratings.",
   path: "/multimeters/best-multimeter-for-hvac-technicians",
-  image: "https://m.media-amazon.com/images/I/61OQ92+Yl5L._SL1500_.jpg",
+  image: "https://media.fluke.com/0efe57de-b20b-4794-a44f-b10800310448_original__size.jpg",
 });
 
 const all = getAllPicks("multimeters");

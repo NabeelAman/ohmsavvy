@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "Our top 10 best multimeters for automotive diagnostics, ranked on RPM, dwell and duty cycle, fast Min/Max capture, 10 to 20 A current, temperature and safety.",
   path: "/multimeters/best-multimeter-for-automotive",
-  image: "https://m.media-amazon.com/images/I/61gfccU3v-L._SL1500_.jpg",
+  image: "https://media.fluke.com/a2d94fb1-9b13-4ed9-a888-b108002bd8c2_original__size.jpg",
 });
 
 const all = getAllPicks("multimeters");

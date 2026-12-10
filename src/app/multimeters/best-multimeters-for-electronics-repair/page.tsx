@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "Our top 10 best multimeters for electronics repair and PCB fault-finding, ranked on display counts, milliohm resolution for shorts, capacitance, µA and logging.",
   path: "/multimeters/best-multimeters-for-electronics-repair",
-  image: "https://m.media-amazon.com/images/I/71LKJXNQ5CL._SL1500_.jpg",
 });
 
 const PATH = "/multimeters/best-multimeters-for-electronics-repair";

@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "Our top 10 best multimeters for car battery testing, ranked on resting and cranking voltage accuracy, Min/Max capture, parasitic draw ranges and logging.",
   path: "/multimeters/best-multimeters-for-car-battery-testing",
-  image: "https://m.media-amazon.com/images/I/51-MwANUKeL._SL1000_.jpg",
+  image: "https://powerprobe.com/wp-content/uploads/2025/06/20250201050507644.png",
 });
 
 const all = getAllPicks("multimeters");

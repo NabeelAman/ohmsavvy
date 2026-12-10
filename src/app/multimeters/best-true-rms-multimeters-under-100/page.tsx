@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "Our top 10 True RMS multimeters under $100, ranked on resolution, published AC bandwidth, safety rating and current ranges, with no average-responding meters.",
   path: "/multimeters/best-true-rms-multimeters-under-100",
-  image: "https://m.media-amazon.com/images/I/61p7ga5bJnL._SL1500_.jpg",
+  image: "https://meters.uni-trend.com/wp-content/uploads/2022/04/UT61E_1.jpg",
 });
 
 const PATH = "/multimeters/best-true-rms-multimeters-under-100";

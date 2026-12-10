@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "The best budget multimeters under $50, ranked on safety rating, True RMS, NCV and what each cheap meter can and can't measure. Every pick checked on Amazon.",
   path: "/multimeters/best-budget-multimeters",
-  image: "https://m.media-amazon.com/images/I/81THgD001tL._SL1500_.jpg",
 });
 
 const PATH = "/multimeters/best-budget-multimeters";

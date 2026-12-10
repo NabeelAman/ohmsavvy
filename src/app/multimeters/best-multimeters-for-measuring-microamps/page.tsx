@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "The best multimeters for measuring microamps, ranked on µA resolution, published burden voltage and logging for sleep-current and standby-drain checks.",
   path: "/multimeters/best-multimeters-for-measuring-microamps",
-  image: "https://m.media-amazon.com/images/I/71P9-kdt0QL._SL1500_.jpg",
+  image: "https://media.fluke.com/36140af3-0368-4c8c-9ca6-b108002ecf74_original__size.jpg",
 });
 
 const all = getAllPicks("multimeters");

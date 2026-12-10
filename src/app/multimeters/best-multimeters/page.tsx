@@ -152,9 +152,9 @@ export const picks: Pick[] = [
   {
     badge: "Best Waterproof",
     // Specs per southwire.com (14070T TechnicianPRO page).
-    // Photo (owner-approved 2026-10-25): main image of the exact Amazon listing B01MCTPTRC, meter reads "14070T". Replaces the Southwire CDN photo, which Vercel could not compress (902 KB PNG).
+    // Photo: maker image from https://assets.southwire.com/adaptivemedia/rendition?id=e50ea3478e9024c2f714f3c4b26dae8ae448502e&prid=01200Wx1200H&clid=SAPDAM&prclid=productpictures, shows "Southwire ... 14070T ... IP67". Replaces the Amazon listing photo (Associates image rules); automation/build-product-images.mjs pre-renders this PNG to WebP.
     name: "Southwire 14070T",
-    image: "https://m.media-amazon.com/images/I/613UhkD6IcL._SL1000_.jpg",
+    image: "https://assets.southwire.com/adaptivemedia/rendition?id=e50ea3478e9024c2f714f3c4b26dae8ae448502e&prid=01200Wx1200H&clid=SAPDAM&prclid=productpictures",
     rating: 4.5,
     bottomLine: "The pick for anyone working outdoors, on job sites, or anywhere a meter might get wet or dropped.",
     verdict:
@@ -212,11 +212,9 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Value Auto-Ranging",
-    // Photo: meters.uni-trend.com's own UT139C image went unreachable (site-wide outage, checked 2026-12-05,
-    // not just this one path) — swapped to the Amazon main image of the exact ASIN B081RBJ94W, which shows
-    // "UT139C" and "6000 Counts True RMS Multimeter" on the device, confirmed by downloading and viewing it.
+    // Photo: maker image from https://meters.uni-trend.com/wp-content/uploads/2022/04/UT139C_1.jpg, shows "UNI-T ... NCV ... UT139C ... 6000 Counts True RMS Multimeter".
     name: "UNI-T UT139C",
-    image: "https://m.media-amazon.com/images/I/71FOsMCiCGS._SX425_.jpg",
+    image: "https://meters.uni-trend.com/wp-content/uploads/2022/04/UT139C_1.jpg",
     rating: 4.4,
     bottomLine: "True RMS and auto-ranging at a price that undercuts most of this list.",
     verdict:

@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "The best autoranging multimeters for beginners, ranked on ease of use, safety rating and value, from Smart-mode meters that pick the function to a tested Fluke.",
   path: "/multimeters/best-multimeter-for-beginners",
-  image: "https://m.media-amazon.com/images/I/71wHNx2q9aL._SL1500_.jpg",
+  image: "https://media.kleintools.io/images/original/klein/mm460s.jpg",
 });
 
 const PATH = "/multimeters/best-multimeter-for-beginners";

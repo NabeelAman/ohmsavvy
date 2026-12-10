@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "The best multimeters for electricians under $100, ranked on CAT III and CAT IV ratings, LoZ for ghost voltage, non-contact detection and True RMS accuracy.",
   path: "/multimeters/best-multimeters-for-electricians-under-100",
-  image: "https://m.media-amazon.com/images/I/61Ba-L7Q2RL._SL1500_.jpg",
+  image: "https://media.kleintools.io/images/original/klein/mm720.jpg",
 });
 
 const PATH = "/multimeters/best-multimeters-for-electricians-under-100";

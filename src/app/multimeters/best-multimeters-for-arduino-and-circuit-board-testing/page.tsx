@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "Our top 10 best multimeters for Arduino and circuit board testing, ranked on low-voltage DC accuracy, microamp sleep current, fast continuity and diode tests.",
   path: "/multimeters/best-multimeters-for-arduino-and-circuit-board-testing",
-  image: "https://m.media-amazon.com/images/I/8141kUMRO1L._SL1500_.jpg",
 });
 
 const PATH = "/multimeters/best-multimeters-for-arduino-and-circuit-board-testing";

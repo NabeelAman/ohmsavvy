@@ -9,10 +9,10 @@ import type { Pick } from "@/components/ReviewArticle";
 export const multimeterCatalogPicks: Pick[] = [
   {
     badge: "Best for Low Resistance",
-    // Specs per fluke.com (Fluke 289 page), the 289 datasheet and the 287/289 Users Manual spec tables. Photo: Amazon main image of B0012B51HI, shows "289 TRUE RMS MULTIMETER" and the LoΩ 50Ω dial position. Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 289 page), the 289 datasheet and the 287/289 Users Manual spec tables. Photo: none. No verified maker photo (checked 2026-12-11: fluke.com shows the 289 only with an ir3000 FC connector and phone, or in kits with extra clamps/cases, never as the bare meter); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "Fluke 289",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71LKJXNQ5CL._SL1500_.jpg",
+    image: "",
     rating: 4.7,
     bottomLine: "The only handheld here with a 50 Ω range at 1 mΩ resolution, plus 0.01 µA current resolution and on-screen trend logging.",
     verdict:
@@ -29,10 +29,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Logging Meter for Electronics",
-    // Specs per fluke.com (Fluke 287 page), the 287 datasheet and the 287/289 Users Manual. The Amazon listing's "Category I/II" wording conflicts with Fluke's CAT IV 600V / CAT III 1000V; we use Fluke. Photo: Amazon main image of B0015PMU8E, shows "287 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 287 page), the 287 datasheet and the 287/289 Users Manual. The Amazon listing's "Category I/II" wording conflicts with Fluke's CAT IV 600V / CAT III 1000V; we use Fluke. Photo: maker image from https://media.fluke.com/36140af3-0368-4c8c-9ca6-b108002ecf74_original__size.jpg, shows "FLUKE 287 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-24.
     name: "Fluke 287",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71P9-kdt0QL._SL1500_.jpg",
+    image: "https://media.fluke.com/36140af3-0368-4c8c-9ca6-b108002ecf74_original__size.jpg",
     rating: 4.6,
     bottomLine: "Fluke's electronics logging meter: 50,000 counts, 0.01 µA resolution and graphs on the meter, without the 289's industrial extras.",
     verdict:
@@ -49,10 +49,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Brymen for Electronics",
-    // Specs per the Brymen BM786 user manual (hosted by EEVblog, linked from eevblog.store). brymen.com has no BM786 page; this is the EEVblog-exclusive model. Photo: Amazon main image of B08N61LF4Z, shows "BRYMEN BM786 ... EEVBlog". Amazon-buyable 2026-10-24.
+    // Specs per the Brymen BM786 user manual (hosted by EEVblog, linked from eevblog.store). brymen.com has no BM786 page; this is the EEVblog-exclusive model. Photo: none. No verified maker photo (checked 2026-12-11: brymen.com has no BM786 page and eevblog.store refuses automated requests (HTTP 403)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "EEVblog Brymen BM786",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/8141kUMRO1L._SL1500_.jpg",
+    image: "",
     rating: 4.6,
     bottomLine: "A 60,000-count Brymen with 0.01 µA and 0.01 Ω resolution and CAT IV 600V, for about a third of a Fluke 287.",
     verdict:
@@ -73,10 +73,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Meter for Electronics",
-    // Specs per meters.uni-trend.com (UT61+ series page) and the UT61B+/D+/E+ user manual. Photo: Amazon main image of B093BS9MYM, shows "UT61E+ ... 22000 Counts". Amazon-buyable 2026-10-24.
+    // Specs per meters.uni-trend.com (UT61+ series page) and the UT61B+/D+/E+ user manual. Photo: maker image from https://meters.uni-trend.com/wp-content/uploads/2022/04/UT61E_1.jpg, shows "UNI-T UT61E+". Amazon-buyable 2026-10-24.
     name: "UNI-T UT61E+",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/61p7ga5bJnL._SL1500_.jpg",
+    image: "https://meters.uni-trend.com/wp-content/uploads/2022/04/UT61E_1.jpg",
     rating: 4.5,
     bottomLine: "A budget 22,000-count True RMS meter with 0.01 µA and 0.01 Ω resolution, REL mode and a USB link.",
     verdict:
@@ -93,10 +93,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Color-Screen Data Logger",
-    // Specs per meters.uni-trend.com (UT181A page) and the UT181 series datasheet. Per-range resolution isn't published; 0.01 µA / 0.01 Ω follow from 600 µA / 600 Ω ranges at 60,000 counts. Photo: Amazon main image of B08X9WXJTL, shows "UT181A" and "60000 COUNTS". Amazon-buyable 2026-10-24.
+    // Specs per meters.uni-trend.com (UT181A page) and the UT181 series datasheet. Per-range resolution isn't published; 0.01 µA / 0.01 Ω follow from 600 µA / 600 Ω ranges at 60,000 counts. Photo: maker image from https://meters.uni-trend.com/wp-content/uploads/2022/04/UT181A_1.jpg, shows "UNI-T ... DATA LOGGING MULTIMETER UT181A". Amazon-buyable 2026-10-24.
     name: "UNI-T UT181A",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71KbgYU4GiL._SL1500_.jpg",
+    image: "https://meters.uni-trend.com/wp-content/uploads/2022/04/UT181A_1.jpg",
     rating: 4.4,
     bottomLine: "A 60,000-count colour-screen logging meter that stores 20,000 readings and graphs them, for well under Fluke 287 money.",
     verdict:
@@ -113,10 +113,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Dedicated Micro-Ohm Meter",
-    // Specs per meters.uni-trend.com (UT620A page) and the UT620A datasheet. The page also lists a 60 mΩ/10 A range; the datasheet and the dial in the photo start at 120 mΩ/5 A, which we use. Photo: Amazon main image of B01LXLPXW4, shows "UT620A Digital Micro Ohm Meters". Amazon-buyable 2026-10-24.
+    // Specs per meters.uni-trend.com (UT620A page) and the UT620A datasheet. The page also lists a 60 mΩ/10 A range; the datasheet and the dial in the photo start at 120 mΩ/5 A, which we use. Photo: maker image from https://meters.uni-trend.com/wp-content/uploads/2022/03/UT620A-1.jpg, shows "UNI-T UT620A Digital Micro Ohm Meters". Amazon-buyable 2026-10-24.
     name: "UNI-T UT620A",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/61RkylYoIjL._SL1500_.jpg",
+    image: "https://meters.uni-trend.com/wp-content/uploads/2022/03/UT620A-1.jpg",
     rating: 4.3,
     bottomLine: "A 4-wire micro-ohm meter with 10 µΩ resolution and up to 5 A test current, for resistance a multimeter can't resolve.",
     verdict:
@@ -133,10 +133,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Micro-Ohm Meter",
-    // Specs per meters.uni-trend.com (UT620C+ page). UNI-T gives only "±0.1%FS", no per-range accuracy. Photo: Amazon main image of B0D73NCL5S, shows "UT620C+ Micro Ohm Meter" (kit photo includes Chinese-language manual and box). Amazon-buyable 2026-10-24.
+    // Specs per meters.uni-trend.com (UT620C+ page). UNI-T gives only "±0.1%FS", no per-range accuracy. Photo: maker image from https://meters.uni-trend.com/wp-content/uploads/2024/05/UT620C-1.jpg, shows "UNI-T UT620C+ Micro Ohm Meter". Amazon-buyable 2026-10-24.
     name: "UNI-T UT620C+",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71v98pmYqsL._SL1500_.jpg",
+    image: "https://meters.uni-trend.com/wp-content/uploads/2024/05/UT620C-1.jpg",
     rating: 4.3,
     bottomLine: "A compact 4-wire micro-ohmmeter reading down to 1 µΩ with a 1 A test current, for about a third of the UT620A's price.",
     verdict:
@@ -153,10 +153,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Bluetooth Logger",
-    // Specs per owon.com.hk (B41T+ page). OWON's page gives no CAT rating; the meter's front is marked 1000V CAT III. Photo: Amazon main image of B0BZCWZKJF, shows "OWON B41T+". Amazon-buyable 2026-10-24.
+    // Specs per owon.com.hk (B41T+ page). OWON's page gives no CAT rating; the meter's front is marked 1000V CAT III. Photo: none. No verified maker photo (checked 2026-12-11: owon.com.hk renders its product pages with script only; no B41T+ photo URL could be read); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "OWON B41T+",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71sFTZYXw3L._SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "A 22,000-count Bluetooth meter with 0.01 µA and 0.01 Ω resolution that logs 10,000 points by itself.",
     verdict:
@@ -173,10 +173,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget µA Meter",
-    // Specs per owon.com.hk (OW18D/E page). CAT rating from the meter's front marking; OWON's page doesn't state it. Photo: Amazon main image of B0B2QVQZR6, shows "OW18E ... 20000 Counts". Amazon-buyable 2026-10-24 (only 1 left at check).
+    // Specs per owon.com.hk (OW18D/E page). CAT rating from the meter's front marking; OWON's page doesn't state it. Photo: none. No verified maker photo (checked 2026-12-11: owon.com.hk renders its product pages with script only; no OW18E photo URL could be read); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24 (only 1 left at check).
     name: "OWON OW18E",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71VEqMwGfDL._SL1500_.jpg",
+    image: "",
     rating: 4.1,
     bottomLine: "A budget True RMS meter with a 200.00 µA range, 0.01 Ω resolution, Bluetooth and offline logging.",
     verdict:
@@ -193,10 +193,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Cheapest 20,000-Count µA Meter",
-    // Specs per kaiweets.com (HT118E page, "Upgraded Specification"). Per-range resolution isn't published; 0.01 µA / 0.01 Ω follow from 200 µA / 200 Ω ranges at 20,000 counts. Photo: Amazon main image of B0B7WFPB4T, shows "HT118E ... 20000 Counts". Amazon-buyable 2026-10-24. Neither kaiweets.com nor the Amazon title (checked 2026-10-29) claims True RMS, so none is stated here.
+    // Specs per kaiweets.com (HT118E page, "Upgraded Specification"). Per-range resolution isn't published; 0.01 µA / 0.01 Ω follow from 200 µA / 200 Ω ranges at 20,000 counts. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24. Neither kaiweets.com nor the Amazon title (checked 2026-10-29) claims True RMS, so none is stated here.
     name: "KAIWEETS HT118E",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/81lmVClgFiL._SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "A budget 20,000-count meter with a 200 µA range (KAIWEETS doesn't claim True RMS) and no relative mode for low-ohm work.",
     verdict:
@@ -213,10 +213,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Klein True RMS",
-    // Specs per kleintools.com (MM420 page) and the MM420 instruction manual (current table: 400.0 µA range, 0.1 µA). Photo: Amazon main image of B0B57PFFYX, meter face reads "MM420 Digital Multi-Meter ... TrueRMS". Amazon-buyable 2026-10-24 (sold by Amazon.com, $64.96).
+    // Specs per kleintools.com (MM420 page) and the MM420 instruction manual (current table: 400.0 µA range, 0.1 µA). Photo: maker image from https://media.kleintools.io/images/original/klein/mm420.jpg, shows "KLEIN TOOLS ... MM420 Digital Multi-Meter ... TrueRMS". Amazon-buyable 2026-10-24 (sold by Amazon.com, $64.96).
     name: "Klein Tools MM420",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/51hgJ2yCwqL._SL1500_.jpg",
+    image: "https://media.kleintools.io/images/original/klein/mm420.jpg",
     rating: 4.5,
     bottomLine: "Klein's everyday True RMS, auto-ranging meter: µA to 10 A, temperature and capacitance, rated CAT III 600V.",
     verdict:
@@ -233,10 +233,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Electrician's Meter",
-    // Specs per kleintools.com (MM720 page) and the MM720 instruction manual (frequency to 500 kHz per manual; Klein's 04/26 selection guide shows 50 kHz). Photo: Amazon main image of B0B57PDQJC, meter face reads "MM720 Digital Multi-Meter ... TrueRMS ... CAT IV 600V CAT III 1000V". Amazon-buyable 2026-10-24 (sold by Amazon.com, $99.96).
+    // Specs per kleintools.com (MM720 page) and the MM720 instruction manual (frequency to 500 kHz per manual; Klein's 04/26 selection guide shows 50 kHz). Photo: maker image from https://media.kleintools.io/images/original/klein/mm720.jpg, shows "KLEIN TOOLS ... MM720 Digital Multi-Meter ... TrueRMS". Amazon-buyable 2026-10-24 (sold by Amazon.com, $99.96).
     name: "Klein Tools MM720",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/61Ba-L7Q2RL._SL1500_.jpg",
+    image: "https://media.kleintools.io/images/original/klein/mm720.jpg",
     rating: 4.6,
     bottomLine: "CAT IV 600V, 1000V, LoZ and True RMS at a budget price, the most panel-ready meter in this tier.",
     verdict:
@@ -253,10 +253,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Smart-Mode Klein",
-    // Specs per kleintools.com (MM460S page) and the MM460S instruction manual (Smart mode, 400.0 µA range, 330 g). Photo: Amazon main image of B0GX22H15F, meter face reads "MM460S Smart Digital Multi-Meter ... TrueRMS". Amazon-buyable 2026-10-24 (sold by Amazon.com, $79.98).
+    // Specs per kleintools.com (MM460S page) and the MM460S instruction manual (Smart mode, 400.0 µA range, 330 g). Photo: maker image from https://media.kleintools.io/images/original/klein/mm460s.jpg, shows "KLEIN TOOLS ... MM460S Smart Digital Multi-Meter". Amazon-buyable 2026-10-24 (sold by Amazon.com, $79.98).
     name: "Klein Tools MM460S",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71wHNx2q9aL._SL1500_.jpg",
+    image: "https://media.kleintools.io/images/original/klein/mm460s.jpg",
     rating: 4.4,
     bottomLine: "A True RMS Klein whose Smart mode picks AC/DC voltage, resistance or continuity for you, a gentle start for beginners.",
     verdict:
@@ -273,10 +273,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Basic Manual-Ranging",
-    // Specs per kleintools.com (MM325 page) and the MM325 instruction manual (2,000-count, DC-only current, 200 µA range). Not True RMS (no TRMS claim). Photo: Amazon main image of B0B57L9FNL, meter face reads "MM325 Digital Multi-Meter ... CAT III 600V MAX". Amazon-buyable 2026-10-24 (sold by Amazon.com, $29.98).
+    // Specs per kleintools.com (MM325 page) and the MM325 instruction manual (2,000-count, DC-only current, 200 µA range). Not True RMS (no TRMS claim). Photo: maker image from https://media.kleintools.io/images/original/klein/mm325.jpg, shows "KLEIN TOOLS ... MM325 Digital Multi-Meter". Amazon-buyable 2026-10-24 (sold by Amazon.com, $29.98).
     name: "Klein Tools MM325",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/51EPzXFvIAL._SL1500_.jpg",
+    image: "https://media.kleintools.io/images/original/klein/mm325.jpg",
     rating: 4.1,
     bottomLine: "A low-cost Klein for checking outlets, batteries and continuity, as long as you're happy picking ranges yourself.",
     verdict:
@@ -293,10 +293,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Low-Cost True RMS",
-    // Specs per the KAIWEETS HT118A user manual (spec tables: 1000V DC / 750V AC, 600 µA range at 0.1 µA, 2 x AA) and kaiweets.com (3-year warranty). kaiweets.com product text says 600V AC/DC, which conflicts with the manual, Amazon listing and meter face. Photo: Amazon main image of B07SHLS639, shows "KAIWEETS HT118A ... 6000 Counts TRUE RMS". Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $37.99).
+    // Specs per the KAIWEETS HT118A user manual (spec tables: 1000V DC / 750V AC, 600 µA range at 0.1 µA, 2 x AA) and kaiweets.com (3-year warranty). kaiweets.com product text says 600V AC/DC, which conflicts with the manual, Amazon listing and meter face. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $37.99).
     name: "KAIWEETS HT118A",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/81THgD001tL._SL1500_.jpg",
+    image: "",
     rating: 4.4,
     bottomLine: "True RMS, CAT III 1000V and µA current with NCV and temperature at a low price.",
     verdict:
@@ -313,10 +313,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Rechargeable Smart Meter",
-    // Specs per the KAIWEETS KM602 user manual (general and accuracy tables: CAT III 600V, 600V max, 600 mA/6 A/10 A current, 3.7V Li-ion) and kaiweets.com (3-year warranty). Amazon and kaiweets.com claim CAT III 1000V / CAT IV 600V; the manual and the printed meter face say CAT III 600V, used here. Photo: Amazon main image of B0C53BLWKC, shows "KAIWEETS KM602 ... TRUE RMS ... 600V CAT III". Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $52.24).
+    // Specs per the KAIWEETS KM602 user manual (general and accuracy tables: CAT III 600V, 600V max, 600 mA/6 A/10 A current, 3.7V Li-ion) and kaiweets.com (3-year warranty). Amazon and kaiweets.com claim CAT III 1000V / CAT IV 600V; the manual and the printed meter face say CAT III 600V, used here. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $52.24).
     name: "KAIWEETS KM602",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/81x7i23bCIL._SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "A rechargeable True RMS meter whose Smart mode measures voltage, resistance or continuity without turning a dial.",
     verdict:
@@ -333,10 +333,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Waterproof Voltage Checker",
-    // Specs per southwire.com (16030A page) and the 16030A operating manual (True RMS, 4,000-count, 600V, IP67, no current function, 2-year warranty). Photo: Amazon main image of B01MDMAHMJ, meter face reads "16030A Autoselecting Multimeter ... TRUE RMS ... IP67 ... CAT IV 600V". Amazon-buyable 2026-10-24 (sold by Amazon.com, $48.22, only 1 left).
+    // Specs per southwire.com (16030A page) and the 16030A operating manual (True RMS, 4,000-count, 600V, IP67, no current function, 2-year warranty). Photo: maker image from https://assets.southwire.com/adaptivemedia/rendition?id=7de07fa664816322b566c39e8b358863531fa9fe&prid=01200Wx1200H&clid=SAPDAM&prclid=productpictures, shows "Southwire 16030A ... Autoselecting ... Multimeter ... IP67". Amazon-buyable 2026-10-24 (sold by Amazon.com, $48.22, only 1 left).
     name: "Southwire 16030A",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/81FAgUDXakL._SL1500_.jpg",
+    image: "https://assets.southwire.com/adaptivemedia/rendition?id=7de07fa664816322b566c39e8b358863531fa9fe&prid=01200Wx1200H&clid=SAPDAM&prclid=productpictures",
     rating: 4.0,
     bottomLine: "A rugged CAT IV 600V, IP67 voltage-and-continuity meter that picks AC or DC for you, with no current ranges at all.",
     verdict:
@@ -353,10 +353,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best HVAC Multimeter",
-    // Specs per fluke.com (Fluke 116 product page and spec table). Photo: Amazon main image of B000NI69YA, shows "FLUKE 116 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 116 product page and spec table). Photo: maker image from https://media.fluke.com/0efe57de-b20b-4794-a44f-b10800310448_original__size.jpg, shows "FLUKE 116 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-24.
     name: "Fluke 116",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/61OQ92+Yl5L._SL1500_.jpg",
+    image: "https://media.fluke.com/0efe57de-b20b-4794-a44f-b10800310448_original__size.jpg",
     rating: 4.6,
     bottomLine: "Fluke's HVAC multimeter: a 0.1 µA flame-sensor range, temperature, capacitance and LoZ in a CAT III 600V body.",
     verdict:
@@ -373,10 +373,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best HVAC Clamp Meter",
-    // Specs per fluke.com (Fluke 902 FC product page). fluke.com lists temperature as -40 to 400 °C in the table but -10 to 400 °C in the features. Photo: Amazon main image of B01BENTS7M, shows "FLUKE 902 FC". Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 902 FC product page). fluke.com lists temperature as -40 to 400 °C in the table but -10 to 400 °C in the features. Photo: maker image from https://media.fluke.com/ed7cd351-e63d-4a86-86ec-b108002e540b_original__size.jpg, shows "FLUKE 902FC HVAC CLAMP METER TRUE RMS" (box-contents shot with manual and leads). Amazon-buyable 2026-10-24.
     name: "Fluke 902 FC",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71AWCVA5sDL._SL1500_.jpg",
+    image: "https://media.fluke.com/ed7cd351-e63d-4a86-86ec-b108002e540b_original__size.jpg",
     rating: 4.5,
     bottomLine: "A True RMS HVAC clamp with a 200 µA flame-sensor range, capacitance, temperature and Fluke Connect wireless.",
     verdict:
@@ -393,10 +393,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget HVAC Clamp",
-    // Specs per kleintools.com (CL445 product page and datasheet) and the CL445 instruction manual. Photo: Amazon main image of B0BL42ZS1P, shows "KLEIN TOOLS CL445". Amazon-buyable 2026-10-24.
+    // Specs per kleintools.com (CL445 product page and datasheet) and the CL445 instruction manual. Photo: maker image from https://media.kleintools.io/images/original/klein/cl445.jpg, shows "KLEIN TOOLS CL445" (kit shot with pouch, leads and probe). Amazon-buyable 2026-10-24.
     name: "Klein Tools CL445",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/515QTzqjnZL._SL1500_.jpg",
+    image: "https://media.kleintools.io/images/original/klein/cl445.jpg",
     rating: 4.4,
     bottomLine: "An HVAC clamp with a 0.1 µA flame-sensor range, inrush, NCV and temperature, rated CAT IV 600V.",
     verdict:
@@ -413,10 +413,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Compact HVAC Clamp",
-    // Specs per the Fieldpiece SC260 operator's manual (v22) and fieldpiece.com product page. The manual lists no µA range. Photo: Amazon main image of B00KLYJG78, shows "SC260" on the meter. Amazon-buyable 2026-10-24.
+    // Specs per the Fieldpiece SC260 operator's manual (v22) and fieldpiece.com product page. The manual lists no µA range. Photo: maker image from https://resources.fieldpiece.com/wp-content/uploads/2021/01/SC260-SRC-product.png, shows "Fieldpiece ... SC260". Amazon-buyable 2026-10-24.
     name: "Fieldpiece SC260",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/510EKrM0AgL._SL1500_.jpg",
+    image: "https://resources.fieldpiece.com/wp-content/uploads/2021/01/SC260-SRC-product.png",
     rating: 4.2,
     bottomLine: "A small True RMS HVACR clamp with capacitance, temperature and NCV, but no microamp range.",
     verdict:
@@ -433,10 +433,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Wireless HVAC Clamp",
-    // Specs per the Fieldpiece SC480 operator's manual (v18). Photo: Amazon main image of B0848S9YWT, shows "SC480" and "CAT III 1000V / CAT IV 600V". Amazon-buyable 2026-10-24.
+    // Specs per the Fieldpiece SC480 operator's manual (v18). Photo: maker image from https://resources.fieldpiece.com/wp-content/uploads/2021/01/SC480-SRC-Product.png, shows "Fieldpiece ... SC480". Amazon-buyable 2026-10-24.
     name: "Fieldpiece SC480",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71zZvCq9xML._SL1500_.jpg",
+    image: "https://resources.fieldpiece.com/wp-content/uploads/2021/01/SC480-SRC-Product.png",
     rating: 4.5,
     bottomLine: "An HVACR power clamp that measures watts and power factor, checks phase rotation and sends readings to the Job Link app.",
     verdict:
@@ -453,10 +453,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best for Solar PV",
-    // Specs per fluke.com (Fluke 393 FC product page and spec table; fluke.com labels the DC power ranges in kVA). Photo: Amazon main image of B09BHJNMZK, shows "393 FC CAT III 1500V TRMS CLAMP METER". Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 393 FC product page and spec table; fluke.com labels the DC power ranges in kVA). Photo: maker image from https://media.fluke.com/1b90e1d8-510a-4ae8-9e32-b108002e2413_original__size.jpg, shows "FLUKE 393 FC CAT III 1500V TRMS CLAMP METER". Amazon-buyable 2026-10-24.
     name: "Fluke 393 FC",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/51EtT0H8l2L._SL1500_.jpg",
+    image: "https://media.fluke.com/1b90e1d8-510a-4ae8-9e32-b108002e2413_original__size.jpg",
     rating: 4.7,
     bottomLine: "Fluke's solar clamp: CAT III 1500V, 1500 V DC, 999.9 A DC through the jaw and DC power, in an IP54 body.",
     verdict:
@@ -473,10 +473,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget AC/DC Clamp",
-    // Specs per kaiweets.com (HT208D product page and parameter table; the table lists AC voltage to 750 V and DC to 1000 V). Photo: Amazon main image of B08CX6VHWV, shows "KAIWEETS HT208D". Amazon-buyable 2026-10-24.
+    // Specs per kaiweets.com (HT208D product page and parameter table; the table lists AC voltage to 750 V and DC to 1000 V). Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "KAIWEETS HT208D",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/91R9erZ0CNL._SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "A low-cost 1000 A AC/DC clamp with 1000 V DC, CAT III 1000V, LoZ, VFD and inrush modes.",
     verdict:
@@ -493,10 +493,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best for 4-20 mA Loops",
-    // Specs per fluke.com (Fluke 789 ProcessMeter product page and spec table). Photo: Amazon main image of B000R8ETKW, shows "FLUKE 789 PROCESSMETER". Amazon-buyable 2026-10-24 (third-party seller, 1 left); re-checked 2026-11-28: In Stock with add-to-cart at ZIP 10001.
+    // Specs per fluke.com (Fluke 789 ProcessMeter product page and spec table). Photo: maker image from https://media.fluke.com/52ef16ff-4507-42ac-8d77-b108002bce14_original__size.jpg, shows "FLUKE 789 PROCESSMETER". Amazon-buyable 2026-10-24 (third-party seller, 1 left); re-checked 2026-11-28: In Stock with add-to-cart at ZIP 10001.
     name: "Fluke 789",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71dt8oDb+JL._SL1500_.jpg",
+    image: "https://media.fluke.com/52ef16ff-4507-42ac-8d77-b108002bce14_original__size.jpg",
     rating: 4.7,
     bottomLine: "A full multimeter that also sources, simulates and powers 4-20 mA loops, with 0.001 mA resolution.",
     verdict:
@@ -513,10 +513,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best mA Clamp",
-    // Specs per fluke.com (Fluke 771 product page). Photo: Amazon main image of B000R81ARM, shows "FLUKE 771 MILLIAMP PROCESS CLAMP METER". Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 771 product page). Photo: maker image from https://media.fluke.com/78209300-b37f-4cb3-b32b-b108002bcc4e_original__size.jpg, shows "FLUKE 771". Amazon-buyable 2026-10-24.
     name: "Fluke 771",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/51kxFeWPzbL._SL1500_.jpg",
+    image: "https://media.fluke.com/78209300-b37f-4cb3-b32b-b108002bcc4e_original__size.jpg",
     rating: 4.6,
     bottomLine: "Reads 4-20 mA loop current through a clamp, so you don't have to break the loop.",
     verdict:
@@ -533,10 +533,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best mA Clamp with Loop Power",
-    // Specs per fluke.com (Fluke 772 product page and functional specifications). Photo: Amazon main image of B002EL4LIK, shows "FLUKE 772 MILLIAMP PROCESS CLAMP METER". Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 772 product page and functional specifications). Photo: maker image from https://media.fluke.com/a6ba9d3c-026c-430a-bca8-b108002bcccd_original__size.jpg, shows "FLUKE 772 MILLIAMP PROCESS CLAMP METER". Amazon-buyable 2026-10-24.
     name: "Fluke 772",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/5118UQtLrHL._SL1500_.jpg",
+    image: "https://media.fluke.com/a6ba9d3c-026c-430a-bca8-b108002bcccd_original__size.jpg",
     rating: 4.6,
     bottomLine: "A mA clamp that also sources, simulates and powers 4-20 mA loops with 24 V.",
     verdict:
@@ -553,10 +553,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best HVAC Clamp with LoZ",
-    // Specs per the UEi DL579 data sheet (ueitest.com). Amazon's title says "AC/DC", but UEi lists AC amps only through the jaw. Photo: Amazon main image of B0BCVLP8MQ, shows "UEi DL579". Amazon-buyable 2026-10-24.
+    // Specs per the UEi DL579 data sheet (ueitest.com). Amazon's title says "AC/DC", but UEi lists AC amps only through the jaw. Photo: none. No verified maker photo (checked 2026-12-11: ueitest.com has no reachable DL579 product page (only a PDF sell sheet)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "UEi DL579",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/51QWwE-xF3L._SL1500_.jpg",
+    image: "",
     rating: 4.3,
     bottomLine: "An HVAC/R clamp with AC/DC microamps, Low Z, LRA inrush and two temperature probes.",
     verdict:
@@ -573,10 +573,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Value Automotive",
-    // Specs per innova.com (Innova 3340 product page + FAQs) and the official Amazon listing. CAT II 600V is read off the meter face in the listing photo; Innova's text doesn't state a CAT rating. Photo: Amazon main image of B000KIMHRQ (meter printed "3340a"). Amazon-buyable 2026-10-24.
+    // Specs per innova.com (Innova 3340 product page + FAQs) and the official Amazon listing. CAT II 600V is read off the meter face in the listing photo; Innova's text doesn't state a CAT rating. Photo: none. No verified maker photo (checked 2026-12-11: innova.com refuses automated requests (HTTP 403)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "Innova 3340",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71CIsZUufML._SL1500_.jpg",
+    image: "",
     rating: 4.5,
     bottomLine: "A proper engine-analyzer meter (RPM, dwell, duty cycle, pulse width, temperature) with the inductive pickup in the box.",
     verdict:
@@ -593,10 +593,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Professional Automotive",
-    // Specs per fluke.com (Fluke 88V page + spec tab) and the Fluke 88V Users Manual (average responding, 6,000 counts / 19,999 HiRes, 600.0 µA range). Photo: Amazon main image of B000WTB67K, shows "FLUKE 88V". Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 88V page + spec tab) and the Fluke 88V Users Manual (average responding, 6,000 counts / 19,999 HiRes, 600.0 µA range). Photo: maker image from https://media.fluke.com/a2d94fb1-9b13-4ed9-a888-b108002bd8c2_original__size.jpg, shows "FLUKE 88V AUTOMOTIVE MULTIMETER". Amazon-buyable 2026-10-24.
     name: "Fluke 88V",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/61gfccU3v-L._SL1500_.jpg",
+    image: "https://media.fluke.com/a2d94fb1-9b13-4ed9-a888-b108002bd8c2_original__size.jpg",
     rating: 4.7,
     bottomLine: "Fluke's top automotive meter: CAT IV 600V, 0.1% DC accuracy, 250 µs peak capture and a lifetime warranty.",
     verdict:
@@ -613,10 +613,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Battery Checker",
-    // Specs per innova.com (Innova 3320 product page + FAQs) and the official Amazon listing; CAT I and the 1.5/6/9/12V battery-load positions are read off the meter face. Photo: Amazon main image of B000EVYGZA, shows "INNOVA 3320". Amazon-buyable 2026-10-24.
+    // Specs per innova.com (Innova 3320 product page + FAQs) and the official Amazon listing; CAT I and the 1.5/6/9/12V battery-load positions are read off the meter face. Photo: none. No verified maker photo (checked 2026-12-11: innova.com refuses automated requests (HTTP 403)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "Innova 3320",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/81w4giNVNoL._AC_SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "A simple auto-ranging meter with green/yellow/red battery-load LEDs that make quick battery checks easy.",
     verdict:
@@ -633,10 +633,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Guided Battery & Charging Tests",
-    // Specs per powerprobe.com (DM300AUTO page) and the DM300AUTO User Manual (spec tables, 2-year warranty). Photo: Amazon main image of B0DNTZQGJ9, shows "DM300AUTO". Amazon-buyable 2026-10-24 (sold by ForgeLane Group).
+    // Specs per powerprobe.com (DM300AUTO page) and the DM300AUTO User Manual (spec tables, 2-year warranty). Photo: maker image from https://powerprobe.com/wp-content/uploads/2025/06/20241014190846542-scaled.jpg, shows "AUTOMOTIVE TEST METER ... DM300AUTO TRUE RMS ... POWER PROBE". Amazon-buyable 2026-10-24 (sold by ForgeLane Group).
     name: "Power Probe DM300AUTO",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/51RQLllbWGL._SL1000_.jpg",
+    image: "https://powerprobe.com/wp-content/uploads/2025/06/20241014190846542-scaled.jpg",
     rating: 4.3,
     bottomLine: "An automotive meter that walks you through cranking-voltage and alternator tests and reads current through a fuse without pulling it.",
     verdict:
@@ -653,10 +653,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Most Rugged",
-    // Specs per powerprobe.com (DM600MAX page) and the DM600MAX User Manual (IP67, 0.03% DCV, 400.0 µA range, 2-year warranty). Conflict: the manual lists the 30A probe as optional; Amazon says it's included. Photo: Amazon main image of B0DWTD82L8, shows "DM600MAX". Amazon-buyable 2026-10-24.
+    // Specs per powerprobe.com (DM600MAX page) and the DM600MAX User Manual (IP67, 0.03% DCV, 400.0 µA range, 2-year warranty). Conflict: the manual lists the 30A probe as optional; Amazon says it's included. Photo: maker image from https://powerprobe.com/wp-content/uploads/2025/06/20250201050507644.png, shows "HIGH PERFORMANCE MULTIMETER ... DM600MAX TRUE RMS ... POWER PROBE". Amazon-buyable 2026-10-24.
     name: "Power Probe DM600MAX",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/51-MwANUKeL._SL1000_.jpg",
+    image: "https://powerprobe.com/wp-content/uploads/2025/06/20250201050507644.png",
     rating: 4.5,
     bottomLine: "An IP67, True RMS shop meter with 0.03% DC accuracy, LoZ, Bluetooth logging and temperature to 1,200 °C.",
     verdict:
@@ -673,10 +673,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Engine Analyzer",
-    // Specs per the official Amazon listing (no BTMETER maker page found). The listing gives RPM as 600–12,000 in one place and 300–1,200 in another; the BT-705A inductive clamp is NOT included. Photo: Amazon main image of B07WVX4L8K, shows "BTMETER BT-770K". Amazon-buyable 2026-10-24.
+    // Specs per the official Amazon listing (no BTMETER maker page found). The listing gives RPM as 600–12,000 in one place and 300–1,200 in another; the BT-705A inductive clamp is NOT included. Photo: none. No verified maker photo (checked 2026-12-11: no maker site (btmeter.com is a parked domain)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "BTMETER BT-770K",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71URv9nbd0L._SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "True RMS plus dwell, pulse width, duty cycle and RPM (with an extra clamp) at a budget price.",
     verdict:
@@ -693,10 +693,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Cheapest With RPM & Dwell",
-    // Specs per the official Amazon listing (no ANENG maker spec page found); CAT III 600V / CAT II 1000V and dial ranges read off the meter face. Photo: Amazon main image of B0DMK53DQC, shows "ANENG SZ26". Amazon-buyable 2026-10-24.
+    // Specs per the official Amazon listing (no ANENG maker spec page found); CAT III 600V / CAT II 1000V and dial ranges read off the meter face. Photo: none. No verified maker photo (checked 2026-12-11: no ANENG maker product page found); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "ANENG SZ26",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71NjO8Jf10L._SL1500_.jpg",
+    image: "",
     rating: 3.9,
     bottomLine: "An old-school manual-range engine analyzer with RPM and dwell for 4, 6 and 8 cylinders, plus a big probe kit.",
     verdict:
@@ -713,10 +713,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Cheapest Glovebox Meter",
-    // Specs per astroai.com (AM33D page: CAT II 600V / CAT III 300V, manual range, 2000 counts, not True RMS) and the official Amazon listing. Photo: Amazon main image of B01ISAMUA6, shows "AstroAI AM33D". Amazon-buyable 2026-10-24.
+    // Specs per astroai.com (AM33D page: CAT II 600V / CAT III 300V, manual range, 2000 counts, not True RMS) and the official Amazon listing. Photo: none. No verified maker photo (checked 2026-12-11: astroai.com's AM33D page loads its gallery by script; the only meter photo in its HTML is a different model); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "AstroAI AM33D",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/71+FegWytVL._SL1500_.jpg",
+    image: "",
     rating: 3.8,
     bottomLine: "A basic manual-range meter for checking battery voltage, fuses and continuity on the road.",
     verdict:
@@ -733,10 +733,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Ultra-Budget Pick",
-    // Specs per the official Amazon listing (accuracy table, CAT III 600V); no KM100 page on kaiweets.com. Photo: Amazon main image of B08CX9W7G3, shows "KAIWEETS KM100". Amazon-buyable 2026-10-24.
+    // Specs per the official Amazon listing (accuracy table, CAT III 600V); no KM100 page on kaiweets.com. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "KAIWEETS KM100",
     verifiedAt: "2026-10-24",
-    image: "https://m.media-amazon.com/images/I/81AI4HcSdBL._SL1500_.jpg",
+    image: "",
     rating: 3.8,
     bottomLine: "A cheap CAT III 600V manual-range meter with a case, good enough for battery voltage and fuse checks.",
     verdict:
@@ -753,10 +753,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Fluke Utility Meter with VCHEK",
-    // Specs per fluke.com (Fluke 113 product/spec page) and the official Amazon listing (B004Q05ODI). Conflict: fluke.com gives IEC 61010-2-033 CAT IV 600 V and the meter is printed "CAT IV 600V", but an Amazon bullet says CAT III 600 V / CAT IV 300 V; we use Fluke. True RMS per the Amazon title and the meter's front label (fluke.com spec page doesn't state it). Photo: Amazon main image of B004Q05ODI, shows "FLUKE 113 TRUE RMS MULTIMETER", VCHEK and LOW IMPEDANCE. Amazon-buyable 2026-10-27.
+    // Specs per fluke.com (Fluke 113 product/spec page) and the official Amazon listing (B004Q05ODI). Conflict: fluke.com gives IEC 61010-2-033 CAT IV 600 V and the meter is printed "CAT IV 600V", but an Amazon bullet says CAT III 600 V / CAT IV 300 V; we use Fluke. True RMS per the Amazon title and the meter's front label (fluke.com spec page doesn't state it). Photo: maker image from https://media.fluke.com/9308ee59-4d6d-4702-848f-b108002ad3f0_original__size.jpg, shows "FLUKE 113 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-27.
     name: "Fluke 113",
     verifiedAt: "2026-10-27",
-    image: "https://m.media-amazon.com/images/I/61L0VkFzIZL._SL1500_.jpg",
+    image: "https://media.fluke.com/9308ee59-4d6d-4702-848f-b108002ad3f0_original__size.jpg",
     rating: 4.4,
     bottomLine: "A 6000-count utility meter built around VCHEK: one LoZ dial position that reads voltage and drops to continuity when the circuit is dead.",
     verdict:
@@ -773,10 +773,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Go/No-Go Electrician Meter",
-    // Specs per fluke.com (Fluke 114 product/spec page) and the official Amazon listing (B000IZ9FD0). fluke.com's overview mentions "current" but its spec table lists no current ranges and the meter has only COM/+ jacks; we treat it as voltage/resistance only. Weight: Fluke 550 g, Amazon 0.51 kg. Photo: Amazon main image of B000IZ9FD0, shows "FLUKE 114 TRUE RMS MULTIMETER", AUTO-V LoZ and CAT III 600V. Amazon-buyable 2026-10-27.
+    // Specs per fluke.com (Fluke 114 product/spec page) and the official Amazon listing (B000IZ9FD0). fluke.com's overview mentions "current" but its spec table lists no current ranges and the meter has only COM/+ jacks; we treat it as voltage/resistance only. Weight: Fluke 550 g, Amazon 0.51 kg. Photo: maker image from https://media.fluke.com/444a1fab-35df-4d92-bbbf-b108002ad581_original__size.jpg, shows "FLUKE 114 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-27.
     name: "Fluke 114",
     verifiedAt: "2026-10-27",
-    image: "https://m.media-amazon.com/images/I/61iC35IcD9L._SL1500_.jpg",
+    image: "https://media.fluke.com/444a1fab-35df-4d92-bbbf-b108002ad581_original__size.jpg",
     rating: 4.5,
     bottomLine: "A True RMS voltage-and-continuity meter with AutoVolt LoZ, made for quick go/no-go checks on 600 V circuits.",
     verdict:
@@ -793,10 +793,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best No-Frills Fluke 170 Series",
-    // Specs per fluke.com (Fluke 175 product/spec page) and the official Amazon listing (B00012Z0UM, "Fluke 175 ESFP"). 6,000 counts and 33-segment bar graph per the Fluke 170 Series detailed specifications (Pub 10824-eng, farnell.com/datasheets/2631819.pdf), which list the backlight on the 177 and 179 only; the photo shows no backlight button. Photo: Amazon main image of B00012Z0UM, shows "FLUKE 175 TRUE RMS MULTIMETER" with test leads and "600V CAT IV / 1000V CAT III". Amazon-buyable 2026-10-27.
+    // Specs per fluke.com (Fluke 175 product/spec page) and the official Amazon listing (B00012Z0UM, "Fluke 175 ESFP"). 6,000 counts and 33-segment bar graph per the Fluke 170 Series detailed specifications (Pub 10824-eng, farnell.com/datasheets/2631819.pdf), which list the backlight on the 177 and 179 only; the photo shows no backlight button. Photo: maker image from https://media.fluke.com/c60d3e93-fa4b-4769-abf2-b108002eca1d_original__size.jpg, shows "FLUKE 175 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-27.
     name: "Fluke 175",
     verifiedAt: "2026-10-27",
-    image: "https://m.media-amazon.com/images/I/71MHzMKDxPL._SL1500_.jpg",
+    image: "https://media.fluke.com/c60d3e93-fa4b-4769-abf2-b108002eca1d_original__size.jpg",
     rating: 4.5,
     bottomLine: "The entry 170-series Fluke: True RMS volts and amps to 10 A, CAT IV 600V and a lifetime warranty, minus the 177's backlight.",
     verdict:
@@ -813,10 +813,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Backlit Everyday Fluke",
-    // Specs per fluke.com (Fluke 177 product/spec page) and the official Amazon listing (B005WFW26S). Amazon's "1.81 g" item weight is a listing error; Fluke states 420 g. Photo: Amazon main image of B005WFW26S, shows "FLUKE 177 TRUE RMS MULTIMETER" with backlight button and "600V CAT IV / 1000V CAT III". Amazon-buyable 2026-10-27.
+    // Specs per fluke.com (Fluke 177 product/spec page) and the official Amazon listing (B005WFW26S). Amazon's "1.81 g" item weight is a listing error; Fluke states 420 g. Photo: maker image from https://media.fluke.com/5fce04ba-759a-4bb6-9b42-b108002df2fa_original__size.jpg, shows "FLUKE 177 TRUE RMS MULTIMETER". Amazon-buyable 2026-10-27.
     name: "Fluke 177",
     verifiedAt: "2026-10-27",
-    image: "https://m.media-amazon.com/images/I/71RYn-8eR1L._SL1500_.jpg",
+    image: "https://media.fluke.com/5fce04ba-759a-4bb6-9b42-b108002df2fa_original__size.jpg",
     rating: 4.6,
     bottomLine: "The middle 170-series meter: 0.09% DC volts, True RMS to 10 A and a backlight, without paying for the 179's thermometer.",
     verdict:
@@ -833,10 +833,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Rugged Industrial Meter",
-    // Specs per fluke.com (Fluke 87V MAX product/spec page) and the official Amazon listing (B07YQSBJSB, bare meter with TL175 leads; B0B6R4J4RP is the MC4/solar lead kit). LoZ isn't listed by Fluke for this model. Photo: Amazon main image of B07YQSBJSB, shows "FLUKE 87V MAX TRUE RMS MULTIMETER", IP67 and "1000V CAT III / 600V CAT IV". Amazon-buyable 2026-10-27.
+    // Specs per fluke.com (Fluke 87V MAX product/spec page) and the official Amazon listing (B07YQSBJSB, bare meter with TL175 leads; B0B6R4J4RP is the MC4/solar lead kit). LoZ isn't listed by Fluke for this model. Photo: maker image from https://media.fluke.com/a3b284ce-d6b9-4952-93e6-b108002edea5_original__size.jpg, shows "FLUKE 87V MAX TRUE RMS MULTIMETER". Amazon-buyable 2026-10-27.
     name: "Fluke 87V MAX",
     verifiedAt: "2026-10-27",
-    image: "https://m.media-amazon.com/images/I/61tdkYzn87L._SL1500_.jpg",
+    image: "https://media.fluke.com/a3b284ce-d6b9-4952-93e6-b108002edea5_original__size.jpg",
     rating: 4.7,
     bottomLine: "The 87V's measurement set in an IP67 case rated for a 4 m drop, with 800-hour AA battery life and a backlit keypad.",
     verdict:
@@ -853,10 +853,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best IP67 Meter for Mining and Field Work",
-    // Specs per fluke.com (Fluke 28 II product/spec page) and the official Amazon listing (B002X9ISWI; listing says the unit ships with a NIST-traceable calibration certificate; sold by a third party). Amazon's "300 g" weight conflicts with Fluke's 698.5 g with holster; we use Fluke. Not the 28 II EX (B00C2DVKPC). Photo: Amazon main image of B002X9ISWI, shows "FLUKE 28 II TRUE RMS MULTIMETER", IP67 and "1000V CAT III / 600V CAT IV". Amazon-buyable 2026-10-27.
+    // Specs per fluke.com (Fluke 28 II product/spec page) and the official Amazon listing (B002X9ISWI; listing says the unit ships with a NIST-traceable calibration certificate; sold by a third party). Amazon's "300 g" weight conflicts with Fluke's 698.5 g with holster; we use Fluke. Not the 28 II EX (B00C2DVKPC). Photo: maker image from https://media.fluke.com/69e99b5a-a40e-4fb3-94f4-b1080044c238_original__size.jpg, shows "FLUKE 28 II TRUE RMS MULTIMETER". Amazon-buyable 2026-10-27.
     name: "Fluke 28 II",
     verifiedAt: "2026-10-27",
-    image: "https://m.media-amazon.com/images/I/71JaS21Kb0L._SL1500_.jpg",
+    image: "https://media.fluke.com/69e99b5a-a40e-4fb3-94f4-b1080044c238_original__size.jpg",
     rating: 4.6,
     bottomLine: "An IP67, MSHA-approved True RMS meter with 87V-class volts accuracy, a low-pass filter and a 3 m drop rating.",
     verdict:
@@ -873,10 +873,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Insulation Multimeter",
-    // Specs per fluke.com (Fluke 1587 FC product/spec page) and the Fluke 1587 FC/1577 technical data sheet (6000-count display), plus the official Amazon listing (B017OVC2UI, bare meter; the I400, 62MAX+ and MDT kits are separate ASINs). fluke.com lists the case as both "soft" and "hard"; Amazon's 1645 g item weight conflicts with Fluke's 550 g. Photo: Amazon main image of B017OVC2UI, shows "FLUKE 1587 FC INSULATION MULTIMETER", INSULATION TEST button and "600V CAT IV / 1000V CAT III". Amazon-buyable 2026-10-27.
+    // Specs per fluke.com (Fluke 1587 FC product/spec page) and the Fluke 1587 FC/1577 technical data sheet (6000-count display), plus the official Amazon listing (B017OVC2UI, bare meter; the I400, 62MAX+ and MDT kits are separate ASINs). fluke.com lists the case as both "soft" and "hard"; Amazon's 1645 g item weight conflicts with Fluke's 550 g. Photo: maker image from https://media.fluke.com/7a15a3b0-2d88-4352-8e92-b1080035aa18_original__size.jpg, shows "FLUKE 1587 FC" (box-contents shot with case, leads and probes). Amazon-buyable 2026-10-27.
     name: "Fluke 1587 FC",
     verifiedAt: "2026-10-27",
-    image: "https://m.media-amazon.com/images/I/71XrB9ZhFwL._SL1500_.jpg",
+    image: "https://media.fluke.com/7a15a3b0-2d88-4352-8e92-b1080035aa18_original__size.jpg",
     rating: 4.6,
     bottomLine: "A True RMS multimeter and 50–1000 V insulation tester in one, with PI/DAR tests and Fluke Connect logging to your phone.",
     verdict:
@@ -893,10 +893,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Rugged Non-RMS Fluke",
-    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-27-ii) and the official Amazon listing (B002X9IPB2, "Fluke 27II AVG Multimeter"). Average responding per the Amazon title/bullet ("AVG multimeter"); fluke.com's spec table doesn't state RMS type. Amazon overview's "Corded Electric" power source conflicts with Fluke's 3 × AA; we use Fluke. Photo: Amazon main image of B002X9IPB2, shows "FLUKE 27 II MULTIMETER", IP67 and "1000V CAT III / 600V CAT IV". Amazon-buyable 2026-10-28 (sold by Amazon.com).
+    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-27-ii) and the official Amazon listing (B002X9IPB2, "Fluke 27II AVG Multimeter"). Average responding per the Amazon title/bullet ("AVG multimeter"); fluke.com's spec table doesn't state RMS type. Amazon overview's "Corded Electric" power source conflicts with Fluke's 3 × AA; we use Fluke. Photo: maker image from https://media.fluke.com/3b338e0b-ab2f-47e1-8335-b108002b1598_original__size.jpg, shows "FLUKE 27 II MULTIMETER". Amazon-buyable 2026-10-28 (sold by Amazon.com).
     name: "Fluke 27 II",
     verifiedAt: "2026-10-28",
-    image: "https://m.media-amazon.com/images/I/61MXAUq8KHL._AC_SL1500_.jpg",
+    image: "https://media.fluke.com/3b338e0b-ab2f-47e1-8335-b108002b1598_original__size.jpg",
     rating: 4.4,
     bottomLine: "The 28 II's IP67, 3 m-drop body with average-responding AC, for harsh sites where the loads are plain sine waves.",
     verdict:
@@ -913,10 +913,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Basic Insulation Multimeter",
-    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/insulation-testers/fluke-1577) and the official Amazon listing (B000VRJFPI). Conflict: an Amazon bullet says "550V and 1000V" test voltages; Fluke, the Amazon description and the dial say 500 V and 1000 V, which we use. fluke.com's spec table also lists 50/100/250 V rows (shared with the 1587), but the 1577 tests only at 500 V and 1000 V. Display count not stated. Photo: Amazon main image of B000VRJFPI, shows "FLUKE 1577 INSULATION MULTIMETER" and the 500 V / 1000 V insulation position. Amazon-buyable 2026-10-28 (Granny's Picks, fulfilled by Amazon; other new offers).
+    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/insulation-testers/fluke-1577) and the official Amazon listing (B000VRJFPI). Conflict: an Amazon bullet says "550V and 1000V" test voltages; Fluke, the Amazon description and the dial say 500 V and 1000 V, which we use. fluke.com's spec table also lists 50/100/250 V rows (shared with the 1587), but the 1577 tests only at 500 V and 1000 V. Display count not stated. Photo: maker image from https://media.fluke.com/f5da69c6-7890-4ce7-820f-b108002de062_original__size.jpg, shows "FLUKE 1577 INSULATION MULTIMETER". Amazon-buyable 2026-10-28 (Granny's Picks, fulfilled by Amazon; other new offers).
     name: "Fluke 1577",
     verifiedAt: "2026-10-28",
-    image: "https://m.media-amazon.com/images/I/51EaCLDWKzL._AC_SL1181_.jpg",
+    image: "https://media.fluke.com/f5da69c6-7890-4ce7-820f-b108002de062_original__size.jpg",
     rating: 4.5,
     bottomLine: "A True RMS multimeter with a 500 V / 1000 V insulation tester built in, for motor, cable and switchgear checks.",
     verdict:
@@ -933,10 +933,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best mA Source Without the 789's Price",
-    // Specs per fluke.com (https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-787b) and the official Amazon listing (B071ZPSQ88). fluke.com doesn't state a built-in 24 V loop supply or HART resistor for the 787B (the 789 has both); simulate mode needs an external 15–48 V supply. Display count not stated. Amazon bullet gives only "CAT III 1000 V"; Fluke and the meter say CAT IV 600V / CAT III 1000V. Photo: Amazon main image of B071ZPSQ88, shows "FLUKE 787B PROCESSMETER" and "OUTPUT 0-24mA SOURCE / SIMULATE". Amazon-buyable 2026-10-28 (buy box seller "Amazan-Warehouse", a third party; other new offers).
+    // Specs per fluke.com (https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-787b) and the official Amazon listing (B071ZPSQ88). fluke.com doesn't state a built-in 24 V loop supply or HART resistor for the 787B (the 789 has both); simulate mode needs an external 15–48 V supply. Display count not stated. Amazon bullet gives only "CAT III 1000 V"; Fluke and the meter say CAT IV 600V / CAT III 1000V. Photo: none. No verified maker photo (checked 2026-12-11: every 787B photo on fluke.com has the model label blurred, so the model can't be read off the device); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-28 (buy box seller "Amazan-Warehouse", a third party; other new offers).
     name: "Fluke 787B",
     verifiedAt: "2026-10-28",
-    image: "https://m.media-amazon.com/images/I/613oILGqB5L._SL1000_.jpg",
+    image: "",
     rating: 4.6,
     bottomLine: "A True RMS ProcessMeter that measures, sources and simulates 0-20 or 4-20 mA, without the 789's built-in loop supply.",
     verdict:
@@ -953,10 +953,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Average-Responding Fluke Workhorse",
-    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-77-iv) and the official Amazon listing (B000U8WQ4U, "Fluke 77-4 Automotive Digital Multimeter"). fluke.com says "Average responding AC measurements", so not True RMS. Warranty, IP and drop not stated on the fluke.com page. Photo: Amazon main image of B000U8WQ4U, shows "FLUKE 77 IV MULTIMETER" and "600V CAT IV / 1000V CAT III". Amazon-buyable 2026-10-28 (ships from Amazon, sold by kandk-co).
+    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-77-iv) and the official Amazon listing (B000U8WQ4U, "Fluke 77-4 Automotive Digital Multimeter"). fluke.com says "Average responding AC measurements", so not True RMS. Warranty, IP and drop not stated on the fluke.com page. Photo: maker image from https://media.fluke.com/be72d543-426c-4505-9f2e-b108002c4e07_original__size.jpg, shows "FLUKE 77 IV MULTIMETER". Amazon-buyable 2026-10-28 (ships from Amazon, sold by kandk-co).
     name: "Fluke 77 IV",
     verifiedAt: "2026-10-28",
-    image: "https://m.media-amazon.com/images/I/61Dk7I2rw-L._SL1500_.jpg",
+    image: "https://media.fluke.com/be72d543-426c-4505-9f2e-b108002c4e07_original__size.jpg",
     rating: 4.3,
     bottomLine: "The updated Fluke 77: a 6000-count, 10 A, 1000 V meter with capacitance and a backlight, but average-responding AC.",
     verdict:
@@ -973,10 +973,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Wireless Fluke Connect Meter",
-    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-3000-fc) and the official Amazon listing (B00JJQ3Y6S). fluke.com lists DC V accuracy as 0.09% + 2 and 0.15% + 2 without mapping them to ranges; we quote the best figure. Current is 400 mA max (no 10 A jack, confirmed on the photo). Drop rating not stated. Temperature needs the separate t3000 FC module. Photo: Amazon main image of B00JJQ3Y6S, shows "FLUKE 3000 FC TRUE RMS MULTIMETER" with TL175 leads and alligator clips. Amazon-buyable 2026-10-28 (sold by Amazon.com).
+    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-3000-fc) and the official Amazon listing (B00JJQ3Y6S). fluke.com lists DC V accuracy as 0.09% + 2 and 0.15% + 2 without mapping them to ranges; we quote the best figure. Current is 400 mA max (no 10 A jack, confirmed on the photo). Drop rating not stated. Temperature needs the separate t3000 FC module. Photo: maker image from https://media.fluke.com/42e50b18-ccca-4e62-964a-b10800453d5c_original__size.jpg, shows "FLUKE 3000 FC TRUE RMS MULTIMETER" with test leads. Amazon-buyable 2026-10-28 (sold by Amazon.com).
     name: "Fluke 3000 FC",
     verifiedAt: "2026-10-28",
-    image: "https://m.media-amazon.com/images/I/81DO0fA5YCL._AC_SL1500_.jpg",
+    image: "https://media.fluke.com/42e50b18-ccca-4e62-964a-b10800453d5c_original__size.jpg",
     rating: 4.4,
     bottomLine: "A True RMS meter that sends readings to the Fluke Connect app and shows up to three wireless modules on its own screen.",
     verdict:
@@ -993,10 +993,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best for 1500 V Solar Strings",
-    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/283-fcpv-solar-digital-multimeter) and the official Amazon listing (B0DGBYD8ZK). KIT: no bare 283 FC is listed on Amazon.com, so this Pick is the 283 FC/PV kit (283 FC meter + a283 FC wireless 60 A AC/DC clamp + MC4 and TL175-HV leads). The meter has no current jacks; current is via the clamp only. Amazon item weight "16 ounces" conflicts with Fluke's 0.7 kg for the meter; we use Fluke. Photo: Amazon main image of B0DGBYD8ZK, a kit shot showing the "FLUKE 283 FC TRUE RMS 1500V MULTIMETER" and the "a283 FC" clamp. Amazon-buyable 2026-10-28 (sold by Amazon.com).
+    // Specs per fluke.com (https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/283-fcpv-solar-digital-multimeter) and the official Amazon listing (B0DGBYD8ZK). KIT: no bare 283 FC is listed on Amazon.com, so this Pick is the 283 FC/PV kit (283 FC meter + a283 FC wireless 60 A AC/DC clamp + MC4 and TL175-HV leads). The meter has no current jacks; current is via the clamp only. Amazon item weight "16 ounces" conflicts with Fluke's 0.7 kg for the meter; we use Fluke. Photo: maker image from https://media.fluke.com/e64429ef-bf9b-4195-b258-b29d01579798_original__size.jpg, shows "FLUKE 283 FC TRUE RMS 1500V MULTIMETER" and the "a283 FC" clamp (kit shot). Amazon-buyable 2026-10-28 (sold by Amazon.com).
     name: "Fluke 283 FC/PV",
     verifiedAt: "2026-10-28",
-    image: "https://m.media-amazon.com/images/I/81xYPvQd-cL._SL1500_.jpg",
+    image: "https://media.fluke.com/e64429ef-bf9b-4195-b258-b29d01579798_original__size.jpg",
     rating: 4.5,
     bottomLine: "A CAT III 1500V True RMS meter and wireless 60 A AC/DC clamp kit with MC4 leads for solar PV strings.",
     verdict:
@@ -1013,10 +1013,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Discontinued Klein CAT IV Meter",
-    // Specs per kleintools.com (https://www.kleintools.com/catalog/multimeters/digital-multimeter-trmslow-impedance-1000v, "This product is no longer in production", successor MM720) and the MM700 instruction manual (MM700_1390112ART_WEB.pdf): 4000 counts, True RMS, CAT IV 600V / CAT III 1000V, 1000 V AC/DC, 400.0 µA to 10.00 A AC/DC, 40 MΩ, 4000 µF, 500 kHz, duty cycle, 0–1500°F, LoZ >3 kΩ (600 V max), AC 50–400 Hz, IP42, 2 m drop, 2 × AAA. Weight conflict: manual 414 g vs Klein page 408 g. NCV and warranty length not stated. Photo: Amazon main image of B018CMKWSC, bezel reads "KLEIN TOOLS MM700". Amazon-buyable 2026-10-29 (third-party seller, low stock).
+    // Specs per kleintools.com (https://www.kleintools.com/catalog/multimeters/digital-multimeter-trmslow-impedance-1000v, "This product is no longer in production", successor MM720) and the MM700 instruction manual (MM700_1390112ART_WEB.pdf): 4000 counts, True RMS, CAT IV 600V / CAT III 1000V, 1000 V AC/DC, 400.0 µA to 10.00 A AC/DC, 40 MΩ, 4000 µF, 500 kHz, duty cycle, 0–1500°F, LoZ >3 kΩ (600 V max), AC 50–400 Hz, IP42, 2 m drop, 2 × AAA. Weight conflict: manual 414 g vs Klein page 408 g. NCV and warranty length not stated. Photo: maker image from https://media.kleintools.io/images/original/klein/mm700.jpg, shows "KLEIN TOOLS MM700". Amazon-buyable 2026-10-29 (third-party seller, low stock).
     name: "Klein Tools MM700",
     verifiedAt: "2026-10-29",
-    image: "https://m.media-amazon.com/images/I/71tvOHHZDDL._SL1500_.jpg",
+    image: "https://media.kleintools.io/images/original/klein/mm700.jpg",
     rating: 4.3,
     bottomLine: "A discontinued Klein CAT IV 600V meter with LoZ, µA ranges and temperature, still sold on Amazon; the MM720 replaces it.",
     verdict:
@@ -1037,10 +1037,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Compact Extech with LoZ and NCV",
-    // Specs per extech.com (https://www.extech.com/products/ex355/), the EX350 Series datasheet (flir.netx.net asset 51819) and the EX35x user manual (V1.5, flir.netx.net asset 49131): True RMS, CAT III 600V, 600 V AC/DC, 600.0 µA to 10.00 A, 60.00 mF, 10 MHz, Type K -40 to 1000°C, LoZ (3 kΩ), LPF for VFD signals, NCV, basic DCV ±0.5%, AC 45–400 Hz, 3-year warranty, 130 h battery. Conflicts: counts 6000 (datasheet) vs 4000 (extech.com table); resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); batteries 2 × AA (manual, datasheet) vs 2 × AAA (extech.com); weight 370 g (datasheet) vs 407 g (manual). IP and drop not stated. Photo: Amazon main image of B01AIUCPM2, meter face reads "EX355". Amazon-buyable 2026-10-29 (ships from Amazon).
+    // Specs per extech.com (https://www.extech.com/products/ex355/), the EX350 Series datasheet (flir.netx.net asset 51819) and the EX35x user manual (V1.5, flir.netx.net asset 49131): True RMS, CAT III 600V, 600 V AC/DC, 600.0 µA to 10.00 A, 60.00 mF, 10 MHz, Type K -40 to 1000°C, LoZ (3 kΩ), LPF for VFD signals, NCV, basic DCV ±0.5%, AC 45–400 Hz, 3-year warranty, 130 h battery. Conflicts: counts 6000 (datasheet) vs 4000 (extech.com table); resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); batteries 2 × AA (manual, datasheet) vs 2 × AAA (extech.com); weight 370 g (datasheet) vs 407 g (manual). IP and drop not stated. Photo: none. No verified maker photo (checked 2026-12-11: extech.com and flir.com refuse automated requests (HTTP 403), so the photo couldn't be downloaded and checked); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-29 (ships from Amazon).
     name: "Extech EX355",
     verifiedAt: "2026-10-29",
-    image: "https://m.media-amazon.com/images/I/61FuqFbbnJL._SL1500_.jpg",
+    image: "",
     rating: 4.4,
     bottomLine: "A compact True RMS meter with LoZ, a low-pass filter, NCV, µA ranges and temperature, rated CAT III 600V.",
     verdict:
@@ -1057,10 +1057,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Waterproof Industrial Extech",
-    // Specs per extech.com (https://www.extech.com/products/ex505a/), the EX5xxA Series datasheet (Rev. 1/24/24, flir.netx.net asset 61332) and the EX505A user manual (flir.netx.net asset 62804): 6000 counts, True RMS, CAT IV 600V / CAT III 1000V (manual), 1000 V AC/DC, DC V ±(0.5% + 5), 600.0 µA to 10.00 A, 60 MΩ, 99.99 mF, frequency to 10 MHz, Type K -20 to 760°C (supplied probe rated 250°C), AC V bandwidth 50 Hz–1 kHz sine or 50/60 Hz all waveforms, one 9 V, IP67, 2 m drop, 365 g, 3-year warranty. Datasheet: LoZ and low-pass filter "--" on the EX505A (EX520A/EX530A only). Conflicts: resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); a datasheet bullet says 0.09% accuracy while its table says ±0.5% (we use the manual's ±(0.5% + 5)). NCV not stated. Photo: Amazon main image of B0D42GP9J8, kit shot, meter reads "EX505A". Amazon-buyable 2026-10-29 (FBA, low stock).
+    // Specs per extech.com (https://www.extech.com/products/ex505a/), the EX5xxA Series datasheet (Rev. 1/24/24, flir.netx.net asset 61332) and the EX505A user manual (flir.netx.net asset 62804): 6000 counts, True RMS, CAT IV 600V / CAT III 1000V (manual), 1000 V AC/DC, DC V ±(0.5% + 5), 600.0 µA to 10.00 A, 60 MΩ, 99.99 mF, frequency to 10 MHz, Type K -20 to 760°C (supplied probe rated 250°C), AC V bandwidth 50 Hz–1 kHz sine or 50/60 Hz all waveforms, one 9 V, IP67, 2 m drop, 365 g, 3-year warranty. Datasheet: LoZ and low-pass filter "--" on the EX505A (EX520A/EX530A only). Conflicts: resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); a datasheet bullet says 0.09% accuracy while its table says ±0.5% (we use the manual's ±(0.5% + 5)). NCV not stated. Photo: none. No verified maker photo (checked 2026-12-11: extech.com and flir.com refuse automated requests (HTTP 403), so the photo couldn't be downloaded and checked); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-29 (FBA, low stock).
     name: "Extech EX505A",
     verifiedAt: "2026-10-29",
-    image: "https://m.media-amazon.com/images/I/81j65gtuErL._SL1500_.jpg",
+    image: "",
     rating: 4.5,
     bottomLine: "An IP67, CAT IV 600V True RMS meter that survives a 2 m drop, with µA to 10 A and temperature, but no LoZ or filter.",
     verdict:
@@ -1077,10 +1077,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Extech for Microamps and Temperature",
-    // Specs per extech.com (https://www.extech.com/products/ex430a/), the EX400A Series datasheet (Rev. 1/9/18, flir.netx.net asset 51812) and the EX430A user manual (v6.0 7/16, flir.netx.net asset 67303): 4000 counts, True RMS, autoranging, CAT III 600V, 600 V AC/DC, 400 µA to 10 A ranges at 0.1 µA resolution, 40 MΩ, 100 µF, 10 MHz, duty cycle 0.1–99.9%, Type K -20 to 750°C, DC V ±(0.3% + 2) on 400 mV, ACV bandwidth 50 Hz–1 kHz, one 9 V, 342 g with holster. Conflicts: resistance 40 MΩ (datasheet) vs 20 MΩ (extech.com table); DCV ±0.3% (datasheet, manual 400 mV range) vs ±0.5% (extech.com); warranty 1 year (manual) vs 2 years (extech.com) vs 3 years (datasheet). LoZ, NCV and logging not stated. Photo: Amazon main image of B0000WU1AC, meter face reads "EX430A" and "CAT III 600V". Amazon-buyable 2026-10-29 (FBA).
+    // Specs per extech.com (https://www.extech.com/products/ex430a/), the EX400A Series datasheet (Rev. 1/9/18, flir.netx.net asset 51812) and the EX430A user manual (v6.0 7/16, flir.netx.net asset 67303): 4000 counts, True RMS, autoranging, CAT III 600V, 600 V AC/DC, 400 µA to 10 A ranges at 0.1 µA resolution, 40 MΩ, 100 µF, 10 MHz, duty cycle 0.1–99.9%, Type K -20 to 750°C, DC V ±(0.3% + 2) on 400 mV, ACV bandwidth 50 Hz–1 kHz, one 9 V, 342 g with holster. Conflicts: resistance 40 MΩ (datasheet) vs 20 MΩ (extech.com table); DCV ±0.3% (datasheet, manual 400 mV range) vs ±0.5% (extech.com); warranty 1 year (manual) vs 2 years (extech.com) vs 3 years (datasheet). LoZ, NCV and logging not stated. Photo: none. No verified maker photo (checked 2026-12-11: extech.com and flir.com refuse automated requests (HTTP 403), so the photo couldn't be downloaded and checked); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-29 (FBA).
     name: "Extech EX430A",
     verifiedAt: "2026-10-29",
-    image: "https://m.media-amazon.com/images/I/516of-rP3YL._SL1500_.jpg",
+    image: "",
     rating: 4.2,
     bottomLine: "A 4000-count True RMS Extech with 0.1 µA resolution, temperature and 10 MHz frequency, rated CAT III 600V.",
     verdict:
@@ -1097,10 +1097,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Hioki for Drives and Instrumentation",
-    // Specs per hioki.com (https://www.hioki.com/sg-en/products/testers/dmm-3/id_5777) and the Hioki DT4200 series brochure (https://www.hioki.com/sg-en/download/32992): 6000 counts, True RMS, CAT IV 600V / CAT III 1000V, 1000 V AC/DC, DC V ±(0.3% rdg + 3 dgt), DC A 60.00 mA to 10.00 A, AC A 600.0 mA to 10.00 A (no µA), 60 MΩ, 10.00 mF, frequency to 99.99 kHz, no temperature, AUTO V low-impedance mode (900 kΩ), AC voltage detection (Hi 40–600 V, Lo 80–600 V), low-pass filter (digital, 100/500 Hz pass-band), 4–20 mA percentage display, AC clamp input with optional probes (10–1000 A), USB via optional DT4900-01, 4 × AAA (LR03), about 130 h, 390 g with batteries and holster, IP40 (operating), drop proof (height not stated), operating -25 to 65°C, 3-year warranty. Brochure DC A table has a DT4256-only footnote of ±(1.8% rdg + 15 dgt) whose range is ambiguous. Photo: Amazon main image of B011DESFZS, meter reads "DT4256 DIGITAL MULTIMETER", "CAT IV 600V CAT III 1000V". Amazon-buyable 2026-10-29 (FBA, low stock).
+    // Specs per hioki.com (https://www.hioki.com/sg-en/products/testers/dmm-3/id_5777) and the Hioki DT4200 series brochure (https://www.hioki.com/sg-en/download/32992): 6000 counts, True RMS, CAT IV 600V / CAT III 1000V, 1000 V AC/DC, DC V ±(0.3% rdg + 3 dgt), DC A 60.00 mA to 10.00 A, AC A 600.0 mA to 10.00 A (no µA), 60 MΩ, 10.00 mF, frequency to 99.99 kHz, no temperature, AUTO V low-impedance mode (900 kΩ), AC voltage detection (Hi 40–600 V, Lo 80–600 V), low-pass filter (digital, 100/500 Hz pass-band), 4–20 mA percentage display, AC clamp input with optional probes (10–1000 A), USB via optional DT4900-01, 4 × AAA (LR03), about 130 h, 390 g with batteries and holster, IP40 (operating), drop proof (height not stated), operating -25 to 65°C, 3-year warranty. Brochure DC A table has a DT4256-only footnote of ±(1.8% rdg + 15 dgt) whose range is ambiguous. Photo: maker image from https://www.hioki.com/system/files/image/2021-06/DT4256_1__0.png, shows "HIOKI ... True RMS DT4256 DIGITAL MULTIMETER ... CAT IV 600V CAT III 1000V". Amazon-buyable 2026-10-29 (FBA, low stock).
     name: "Hioki DT4256",
     verifiedAt: "2026-10-29",
-    image: "https://m.media-amazon.com/images/I/517kAPWSe5L._SL1500_.jpg",
+    image: "https://www.hioki.com/system/files/image/2021-06/DT4256_1__0.png",
     rating: 4.6,
     bottomLine: "A CAT IV 600V Hioki with a low-pass filter, AUTO V low-impedance mode, voltage detection and a 4–20 mA percent display.",
     verdict:
@@ -1117,10 +1117,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Standalone Insulation Tester",
-    // Specs per fluke.com (Fluke 1507 product page and spec table, checked 2026-11-28): insulation test 50/100/250/500/1000 V (+20% / -0%), 0.01 MΩ to 10 GΩ, accuracy ±(3% + 5) at 50/100 V, ±(1.5% + 5) at 250/500 V and at 1000 V to 2000 MΩ, ±(10% + 3) above 2000 MΩ; 1 mA nominal test current; max capacitive load 1 µF; auto discharge <0.5 s for 1 µF or less; test inhibited above 30 V; automatic PI and DAR; Compare (pass/fail); earth bond 20.00 Ω to 20.00 kΩ, ±(1.5% + 3), >200 mA, open-circuit 4-8 V; AC/DC volts 600.0 V range, ±(2% + 3) at 50-400 Hz, 3 MΩ input; remote probe included; CAT IV 600V; IP40; 4 × AA, at least 1000 insulation tests and 2500 earth-bond measurements; 5.0 x 10.0 x 20.3 cm; 550 g; one-year warranty. Not a multimeter: no current, capacitance or frequency. Photo: Amazon main image of B000X4O9WI, shows "FLUKE 1507 INSULATION TESTER". Amazon-buyable 2026-11-28.
+    // Specs per fluke.com (Fluke 1507 product page and spec table, checked 2026-11-28): insulation test 50/100/250/500/1000 V (+20% / -0%), 0.01 MΩ to 10 GΩ, accuracy ±(3% + 5) at 50/100 V, ±(1.5% + 5) at 250/500 V and at 1000 V to 2000 MΩ, ±(10% + 3) above 2000 MΩ; 1 mA nominal test current; max capacitive load 1 µF; auto discharge <0.5 s for 1 µF or less; test inhibited above 30 V; automatic PI and DAR; Compare (pass/fail); earth bond 20.00 Ω to 20.00 kΩ, ±(1.5% + 3), >200 mA, open-circuit 4-8 V; AC/DC volts 600.0 V range, ±(2% + 3) at 50-400 Hz, 3 MΩ input; remote probe included; CAT IV 600V; IP40; 4 × AA, at least 1000 insulation tests and 2500 earth-bond measurements; 5.0 x 10.0 x 20.3 cm; 550 g; one-year warranty. Not a multimeter: no current, capacitance or frequency. Photo: maker image from https://media.fluke.com/2882fbd6-a477-4823-8210-b108002ddc22_original__size.jpg, shows "FLUKE 1507 INSULATION TESTER". Amazon-buyable 2026-11-28.
     name: "Fluke 1507",
     verifiedAt: "2026-11-28",
-    image: "https://m.media-amazon.com/images/I/71XfpQSOSrL._AC_SL1500_.jpg",
+    image: "https://media.fluke.com/2882fbd6-a477-4823-8210-b108002ddc22_original__size.jpg",
     rating: 4.5,
     bottomLine: "A dedicated 50–1000 V insulation tester reading to 10 GΩ, with PI/DAR, pass/fail compare and a 200 mA earth-bond test.",
     verdict:
@@ -1137,10 +1137,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Compact AC/DC Clamp",
-    // Specs per fluke.com (Fluke 325 product page and spec table, checked 2026-11-28): True RMS; AC current 40.00 / 400.0 A, ±(2% + 5) 45-65 Hz, ±(2.5% + 5) 65-400 Hz; DC current 40.00 / 400.0 A, ±(2% + 5); AC V 600.0 V ±(1.5% + 5); DC V 600.0 V ±(1.0% + 5); resistance 400.0 Ω / 4000 Ω / 40.00 kΩ ±(1.0% + 5); continuity ≤30 Ω; capacitance to 1000 µF; frequency 5.0-500.0 Hz; contact temperature -10.0 to 400.0 °C with Type K thermocouple included; max wire 30 mm (600 MCM); backlight, hold, Min/Max; CAT III 600V / CAT IV 300V; 2 × AAA; 207 x 75 x 34 mm; 283 g; two-year warranty; TL75 leads and soft case included. Display counts and battery life not stated. Photo: Amazon main image of B0091EXB2A, shows "FLUKE 325 TRUE RMS CLAMP METER". Amazon-buyable 2026-11-28.
+    // Specs per fluke.com (Fluke 325 product page and spec table, checked 2026-11-28): True RMS; AC current 40.00 / 400.0 A, ±(2% + 5) 45-65 Hz, ±(2.5% + 5) 65-400 Hz; DC current 40.00 / 400.0 A, ±(2% + 5); AC V 600.0 V ±(1.5% + 5); DC V 600.0 V ±(1.0% + 5); resistance 400.0 Ω / 4000 Ω / 40.00 kΩ ±(1.0% + 5); continuity ≤30 Ω; capacitance to 1000 µF; frequency 5.0-500.0 Hz; contact temperature -10.0 to 400.0 °C with Type K thermocouple included; max wire 30 mm (600 MCM); backlight, hold, Min/Max; CAT III 600V / CAT IV 300V; 2 × AAA; 207 x 75 x 34 mm; 283 g; two-year warranty; TL75 leads and soft case included. Display counts and battery life not stated. Photo: maker image from https://media.fluke.com/f713fa00-6533-4029-96ce-b108002e0aa5_original__size.jpg, shows "FLUKE 325 TRUE RMS CLAMP METER". Amazon-buyable 2026-11-28.
     name: "Fluke 325",
     verifiedAt: "2026-11-28",
-    image: "https://m.media-amazon.com/images/I/51VwXbOhWjL._SL1500_.jpg",
+    image: "https://media.fluke.com/f713fa00-6533-4029-96ce-b108002e0aa5_original__size.jpg",
     rating: 4.6,
     bottomLine: "Fluke's smallest AC/DC clamp: 400 A both ways, plus temperature, capacitance, frequency and Min/Max in 283 g.",
     verdict:
@@ -1157,10 +1157,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best 600 A Wireless Clamp",
-    // Specs per fluke.com (Fluke 375 FC product page and spec table, checked 2026-11-28): True RMS; AC current (jaw) 600.0 A, ±(2% + 5) 10-100 Hz, ±(2.5% + 5) 100-500 Hz; DC current 600.0 A ±(2% + 5); AC to 2500 A with the optional iFlex probe (not included), ±(3% + 5) 5-500 Hz; AC V 1000 V ±(1.5% + 5) 20-500 Hz; DC V 1000 V ±(1% + 5); mV DC 500.0 mV; resistance 60 kΩ ±(1% + 5); capacitance 1000 µF ±(1% + 4); frequency 5.0-500.0 Hz; Min/Max/Avg and inrush; VFD low-pass filter; jaw opening 34 mm; Fluke Connect over Bluetooth; CAT III 1000V / CAT IV 600V; IP30 (non-operating); 2 × AA; 249 x 85 x 45 mm; 395 g; three-year warranty; TL75 leads and soft case included. No temperature function; display counts, LoZ and battery life not stated. Photo: Amazon main image of B017OVC1U4, shows "FLUKE 375 FC TRMS CLAMP METER". Amazon-buyable 2026-11-28.
+    // Specs per fluke.com (Fluke 375 FC product page and spec table, checked 2026-11-28): True RMS; AC current (jaw) 600.0 A, ±(2% + 5) 10-100 Hz, ±(2.5% + 5) 100-500 Hz; DC current 600.0 A ±(2% + 5); AC to 2500 A with the optional iFlex probe (not included), ±(3% + 5) 5-500 Hz; AC V 1000 V ±(1.5% + 5) 20-500 Hz; DC V 1000 V ±(1% + 5); mV DC 500.0 mV; resistance 60 kΩ ±(1% + 5); capacitance 1000 µF ±(1% + 4); frequency 5.0-500.0 Hz; Min/Max/Avg and inrush; VFD low-pass filter; jaw opening 34 mm; Fluke Connect over Bluetooth; CAT III 1000V / CAT IV 600V; IP30 (non-operating); 2 × AA; 249 x 85 x 45 mm; 395 g; three-year warranty; TL75 leads and soft case included. No temperature function; display counts, LoZ and battery life not stated. Photo: maker image from https://media.fluke.com/6cdecd59-cb0b-43ed-aafa-b108002e1b3d_original__size.jpg, shows "FLUKE 375 FC TRMS CLAMP METER". Amazon-buyable 2026-11-28.
     name: "Fluke 375 FC",
     verifiedAt: "2026-11-28",
-    image: "https://m.media-amazon.com/images/I/51EnuC3a1vL._SL1500_.jpg",
+    image: "https://media.fluke.com/6cdecd59-cb0b-43ed-aafa-b108002e1b3d_original__size.jpg",
     rating: 4.6,
     bottomLine: "A 600 A AC/DC clamp rated to 1000 V with inrush, a VFD filter and Fluke Connect logging; iFlex extends it to 2500 A.",
     verdict:
@@ -1177,10 +1177,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best High-Current Clamp with iFlex",
-    // Specs per fluke.com (Fluke 376 FC product page and spec table, checked 2026-11-28): True RMS; AC current (jaw) 999.9 A, ±(2% + 5) 10-100 Hz, ±(2.5% + 5) 100-500 Hz; DC current 999.9 A ±(2% + 5); iFlex AC to 2500 A, ±(3% + 5) 5-500 Hz, iFlex probe included (18 in or 36 in by model); AC V 1000 V ±(1% + 5) 20-500 Hz; DC V 1000 V ±(1% + 5); mV DC 500.0 mV; resistance 60 kΩ ±(1% + 5); capacitance 1000 µF ±(1% + 4); frequency 5.0-500.0 Hz; inrush and Min/Max/Avg; low-pass (VFD) filter; jaw opening 34 mm; Fluke Connect over Bluetooth; CAT III 1000V / CAT IV 600V; IP30 (non-operating); 2 × AA; 249 x 85 x 45 mm; 395 g; TL75 leads, TPAK magnetic strap and soft case included. Warranty, temperature function, display counts and battery life not stated on the product page. Photo: Amazon main image of B017OVC2QM, shows "FLUKE 376 FC TRMS CLAMP METER" and "1000A" on the jaw. Amazon-buyable 2026-11-28.
+    // Specs per fluke.com (Fluke 376 FC product page and spec table, checked 2026-11-28): True RMS; AC current (jaw) 999.9 A, ±(2% + 5) 10-100 Hz, ±(2.5% + 5) 100-500 Hz; DC current 999.9 A ±(2% + 5); iFlex AC to 2500 A, ±(3% + 5) 5-500 Hz, iFlex probe included (18 in or 36 in by model); AC V 1000 V ±(1% + 5) 20-500 Hz; DC V 1000 V ±(1% + 5); mV DC 500.0 mV; resistance 60 kΩ ±(1% + 5); capacitance 1000 µF ±(1% + 4); frequency 5.0-500.0 Hz; inrush and Min/Max/Avg; low-pass (VFD) filter; jaw opening 34 mm; Fluke Connect over Bluetooth; CAT III 1000V / CAT IV 600V; IP30 (non-operating); 2 × AA; 249 x 85 x 45 mm; 395 g; TL75 leads, TPAK magnetic strap and soft case included. Warranty, temperature function, display counts and battery life not stated on the product page. Photo: maker image from https://media.fluke.com/e4e8693a-6956-4629-b009-b108002e8701_original__size.jpg, shows "FLUKE 376 FC TRMS CLAMP METER" (box-contents shot with iFlex probe, case and leads). Amazon-buyable 2026-11-28.
     name: "Fluke 376 FC",
     verifiedAt: "2026-11-28",
-    image: "https://m.media-amazon.com/images/I/512K1hD6xaL._SL1500_.jpg",
+    image: "https://media.fluke.com/e4e8693a-6956-4629-b009-b108002e8701_original__size.jpg",
     rating: 4.6,
     bottomLine: "A 999.9 A AC/DC clamp rated CAT IV 600V, shipped with an iFlex probe for AC current to 2500 A and Fluke Connect logging.",
     verdict:

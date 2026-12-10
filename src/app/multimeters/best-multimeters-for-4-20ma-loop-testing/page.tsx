@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "The best multimeters for 4-20mA loop testing, ranked on mA resolution, percent of span, loop power, source and simulate modes, and clamp-on reading.",
   path: "/multimeters/best-multimeters-for-4-20ma-loop-testing",
-  image: "https://m.media-amazon.com/images/I/71dt8oDb+JL._SL1500_.jpg",
+  image: "https://media.fluke.com/52ef16ff-4507-42ac-8d77-b108002bce14_original__size.jpg",
 });
 
 const all = getAllPicks("multimeters");

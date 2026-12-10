@@ -13,7 +13,6 @@ export const metadata = buildMetadata({
   description:
     "The best multimeters for measuring low resistance, from 2-wire meters with milliohm ranges and lead zeroing to 4-wire micro-ohm meters for shunts and windings.",
   path: "/multimeters/best-multimeters-for-measuring-low-resistance",
-  image: "https://m.media-amazon.com/images/I/71LKJXNQ5CL._SL1500_.jpg",
 });
 
 const all = getAllPicks("multimeters");

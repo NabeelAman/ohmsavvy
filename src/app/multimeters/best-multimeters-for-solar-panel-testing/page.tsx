@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
   description:
     "The best multimeters for solar panel testing, ranked on DC voltage and CAT ratings for PV strings, DC clamp current for Isc, logging and field toughness.",
   path: "/multimeters/best-multimeters-for-solar-panel-testing",
-  image: "https://m.media-amazon.com/images/I/51EtT0H8l2L._SL1500_.jpg",
+  image: "https://media.fluke.com/1b90e1d8-510a-4ae8-9e32-b108002e2413_original__size.jpg",
 });
 
 const all = getAllPicks("multimeters");

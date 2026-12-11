@@ -11,7 +11,7 @@
 // Rise-time figures use the standard 0.35/bandwidth approximation and are labeled approximate.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -74,9 +74,9 @@ const comparison: ProductComparisonContent = {
   heading: "Siglent SDS1104X-E vs Siglent SDS1202X-E",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Siglent SDS1104X-E vs Siglent SDS1202X-E is a straight trade between channels and bandwidth inside the same X-E family. Both share 1 GSa/s, 14 Mpts, 100,000 waveforms per second and standard serial decoding. The SDS1104X-E gives you four channels at 100 MHz plus the MSO and Bode-plot options; the SDS1202X-E doubles the bandwidth to 200 MHz on two channels. Most buyers are better served by four channels; buy the 200 MHz model only if fast edges are your daily work.",
+    "Count your signals before you count megahertz. If you regularly need three or more inputs at once, or want a logic analyzer or Bode plot later, the four-channel SDS1104X-E is the right X-E; if your work is two signals with edges faster than about 5 ns, the 200 MHz SDS1202X-E draws them far more faithfully. Everything else, from 1 GSa/s and 14 Mpts to 100,000 wfm/s and standard decode, is shared.",
   a: {
     pick: picks.find((p) => p.name === "Siglent SDS1104X-E")!,
     reviewHref: "/oscilloscopes/siglent-sds1104x-e-review",
@@ -85,6 +85,7 @@ const comparison: ProductComparisonContent = {
       "You need to watch three or four signals at once, such as SPI plus a reset line",
       "You may add the 16-channel MSO option later",
       "You want Bode plots of filters and amplifiers with a Siglent generator",
+      "Your fastest edges are 10 ns or slower, where 100 MHz adds only about 6% to the displayed rise time",
     ],
   },
   b: {
@@ -94,6 +95,7 @@ const comparison: ProductComparisonContent = {
       "Edge speed matters more than channel count, as in switching supplies",
       "Two channels plus an external trigger input cover your work",
       "You don't need the MSO or Bode-plot options",
+      "You measure 2 ns to 5 ns edges from fast logic or modern switching stages",
     ],
   },
   extraSpecs: [
@@ -115,6 +117,7 @@ const comparison: ProductComparisonContent = {
     "Siglent offers the 16-channel MSO, Bode plot and Wi-Fi only on the four-channel X-E models.",
     "Both reach 1 GSa/s and drop to 500 MSa/s per channel when channels share an ADC.",
     "Memory, waveform rate, display size, triggers and the standard decode list are the same on both.",
+    "Approximate front-end rise time: about 1.75 ns on the SDS1202X-E against about 3.5 ns on the SDS1104X-E (0.35 ÷ bandwidth).",
   ],
   sections: (
     <>
@@ -208,6 +211,39 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
+        <h2 className="text-2xl font-semibold mb-4">How much each scope slows edges of different speeds</h2>
+        <p className="text-muted leading-7 mb-4">
+          The same root-sum-of-squares estimate shows where the 200 MHz model starts to matter. The table runs it
+          for four illustrative edge speeds, from a sluggish GPIO pin to a fast logic or GaN switching edge. The
+          percentage is how much slower each scope draws the edge than it really is.
+        </p>
+        <DataTable
+          head={["Real edge (illustrative)", "Typical source", "Shown on SDS1104X-E", "Shown on SDS1202X-E"]}
+          rows={[
+            ["20 ns", "Slow microcontroller GPIO", "≈20.3 ns (+1.5%)", "≈20.1 ns (+0.4%)"],
+            ["10 ns", "Typical 3.3 V logic", "≈10.6 ns (+6%)", "≈10.2 ns (+1.5%)"],
+            ["5 ns", "Fast CMOS, SPI at speed", "≈6.1 ns (+22%)", "≈5.3 ns (+6%)"],
+            ["2 ns", "Fast logic, GaN switch node", "≈4.0 ns (+102%)", "≈2.7 ns (+33%)"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Read across the rows and the decision becomes concrete. Down to about 10 ns, both scopes report edges
+          within a few percent and the SDS1104X-E&apos;s extra channels are worth more. At 5 ns the 100 MHz model
+          starts to flatter slow designs, and at 2 ns it roughly doubles the edge, which can hide the overshoot and
+          ringing you were looking for. If you work at that speed every day, even the SDS1202X-E is near its limit
+          and a faster scope belongs on the list.
+        </p>
+        <div className="mt-4">
+          <Callout title="Fast edges often live on mains-powered boards">
+            The 2 ns and 5 ns cases above usually come from switching supplies, and many of those run from rectified
+            mains. Both X-E models earth their probe grounds through the power cord, so probing the primary side
+            with a ground clip shorts it through the scope. Probe only the isolated low-voltage side, use a
+            differential probe for anything else, and leave repairs inside mains equipment to a qualified technician.
+          </Callout>
+        </div>
+      </section>
+
+      <section>
         <h2 className="text-2xl font-semibold mb-4">SDS1104X-E vs SDS1202X-E: which should you buy?</h2>
         <DataTable
           head={["Project", "Better fit", "Why"]}
@@ -274,9 +310,9 @@ const comparison: ProductComparisonContent = {
         "Yes. Both reach 1 GSa/s and run at 500 MSa/s per channel when the channels sharing an ADC are both on. That gives about 10 samples per cycle of a 50 MHz signal on either model. The difference between them is analog bandwidth, not sampling, so the same signal is sampled equally well on both.",
     },
     {
-      question: "Is serial decoding standard on both Siglent X-E models?",
+      question: "Does the SDS1202X-E's EXT input work as a third channel?",
       answer:
-        "Yes. Siglent lists I2C, SPI, UART/RS232, CAN and LIN trigger and decode as free, standard features across the SDS1000X-E series, so neither model needs a paid license. On the four-channel model you can show the clock, data and chip-select lines of an SPI bus at once while decoding.",
+        "Siglent lists it as an external trigger input, not as an analog channel, so treat it as a way to trigger rather than a third trace. Its use is triggering from a gate drive, sync pulse or generator output while both analog channels watch other points. If you need to see a third waveform, the four-channel SDS1104X-E is the model that does it.",
     },
     {
       question: "Which has more memory, the SDS1104X-E or SDS1202X-E?",
@@ -284,9 +320,9 @@ const comparison: ProductComparisonContent = {
         "They match. Siglent lists 14 Mpts when a channel has an ADC's memory to itself and 7 Mpts per channel when channels share it. At 500 MSa/s, 7 Mpts holds 14 ms of signal, enough for a full UART frame or a power-up sequence. Both also keep up to 80,000 history frames.",
     },
     {
-      question: "Is 100 MHz enough for Arduino and Raspberry Pi work?",
+      question: "Can the SDS1202X-E use Siglent's USB signal generator module?",
       answer:
-        "For most microcontroller buses, yes. I2C, UART and typical SPI clocks run well under 50 MHz, and a 100 MHz scope draws their edges with little distortion. Fast edges on high-speed SPI or SDIO benefit from more bandwidth. Our Arduino scope guide explains how bandwidth relates to the signals you'll measure.",
+        "Siglent's own sources disagree. The data-sheet notes behind our product records list the USB AWG module for the four-channel X-E models only, while the series page lists the SAG1021I as an accessory without splitting it by model. Ask Siglent or the seller to confirm before buying the SDS1202X-E with a generator module in mind; the SDS1104X-E supports it in both sources.",
     },
   ],
   roundup: { label: "See the full oscilloscope roundup", href: "/oscilloscopes/best-beginner-oscilloscopes" },

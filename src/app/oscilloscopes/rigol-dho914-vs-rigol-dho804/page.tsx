@@ -98,8 +98,9 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DHO914 vs Rigol DHO804",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Rigol DHO914 vs Rigol DHO804 is a choice inside one family. Both are four-channel, 12-bit Rigol scopes with a 7-inch 1024 × 600 touchscreen, 1.25 GSa/s on one channel and USB-C power. The DHO914 adds 55 MHz of bandwidth (125 MHz against 70 MHz), twice the memory, LIN decoding and 16 digital channels that work once you buy Rigol's PLA2216 logic probe. This page sets out what those extras do and who actually needs them.",
+    "Stay with the Rigol DHO804 unless one of four upgrades maps to a real project: the DHO914 adds 125 MHz instead of 70 MHz, twice the memory (50 Mpts against 25 Mpts), LIN decoding and 16 digital channels that need the separately sold PLA2216 probe. Everything else, from the 12-bit converter and 1.25 GSa/s sample rate to the 7-inch touchscreen and USB-C power, is shared.",
   a: {
     pick: dho914,
     imageAlt: "Rigol DHO914 125 MHz four-channel 12-bit oscilloscope, front panel",
@@ -223,10 +224,9 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">What the extra 55 MHz really buys</h2>
         <p className="text-muted leading-7 mb-4">
-          A scope&apos;s bandwidth figure marks where a sine wave has already dropped to about 70% of its true
-          amplitude, so you want comfortable margin above the fastest signal you care about. Using the usual rule of
-          keeping the signal three to five times below the rating, the DHO804 is accurate up to roughly 14 to 23 MHz
-          and the DHO914 up to roughly 25 to 42 MHz. Our{" "}
+          Translate each rating into the signals it handles well by dividing it by three to five. That gives the
+          DHO804 a working range of roughly 14 to 23 MHz and the DHO914 roughly 25 to 42 MHz, so the step up roughly
+          doubles the clocks you can view with their shape intact. Our{" "}
           <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
             oscilloscope bandwidth explainer
           </Link>{" "}
@@ -255,8 +255,8 @@ const comparison: ProductComparisonContent = {
         <Figure
           caption={
             <>
-              Samples per cycle of a sine at each scope&apos;s rated bandwidth, computed from Rigol&apos;s sample rates.
-              Two samples per cycle is the theoretical minimum.
+              How many samples land in one cycle when the input sits right at the rated bandwidth, by channels in use
+              (our division of Rigol&apos;s figures). Two per cycle is the Nyquist floor.
             </>
           }
         >
@@ -315,12 +315,40 @@ const comparison: ProductComparisonContent = {
             memory, LIN and the option of 16 logic channels. If none of those four maps to a real project, buy the
             DHO804.
           </KeyIdea>
-          <Callout title="Probing mains-powered gear">
-            The probe ground on either scope connects to the instrument&apos;s ground, which is normally earthed
-            through its power adapter or anything else it is plugged into. Never clip it to a mains-referenced point;
-            use a differential probe or an isolated setup for that work.
+          <Callout title="USB-C power doesn't mean floating">
+            Both scopes run from a 15 V USB-C adapter, which makes battery-pack operation tempting for field work. Even
+            then, assume the four probe grounds are common (the Rigol specs we checked list no channel isolation), and the HDMI, LAN or USB cables you connect can bring
+            earth back in. Treat every ground clip as common and earthed, and use a differential probe for anything
+            mains-referenced, such as a motor drive&apos;s DC bus.
           </Callout>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Two bench jobs, with the arithmetic</h2>
+        <h3 className="text-lg font-semibold mb-2">Reading a 25 MHz SPI flash chip on all four channels</h3>
+        <p className="text-muted leading-7 mb-4">
+          Put chip select, clock, MOSI and MISO on the four analog inputs. Both scopes now sample at 312.5 MSa/s per
+          channel, 12.5 samples per 25 MHz clock cycle (25 MHz is an illustrative but common flash speed). What differs
+          is the clock&apos;s shape: its third harmonic sits at 75 MHz, just past the DHO804&apos;s 70 MHz rating and
+          well inside the DHO914&apos;s 125 MHz. The DHO804 will draw the clock as a rounded, nearly sinusoidal wave,
+          fine for counting bits and decoding but poor for judging edge timing; the DHO914 keeps more of the square
+          shape. The DHO914 also has a cleaner route: move the four SPI lines onto the PLA2216&apos;s digital inputs
+          and keep the analog channels for the supply rail and the reset pin. <strong>DHO914.</strong>
+        </p>
+        <h3 className="text-lg font-semibold mb-2">Catching a 3.3 V brown-out when a motor starts</h3>
+        <p className="text-muted leading-7 mb-4">
+          Say the dip and recovery last about 30 ms (illustrative). With one channel on and a single-shot trigger set
+          just below 3.3 V, the DHO914&apos;s 50 Mpts holds the whole event at the full 1.25 GSa/s. The DHO804&apos;s
+          25 Mpts covers 20 ms at full rate, so across 30 ms it drops to about 25 Mpts ÷ 30 ms ≈ 833 MSa/s, still more
+          than a sample every 1.2 ns. For a power rail that is plenty, and the 12-bit converter is the same on both,
+          so the dip&apos;s depth reads with the same vertical detail. <strong>Either; the memory gap barely
+          matters here.</strong> The method is in{" "}
+          <Link href="/oscilloscopes/how-to-capture-a-power-supply-transient-with-an-oscilloscope" className={link}>
+            how to capture a power-supply transient
+          </Link>
+          .
+        </p>
       </section>
 
       <section>
@@ -398,46 +426,14 @@ const comparison: ProductComparisonContent = {
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
-    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
     { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
+    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
+    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
+    { label: "Siglent SDS1104X-U vs Rigol DHO804", href: "/oscilloscopes/siglent-sds1104x-u-vs-rigol-dho804" },
     { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
+    { label: "Oscilloscope memory depth explained", href: "/oscilloscopes/oscilloscope-memory-depth-explained" },
+    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
+    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
   ],
 };
 

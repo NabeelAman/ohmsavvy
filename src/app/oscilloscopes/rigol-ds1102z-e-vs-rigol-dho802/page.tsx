@@ -79,32 +79,34 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DS1102Z-E vs DHO802: Bandwidth or Bits?",
   path,
   published: "2026-11-08",
+  updated: "2026-12-11",
   intro:
-    "Rigol DS1102Z-E vs DHO802 is Rigol's own two-channel trade-off. Both have two analog channels and an external trigger input. The DS1102Z-E gives you 100 MHz with an 8-bit converter in a 2.9 kg mains-powered case. The DHO802 gives you 70 MHz with a 12-bit converter, a touchscreen and USB-C power in a 1.78 kg case. Fast signals point to the first, small ones to the second.",
+    "This is Rigol's old platform against its new one, both with two channels and an external trigger. Pick the DS1102Z-E if your fastest signal sits between about 15 and 30 MHz, because its 100 MHz front end attenuates those signals less. Pick the DHO802 for everything slower: its 12-bit converter, CAN decoding, 500,000-frame recording and 1.78 kg USB-C case make it the better everyday instrument below that line.",
   a: {
     pick: ds1102ze,
     imageAlt: "Rigol DS1102Z-E two-channel 100 MHz oscilloscope, front panel",
     chooseIf: [
-      "Your clocks reach 20 to 30 MHz",
-      "You want more memory with both channels on (12 against 10 Mpts)",
-      "You prefer buttons and a mains-powered bench scope",
-      "You follow course material built around the DS1000Z family",
+      "You measure 20 to 30 MHz clocks or oscillators, where 70 MHz starts to shave amplitude",
+      "Your course, lab manual or club uses DS1000Z-family scopes and you want the same menus",
+      "You want slightly more memory with both channels on: 12 Mpts per the data sheet, against 10",
+      "The scope will live on one mains-powered bench and never move",
     ],
   },
   b: {
     pick: dho802,
     imageAlt: "Rigol DHO802 two-channel 70 MHz 12-bit oscilloscope, front panel",
     chooseIf: [
-      "You measure ripple, noise, audio or sensor signals",
-      "You want CAN decoding included",
-      "You want a lighter, shallower scope with USB-C power and HDMI",
-      "Your fastest clocks stay under about 15 MHz",
+      "You debug a robot, e-bike or car module on CAN, which only the DHO802 decodes",
+      "You want to step back through up to 500,000 recorded frames after an intermittent fault",
+      "You look at audio, sensor or supply signals in the millivolts, where 12 bits and 500 µV/div help",
+      "You carry the scope between a home desk and a lab or makerspace",
     ],
   },
   extraSpecs: [
     { label: "Inputs", a: "2 + external trigger", b: "2 + external trigger" },
     { label: "Rise time", a: "About 3.5 ns (0.35 ÷ BW estimate)", b: "5 ns typical (Rigol)" },
     { label: "Vertical resolution", a: "8-bit", b: "12-bit" },
+    { label: "Sample rate, 1 / 2 channels", a: "1 GSa/s / 500 MSa/s", b: "1.25 GSa/s / 625 MSa/s" },
     { label: "Memory, 1 / 2 channels", a: "24 / 12 Mpts (data sheet)", b: "25 / 10 Mpts" },
     { label: "Most sensitive scale", a: "1 mV/div", b: "500 µV/div (magnified 1 mV/div)" },
     { label: "Waveform rate", a: "30,000 wfms/s", b: "30,000 wfms/s; 1,000,000 UltraAcquire" },
@@ -114,192 +116,197 @@ const comparison: ProductComparisonContent = {
     { label: "Size, weight, power", a: "313 × 161 × 122 mm; 2.9 kg; 100–240 V AC", b: "265 × 162 × 77 mm; 1.78 kg; USB-C 15 V" },
   ],
   differences: [
-    "Bandwidth: 100 MHz on the DS1102Z-E against 70 MHz on the DHO802, about 43% more.",
-    "Resolution: 8-bit against 12-bit, so the DHO802 has 16 times finer vertical steps.",
-    "Sample rate with both channels on: 625 MSa/s on the DHO802 against 500 MSa/s; with one channel, 1.25 GSa/s against 1 GSa/s.",
-    "Memory with both channels on: 12 Mpts on the DS1102Z-E (per its data sheet) against 10 Mpts. Rigol's series page lists 12 Mpts standard for the DS1102Z-E, half its data sheet's 24 Mpts single-channel figure.",
-    "Decode: both cover parallel, UART, I2C and SPI; only the DHO802 adds CAN.",
-    "Both have two channels plus an external trigger input. Neither is owner-tested; both assessments are desk research.",
+    "Bandwidth: 100 MHz on the DS1102Z-E, 70 MHz on the DHO802. The older scope has 30 MHz more headroom.",
+    "Converter: 8-bit (256 levels) on the DS1102Z-E against 12-bit (4,096 levels) on the DHO802, a 16-fold finer step.",
+    "Sample rate goes the other way: 625 against 500 MSa/s per channel with both on, and 1.25 against 1 GSa/s with one.",
+    "Memory with both on: 12 Mpts on the DS1102Z-E per Rigol's data sheet, 10 Mpts on the DHO802. Rigol's own series page lists less for the DS1102Z-E (see below).",
+    "Fault replay: 500,000 recorded frames on the DHO802 against 60,000; the DHO802 also lists a 1,000,000 wfms/s UltraAcquire mode.",
+    "CAN decode is standard on the DHO802 only; both decode parallel, UART, I2C and SPI.",
+    "Both are desk research for OhmSavvy; neither has our Hands-on Tested badge.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Old platform, new platform: what changed</h2>
         <p className="text-muted leading-7 mb-4">
-          Each scope wins two of these four charts. That is the honest summary of the pair.
+          The DS1102Z-E is the two-channel, 100 MHz member of the DS1000Z family, the platform a generation of
+          hobbyists and teaching labs learned on. The DHO802 is the two-channel member of Rigol&apos;s newer DHO800
+          line. Rigol didn&apos;t simply make the new one faster. It traded 30 MHz of bandwidth for a 12-bit
+          converter, a faster sampler and a smaller case, so the right choice depends on which side of that trade your
+          signals fall.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth per Rigol.</>}>
+          <Figure caption={<>What Rigol gave up and gained between the two platforms, as ratios (DHO802 ÷ DS1102Z-E).</>}>
             <BarChart
               items={[
-                { label: "Rigol DS1102Z-E", value: 100, display: "100 MHz", highlight: true },
-                { label: "Rigol DHO802", value: 70, display: "70 MHz" },
+                { label: "Vertical levels", value: 16, display: "16× (4,096 vs 256)", highlight: true },
+                { label: "Frame recording", value: 8.3, display: "8.3× (500k vs 60k)", highlight: true },
+                { label: "2-ch sample rate", value: 1.25, display: "1.25× (625 vs 500)", highlight: true },
+                { label: "Bandwidth", value: 0.7, display: "0.7× (70 vs 100 MHz)" },
+                { label: "Weight", value: 0.61, display: "0.61× (1.78 vs 2.9 kg)" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Vertical levels across the screen, log scale.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Rigol DHO802", value: 4096, display: "4,096 (12-bit)", highlight: true },
-                { label: "Rigol DS1102Z-E", value: 256, display: "256 (8-bit)" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Per-channel sample rate with both channels on.</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DHO802", value: 625, display: "625 MSa/s", highlight: true },
-                { label: "Rigol DS1102Z-E", value: 500, display: "500 MSa/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Memory per channel with both channels on (DS1102Z-E per its data sheet).</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DS1102Z-E", value: 12, display: "12 Mpts", highlight: true },
-                { label: "Rigol DHO802", value: 10, display: "10 Mpts" },
-              ]}
-            />
+          <Figure caption={<>Where common clocks land against each scope&apos;s comfortable range by the 3–5× rule.</>}>
+            <RangeDiagram />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The DHO802 has the faster sample rate despite the lower bandwidth, so at 70 MHz it has about 8.9 samples per
-          cycle with both channels on against 5 for the DS1102Z-E at 100 MHz. Bandwidth decides how fast a signal can be
-          before the scope shrinks it; sample rate decides how finely it is drawn. Both matter, in different jobs. See{" "}
-          <Link href="/oscilloscopes/50mhz-vs-100mhz-oscilloscope" className={link}>
-            50 MHz vs 100 MHz oscilloscopes
-          </Link>{" "}
-          for the bandwidth side.
+          The ratio chart makes the pattern plain: four of five changes favor the new scope, and the one that
+          doesn&apos;t, bandwidth, is the one buyers notice first on a spec sheet. Whether it matters depends on
+          one number: the fastest signal you measure.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Rigol DS1102Z-E vs DHO802: which should you buy?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Job 1: a 25 MHz oscillator on a microcontroller board</h2>
+        <p className="text-muted leading-7 mb-4">
+          Bandwidth is the frequency where a scope shows a sine at about 70.7% of its true size. A common textbook
+          approximation for the roll-off below that point is a single-pole response, amplitude ≈ 1 ÷ √(1 + (f ÷
+          BW)²). It is a rough model, not a Rigol figure, but it shows the size of the effect:
+        </p>
         <DataTable
-          head={["Job", "Pick", "Why"]}
+          head={["Signal (illustrative)", "DS1102Z-E (100 MHz)", "DHO802 (70 MHz)"]}
           rows={[
-            ["25 MHz clock or reference oscillator", "Rigol DS1102Z-E", "Inside its comfortable range, past the DHO802's"],
-            ["Buck converter output ripple", "Rigol DHO802", "12-bit steps show millivolt ripple cleanly"],
-            ["Op-amp input against output", "Rigol DHO802", "Small signals, two channels, 625 MSa/s"],
-            ["SPI at 10 to 20 MHz", "Rigol DS1102Z-E", "Sharper clock edges with 100 MHz"],
-            ["CAN bus on a vehicle or robot", "Rigol DHO802", "CAN decode standard"],
-            ["Arduino UART and I2C", "Either", "Both decode them; neither is stretched"],
-            ["Portable or field use", "Rigol DHO802", "1.78 kg and USB-C power"],
+            ["25 MHz fundamental", "≈ 97% shown", "≈ 94% shown"],
+            ["75 MHz third harmonic of a 25 MHz square", "≈ 80% shown", "≈ 68% shown"],
+            ["8 MHz SPI fundamental", "≈ 100% shown", "≈ 99% shown"],
           ]}
         />
+        <p className="text-muted leading-7 mt-4">
+          The fundamental barely changes. The harmonics are where the 100 MHz scope earns its place: a 25 MHz square
+          wave&apos;s third harmonic survives noticeably better, so its edges look squarer and rise-time readings sit
+          closer to the truth. With both channels on, though, the DS1102Z-E samples a 25 MHz signal 20 times per
+          cycle (500 ÷ 25) and the DHO802 25 times (625 ÷ 25), so the newer scope draws the waveform more densely
+          even while showing less of its top end. If 25 MHz signals are a regular part of your work, take the
+          DS1102Z-E. If you meet them once a year, they shouldn&apos;t decide the purchase. Our{" "}
+          <Link href="/oscilloscopes/50mhz-vs-100mhz-oscilloscope" className={link}>
+            50 MHz vs 100 MHz guide
+          </Link>{" "}
+          goes deeper on the bandwidth side.
+        </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
-        <h3 className="text-lg font-semibold mb-2">Rigol DS1102Z-E: two fast channels on the older platform</h3>
+        <h2 className="text-2xl font-semibold mb-4">Job 2: a CAN node that drops off the bus</h2>
         <p className="text-muted leading-7 mb-4">
-          The DS1102Z-E is the DS1000Z platform with two channels and 100 MHz. That bandwidth is comfortable to roughly 20
-          to 33 MHz, which takes in a 25 MHz crystal and SPI clocks most two-channel buyers will meet. Rigol lists 1 mV/div
-          as its most sensitive scale and an 8-bit converter, so at 10 mV/div each step is about 0.31 mV. Ripple of a
-          millivolt or two is visible but drawn in a handful of levels. It runs from mains and weighs 2.9 kg.
+          Say a motor controller on a hobby robot occasionally stops answering on a 500 kbit/s CAN bus
+          (illustrative). The work is to see what was on the bus just before it went quiet.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Rigol DHO802: slower ceiling, finer floor</h3>
+        <ol className="list-decimal pl-6 space-y-2 text-muted leading-7 mb-4">
+          <li>Probe CAN-H on CH1 and CAN-L on CH2, both referenced to the bus ground.</li>
+          <li>On the DHO802, turn on CAN decode so frames appear as IDs and data bytes.</li>
+          <li>Let the recording run; when the node drops out, stop and step back through stored frames.</li>
+          <li>Look for error frames, a missing acknowledge or a dominant level that stays stuck.</li>
+        </ol>
+        <p className="text-muted leading-7">
+          The DS1102Z-E can capture the same two waveforms, but Rigol&apos;s DS1000Z-E data sheet doesn&apos;t list
+          CAN decoding, so you would read the bits by eye, and its 60,000-frame recording holds about an eighth of the
+          DHO802&apos;s 500,000. A 500 kbit/s bit is 2 µs long, far inside either scope&apos;s bandwidth, so this job
+          is decided by software features, not speed.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 3: a teaching bench and a lab manual</h2>
         <p className="text-muted leading-7 mb-4">
-          At 70 MHz the DHO802 is comfortable to about 14 to 23 MHz. A 16 MHz microcontroller clock fits with its
-          harmonics softened; a 25 MHz one is past the comfortable range. Below that ceiling it is the better instrument:
-          12-bit steps of about 0.02 mV at 10 mV/div, a faster two-channel sample rate, 500,000-frame recording and CAN
-          decoding. The touchscreen and HDMI output help when you share a screen with a class or a client.
+          If your school or university lab runs DS1000Z-family scopes, a DS1102Z-E at home gives you the same family layout and 7-inch 800 × 480 screen, which
+          shortens the time between reading the handout and getting a stable trace. The DHO802&apos;s touchscreen and
+          HDMI output suit the other side of the room: an instructor mirroring a 1024 × 600 display on a projector for
+          a group.
         </p>
-        <Figure
-          caption={
-            <>
-              Where common clocks land against each scope&apos;s comfortable range. Only the 25 MHz reference falls in
-              the DS1102Z-E&apos;s range alone.
-            </>
-          }
-        >
-          <RangeDiagram />
-        </Figure>
+        <KeyIdea title="One question settles it">
+          Is your fastest regular signal above about 15 MHz? Yes points to the DS1102Z-E&apos;s 100 MHz. No points
+          to the DHO802, which beats it on resolution, sampling, decoding, fault replay and weight.
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
+        <DataTable
+          head={["Situation", "Pick", "Deciding spec"]}
+          rows={[
+            ["20–30 MHz crystals, oscillators, fast SPI", "Rigol DS1102Z-E", "100 MHz keeps more of each harmonic"],
+            ["Robot, e-bike or vehicle CAN bus", "Rigol DHO802", "CAN decode listed as standard"],
+            ["Course built around DS1000Z menus", "Rigol DS1102Z-E", "Same family, same layout"],
+            ["Op-amp, audio and sensor circuits", "Rigol DHO802", "12-bit, 500 µV/div magnified"],
+            ["Intermittent fault you need to replay", "Rigol DHO802", "500,000 frames vs 60,000"],
+            ["Desk shared with a laptop and a soldering station", "Rigol DHO802", "77 mm deep vs 122 mm"],
+            ["Arduino UART, I2C and PWM", "Either", "Well inside both scopes' range"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The DS1102Z-E against Rigol&apos;s four-channel DS1054Z is on{" "}
+          <Link href="/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z" className={link}>
+            DS1102Z-E vs DS1054Z
+          </Link>
+          ; the DHO802 against its four-channel sibling is on{" "}
+          <Link href="/oscilloscopes/rigol-dho804-vs-rigol-dho802" className={link}>
+            DHO804 vs DHO802
+          </Link>
+          . For the 200 MHz version of the older platform against the DHO802, see{" "}
+          <Link href="/oscilloscopes/rigol-ds1202z-e-vs-rigol-dho802" className={link}>
+            DS1202Z-E vs DHO802
+          </Link>
+          .
+        </p>
         <div className="mt-4">
-          <KeyIdea title="The 70 to 100 MHz gap is narrower than it looks">
-            The bandwidth difference only decides cases where your fastest signal sits between about 14 and 33 MHz. Below
-            that, both scopes show the shape; the DHO802 shows it with more detail. Above that, both struggle and a 200 MHz
-            scope is the real answer.
-          </KeyIdea>
-        </div>
-        <div className="mt-4">
-          <Callout title="Grounding on a mains-powered scope">
-            The DS1102Z-E&apos;s probe grounds connect to mains earth through its power cord. Connecting a probe ground
-            to a live or neutral conductor causes a fault through the scope. For anything mains referenced, use a
-            differential probe on either model.
+          <Callout title="Robot and vehicle buses">
+            CAN wiring often runs beside battery and motor leads that carry large currents. Reference both probes to
+            the bus ground at the node you are testing, not to a motor terminal, and keep the DS1102Z-E&apos;s mains
+            earth in mind: its probe grounds are tied to earth through the power cord, so a probe ground on the wrong
+            point can short a battery pack through the scope.
           </Callout>
         </div>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">The question with the DS1102Z-E: how much memory you get</h2>
-        <p className="text-muted leading-7 mb-4">
-          Rigol&apos;s DS1000Z-E data sheet lists 24 Mpts with one channel and 12 Mpts with two as standard. Rigol&apos;s
-          series web page lists 12 Mpts as standard. We use the data sheet figures in the charts and flag the conflict
-          here; if deep memory is the reason you are buying, check what the unit shows in its acquisition menu on arrival.
-          Rigol publishes one set of DHO802 memory figures, so there is nothing to reconcile on that side.
-        </p>
+        <h2 className="text-2xl font-semibold mb-4">A note on the DS1102Z-E&apos;s memory figure</h2>
         <p className="text-muted leading-7">
-          The DS1102Z-E against its four-channel sibling is on{" "}
-          <Link href="/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z" className={link}>
-            Rigol DS1102Z-E vs DS1054Z
-          </Link>
-          , and against a Siglent two-channel scope on{" "}
-          <Link href="/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" className={link}>
-            Rigol DS1102Z-E vs Siglent SDS1102CML+
-          </Link>
-          . The DHO802 against its four-channel sibling is on{" "}
-          <Link href="/oscilloscopes/rigol-dho804-vs-rigol-dho802" className={link}>
-            Rigol DHO804 vs DHO802
-          </Link>
-          , and against the classic four-channel Rigol on{" "}
-          <Link href="/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" className={link}>
-            Rigol DHO802 vs DS1054Z
-          </Link>
-          .
+          Rigol publishes two numbers. The DS1000Z-E data sheet gives 24 Mpts on one channel and 12 Mpts on two as
+          standard; Rigol&apos;s series web page gives 12 Mpts as standard. Our charts use the data sheet. If long
+          records are a reason you are buying, open the acquisition menu when the scope arrives and confirm the depth
+          it offers. The DHO802&apos;s 25 and 10 Mpts figures appear consistently in Rigol&apos;s DHO800 sources.
         </p>
       </section>
     </>
   ),
   bottomLine:
-    "Buy the Rigol DS1102Z-E if your fastest signals sit between about 15 and 30 MHz, such as a 25 MHz reference clock or fast SPI: its 100 MHz bandwidth shows those edges more faithfully. Buy the Rigol DHO802 if your work is ripple, audio, sensors or buses under about 15 MHz: its 12-bit converter, faster two-channel sample rate, CAN decoding, touchscreen and 1.78 kg USB-C case make it the better everyday two-channel scope.",
+    "Buy the Rigol DS1102Z-E only if signals between about 15 and 30 MHz are routine for you, or your course is built on DS1000Z menus: its 100 MHz front end keeps more of their harmonics. For everyone else the Rigol DHO802 is the better two-channel Rigol, with 12 bits, faster sampling, CAN decode, 500,000-frame replay and a lighter USB-C case.",
   chooseNeitherIf:
-    "You need three or four signals at once. Both are two-channel scopes with an external trigger input; the Rigol DHO804 or DS1054Z gives you four channels.",
+    "You need to watch three or four signals together. Both stop at two analog channels plus an external trigger; the Rigol DHO804 or DS1054Z gives you four.",
   faqs: [
     {
-      question: "Is 70 MHz enough for Arduino work?",
+      question: "Is the DHO802 a replacement for the DS1102Z-E?",
       answer:
-        "Yes. A 16 MHz AVR clock sits inside the DHO802's comfortable range by the three-to-five-times rule, and UART, I2C, PWM and servo signals are far slower. The edges of the clock will look a little rounded, which is true on most hobby scopes.",
+        "Rigol sells both, and the specs show a trade rather than a straight replacement. The DHO802 adds 12-bit resolution, 625 MSa/s per channel, CAN decode and 500,000-frame recording, but drops from 100 MHz to 70 MHz. For most hobby signals that trade is a gain; for 20 to 30 MHz clocks it is a loss.",
     },
     {
-      question: "Do both scopes have an external trigger input?",
+      question: "What does the DS1102Z-E's High Resolution mode do?",
       answer:
-        "Yes. Rigol lists the DS1102Z-E with two analog channels and an external trigger input channel, and the DHO802 as \"2 + EXT\". On both, EXT can start a capture from a third signal, such as a sync pulse, but isn't drawn on screen or decoded.",
+        "Rigol lists a High Resolution acquisition mode for the DS1000Z-E family that reaches up to 12 bits. It is an acquisition setting on top of the 8-bit converter, not the converter's native resolution. Modes like this generally suit slow, repetitive signals; the DHO802 gives 12 bits on every capture, including single-shot events and both channels at full rate.",
     },
     {
-      question: "Which one decodes more protocols?",
+      question: "Can the external trigger input count as a third channel?",
       answer:
-        "The DHO802. Rigol lists parallel, RS232/UART, I2C, SPI and CAN decoding as standard on the DHO800 series. The DS1000Z-E data sheet lists parallel, RS232/UART, I2C and SPI. If you work on CAN, the DHO802 is the only one of the two that decodes it.",
+        "No. On both scopes EXT can start a capture from another signal, such as a reset line or a frame sync, but it isn't drawn on screen or decoded. It does free both analog channels for the signals you want to see, which stretches a two-channel scope further than the channel count suggests.",
     },
     {
-      question: "Is the DS1102Z-E's 8-bit converter a problem?",
+      question: "Which will feel more familiar to a student?",
       answer:
-        "For timing, logic and most general work, no. It shows up on small signals: at 10 mV/div each step is about 0.31 mV, so millivolt ripple is drawn in a few levels. Rigol lists a High Resolution acquisition mode for the DS1000Z-E that reaches up to 12 bits; it is an acquisition mode, not the native converter resolution.",
+        "Probably the DS1102Z-E if their course labs use DS1000Z-series scopes, since the family shares its menu layout and 800 × 480 screen. A student starting fresh may find the DHO802's 1024 × 600 touchscreen quicker, and its HDMI output helps when working through a lab on a larger monitor.",
     },
     {
-      question: "Which scope is easier to carry between home and a lab?",
+      question: "Does the DHO802 need a special power supply?",
       answer:
-        "The DHO802. Rigol lists it at 1.78 kg and 77 mm deep, powered by a USB-C 15 V supply, against 2.9 kg and 122 mm deep with a mains cord for the DS1102Z-E. Heights and widths are close. Both still need a bench and a power source; neither is a handheld.",
+        "Rigol specifies USB-C power at DC 15 V, 3 A, 45 W maximum. That means a USB-C Power Delivery adapter that offers a 15 V, 3 A profile; a phone charger limited to 5 V or 9 V won't run it. The DS1102Z-E uses an ordinary 100 to 240 V AC mains cord.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "Rigol DS1102Z-E vs Rigol DS1054Z", href: "/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
+    { label: "Rigol DS1202Z-E vs Rigol DHO802", href: "/oscilloscopes/rigol-ds1202z-e-vs-rigol-dho802" },
     { label: "Rigol DHO804 vs Rigol DHO802", href: "/oscilloscopes/rigol-dho804-vs-rigol-dho802" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
     { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
     { label: "50 MHz vs 100 MHz oscilloscope", href: "/oscilloscopes/50mhz-vs-100mhz-oscilloscope" },
   ],

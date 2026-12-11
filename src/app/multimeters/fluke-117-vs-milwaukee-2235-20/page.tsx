@@ -134,16 +134,18 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 117 vs Milwaukee 2235-20 Clamp Meter",
   path,
   published: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "The Fluke 117 is the better single meter for voltage, resistance and fault-finding; the Milwaukee 2235-20 is the better tool for current. Both are True RMS, CAT III 600V and read AC and DC volts to 600 V plus resistance and continuity. The difference is current: the 117 measures it only in series and tops out at 10 A, while the 2235-20 clamps around a conductor and reads up to 400 A AC without opening the circuit. If you measure load current regularly, you'll want both.",
+    "Get the Fluke 117 if you want one fully documented meter for fault-finding, with published accuracy on every range plus NCV, LoZ, capacitance and DC amps. Get the Milwaukee 2235-20 if your jobs are about load current in dim panels, attics and crawlspaces: it reads up to 400 A AC through a 1.0 in jaw and adds an LED work light. Both are True RMS, CAT III 600V and read 600 V AC/DC, resistance and continuity.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 117")!,
     reviewHref: "/multimeters/fluke-117-review",
     imageAlt: "Fluke 117 electrician's True RMS multimeter, front view",
     chooseIf: [
-      "Most of your work is voltage checks, continuity and tracing wiring faults",
-      "You want VoltAlert non-contact detection and a LoZ position for ghost voltage in one meter",
-      "You need capacitance, frequency or small DC currents, which Milwaukee doesn't list for the clamp",
+      "You need published accuracy for each function, for example to record readings on a job sheet",
+      "You measure DC current on RV, solar or low-voltage systems (up to 10 A in series)",
+      "You check run capacitors or frequency, which Milwaukee doesn't list for the clamp",
+      "You want VoltAlert and a LoZ position before touching conductors on remodel work",
     ],
   },
   b: {
@@ -151,9 +153,10 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/multimeters/milwaukee-2235-20-review",
     imageAlt: "Milwaukee 2235-20 400 A True RMS clamp meter, front view",
     chooseIf: [
-      "You check motor, compressor or feeder current and don't want to break the circuit",
-      "Your loads draw more than 10 A, beyond what the 117 can read",
-      "You want a backlit display and a built-in LED work light for dark panels",
+      "You read pump, water heater or compressor current that runs past the 117's 10 A limit",
+      "You work in attics, crawlspaces and basements where a built-in LED work light helps",
+      "You already carry Milwaukee tools and want a clamp that still does volts and continuity",
+      "You want amp readings without opening a single connection",
     ],
   },
   extraSpecs: [
@@ -229,11 +232,10 @@ const comparison: ProductComparisonContent = {
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The 10 A ceiling matters more than it sounds. A 120 V branch circuit on a 20 A breaker can legitimately carry
-          up to 16 A of continuous load under the common 80% rule, and a hair dryer or space heater at 1,500 W draws
-          1,500 ÷ 120 = 12.5 A. Neither can be read on the 117 except for a few seconds, and wiring a meter in series
-          means switching off, opening a connection and exposing terminals. The clamp reads all of them through the jaw
-          with the panel cover off and nothing disconnected.
+          The 10 A ceiling catches ordinary household loads. Using I = P ÷ V on nameplate figures (illustrative): a
+          4,500 W water heater element on 240 V draws about 18.8 A, and a 1,800 W microwave on 120 V draws 15 A. Both
+          sit beyond the 117&apos;s continuous rating, and its 20 A allowance lasts 30 seconds, too short for a heater
+          to reach a steady state. The clamp reads either one around a single conductor with nothing disconnected.
         </p>
       </section>
 
@@ -246,7 +248,7 @@ const comparison: ProductComparisonContent = {
           is also why an AC-only clamp like the 2235-20 can&apos;t see DC, which produces a steady field that a
           transformer-style jaw can&apos;t sense.
         </p>
-        <Figure caption={<>Left: the 117 must become part of the circuit. Right: the 2235-20 reads the field around one conductor.</>}>
+        <Figure caption={<>Left: the circuit is opened and the 117 carries the full load current. Right: the 2235-20 senses the field outside the insulation.</>}>
           <CurrentPathDiagram />
         </Figure>
         <div className="mt-4">
@@ -260,13 +262,39 @@ const comparison: ProductComparisonContent = {
           />
         </div>
         <div className="mt-4">
-          <KeyIdea title="Clamp one wire, not the whole cable">
-            Around a complete cord or cable, the outgoing current on the hot and the returning current on the neutral
-            create equal and opposite fields, so a clamp reads close to zero even under full load. Separate a single
-            conductor in the panel, or use a line splitter for plug-in loads. A reading that is suspiciously low is
-            usually a clamp around two conductors, not a light load.
+          <KeyIdea title="What Milwaukee doesn't publish">
+            Fluke prints an accuracy figure for every 117 range, from ±(0.5% + 2) on DC volts to ±(1.5% + 3) on
+            amps. Milwaukee&apos;s 2235-20 product page lists the functions but not the resistance ranges, whether
+            it auto-ranges or the warranty term, and we haven&apos;t found those figures on its product page. For a
+            go/no-go amp check that rarely matters. If you log readings for a customer or an inspector, the meter with
+            a published tolerance is easier to defend.
           </KeyIdea>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs away from the panel</h2>
+        <h3 className="text-lg font-semibold mb-2">A well pump that short-cycles</h3>
+        <p className="text-muted leading-7 mb-4">
+          At the pump control box in a dim crawlspace, the 2235-20&apos;s work light and backlit display help before
+          you even take a reading. Clamp each 240 V leg in turn with the pump running and compare against the
+          nameplate amps; a pump drawing well above its rating points to a mechanical problem, one far below to a
+          lost prime. With the power off, either tool checks the pressure switch contacts for continuity. The 117 can
+          only read the running current if it is under 10 A and you open the circuit to insert the meter.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">An RV fridge that drains the house battery</h3>
+        <p className="text-muted leading-7 mb-4">
+          This is DC, so the clamp is out: Milwaukee rates it for AC current only. Disconnect the fridge&apos;s
+          positive feed and put the 117 in series on its 10 A range. An illustrative 4.5 A draw on a 12 V system is
+          54 W, which tells you whether the fridge is cycling normally or running nonstop. Keep the circuit fused
+          upstream while the meter is in line.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">A bath fan circuit in the attic that reads live when off</h3>
+        <p className="text-muted leading-7 mb-4">
+          Long runs in an attic often pick up induced voltage from a parallel live cable. The 117&apos;s AutoVolt LoZ
+          position sorts a real feed from a phantom one, and VoltAlert gives a quick first check through the
+          insulation. Milwaukee lists neither for the 2235-20, so on that job the clamp adds only its light.
+        </p>
       </section>
 
       <section>
@@ -285,9 +313,9 @@ const comparison: ProductComparisonContent = {
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          For clamp technique, see our guide to{" "}
+          Jaw placement and reading tips are in{" "}
           <Link href="/multimeters/how-to-measure-ac-current-with-a-clamp-meter" className={link}>
-            measuring AC current with a clamp meter
+            how to measure AC current with a clamp meter
           </Link>
           , and the{" "}
           <Link href="/multimeters/clamp-meter-buying-guide" className={link}>
@@ -319,22 +347,22 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "If you can own only one, the Fluke 117 covers more everyday electrical work: voltage, continuity, resistance, capacitance, NCV and a LoZ check. Add the Milwaukee 2235-20 when measuring load current becomes part of the job, because it reads to 400 A AC without opening anything. The two complement each other rather than compete.",
+    "The Fluke 117 is the better single meter for diagnosis and for DC work, with a published tolerance on every range. The Milwaukee 2235-20 is the better tool for AC loads above 10 A and for dark work spaces, thanks to its 400 A jaw and LED work light. A tech who does both kinds of work will end up carrying both.",
   faqs: [
     {
-      question: "Can the Milwaukee 2235-20 measure resistance and continuity?",
+      question: "Is the Milwaukee 2235-20 auto-ranging like the Fluke 117?",
       answer:
-        "Yes. Milwaukee ships it with a set of test leads and lists resistance and continuity alongside AC and DC volts to 600 V. What it doesn't list on the product page are capacitance, frequency, non-contact voltage or a LoZ input, which the Fluke 117 has. For basic continuity checks on a cable run, either tool works.",
+        "Milwaukee doesn't say. Its product page and our Pick list auto-ranging as not stated, so check the manual before relying on it. The Fluke 117 is auto-ranging, with a 6,000-count display and a 33-segment bar graph. For a clamp used mainly for amp readings, ranging matters less than it does on a meter used for resistance and small voltages.",
     },
     {
-      question: "Can the Fluke 117 measure amps on a 20 A circuit?",
+      question: "What size conductor fits the Milwaukee 2235-20 jaw?",
       answer:
-        "Only briefly. Its current input is rated 10 A continuous, with 20 A allowed for 30 seconds at most, and it must be wired in series. A 20 A branch circuit near full load exceeds that. A clamp meter such as the Milwaukee 2235-20 reads the same current around one conductor with nothing disconnected.",
+        "Milwaukee lists a 1.0 in (25.4 mm) jaw opening, which fits most single conductors in residential and light commercial panels. Larger service cables or bundled feeders may not fit. The Fluke 117 has no jaw; it reads current only through its leads, up to 10 A, so conductor size never limits it, but load size does.",
     },
     {
-      question: "Does the Milwaukee 2235-20 measure DC current?",
+      question: "Can the Milwaukee 2235-20 check a solar panel's current?",
       answer:
-        "No. It is rated for AC current up to 400 A. DC current produces a steady magnetic field that an AC-only clamp jaw can't sense; reading DC amps through a jaw requires a Hall-effect clamp. For DC amps up to 10 A in series, the Fluke 117 can do it.",
+        "No. Solar panels and batteries produce DC, and Milwaukee rates the 2235-20 for AC current only, up to 400 A. Its leads still read DC volts to 600 V, so it can check a panel's open-circuit voltage. For DC current up to 10 A in series, the Fluke 117 does the job; larger arrays need a DC-capable clamp.",
     },
     {
       question: "Why does my clamp meter read zero on an extension cord?",
@@ -342,9 +370,9 @@ const comparison: ProductComparisonContent = {
         "Because the jaw is around both the hot and neutral. Their currents flow in opposite directions, so the magnetic fields cancel and the meter sees almost nothing. Clamp a single conductor in the panel, or plug the load into a line splitter that separates the hot and neutral into a loop you can clamp.",
     },
     {
-      question: "Do electricians need both a multimeter and a clamp meter?",
+      question: "Which is better for a homeowner, the Fluke 117 or the Milwaukee 2235-20?",
       answer:
-        "Most carry both. A multimeter like the Fluke 117 handles the volts, continuity and fault-finding that fill most of a service call, with NCV and LoZ for safer, faster checks. A clamp like the 2235-20 answers the load question, how many amps a circuit or motor is drawing, without opening the circuit. Neither fully replaces the other.",
+        "For most homeowners, the 117. Household jobs are mostly outlet voltage, continuity, fuses and appliance parts, and the 117 adds NCV and LoZ for safer checks. The 2235-20 earns its place when you want to know what a circuit is drawing, for example before adding a load, or to confirm a heater or pump is pulling its rated amps.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

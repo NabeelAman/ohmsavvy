@@ -1,17 +1,27 @@
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
 import { SCOPE_TOPICS } from "@/lib/sources";
+
+// Rigol DHO802 per the Pick and Rigol's DHO800 data sheet (linked from rigolna.com/products/digital-oscilloscopes/dho800/,
+// checked 2026-11-07, as cited on rigol-dho802-vs-hantek-dso2d10): 70 MHz, 5 ns typical rise time, 2 + EXT channels,
+// 12-bit, 1.25 GSa/s single / 625 MSa/s both, 25 / 10 Mpts, 500,000-frame recording, 500 uV/div (magnified 1 mV/div)
+// to 10 V/div, CAT I 300 Vrms / 400 Vpk max input, standard decode Parallel, RS232/UART, I2C, SPI, CAN, 7-inch
+// 1024 x 600 touchscreen, HDMI, LAN, USB-C DC 15 V 3 A (45 W max), 265.35 x 161.75 x 77.38 mm, 1.78 kg, two 150 MHz probes.
+// FNIRSI DSO152: 200 kHz, 1 channel, 2.5 MSa/s per the Pick. 2.8-inch 320 x 240 LCD, 1000mAh battery (about 4 hours),
+// USB-C charging 5V/1A, AC/DC coupling, 10mV/div to 20V/div, 10us/div to 50s/div, Auto/Normal/Single trigger,
+// 40V (x1) / 400V (x10) max input, 99 x 68.3 x 19.5 mm, 100 g per https://www.fnirsi.com/products/dso-152 (checked
+// 2026-10-24). No CAT rating is stated by FNIRSI. Neither product is hands-on tested; this page is desk research.
 
 const path = "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152";
 
 export const metadata = buildMetadata({
   title: "Rigol DHO802 vs FNIRSI DSO152: Bench vs Pocket",
   description:
-    "Rigol DHO802 vs FNIRSI DSO152: a 70 MHz, 12-bit two-channel bench scope against a 200kHz pocket scope. Charts, use cases and which one fits your work.",
+    "Rigol DHO802 vs FNIRSI DSO152: a 12-bit two-channel bench scope that decodes serial buses, or a 100 g pocket scope for slow signals in the field. Worked cases.",
   path: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152",
 });
 
@@ -23,16 +33,17 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DHO802 vs FNIRSI DSO152",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Rigol DHO802 vs FNIRSI DSO152 puts a full bench instrument against a scope that fits in a pocket. The DHO802 is a two-channel, 70 MHz, 12-bit scope sampling at up to 1.25 GSa/s, with a 7-inch touchscreen and standard serial decoding. The DSO152 is a single-channel, 200kHz, 2.5 MSa/s pocket scope at an extremely low entry price. Which one you want depends on where you measure and how fast your signals move.",
+    "Buy the Rigol DHO802 if you debug Arduino, ESP32 or Raspberry Pi projects at a desk: two 12-bit channels at 70 MHz and built-in UART, I2C, SPI and CAN decoding turn bus faults into readable bytes. Buy the FNIRSI DSO152 only as a 100 g, battery-powered glance tool for audio-range signals away from the bench. The two rarely compete head to head; the real question is which you need first.",
   a: {
     pick: picks.find((p) => p.name === "Rigol DHO802")!,
     imageAlt: "Rigol DHO802 12-bit two-channel oscilloscope, front panel",
     chooseIf: [
-      "You debug microcontroller boards and want UART, I2C, SPI or CAN traffic decoded on screen",
-      "You need two signals at once, such as an amplifier's input and output",
-      "You look for millivolt-scale ripple or noise, where 12-bit resolution shows more detail",
-      "You want to send the display to a monitor over HDMI or reach the scope over LAN",
+      "You want serial data at 115,200 baud and faster decoded into bytes, not counted by eye",
+      "You chase an ESP32 brown-out and need the rail and the reset pin on screen together",
+      "You look at millivolt ripple: Rigol lists settings down to 500 µV/div and a 12-bit converter",
+      "You teach or stream and want the screen on a monitor over HDMI",
     ],
   },
   b: {
@@ -40,283 +51,192 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/oscilloscopes/fnirsi-dso152-review",
     imageAlt: "FNIRSI DSO152 pocket digital oscilloscope",
     chooseIf: [
-      "You want a scope that rides in a pocket or tool bag for checks away from the bench",
-      "Your signals stay in the audio range or slower and one channel is enough",
-      "You want the cheapest possible way to learn what waveforms look like",
+      "You check speaker lines, sensor outputs or servo pulses in places a 1.78 kg bench scope won't go",
+      "You want about four hours on its 1,000 mAh battery with no power supply to carry",
+      "Your signals stay below roughly 40 kHz and one channel is enough",
+      "You want a cheap spare that lives in the tool bag even after you own a bench scope",
     ],
   },
   extraSpecs: [
-    { label: "Form factor", a: "Bench scope, 7-inch 1024 × 600 touchscreen", b: "Pocket-sized" },
+    { label: "Form factor", a: "Bench scope, 7-inch 1024 × 600 touchscreen", b: "Pocket scope, 2.8-inch 320 × 240 LCD" },
     { label: "Sample rate, all channels on", a: "625 MSa/s per channel (2 ch)", b: "2.5 MSa/s (its only channel)" },
-    { label: "Comfortable signal range (3–5× rule)", a: "Up to roughly 14–23 MHz", b: "Up to roughly 40–65kHz" },
+    { label: "Vertical range", a: "500 µV/div (magnified) to 10 V/div", b: "10 mV/div to 20 V/div" },
+    { label: "Serial decoding", a: "Parallel, UART/RS232, I2C, SPI, CAN", b: "None listed" },
+    { label: "Max input", a: "CAT I 300 Vrms / 400 Vpk", b: "40 V (×1 probe) / 400 V (×10); no CAT rating stated" },
+    { label: "Power", a: "USB-C DC 15 V 3 A (45 W max)", b: "1,000 mAh battery (about 4 hours), USB-C charging" },
+    { label: "Size / weight", a: "265.35 × 161.75 × 77.38 mm, 1.78 kg", b: "99 × 68.3 × 19.5 mm, 100 g" },
   ],
   differences: [
-    "Bandwidth: 70 MHz on the Rigol against 200kHz on the FNIRSI, 350 times higher. By the 3–5× rule the DHO802 is comfortable to roughly 14–23 MHz and the DSO152 to roughly 40–65kHz.",
-    "Sample rate: 1.25 GSa/s on the DHO802 with one channel on (625 MSa/s each with both) against 2.5 MSa/s, a 500-fold gap that is still 250-fold with both Rigol channels running.",
-    "Channels: 2 against 1. Only the Rigol can show cause and effect on the same screen.",
-    "The DHO802 is a 12-bit scope with 25 Mpts of memory on one channel (10 Mpts on both). The DSO152's vertical resolution and memory depth are not in our verified data.",
-    "The Rigol decodes parallel, UART, I2C, SPI and CAN as standard and adds HDMI and LAN. It has no built-in signal generator or logic channels.",
-    "The FNIRSI is pocket-sized and an extremely affordable entry point; the Rigol is a bench instrument that runs from a USB-C 15 V supply.",
-    "Neither carries our Hands-on Tested badge; both assessments are desk research from the makers' published specs.",
+    "Bandwidth: 70 MHz against 200 kHz, 350 times higher, so only the DHO802 shows microcontroller clocks and bus edges with a true shape.",
+    "Sampling: the DHO802 takes 1.25 GSa/s on one channel and 625 MSa/s on each of two; the DSO152 takes 2.5 MSa/s.",
+    "Channels: two plus an external trigger input on the Rigol, one on the FNIRSI.",
+    "The DHO802 is 12-bit with 25 Mpts of memory (10 Mpts per channel on two) and decodes parallel, UART, I2C, SPI and CAN as standard; the DSO152 lists no decoding.",
+    "The DSO152 weighs 100 g and runs about four hours on its battery; the DHO802 weighs 1.78 kg and needs a 15 V, 3 A USB-C supply.",
+    "Sensitivity: the Rigol's settings reach 500 µV/div (a magnified setting) against the FNIRSI's 10 mV/div, its most sensitive setting.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Serial data is where the gap shows</h2>
         <p className="text-muted leading-7 mb-4">
-          The headline gaps here are in the hundreds, so the bandwidth and sample-rate bars sit on a log scale.
-          The fourth chart is the one worth a second look: it divides each sample rate by the scope&apos;s own
-          bandwidth, which shows how many points each one draws per cycle of the fastest signal it is rated for.
+          Most hobby debugging today means a microcontroller talking to something over a serial line. That makes UART
+          a fair test of both scopes. At 115,200 baud each bit lasts 1 ÷ 115,200, about 8.7 µs. The chart counts how
+          many samples each scope puts on one of those bits.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth (−3 dB point), log scale: 70 MHz is 350 times 200kHz.</>}>
+          <Figure caption={<>Samples landing on one 8.7 µs bit at 115,200 baud, log scale (sample rate × bit time).</>}>
             <BarChart
               log
               items={[
-                { label: "Rigol DHO802", value: 70_000_000, display: "70 MHz", highlight: true },
-                { label: "FNIRSI DSO152", value: 200_000, display: "200kHz" },
+                { label: "DHO802, one channel on", value: 10_850, display: "≈10,850", highlight: true },
+                { label: "DHO802, both channels on", value: 5_425, display: "≈5,425" },
+                { label: "DSO152", value: 21.7, display: "≈22" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Maximum sample rate, log scale. With both channels on, the DHO802 still samples 250 times faster than the DSO152.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Rigol DHO802 (1 ch)", value: 1_250_000_000, display: "1.25 GSa/s", highlight: true },
-                { label: "Rigol DHO802 (2 ch)", value: 625_000_000, display: "625 MSa/s" },
-                { label: "FNIRSI DSO152", value: 2_500_000, display: "2.5 MSa/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Input channels: two signals at once on the Rigol, one on the FNIRSI.</>}>
+          <Figure caption={<>Weight in kilograms: the bench scope is nearly 18 times heavier than the pocket one.</>}>
             <BarChart
               items={[
-                { label: "Rigol DHO802", value: 2, display: "2 channels", highlight: true },
-                { label: "FNIRSI DSO152", value: 1, display: "1 channel" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Samples per cycle at each scope&apos;s own bandwidth limit (sample rate ÷ bandwidth). Nyquist&apos;s floor is 2.</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DHO802 (1 ch)", value: 17.9, display: "≈17.9", highlight: true },
-                { label: "FNIRSI DSO152", value: 12.5, display: "12.5" },
-                { label: "Rigol DHO802 (2 ch)", value: 8.9, display: "≈8.9" },
+                { label: "Rigol DHO802", value: 1.78, display: "1.78 kg" },
+                { label: "FNIRSI DSO152", value: 0.1, display: "0.10 kg", highlight: true },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          That last chart is a reminder that the DSO152 isn&apos;t badly balanced, just small. Measured against its
-          own 200kHz ceiling it samples 12.5 times per cycle, more finely than the DHO802 does at 70 MHz with both
-          channels on. The difference is the ceiling itself. Our{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            bandwidth explainer
-          </Link>{" "}
-          covers why the −3 dB figure sets that ceiling, and the{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            GSa/s explainer
-          </Link>{" "}
-          covers why sample rate has to stay well above it.
+          Twenty-two samples a bit is enough to tell a 1 from a 0, so the DSO152 can show that a 115,200-baud line is
+          active. It runs into two other limits first. Its fastest time base is 10 µs per division, so a single bit
+          fills less than one division and a whole 10-bit character is about 87 µs, most of the screen. And it lists
+          no decoder, so reading a message means translating bit patterns by hand. The DHO802 decodes the line,
+          shows the bytes under the trace and, with 10 Mpts per channel at 625 MSa/s, keeps about 16 ms of both
+          channels per capture.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Bench vs pocket: where each one lives</h2>
+        <h2 className="text-2xl font-semibold mb-4">Four situations, step by step</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Garbled characters on a serial monitor</h3>
         <p className="text-muted leading-7 mb-4">
-          The DHO802 is built to sit in front of you while you work. Its 7-inch, 1024 × 600 capacitive touchscreen
-          gives room for two traces plus decoded bus data, HDMI lets you mirror it onto a bigger monitor for a
-          class or a stream, and LAN puts it on the network. It runs from a USB-C 15 V supply rather than a mains
-          lead, which makes it lighter on cabling than a traditional benchtop, but Rigol&apos;s data in our records
-          lists no internal battery, so plan on a power source wherever you set it up.
+          Put channel 1 on the TX pin, set the DHO802&apos;s UART decoder to 115,200 baud and trigger on the start
+          bit. Garbled text usually means a baud mismatch or a noisy line, and both show up directly: the decoded
+          bytes come out wrong, or the edges look slow and ringing. With channel 2 on RX you see the reply in the same
+          capture. Illustrative arithmetic for capture length: 16 ms at 115,200 baud is roughly 1,840 bit times, about
+          184 characters at 10 bits each, enough for several lines of a debug log. The DSO152 can only confirm that
+          pulses are present on one pin at a time.
         </p>
+        <h3 className="text-lg font-semibold mb-2">2. An ESP32 that resets when Wi-Fi starts</h3>
         <p className="text-muted leading-7 mb-4">
-          The DSO152 is built to go where the problem is. Being pocket-sized is its whole case: you can check a
-          speaker line inside a cabinet, a sensor output on a machine across the workshop, or a PWM pin on a
-          project you&apos;ve already mounted, without carrying a bench scope over. Our verified data for it
-          doesn&apos;t list a battery type, screen size or maximum input voltage, so confirm those on FNIRSI&apos;s
-          listing before you rely on it away from an outlet or near higher voltages.
+          A common suspect is the 3.3 V rail sagging during a current burst. On the DHO802, put the rail on channel 1,
+          the enable or reset pin on channel 2, and trigger on the reset edge. You see how far the rail dipped and how
+          long before the reset it happened. Rigol&apos;s 500,000-frame recording also lets you keep a string of such
+          events and step back through them. The DSO152 has one input, so it can show the dip or the reset, never the
+          two together, and at 2.5 MSa/s a dip shorter than a microsecond gets only two or three samples.
         </p>
-        <p className="text-muted leading-7">
-          That makes the pairing less of a rivalry than it looks. A DHO802 owner may still want a DSO152 in the tool
-          bag; a DSO152 owner who starts debugging digital circuits will want a bench scope. The question is which
-          one you need first.
+        <h3 className="text-lg font-semibold mb-2">3. Checking a speaker line inside a cabinet</h3>
+        <p className="text-muted leading-7 mb-4">
+          Here the pocket scope earns its keep. A music signal stays below about 20 kHz, inside the DSO152&apos;s
+          comfortable range of roughly 40–65 kHz by the 3–5× rule. Its battery means no extension lead into the
+          cabinet, and at 100 g it can hang off the probe lead. Watch for flat-topped peaks, the sign of clipping. The
+          DHO802 shows the same thing more precisely, but it means carrying 1.78 kg and a USB-C supply to the
+          cabinet.
         </p>
+        <h3 className="text-lg font-semibold mb-2">4. Showing a class what PWM looks like</h3>
+        <p className="text-muted leading-7 mb-4">
+          Illustrative setup: an Arduino driving an LED at the familiar 490 Hz PWM rate of its analogWrite pins, with the
+          duty cycle stepped from 10% to 90%. Both scopes can display it. Only the DHO802 can put it on a classroom
+          screen, through its HDMI output, with a second trace showing the filtered voltage across a capacitor. Our
+          guide to{" "}
+          <Link href="/oscilloscopes/how-to-measure-pwm-duty-cycle-with-an-oscilloscope" className={link}>
+            measuring PWM duty cycle
+          </Link>{" "}
+          walks through the settings.
+        </p>
+        <KeyIdea title="What the DHO802's 12 bits add on a small signal">
+          Assuming eight vertical divisions, at 1 mV/div the screen spans 8 mV. A 12-bit converter splits that into
+          4,096 levels of about 0.002 mV each. FNIRSI doesn&apos;t state the DSO152&apos;s resolution, but its most
+          sensitive setting is 10 mV/div, so a few millivolts of ripple occupies a fraction of one division before
+          resolution even comes into it.
+        </KeyIdea>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Your situation", "Pick", "Reason from the specs"]}
+          head={["You are…", "Pick", "Deciding spec"]}
           rows={[
-            ["Not sure you'll use a scope regularly", "FNIRSI DSO152", "Extremely affordable; little lost if it ends up as a spare"],
-            ["Quick checks away from the bench", "FNIRSI DSO152", "Pocket-sized; the DHO802 needs its USB-C 15 V supply"],
-            ["Checking an audio amplifier for clipping", "Either", "Audio tops out near 20kHz, inside the DSO152's comfortable range"],
-            ["Reading UART, I2C or SPI on an Arduino or ESP32", "Rigol DHO802", "Standard decoding, and 70 MHz covers typical hobby bus speeds"],
-            ["Comparing an input with an output", "Rigol DHO802", "Two channels; the DSO152 has one"],
-            ["Looking for small ripple on a supply rail", "Rigol DHO802", "12-bit: 4,096 vertical levels"],
-            ["Catching a one-off glitch in a long sequence", "Rigol DHO802", "Up to 25 Mpts of memory on one channel"],
-            ["Showing waveforms to a class on a big screen", "Rigol DHO802", "HDMI output"],
+            ["An Arduino or ESP32 builder with a desk to work at", "Rigol DHO802", "Standard UART, I2C, SPI and CAN decoding"],
+            ["Debugging resets and brown-outs", "Rigol DHO802", "Two channels and 25 Mpts of memory"],
+            ["A car-audio or PA tech checking lines on site", "FNIRSI DSO152", "100 g, about four hours of battery"],
+            ["A teacher showing waveforms to a room", "Rigol DHO802", "HDMI output"],
+            ["Curious about scopes, not yet committed", "FNIRSI DSO152", "Lowest-cost way to see a waveform"],
+            ["Measuring millivolt noise on a sensor", "Rigol DHO802", "12-bit and 500 µV/div magnified setting"],
+            ["Already owning a bench scope, wanting a carry tool", "FNIRSI DSO152", "Fits in a pocket; nothing to plug in"],
           ]}
         />
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
-        <p className="text-muted leading-7 mb-4">
-          Bandwidth is the frequency at which a scope shows a sine wave about 3 dB low, roughly 70% of its real
-          amplitude. The working rule is to buy 3–5 times the frequency you want to see accurately, and more for
-          square waves, whose edges carry harmonics far above the fundamental. That rule draws the boundary for
-          each of these scopes.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">FNIRSI DSO152: slow signals, one at a time</h3>
-        <p className="text-muted leading-7 mb-4">
-          A 200kHz front end is comfortable up to roughly 40–65kHz. Inside that band it can show an audio signal
-          clipping, mains-frequency ripple on a linear supply after the rectifier, a thermistor or light-sensor
-          output drifting, or a servo&apos;s 50Hz control pulse. Push higher and it starts to mislead rather than
-          simply fail: a 100kHz I2C clock is already beyond its comfortable range, so the edges look slower than
-          they are. Bus traffic at megahertz rates and the switching node of most modern regulators are out of reach,
-          and with a single input it can&apos;t line up a trigger cause with its effect.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">Rigol DHO802: two signals, in fine detail</h3>
-        <p className="text-muted leading-7 mb-4">
-          At 70 MHz the DHO802 is comfortable on signals up to roughly 14–23 MHz, which takes in hobby
-          microcontroller clocks, PWM motor drives, typical UART, I2C and SPI speeds, and everything the DSO152 can
-          show. Its memory changes what you can capture in one shot: 25 Mpts at 1.25 GSa/s fills in about 20 ms,
-          and 10 Mpts per channel at 625 MSa/s with both on fills in about 16 ms, long enough to hold a whole burst
-          of serial packets at full speed and decode it afterwards. Its limits are channel count and features: two
-          inputs mean SPI&apos;s clock, data and chip-select lines can&apos;t all be on screen together, and there is
-          no built-in generator to drive a circuit under test.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Two channels: an input sine (CH2, blue) and the clipped output it produces (CH1), on one screen. Illustration, not a capture.</>}>
-            <ScopeScreen
-              wave="square"
-              cycles={2}
-              amplitude={1.5}
-              offset={1.5}
-              second={{ wave: "sine", cycles: 2, amplitude: 1.2, offset: -2, label: "CH2 in" }}
-              labels={{ left: "Cause and effect together" }}
-            />
-          </Figure>
-          <Figure caption={<>One channel: the clipped output alone. You can see something is wrong but not what drove it. Illustration, not a capture.</>}>
-            <ScopeScreen wave="square" cycles={2} amplitude={1.5} labels={{ left: "Effect only" }} />
-          </Figure>
-        </div>
-        <div className="mt-4">
-          <KeyIdea title="What 12 bits buy you">
-            An 8-bit converter splits its input range into 256 levels; a 12-bit one into 4,096. If the range spans
-            8 divisions at 100 mV per division, that is roughly 3 mV per step at 8 bits against about 0.2 mV at 12
-            bits. Real scopes spend some of that on noise and the exact range varies by design, but it is why a
-            12-bit scope like the DHO802 shows small ripple on a large signal more cleanly. FNIRSI doesn&apos;t state
-            the DSO152&apos;s resolution in our data, so we don&apos;t assign it a figure.
-          </KeyIdea>
-        </div>
-        <div className="mt-4">
-          <Callout title="Grounds and high voltage">
-            On a bench scope the probe ground clip is usually connected to earth, through the power supply or
-            through anything plugged into it such as an HDMI monitor or LAN cable. Clipping it to a live or
-            non-earthed point can short a circuit through the scope. Use a differential probe or isolation for mains
-            work, and don&apos;t take the DSO152 near mains unless FNIRSI&apos;s own input rating covers it; that rating
-            isn&apos;t in our verified data.
-          </Callout>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Related matchups</h2>
-        <p className="text-muted leading-7">
-          If you like the DHO802 but want four channels, compare the{" "}
-          <Link href="/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" className={link}>
-            Rigol DHO804 and DS1054Z
+        <Callout title="What the input ratings allow">
+          Rigol rates the DHO802&apos;s inputs CAT I, 300 Vrms and 400 Vpk. CAT I covers circuits not connected to
+          mains, so even the bench scope is not for direct measurement on household wiring. FNIRSI quotes 40 V with a
+          ×1 probe and 400 V with ×10 for the DSO152 but states no CAT rating at all. Keep both on low-voltage
+          electronics, use a rated differential probe for anything mains-side, and leave household wiring faults to a
+          licensed electrician.
+        </Callout>
+        <p className="text-muted leading-7 mt-4">
+          Staying pocket-sized? See{" "}
+          <Link href="/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" className={link}>
+            FNIRSI DSO-TC3 vs FNIRSI DSO152
           </Link>
-          ; if a built-in generator matters more than 12 bits, see{" "}
+          . Want the DHO802 against another bench scope? Read{" "}
           <Link href="/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" className={link}>
             Rigol DHO802 vs Hantek DSO2D10
-          </Link>
-          . For the DHO802 against older bench favorites, see{" "}
-          <Link href="/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" className={link}>
-            Rigol DHO802 vs Rigol DS1054Z
           </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" className={link}>
-            Siglent SDS1104X-E vs Rigol DHO802
-          </Link>
-          . Staying pocket-sized? The{" "}
-          <Link href="/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" className={link}>
-            FNIRSI DSO-TC3 vs DSO152
+          if a built-in generator matters, or{" "}
+          <Link href="/oscilloscopes/rigol-dho804-vs-rigol-dho802" className={link}>
+            Rigol DHO804 vs Rigol DHO802
           </Link>{" "}
-          page compares the two FNIRSI handhelds, and the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
-          </Link>{" "}
-          walks through every spec on this page.
+          if you might need four channels.
         </p>
       </section>
     </>
   ),
   bottomLine:
-    "If you build or debug circuits at a desk, the Rigol DHO802 is the better buy: 350 times the bandwidth, two channels, 12-bit detail, deep memory and serial decoding as standard. The FNIRSI DSO152 makes sense as an extremely affordable first look at waveforms or as a pocket tool for audio-range checks away from the bench, alongside a bench scope rather than instead of one.",
+    "For anyone debugging microcontroller projects at a desk, the Rigol DHO802 is the scope to buy: 70 MHz on two 12-bit channels, deep memory and standard serial decoding make bus faults readable. The FNIRSI DSO152 is a 100 g battery tool for audio-range checks in the field, best owned alongside a bench scope rather than instead of one.",
   faqs: [
     {
-      question: "Is the Rigol DHO802 worth it over a pocket scope like the FNIRSI DSO152?",
+      question: "Can the FNIRSI DSO152 read a 115,200-baud serial line?",
       answer:
-        "Yes, if your work goes beyond audio-range signals. The DHO802 has 70 MHz against 200kHz, two channels against one, 12-bit resolution and standard UART, I2C, SPI and CAN decoding. If you only need to glance at slow signals in the field, or want a very cheap first scope, the DSO152 covers that.",
+        "It can show that the line is active: at 2.5 MSa/s each 8.7 µs bit gets about 22 samples. It can't decode the bytes, since FNIRSI lists no decoder, and its fastest 10 µs/div time base makes a single bit narrower than one division. The DHO802 decodes UART as standard and shows the characters under the waveform.",
     },
     {
-      question: "Can the FNIRSI DSO152 decode UART or I2C like the Rigol DHO802?",
+      question: "How much serial traffic can the DHO802 hold in one capture?",
       answer:
-        "Decoding isn't listed for the DSO152 in our verified data, and its bandwidth rules out most bus work anyway. A 100kHz I2C clock is past its comfortable range of roughly 40–65kHz. The DHO802 decodes parallel, UART, I2C, SPI and CAN as standard.",
+        "With both channels on, Rigol lists 10 Mpts per channel at 625 MSa/s, which is 16 ms. At 115,200 baud that is about 1,840 bit times, or roughly 184 characters of 10 bits. With one channel on, 25 Mpts at 1.25 GSa/s gives 20 ms. Slower sample rates stretch the window further when you need longer captures.",
     },
     {
-      question: "Is the Rigol DHO802 portable?",
+      question: "Is the DSO152 still useful once I own a DHO802?",
       answer:
-        "It is a bench scope with a 7-inch touchscreen that runs from a USB-C 15 V supply, so it moves between benches more easily than a mains-corded scope. Our data lists no internal battery for it, so it still needs a suitable power source. The DSO152 is the pocket-sized option of the two.",
+        "Yes, as a carry tool. At 100 g with about four hours of battery, it goes where a 1.78 kg bench scope and its USB-C supply are awkward: inside a cabinet, under a car dashboard or up a ladder. For anything faster than audio, or needing two channels, you'd go back to the DHO802.",
     },
     {
-      question: "Does 12-bit resolution matter for a beginner?",
+      question: "Is the DSO152 safe on 5 V and 12 V circuits?",
       answer:
-        "It matters most when you look at a small detail riding on a larger signal, such as ripple on a 5 V rail or noise on a sensor output. A 12-bit scope has 4,096 vertical levels against 256 for an 8-bit one, so those details show more cleanly. For basic waveform shapes, bandwidth and channels matter more.",
+        "Those voltages sit well inside the 40 V limit FNIRSI quotes with a ×1 probe, so battery packs, USB power, Arduino boards and 12 V car accessories are within range. FNIRSI states no CAT rating, so the DSO152 should not be used on mains wiring, and its 400 V figure with a ×10 probe is not a safety rating.",
     },
     {
-      question: "Which is better for checking audio circuits?",
+      question: "Does either scope include a signal generator?",
       answer:
-        "Both can show audio, which tops out around 20kHz, inside the DSO152's comfortable range. The DSO152 is enough to spot clipping on one output. The DHO802 is better for real amplifier work: it shows input and output together and its 12-bit resolution resolves low-level distortion and hum more clearly.",
+        "No. The DHO802 has no built-in generator or logic channels, and none is listed for the DSO152. To test a filter or amplifier you need a separate source. If a generator in the same box matters to you, the Hantek DSO2D10 includes one, which our DHO802 vs DSO2D10 comparison covers.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "FNIRSI DSO152 review", href: "/oscilloscopes/fnirsi-dso152-review" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
     { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
+    { label: "Rigol DHO804 vs Rigol DHO802", href: "/oscilloscopes/rigol-dho804-vs-rigol-dho802" },
+    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
     { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
+    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
+    { label: "How to use an oscilloscope to diagnose a UART problem", href: "/oscilloscopes/how-to-use-an-oscilloscope-to-diagnose-a-uart-communication-problem" },
+    { label: "All oscilloscope comparisons", href: "/oscilloscopes/comparisons" },
   ],
 };
 

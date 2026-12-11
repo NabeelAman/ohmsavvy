@@ -85,26 +85,27 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DS1054Z vs Hantek 6022BE for Beginners",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Rigol DS1054Z vs Hantek 6022BE is the classic first-scope dilemma: spend more on a real bench instrument, or start with a cheap USB box. The Rigol has four channels, 50MHz, 1 GSa/s and a 7-inch screen, and carries our Hands-on Tested badge. The Hantek is a two-channel, 20MHz, 48 MS/s PC oscilloscope with no screen, powered by USB and run from Hantek's Windows software.",
+    "Most beginners should buy the Rigol DS1054Z: it is a self-contained four-channel, 50MHz bench scope with its own 7-inch screen, and it is the one of the two our owner has bought and tested (it carries our Hands-on Tested badge). The Hantek 6022BE makes sense only as a low-cost trial on a Windows laptop. The deciding factor is the first project that needs more than two signals at once, such as an SPI display: the Rigol shows the whole bus in one capture, while the Hantek shows half of it.",
   a: {
     pick: picks.find((p) => p.name === "Rigol DS1054Z")!,
     reviewHref: "/oscilloscopes/rigol-ds1054z-review",
     imageAlt: "Rigol DS1054Z four-channel digital bench oscilloscope",
     chooseIf: [
-      "You are setting up a permanent electronics bench and want a scope that switches on and works",
-      "You expect to move past Arduino basics into SPI, motor drivers or switching regulators",
-      "You want four channels so a whole bus fits in one capture",
-      "You want the pick in this pairing that carries our Hands-on Tested badge",
+      "You will wire SPI displays or SD cards and want chip select, clock and both data lines in one capture",
+      "You want physical timebase and volts-per-division knobs to learn on, with no laptop in the way",
+      "You expect to look at MHz edges, where 250 MSa/s per channel with four on still leaves room",
+      "You'd rather buy the scope our owner has hands-on tested",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Hantek 6022BE")!,
     imageAlt: "Hantek 6022BE two-channel USB oscilloscope for Windows PCs",
     chooseIf: [
-      "You want to find out whether you enjoy scope work before spending bench-scope money",
-      "You already have a Windows laptop and no spare desk space",
-      "Your projects are audio, hobby PWM, servo pulses and slow serial links",
+      "You aren't sure electronics will stick and want the cheapest way to see a waveform",
+      "Your laptop runs Windows and you have no room on the desk for a second screen",
+      "Your first projects are LED PWM, servo pulses and 9,600-baud serial, all slow signals",
     ],
   },
   extraSpecs: [
@@ -112,84 +113,94 @@ const comparison: ProductComparisonContent = {
     { label: "Power", a: "100–240 V AC, 50 W max", b: "USB 2.0 bus power" },
     { label: "Sample rate, 2 channels on", a: "500 MSa/s", b: "Not stated by Hantek" },
     { label: "ADC resolution", a: "8-bit (12-bit high-resolution mode)", b: "8-bit" },
-    { label: "Memory depth", a: "Rigol conflicts: 12M standard / 24M optional (product page), 24 Mpts (datasheet)", b: "1M buffer listed, not clearly assigned to this model" },
+    { label: "Memory depth", a: "Rigol conflicts: 12M standard / 24M optional (product page), 24 Mpts (datasheet)", b: "Hantek's table shows a 1M buffer without clearly tying it to the 6022BE" },
     { label: "Serial decoding", a: "Parallel, UART/RS232, I2C, SPI (option per product page; no option label in datasheet)", b: "Not stated by Hantek" },
+    { label: "Input coupling", a: "Not in our extracted data", b: "DC only" },
     { label: "Signal generator", a: "None", b: "None" },
-    { label: "Computer connection", a: "USB host/device and LAN", b: "USB 2.0 (required to operate)" },
+    { label: "Size", a: "Benchtop (dimensions not in our data)", b: "205 × 120 × 35 mm" },
   ],
   differences: [
-    "The DS1054Z is a standalone instrument with a 7-inch screen and front-panel controls; the 6022BE has neither and only works while connected to a Windows PC running Hantek's software.",
-    "Channels: four on the Rigol against two on the Hantek, so a chip select, clock and two data lines fit on one Rigol screen.",
-    "Bandwidth is 50MHz against 20MHz, and the Rigol samples at 1 GSa/s on one channel (250 MSa/s with all four on) against the Hantek's 48 MS/s maximum.",
-    "Rigol's datasheet lists UART, I2C, SPI and parallel decoding (its product page calls bus decoding an option); Hantek doesn't state any decoding for the 6022BE.",
-    "The Hantek runs from USB bus power and fits in a drawer at 205 × 120 × 35 mm; the Rigol is a mains-powered benchtop unit drawing up to 50 W.",
-    "Neither has a built-in signal generator, so you'll need your circuit, a microcontroller or a separate generator as the signal source.",
+    "Four inputs on the Rigol, two on the Hantek: only the DS1054Z fits a four-wire bus such as SPI on one screen.",
+    "Bandwidth is 50MHz on the Rigol and 20MHz on the Hantek, two and a half times as much.",
+    "The Rigol samples at 1 GSa/s with one channel, 500 MSa/s with two and 250 MSa/s with three or four; Hantek quotes one 48 MS/s maximum.",
+    "The DS1054Z works on its own with a 7-inch screen and knobs; the 6022BE does nothing until a Windows PC runs Hantek's software.",
+    "Rigol's datasheet lists UART, I2C, SPI and parallel decoding, though its product page calls decoding optional; Hantek lists none.",
+    "Neither scope has a signal generator. The Hantek is DC-coupled only and powered over USB; the Rigol plugs into the mains and draws up to 50 W.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">The first project that needs four wires</h2>
         <p className="text-muted leading-7 mb-4">
-          On every headline figure the Rigol leads: 2.5 times the bandwidth, twice the channels, and a sample rate
-          that stays well ahead even when all four of its channels share it. Hantek publishes only a single
-          maximum sample rate for the 6022BE, so the chart below can&apos;t show what it drops to with both
-          channels active.
+          A beginner&apos;s first month rarely stresses either scope. Blinking an LED, dimming it with PWM, watching a
+          servo pulse: two channels and 48 MS/s cover all of it. The split comes with the first SPI device, usually a
+          small display or an SD card module. SPI uses four lines, and when it fails you want to see all four on one
+          trigger, because the fault is often in how they line up.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Rated analog bandwidth: 50MHz on the Rigol against 20MHz on the Hantek.</>}>
+          <Figure caption={<>Samples on each 250 ns period of an illustrative 4 MHz SPI clock (sample rate × 250 ns).</>}>
             <BarChart
               items={[
-                { label: "Rigol DS1054Z", value: 50, display: "50MHz", highlight: true },
-                { label: "Hantek 6022BE", value: 20, display: "20MHz" },
+                { label: "DS1054Z, all four lines on", value: 62.5, display: "62.5 samples", highlight: true },
+                { label: "6022BE at its quoted maximum", value: 12, display: "12 samples" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Sample rate by number of channels in use, log scale. The Rigol with four channels on still samples over five times faster than the 6022BE&apos;s best case.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "DS1054Z, 1 channel", value: 1_000_000_000, display: "1 GSa/s", highlight: true },
-                { label: "DS1054Z, 2 channels", value: 500_000_000, display: "500 MSa/s" },
-                { label: "DS1054Z, 3–4 channels", value: 250_000_000, display: "250 MSa/s" },
-                { label: "6022BE, maximum", value: 48_000_000, display: "48 MS/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Analog input channels you can view at the same moment.</>}>
+          <Figure caption={<>Bus lines each scope can capture on a single trigger.</>}>
             <BarChart
               items={[
-                { label: "Rigol DS1054Z", value: 4, display: "4", highlight: true },
-                { label: "Hantek 6022BE", value: 2, display: "2" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Upper end of the comfortable signal range by the 3–5x rule (bandwidth ÷ 3). Treat it as a guide, not a hard limit.</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DS1054Z", value: 17, display: "≈17MHz", highlight: true },
-                { label: "Hantek 6022BE", value: 7, display: "≈7MHz" },
+                { label: "Rigol DS1054Z", value: 4, display: "CS, SCK, MOSI, MISO", highlight: true },
+                { label: "Hantek 6022BE", value: 2, display: "Any two of the four" },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The 6022BE&apos;s real ceiling is lower than its bandwidth suggests: at 48 MS/s a 7MHz signal gets fewer
-          than seven samples per cycle, so its shape is mostly guesswork by the software. Our explainers on{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            oscilloscope bandwidth
+          Work it through. A 4 MHz square clock has odd harmonics at 12, 20 and 28 MHz. The 6022BE&apos;s 20MHz front
+          end passes the third and loses the fifth at its −3 dB point, so the clock arrives with rounded corners, and
+          12 samples a period leave little to judge edges by. Two channels means probing clock and MOSI, then moving
+          the probes to chip select and MISO and capturing again, with no guarantee the second capture shows the same
+          transaction. The DS1054Z passes the clock up to roughly its 11th harmonic, takes 62.5 samples per period on
+          every line with all four running, and Rigol&apos;s datasheet lists SPI decoding to turn the result into
+          bytes. Our guide to{" "}
+          <Link href="/oscilloscopes/how-to-measure-a-logic-signal-with-an-oscilloscope-probe" className={link}>
+            measuring logic signals
           </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            sample rate in GSa/s
+          covers probing the lines.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three beginner jobs where the cheap scope is enough</h2>
+        <h3 className="text-lg font-semibold mb-2">LED dimming with PWM</h3>
+        <p className="text-muted leading-7 mb-4">
+          Illustrative: an Arduino analogWrite pin at about 490 Hz, a period of roughly 2 ms. At 48 MS/s that period
+          holds nearly 100,000 samples, far more than you need to measure duty cycle with cursors. Step the value from
+          64 to 192 and watch the high time grow from about 25% to 75% of each period. Either scope teaches this
+          lesson; our{" "}
+          <Link href="/oscilloscopes/how-to-measure-pwm-duty-cycle-with-an-oscilloscope" className={link}>
+            PWM duty cycle guide
           </Link>{" "}
-          walk through why both numbers matter.
+          has the steps.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">A hobby servo&apos;s control pulse</h3>
+        <p className="text-muted leading-7 mb-4">
+          Servos typically expect a pulse of about 1 to 2 ms every 20 ms. Even at the Hantek&apos;s sample spacing of
+          about 20.8 ns, a 1.5 ms pulse is resolved to better than 0.002%. Put the pulse on one channel and the
+          servo&apos;s supply on the other to see whether the supply sags when the motor moves; two channels are exactly
+          enough.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">A 9,600-baud serial message</h3>
+        <p className="text-muted leading-7 mb-4">
+          Each bit lasts about 104 µs, so a character of 10 bits is about 1 ms. You can read the bits by eye on either
+          scope. The Rigol&apos;s listed UART decoding saves the counting once messages get longer.
         </p>
         <div className="mt-4">
           <Figure
             caption={
               <>
-                Two cycles of a 7 MHz sine (dashed) and the points each scope actually captures. The solid line joins the
-                samples; real scope software interpolates more smoothly, but it can only work with the points it has.
+                Two cycles of a 7 MHz sine (dashed) and the points each scope captures, with the Rigol at its slowest
+                four-channel rate. Joining the dots shows how little the Hantek has to work with at that frequency.
               </>
             }
           >
@@ -197,203 +208,101 @@ const comparison: ProductComparisonContent = {
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The arithmetic behind the diagram: one cycle of 7 MHz lasts about 143 ns. At 48 MS/s the Hantek takes a sample
-          every 20.8 ns, so roughly 6.9 samples fall on each cycle, and they land at different points of the wave on each
-          cycle. At 250 MSa/s the Rigol samples every 4 ns, about 36 times per cycle, and that is its worst case with all
-          four channels running. Sine interpolation can rebuild a clean sine from a handful of points, but a square wave
-          or a ringing edge has detail between those points that no software can recover.
+          That diagram marks where the cheap scope stops. A 7 MHz cycle lasts about 143 ns: the Hantek lands roughly
+          seven samples on it, the Rigol about 36 even with every channel switched on. Software can redraw a smooth
+          sine from seven points, but not the overshoot or ringing on a real logic edge.
         </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Rigol DS1054Z vs Hantek 6022BE for beginners</h2>
-        <p className="text-muted leading-7 mb-4">
-          A beginner&apos;s first months with a scope are about a few core skills: setting volts per division and
-          time per division, getting a stable trigger, and reading frequency, period and amplitude off the screen.
-          Both of these scopes can teach that. The difference is how it feels. On the DS1054Z every one of those
-          settings has a physical control, so turning the timebase knob and watching the trace stretch builds an
-          intuition that carries over to most bench scopes in college labs and workplaces. On the 6022BE
-          the same settings live in drop-down menus in Hantek&apos;s software, which works but puts a mouse between
-          you and the signal.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          Money is the case for the Hantek. It is a very low-cost scope, and since it borrows
-          your laptop&apos;s screen and USB power there is nothing else to buy. If you are not yet sure electronics
-          will stick as a hobby, that is a reasonable way to find out. The catch is that beginners tend to outgrow
-          it quickly: the first time you want to watch SPI chip select, clock and data together, or look at the
-          switching edge of a buck converter, two channels and 48 MS/s run out.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          The DS1054Z costs more but is the pick beginners are least likely to replace. Its four channels, 50MHz
-          and 7-inch screen cover nearly everything in a hobby workshop short of RF, and it has strong community
-          support and documentation. Our{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-review" className={link}>
-            DS1054Z review
-          </Link>{" "}
-          notes the menus take some learning; that is the price of its feature set, and a learning curve you only
-          climb once.
-        </p>
-        <KeyIdea title="Check your computer before buying the 6022BE">
-          Hantek&apos;s product page lists its software for Windows (versions up to Windows 10) and nothing else,
-          so Mac, Linux and Chromebook users should look elsewhere. The scope also depends on the laptop staying
-          connected: close the lid or unplug the cable and the instrument is gone. The DS1054Z needs no computer at
-          all, though its USB and LAN ports let you save captures to one.
+        <KeyIdea title="Learning on knobs versus a mouse">
+          Both scopes teach the same core settings: volts per division, time per division and the trigger. On the
+          DS1054Z each one is a physical control, so turning the timebase and watching the trace stretch builds the
+          habit quickly. On the 6022BE those settings live in software menus on a laptop, which works but costs a
+          little speed, and the instrument disappears whenever the laptop sleeps or the USB cable is pulled.
         </KeyIdea>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">What each scope can measure in a beginner&apos;s projects</h2>
-        <DataTable
-          head={["Beginner task", "Hantek 6022BE", "Rigol DS1054Z"]}
-          rows={[
-            ["Arduino PWM on an LED or motor pin (around 490 Hz to 1 kHz)", "Yes, with room to spare", "Yes"],
-            ["Servo control pulses (50 Hz, 1–2 ms wide)", "Yes", "Yes"],
-            ["UART at 115,200 baud", "Yes; read bits by eye", "Yes; decoding listed by Rigol (option status conflicts)"],
-            ["I2C at 100 or 400 kHz, clock and data together", "Yes, two channels is exactly enough", "Yes, with two channels spare"],
-            ["SPI at several MHz with chip select, clock, MOSI, MISO", "Two lines at a time, coarse edges", "All four lines in one capture"],
-            ["Ringing on a fast logic edge", "No: 20MHz and 48 MS/s smear edges faster than about 20 ns", "Edges down to roughly 7 ns (0.35 ÷ 50MHz, an approximation)"],
-          ]}
-        />
-        <p className="text-muted leading-7 mt-4">
-          The pattern is clear. For signals in the audio and low-kHz range the 6022BE does the job, and
-          two channels let you compare an input with an output or a clock with its data. Once signals reach the
-          MHz range or you need more than two at once, the Rigol is the one that keeps up. By the 3–5x rule the
-          DS1054Z is comfortable to roughly 10–17MHz, which covers most microcontroller buses and many small
-          switching regulators. For hands-on practice, try{" "}
-          <Link href="/oscilloscopes/how-to-measure-pwm-duty-cycle-with-an-oscilloscope" className={link}>
-            measuring PWM duty cycle
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/how-to-trigger-an-oscilloscope" className={link}>
-            setting up a trigger
-          </Link>{" "}
-          on whichever scope you choose.
-        </p>
-        <div className="mt-4">
-          <Callout title="Keep both scopes off mains wiring">
-            The DS1054Z plugs into the mains, and its probe ground clips connect to mains earth through the power
-            cord. Clip one onto a live conductor or the primary side of a power supply and you create a short
-            through the scope. Hantek doesn&apos;t list USB isolation for the 6022BE, so its probe ground should be
-            treated as your laptop&apos;s ground, which may itself be earthed through the charger. Beginners should
-            stick to battery, USB and low-voltage bench supply circuits, and use a differential probe if mains ever
-            needs measuring.
-          </Callout>
-        </div>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Your situation", "Pick", "Reason"]}
+          head={["You are…", "Pick", "Deciding spec"]}
           rows={[
-            ["Student or hobbyist with a dedicated desk", "Rigol DS1054Z", "Self-contained, four channels, physical controls to learn on"],
-            ["Curious first-timer on the smallest budget", "Hantek 6022BE", "Very low cost; your Windows laptop does the rest"],
-            ["Mac or Chromebook owner", "Rigol DS1054Z", "Hantek lists only Windows software for the 6022BE"],
-            ["Learning serial buses beyond basic UART", "Rigol DS1054Z", "Four channels, 50MHz and listed I2C/SPI decoding"],
-            ["Needs a scope that packs into a laptop bag", "Hantek 6022BE", "205 × 120 × 35 mm and powered over USB"],
-            ["Wants to avoid upgrading within a year", "Rigol DS1054Z", "2.5x the bandwidth, twice the channels"],
+            ["A student setting up a permanent desk", "Rigol DS1054Z", "Standalone screen and front-panel controls"],
+            ["Planning SPI displays, SD cards or motor drivers", "Rigol DS1054Z", "Four channels and 50MHz"],
+            ["Only trying scopes out, on a minimal budget", "Hantek 6022BE", "Lowest cost; borrows your laptop's screen"],
+            ["Using a Mac or Chromebook", "Rigol DS1054Z", "No computer needed; Hantek software is Windows-only"],
+            ["Working from a laptop bag, no desk space", "Hantek 6022BE", "205 × 120 × 35 mm, USB-powered"],
+            ["Wanting decoded UART or I2C bytes", "Rigol DS1054Z", "Decoding listed in Rigol's datasheet"],
           ]}
         />
+        <Callout title="A beginner's two grounding mistakes">
+          The DS1054Z&apos;s probe ground is tied to mains earth through its power cord, so clipping it to anything
+          on the mains side of a power supply shorts that point through the scope. The 6022BE&apos;s ground is your
+          laptop&apos;s ground, and Hantek lists no USB isolation, so the same mistake can hurt the laptop. Start on
+          battery, USB and bench-supply circuits, and read{" "}
+          <Link href="/oscilloscopes/how-to-connect-an-oscilloscope-probe-correctly" className={link}>
+            how to connect a probe correctly
+          </Link>{" "}
+          before probing anything mains-powered.
+        </Callout>
         <p className="text-muted leading-7 mt-4">
-          Other first-scope matchups worth reading: the Rigol against another PC scope in{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" className={link}>
-            Rigol DS1054Z vs OWON VDS1022I
+          For the full picture on the Rigol, read the{" "}
+          <Link href="/oscilloscopes/rigol-ds1054z-review" className={link}>
+            Rigol DS1054Z review
           </Link>
-          , against a pocket scope in{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" className={link}>
-            Rigol DS1054Z vs FNIRSI DSO152
+          . For the 6022BE against a better-specified USB scope, see{" "}
+          <Link href="/oscilloscopes/picoscope-2206b-vs-hantek-6022be" className={link}>
+            PicoScope 2206B vs Hantek 6022BE
           </Link>
-          , and the 6022BE against a bench Hantek in{" "}
+          , and for Hantek&apos;s own bench step-up, see{" "}
           <Link href="/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" className={link}>
             Hantek 6022BE vs Hantek DSO2D10
           </Link>
-          . The{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            best beginner oscilloscopes
-          </Link>{" "}
-          roundup and the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
-          </Link>{" "}
-          put both in wider context.
+          .
         </p>
       </section>
     </>
   ),
   bottomLine:
-    "For most beginners the Rigol DS1054Z is the better first oscilloscope: four channels, 50MHz, a sample rate many times higher and a screen and knobs of its own, so it grows with you from blinking LEDs to SPI buses. The Hantek 6022BE is a sensible toe in the water only if budget comes first, you work on a Windows laptop and your signals stay in the audio-to-low-MHz range.",
+    "Buy the Rigol DS1054Z if you are serious about learning electronics: four channels, 50MHz and its own screen carry you from LED PWM to full SPI buses without an upgrade. Buy the Hantek 6022BE only as a low-cost trial on a Windows laptop, knowing that the first four-wire bus or MHz edge will send you shopping again.",
   chooseNeitherIf:
-    "You need to measure a floating or mains-referenced point without extra care: the DS1054Z's probe ground ties to mains earth and Hantek doesn't list USB isolation for the 6022BE, so either one needs a differential probe for that job, not just a pick between these two.",
+    "You need to measure a floating or mains-referenced point: the DS1054Z's probe ground ties to mains earth and Hantek lists no USB isolation for the 6022BE, so that job needs a differential probe whichever scope you own.",
   faqs: [
     {
-      question: "Is the Hantek 6022BE good enough for a complete beginner?",
+      question: "Can I see a whole SPI bus on the Hantek 6022BE?",
       answer:
-        "For learning the basics, yes. It shows two channels at up to 20MHz and lets you practice timebase, volts per division and edge triggering on Arduino PWM, servo pulses and UART. Its limits appear as soon as projects involve MHz signals, more than two lines at once, or small ripple on a DC rail.",
+        "Not in one capture. SPI uses chip select, clock, MOSI and MISO, and the 6022BE has two inputs, so you capture two lines, move the probes and capture again. Because the second capture may show a different transaction, timing faults between lines are hard to pin down. The four-channel DS1054Z records all four lines on one trigger.",
     },
     {
-      question: "Does the Rigol DS1054Z need a computer to work?",
+      question: "Is the Hantek 6022BE's 20MHz as useful as it sounds?",
       answer:
-        "No. It is a complete benchtop instrument with a 7-inch 800 × 480 display and its own controls, powered from the mains. Its USB and LAN ports are there for saving screenshots or remote control, not for basic use. The Hantek 6022BE, by contrast, can't do anything without a Windows PC.",
+        "Less so. Its 48 MS/s maximum puts only about seven samples on each cycle of a 7MHz signal and 2.4 at 20MHz, so detailed shapes stop well below the rated bandwidth. Treat it as a low-megahertz scope. The DS1054Z keeps 250 MSa/s per channel even with all four inputs running.",
     },
     {
-      question: "Can the Hantek 6022BE run on a Mac?",
+      question: "How much power and space does each need?",
       answer:
-        "Hantek's product page lists its software for Windows versions only, the newest being Windows 10, so a Mac isn't a supported option. If you don't own a Windows computer, a standalone scope such as the Rigol DS1054Z avoids the problem entirely.",
+        "The DS1054Z is a mains-powered benchtop unit drawing up to 50 W, with a 7-inch screen of its own, so it needs a permanent spot on a desk. The 6022BE measures 205 × 120 × 35 mm and runs from a laptop's USB port, so it packs away in a bag, but it needs the laptop open beside it to work.",
     },
     {
-      question: "Does the DS1054Z decode I2C and SPI as standard?",
+      question: "Does the DS1054Z decode I2C and SPI out of the box?",
       answer:
-        "Rigol's own sources disagree. The DS1000Z datasheet lists parallel, UART/RS232, I2C and SPI decoding without marking it optional, while Rigol's product page describes bus triggering and decoding as options. Check the listing or unit you buy. Hantek doesn't state any protocol decoding for the 6022BE.",
+        "Rigol's own documents disagree. The DS1000Z datasheet lists parallel, UART/RS232, I2C and SPI decoding with no option label, while Rigol's product page describes bus triggering and decoding as options. Confirm with the seller before buying if decoding matters. Hantek lists no protocol decoding for the 6022BE at all.",
     },
     {
-      question: "Has OhmSavvy tested either scope?",
+      question: "Is this comparison based on hands-on testing?",
       answer:
-        "The Rigol DS1054Z carries our Hands-on Tested badge. The Hantek 6022BE assessment is desk research based on Hantek's published specifications, so everything said about it on this page comes from those figures rather than our own measurements.",
+        "Partly. Our owner has bought and tested the DS1054Z, which is why it shows the Hands-on Tested badge. The Hantek 6022BE assessment is desk research from Hantek's published specifications, so every figure for it on this page comes from those specs, not from our own measurements.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "Rigol DS1054Z review", href: "/oscilloscopes/rigol-ds1054z-review" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
     { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
+    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
     { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
     { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
     { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
+    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
+    { label: "Best oscilloscope for Arduino projects", href: "/oscilloscopes/best-oscilloscope-for-arduino-projects" },
+    { label: "All oscilloscope comparisons", href: "/oscilloscopes/comparisons" },
   ],
 };
 

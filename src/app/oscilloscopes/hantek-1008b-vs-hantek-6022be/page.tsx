@@ -79,8 +79,9 @@ const comparison: ProductComparisonContent = {
   heading: "Hantek 1008B vs Hantek 6022BE",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Hantek 1008B vs Hantek 6022BE looks like a match between two screenless Hantek boxes that plug into a Windows PC, but the two were built for different work. The 1008B is an automotive tool: eight 12-bit channels, 2.4 MSa/s and 100kHz, with a crank and cam signal simulator. The 6022BE is a general electronics scope: two 8-bit channels, 48 MS/s and 20 MHz. Pick by the signals you plan to look at, not by the channel count.",
+    "Buy the Hantek 1008B if you diagnose engines: eight 12-bit channels, a crank and cam signal simulator and over 80 guided automotive tests suit slow, numerous vehicle signals. Buy the Hantek 6022BE if you build electronics: two 8-bit channels at 20 MHz and 48 MS/s reach the I2C, UART and PWM signals the 1008B's 100kHz bandwidth can't. Both are screenless USB boxes for a Windows PC, so the question is fast-and-few against slow-and-many.",
   a: {
     pick: h1008,
     imageAlt: "Hantek 1008B eight-channel automotive USB oscilloscope",
@@ -187,14 +188,14 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Buyer or job", "Pick", "One-line reason"]}
+          head={["Garage or bench task", "Better tool", "What tips it"]}
           rows={[
             ["Checking crank and cam sensor sync on an engine", "Hantek 1008B", "Eight channels show both sensors plus others on one time base"],
             ["Learning to use a scope with an Arduino kit", "Hantek 6022BE", "20 MHz covers PWM, UART and I2C; the 1008B tops out at 100kHz"],
             ["Bench-testing an ECU or tachometer input without an engine", "Hantek 1008B", "Its square-wave outputs can simulate crankshaft and camshaft signals"],
             ["Looking at a 400kHz I2C bus or a switching regulator", "Hantek 6022BE", "Both sit far beyond the 1008B's bandwidth"],
             ["Watching a slow sensor voltage drift by a few millivolts", "Hantek 1008B", "12-bit steps are 16 times finer than 8-bit at the same setting"],
-            ["Plotting the phase between two signals", "Hantek 6022BE", "Hantek lists X-Y mode for it"],
+            ["Drawing a Lissajous figure from two audio oscillators", "Hantek 6022BE", "X-Y mode is listed for the 6022BE"],
             ["A garage technician who wants guided tests", "Hantek 1008B", "Over 80 automotive functions with reference waveforms and video help"],
           ]}
         />
@@ -203,9 +204,9 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">Two different jobs: workshop or workbench</h2>
         <p className="text-muted leading-7 mb-4">
-          Bandwidth is the frequency at which a sine wave reads about 30% low. The usual advice is to buy three to five
-          times the highest frequency you need to see, and more for square waves, whose edges carry harmonics far above
-          the fundamental. Apply that rule and the two scopes land in very different places.
+          A scope&apos;s rated bandwidth is the point where a sine already shows about 30% too small, so the signals you
+          actually care about should sit three to five times lower, and square-edged signals lower still. Run both scopes
+          through that margin and they end up serving different trades.
         </p>
         <h3 className="text-lg font-semibold mb-2">Hantek 1008B: many slow signals at once</h3>
         <p className="text-muted leading-7 mb-4">
@@ -309,9 +310,9 @@ const comparison: ProductComparisonContent = {
     "You're on a Mac or Linux machine: Hantek lists Windows software only for both, and neither has a screen of its own, so without a Windows PC neither one displays anything — look for a model whose maker lists macOS support instead.",
   faqs: [
     {
-      question: "Can the Hantek 6022BE be used for car diagnostics?",
+      question: "Are two channels on the 6022BE enough to check crank and cam timing?",
       answer:
-        "It can show a single slow sensor signal, since 20 MHz is far more bandwidth than engine sensors need. But it has only two channels, no automotive test library or reference waveforms, no signal simulator and no stated maximum input voltage. For timing several engine signals against each other, the 8-channel Hantek 1008B is the tool built for that job.",
+        "For that one check, yes: crank on channel 1 and cam on channel 2 shows whether the two stay in step, and 20 MHz is far more than those sensors need. The limits show next: you can't add injectors or ignition triggers to the same capture, there are no reference waveforms, and Hantek states no maximum input voltage for the 6022BE.",
     },
     {
       question: "Is 100kHz bandwidth enough for automotive work?",
@@ -329,62 +330,21 @@ const comparison: ProductComparisonContent = {
         "A 12-bit converter splits the screen's vertical range into 4,096 levels, against 256 for the 6022BE's 8-bit converter. At the same volts-per-division setting, each step is 16 times smaller. That helps when the fault is a small change in a slowly moving voltage, such as a sensor signal that dips briefly, and matters less for fast logic signals.",
     },
     {
-      question: "Do either of these Hantek scopes work on a Mac?",
+      question: "Can the Hantek 1008B double as a scope for electronics projects?",
       answer:
-        "Hantek lists Windows software only for both: Windows 7, 8 and 10 for the 1008B, and Windows 10, 8, 7, NT, XP and Vista for the 6022BE. Neither has a screen of its own, so without a Windows PC neither will display anything. Mac users who want a USB scope should look at models whose makers list macOS support.",
+        "Only for slow ones. A 9600-baud UART bit lasts about 104 µs and Arduino PWM runs near 490 Hz, both comfortable at 100kHz and 2.4 MSa/s, and the 12-bit converter suits sensor and battery voltages. A 100kHz or 400kHz I2C bus, SPI clocks and switching regulators are beyond it. For those the 6022BE's 20 MHz is the better fit.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "MINIWARE DS213 vs FNIRSI DSO152", href: "/oscilloscopes/miniware-ds213-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1013D Plus vs FNIRSI 1014D", href: "/oscilloscopes/fnirsi-1013d-plus-vs-fnirsi-1014d" },
-    { label: "Hantek DSO2D15 vs FNIRSI 1014D", href: "/oscilloscopes/hantek-dso2d15-vs-fnirsi-1014d" },
-    { label: "HANMATEK HO52 vs OWON HDS272S", href: "/oscilloscopes/hanmatek-ho52-vs-owon-hds272s" },
-    { label: "HANMATEK DOS1102 vs Hantek DSO2C10", href: "/oscilloscopes/hanmatek-dos1102-vs-hantek-dso2c10" },
-    { label: "FNIRSI 2C53T vs FNIRSI 1014D", href: "/oscilloscopes/fnirsi-2c53t-vs-fnirsi-1014d" },
-    { label: "Hantek DSO2C10 vs FNIRSI 1014D", href: "/oscilloscopes/hantek-dso2c10-vs-fnirsi-1014d" },
+    { label: "Hantek 6022BE vs Hantek 1008C", href: "/oscilloscopes/hantek-6022be-vs-hantek-1008c" },
+    { label: "Hantek 1008C vs Hantek DSO2C10", href: "/oscilloscopes/hantek-1008c-vs-hantek-dso2c10" },
+    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
+    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
     { label: "PicoScope 2204A vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2204a-vs-hantek-6022be" },
     { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
-    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
+    { label: "Best oscilloscopes for automotive diagnostics", href: "/oscilloscopes/best-oscilloscopes-for-automotive-diagnostics" },
+    { label: "Oscilloscope sample rate explained", href: "/oscilloscopes/oscilloscope-sample-rate-explained" },
   ],
 };
 

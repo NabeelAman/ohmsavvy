@@ -5,6 +5,8 @@
 // - YIHUA 862BD+: Pick note, official Amazon listing B07RY5XWVG (75 W iron, 500 W hot air, 720 W total, 110-127 V US plug,
 //   iron 200-480 °C, hot air 100-480 °C, independent LED readouts, ESD safe per the listing). YIHUA's own spec sheet lists
 //   AC 220 V ±10%, 50 Hz for the model family and makes no ESD claim; both conflicts are stated on the page.
+//   Listing's tip-to-ground resistance under 2 ohms and the official photo's missing ESD badge per yihua-862bd-plus-review.
+// Line-current figures (P ÷ V at 120 V) are arithmetic from the rated wattages, not measurements.
 // Correction 2026-10-26: the old page called the WE1010NA a 70 W station; Weller lists 85 W for the station, 70 W for the iron.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
@@ -69,6 +71,7 @@ const comparison: ProductComparisonContent = {
   heading: "Weller WE1010NA vs YIHUA 862BD+",
   path,
   published: "2026-10-26",
+  updated: "2026-12-11",
   intro:
     "Choose the Weller WE1010NA if you only solder and want a documented, ESD-safe, temperature-stable bench iron; choose the YIHUA 862BD+ if you also need to remove or reflow surface-mount parts, because only it has a hot air gun. The WE1010NA is an 85W station with a 70W iron, 100–450°C, a published 28-second heat-up and ±5°C accuracy. The 862BD+ pairs a 75W iron with a 500W hot air gun, both adjustable to 480°C.",
   a: {
@@ -98,7 +101,7 @@ const comparison: ProductComparisonContent = {
     { label: "Hot air range", a: "None", b: "100–480°C" },
     { label: "Heat-up time", a: "About 28 s, 50 to 350°C", b: "Not stated" },
     { label: "Temperature accuracy / stability", a: "±5°C / ±6°C", b: "Not stated" },
-    { label: "ESD safe", a: "Yes, per Weller", b: "US listing says yes; YIHUA spec sheet makes no claim" },
+    { label: "ESD safe", a: "Yes, per Weller", b: "Claimed on the Amazon listing only; not on YIHUA's spec sheet" },
     { label: "Tips", a: "Weller ET series", b: "Not stated in our sources" },
     { label: "Standby / lock", a: "Standby, auto setback, password-protected settings", b: "Not stated" },
     { label: "Mains voltage", a: "120V", b: "110–127V on the linked listing; spec sheet lists 220V" },
@@ -107,7 +110,7 @@ const comparison: ProductComparisonContent = {
   differences: [
     "Only the 862BD+ has hot air: a 500W gun adjustable from 100 to 480°C for lifting and reflowing surface-mount parts. The WE1010NA is a contact iron only.",
     "Weller publishes accuracy (±5°C), stability (±6°C) and a 28-second heat-up from 50 to 350°C. YIHUA publishes no equivalent figures for the 862BD+.",
-    "Weller lists the WE1010NA as ESD safe. For the 862BD+, the US Amazon listing says ESD safe, but YIHUA's own spec sheet makes no ESD claim.",
+    "ESD safety is maker-documented for the WE1010NA. For the 862BD+ it rests on the Amazon listing alone; YIHUA's spec sheet is silent on it.",
     "Iron power is close: 70W on the Weller's WEP 70 against 75W on the YIHUA. The Weller station is rated 85W in total.",
     "The Weller iron reaches down to 100°C; the YIHUA iron starts at 200°C and tops out higher, at 480°C against 450°C.",
     "The linked 862BD+ listing is the 110–127V US version, while YIHUA's spec sheet lists 220V for the model family, so check the listing you buy.",
@@ -200,6 +203,46 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
+        <h2 className="text-2xl font-semibold mb-4">Three bench jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Swapping a USB-C port on a game controller</h3>
+        <p className="text-muted leading-7 mb-4">
+          A USB-C receptacle has a row of fine SMD signal pins plus shell tabs soldered into the board. With an iron
+          alone you can free the tabs one at a time, but the signal row wants every joint molten together, which is
+          the hot air gun&apos;s job. On the 862BD+ you heat the whole connector with the gun, lift it, then switch to
+          its 75W iron to clean the pads and solder the new part. The WE1010NA handles the second half well and the
+          first half poorly. Our{" "}
+          <Link href="/soldering-irons/soldering-iron-for-usb-port-repair" className={link}>
+            USB port repair guide
+          </Link>{" "}
+          walks through the steps.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">2. Hand-assembling a batch of MOSFET driver boards</h3>
+        <p className="text-muted leading-7 mb-4">
+          Here every joint is placed by hand and the gate inputs are static-sensitive. The WE1010NA brings three
+          things the YIHUA doesn&apos;t document: maker-stated ESD safety, a temperature you can trust to ±5°C
+          (a 350°C setting lands between 345 and 355°C), and password-protected settings so a second person on the
+          bench can&apos;t change them. Standby with auto setback also drops the tip temperature between boards,
+          which is easier on tips over a long run. Hot air adds nothing to this job.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">3. Planning the outlet for a small repair bench</h3>
+        <p className="text-muted leading-7 mb-4">
+          Rated power tells you what each station asks of a 120V circuit. The Weller&apos;s 85W works out to
+          85 ÷ 120 ≈ 0.7 A. The YIHUA&apos;s 720W total is 720 ÷ 120 = 6 A when the iron and gun both heat at once.
+          That&apos;s well within a typical 15 A household circuit, but add a fume extractor, a lamp and a bench
+          supply on one cheap power strip and the strip becomes the weak point. Plug the 862BD+ into the wall or a
+          heavy-duty strip.
+        </p>
+        <Figure caption={<>Line current at 120V from each station&apos;s rated power (P ÷ V arithmetic, not measured draw).</>}>
+          <BarChart
+            items={[
+              { label: "Weller WE1010NA (85W)", value: 0.7, display: "≈0.7 A" },
+              { label: "YIHUA 862BD+ (720W)", value: 6, display: "6 A", highlight: true },
+            ]}
+          />
+        </Figure>
+      </section>
+
+      <section>
         <h2 className="text-2xl font-semibold mb-4">Weller WE1010NA vs YIHUA 862BD+: which should you buy?</h2>
         <DataTable
           head={["Your work", "Better fit", "Why"]}
@@ -250,14 +293,14 @@ const comparison: ProductComparisonContent = {
         "Not hot air rework. It's a contact iron with no hot air function, so lifting a multi-pin part such as an IC or a QFN is beyond it. You can still hand-solder and touch up individual SMD pins with a fine ET tip. For true rework, where every joint must melt at once, you need hot air like the 862BD+.",
     },
     {
-      question: "What voltage does the YIHUA 862BD+ run on?",
+      question: "Can I use the linked YIHUA 862BD+ outside the US?",
       answer:
-        "The US Amazon listing we link to states 110–127V with a US plug, while YIHUA's own spec sheet lists AC 220V ±10%, 50Hz for the model family. Regional versions exist, so confirm the voltage on the exact listing before you buy, and never run a 220V unit on 120V or the reverse.",
+        "Only where the mains matches it. The listing we link is the 110–127V version with a US plug. YIHUA's spec sheet for the model family lists AC 220V ±10% at 50 Hz, so 230V countries need that variant from a local listing. A 500W heater on the wrong voltage either underheats or fails, so read the rating label before plugging in.",
     },
     {
-      question: "Is the YIHUA 862BD+ ESD safe?",
+      question: "Which station is better for static-sensitive parts?",
       answer:
-        "The sources disagree. The US Amazon listing calls it ESD safe, but YIHUA's own spec sheet makes no ESD claim and its official photo shows no ESD-safe badge. If static-sensitive work is your priority, a station whose maker documents ESD safety, such as the Weller WE1010NA, is the safer choice.",
+        "The Weller WE1010NA, on documentation. Weller states ESD-safe construction on its own product page. The 862BD+'s ESD claim, including a tip-to-ground resistance under 2 ohms, comes only from the Amazon listing; YIHUA's spec sheet doesn't repeat it. For MOSFETs, CMOS logic and RF parts on a production bench, maker-stated ESD safety plus a grounded mat and wrist strap is the cautious combination.",
     },
     {
       question: "What temperature should I set the hot air to for SMD removal?",

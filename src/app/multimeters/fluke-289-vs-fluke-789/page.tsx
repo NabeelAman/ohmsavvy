@@ -38,7 +38,7 @@
 // desk research against the sources above.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
@@ -121,8 +121,9 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 289 vs Fluke 789: Logging DMM or 4-20 mA Loop Calibrator?",
   path,
   published: "2026-11-19",
+  updated: "2026-12-11",
   intro:
-    "These two Flukes share a price tier and not much else once you look past the model numbers. The Fluke 289 is a general-purpose True RMS logging multimeter: volts, amps, ohms, capacitance, frequency and temperature in one handheld, plus TrendCapture to graph a logged session on the meter itself and a dedicated 50 Ω low-ohm range for contacts and shunts. The Fluke 789 ProcessMeter is a narrower, instrumentation-focused tool - it measures too, but its real job is to source, simulate and power a 4-20 mA transmitter loop, with a built-in 24 V loop supply and a selectable 250 Ω HART resistor. Neither is hands-on tested by OhmSavvy; every figure below comes from Fluke's own current product pages, with one CAT-rating figure pulled from Fluke's Users Manual because the 289's current page omits it.",
+    "If you need to put a 4-20 mA signal into a loop, power a transmitter or add a HART resistor, buy the Fluke 789 ProcessMeter; the 289 can't do any of those at any setting. If you need one meter for everything else, plus a graph of what a circuit or loop did overnight, buy the Fluke 289: it adds capacitance, frequency, temperature, a 10 A input, a 1 mΩ low-ohm range and TrendCapture logging, none of which the 789 offers. Same price tier, two different jobs.",
   a: {
     pick: fluke289,
     imageAlt: "Fluke 289 True RMS logging multimeter with TrendCapture, front view",
@@ -160,7 +161,6 @@ const comparison: ProductComparisonContent = {
     { label: "Battery", a: "6 AA alkaline, 100 h min. (200 h logging)", b: "4 AA alkaline, ~140 h measuring (~10 h sourcing 20 mA)" },
     { label: "Weight", a: "870.9 g", b: "610 g" },
     { label: "Warranty", a: "Limited lifetime", b: "3 years" },
-    { label: "OhmSavvy status", a: "Desk research against Fluke's specs", b: "Desk research against Fluke's specs" },
   ],
   differences: [
     "Sourcing is the whole split: the 789 can source or simulate a 4-20 mA (or 0-20 mA) signal at 0.001 mA resolution; the 289 has no source or simulate function at all - it only measures.",
@@ -303,60 +303,101 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Who should buy or skip each meter</h2>
-        <InfoCards
-          items={[
-            { label: "Buy the 289", desc: "Electricians and technicians who need one capable meter for general volts/amps/ohms work, plus logging." },
-            { label: "Skip the 289", desc: "If you need to source, simulate or power a 4-20 mA signal - it has none of those functions." },
-            { label: "Buy the 789", desc: "Instrumentation and process-control techs who calibrate, bench-test or power transmitters and loops." },
-            { label: "Skip the 789", desc: "If you need capacitance, frequency, temperature, or a low-ohm range - none are offered." },
-            { label: "Need both jobs regularly", desc: "Expect to carry both; no single Fluke meter at this tier combines general DMM functions with loop sourcing." },
-            { label: "Just reading loop current without breaking the loop", desc: "Consider a clamp-style process meter instead - see chooseNeitherIf below." },
+        <h2 className="text-2xl font-semibold mb-4">Three loop jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Proving a PLC analog input card reads correctly</h3>
+        <p className="text-muted leading-7 mb-4">
+          Disconnect the field transmitter and connect the 789 in its place, set to source. Step it through 4, 8,
+          12, 16 and 20 mA and check that the PLC shows 0, 25, 50, 75 and 100% of its scaled range: the arithmetic
+          is (I − 4) ÷ 16 × 100, so 12 mA should read exactly 50%. Fluke specifies the 789&apos;s source at 0.05% of
+          span, which on a 16 mA span is about ±0.008 mA, comfortably finer than most input cards resolve. The 289
+          can&apos;t take part in this test at all, because it has nothing to source.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">2. Talking to a HART transmitter on the bench</h3>
+        <p className="text-muted leading-7 mb-4">
+          A HART communicator needs resistance in the loop to see its signal, and 250 Ω is the usual value. With
+          the 789 powering the loop from its built-in 24 V supply and its selectable 250 Ω resistor switched in,
+          the resistor drops 250 Ω × 0.020 A = 5 V at full scale, leaving about 19 V for the transmitter
+          (illustrative arithmetic; check the transmitter&apos;s minimum supply voltage). Fluke rates the drive
+          capability at 24 V compliance, or 1200 Ω at 20 mA, which is the same 24 V expressed as Ohm&apos;s law. With
+          a 289 you would need a separate power supply and a separate resistor wired in.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">3. A transmitter that drifts during the afternoon</h3>
+        <p className="text-muted leading-7 mb-4">
+          This is the job that flips the verdict. Operators say a level reading wanders after lunch, but it looks
+          fine whenever someone checks. Put the 289 in series with the loop on a DC mA range and start a
+          TrendCapture session: by the next morning you have a graph of loop current with real-time clock stamps,
+          zoomable to 14x, showing exactly when it moved. The 789 measures the same loop at 0.001 mA resolution, but
+          Fluke lists no logging or trend graph for it, so someone would have to stand and watch.
+        </p>
+        <DataTable
+          head={["Battery planning (Fluke's typical figures)", "Hours", "Working days at 8 h"]}
+          rows={[
+            ["Fluke 789 sourcing 20 mA", "About 10", "About 1"],
+            ["Fluke 789 measuring", "About 140", "About 17"],
+            ["Fluke 289 normal use (minimum)", "100", "About 12"],
+            ["Fluke 289 logging mode", "200", "About 25 (about 8 days if logging around the clock)"],
           ]}
         />
+        <p className="text-muted leading-7 mt-4">
+          The first row is easy to overlook: a day of continuous sourcing at full scale can run a set of the
+          789&apos;s four AA cells down, so carry spares on commissioning days.
+        </p>
       </section>
-
-      <Callout title="Same CAT headline, one sourced differently">
-        Both meters carry a CAT IV 600V / CAT III 1000V rating, but only the 789&apos;s current Fluke product page states
-        it outright. The 289&apos;s current page gives no CAT figure at all - just a 1000 V terminal-to-earth maximum -
-        so that CAT rating for the 289 is taken from Fluke&apos;s 287/289 Users Manual instead. A CAT rating is not a
-        substitute for lockout/tagout or proving a meter on a known live source before and after you connect or
-        disconnect leads from an energized loop.
-      </Callout>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">How we checked this</h2>
+        <h2 className="text-2xl font-semibold mb-4">Buyer profiles for this pair</h2>
         <p className="text-muted leading-7 mb-4">
-          Every figure above comes from Fluke&apos;s own current product pages for the 289 and 789, fetched directly
-          for this comparison, with the 289&apos;s CAT rating taken from its Users Manual as noted above and in this
-          page&apos;s source file. OhmSavvy hasn&apos;t bought or bench-tested either meter, so neither carries our
-          Hands-on Tested badge - both columns are desk research against the manufacturer&apos;s documentation, not a
-          measurement we made ourselves.
+          <strong>Instrument tech on a commissioning crew:</strong> the 789. Sourcing, loop power and the HART
+          resistor are daily tasks, and none of them exist on the 289.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Maintenance electrician who touches loops occasionally:</strong> the 289. You get capacitance,
+          frequency, temperature, a 10 A input and a milliohm range for everything else, and you can still read a
+          loop in series.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Reliability engineer chasing process upsets:</strong> the 289, because TrendCapture turns an
+          intermittent loop or supply problem into a timestamped graph.
         </p>
         <p className="text-muted leading-7">
-          We also couldn&apos;t directly re-verify either Amazon listing today: fetching both product pages returned
-          an HTTP error, and a web search for each ASIN surfaced third-party retailers rather than an amazon.com
-          result. Both ASINs already carry this site&apos;s own Amazon-buyable verification from last month in our
-          multimeter catalog, which is what this page relies on - including the catalog&apos;s note that the 789&apos;s
-          new Amazon stock was down to one unit from a third-party seller at that time, so check current availability
-          before you buy. For a tool built only to read loop current without sourcing or powering anything, our{" "}
-          <Link href="/multimeters/fluke-789-vs-fluke-87v" className={link}>
-            Fluke 789 vs Fluke 87V
+          <strong>Small plant with one technician doing both:</strong> expect to own both eventually. No single
+          Fluke at this tier combines general DMM functions with loop sourcing, and the{" "}
+          <Link href="/multimeters/fluke-787b-vs-fluke-789" className={link}>
+            Fluke 787B vs 789
           </Link>{" "}
-          comparison looks at a general-purpose field meter against the same ProcessMeter.
+          comparison shows how Fluke splits the ProcessMeter line itself.
         </p>
       </section>
+
+      <Callout title="Loops share panels with mains">
+        A 4-20 mA loop runs at 24 V, but the marshalling cabinet or PLC panel it lives in often carries 120 V or more
+        on the next terminal strip. Both meters are rated CAT IV 600V / CAT III 1000V (the 289&apos;s figure comes from
+        its 287/289 Users Manual, since its current product page omits it), yet breaking a loop to insert a meter
+        means working with a screwdriver beside those terminals. Tell operations before you open a loop that feeds a
+        live control system, because the controller will see the signal drop to zero.
+      </Callout>
+
+      <p className="text-muted leading-7">
+        Both meters are desk research against Fluke&apos;s documentation; OhmSavvy hasn&apos;t bench-tested either. When
+        our catalog last confirmed the 789&apos;s Amazon listing, new stock was down to one unit from a third-party
+        seller, so check availability before you plan around it. For a field meter against the same ProcessMeter,
+        see{" "}
+        <Link href="/multimeters/fluke-789-vs-fluke-87v" className={link}>
+          Fluke 789 vs Fluke 87V
+        </Link>
+        .
+      </p>
     </>
   ),
   chooseNeitherIf:
     "You only need to read 4-20 mA loop current without breaking the loop to insert a meter, and don't need the 289's broader DMM functions or the 789's sourcing and loop-power features. A clamp-style process meter measures loop current through the wire's insulation instead, at a lower price than either meter here, though it can't source or simulate a signal any more than the 289 can.",
   bottomLine:
-    "Buy the Fluke 289 if you need one capable, general-purpose True RMS meter that covers volts, amps, ohms, capacitance, frequency and temperature, with TrendCapture to log and graph a session on the meter itself. Buy the Fluke 789 ProcessMeter if your actual job is 4-20 mA loop work: sourcing or simulating a signal, powering a transmitter's loop, or using a built-in HART resistor - none of which the 289 can do at any setting.",
+    "For commissioning and calibrating 4-20 mA instruments, the 789 is the only one of the two that works: it sources at 0.05% of span, powers the loop from 24 V and switches in a 250 Ω HART resistor. For general electrical work and for catching a loop or supply that misbehaves when nobody is watching, the 289's wider measurement set and TrendCapture logging make it the better single meter.",
   faqs: [
     {
-      question: "What is the main difference between the Fluke 289 and the Fluke 789?",
+      question: "Can the Fluke 789 measure motor current or other loads above 1 A?",
       answer:
-        "The 289 is a general-purpose True RMS logging multimeter that measures volts, amps, ohms, capacitance, frequency and temperature, and graphs a logged session on the meter (TrendCapture). The 789 ProcessMeter measures a narrower range of functions but also sources or simulates a 4-20 mA signal, powers a transmitter's loop with a built-in 24 V supply, and carries a selectable 250 Ω HART resistor - none of which the 289 offers.",
+        "No. The 789's general current range is 0 to 1 A at 1 mA resolution, plus a separate 0 to 30 mA range for loop work. The 289 reads DC and AC current up to 10 A, or 20 A for 30 seconds. For anything heavier than control circuits, the 289, or a clamp meter, is the right tool.",
     },
     {
       question: "Can the Fluke 289 source or simulate a 4-20 mA signal?",
@@ -366,7 +407,7 @@ const comparison: ProductComparisonContent = {
     {
       question: "Does the Fluke 789 have TrendCapture logging like the 289?",
       answer:
-        "No. The 789's current product page lists SpanCheck, step and ramp testing for valves and transmitters, but no on-screen logging, trend graph, or real-time clock. If you need to leave a meter connected and review a logged session afterward, that's the 289's job.",
+        "No. Fluke's 789 page lists SpanCheck, step and ramp functions for valves and transmitters, but no logging memory, trend graph or real-time clock. Those tools change the signal on purpose; they don't record what the loop does on its own. For an overnight record of a drifting loop, the 289 in series with TrendCapture running is the way to get it.",
     },
     {
       question: "Which is better for HART transmitter work, the 289 or the 789?",
@@ -374,9 +415,9 @@ const comparison: ProductComparisonContent = {
         "The 789, because it has a built-in, selectable 250 Ω HART resistor and a 24 V loop power supply - both things a HART loop often needs during setup or troubleshooting. The 289 has neither feature, so using it on a HART loop means supplying and wiring in that resistor and power separately if your setup needs them.",
     },
     {
-      question: "Is the Fluke 789 CAT rated as high as the Fluke 289?",
+      question: "Which is easier to carry on a loop-check round, the 289 or the 789?",
       answer:
-        "On paper, yes - both are CAT IV 600V / CAT III 1000V. The difference is where that figure is published: the 789's current Fluke product page states it directly, while the 289's current page gives no CAT rating at all (only a 1000 V terminal-to-earth maximum), so the 289's CAT IV/III figure used here comes from Fluke's 287/289 Users Manual instead.",
+        "The 789, on Fluke's figures: 610 g on four AA cells against the 289's 870.9 g on six. Over a day of climbing to transmitters that difference adds up. The 289's extra weight buys its larger dot-matrix display, logging and broader measurement set, while the 789 keeps only what loop work needs, plus its 24 V supply.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

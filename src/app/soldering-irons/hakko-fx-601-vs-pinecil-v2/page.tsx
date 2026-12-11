@@ -1,10 +1,16 @@
 // Specs per this project's own already-verified Pick data in
 // src/app/soldering-irons/best-soldering-irons/page.tsx (Hakko FX-601: hakkousa.com FX-601 page,
-// US model FX601-02; Pinecil V2: pine64.org Pinecil specifications). No new external research done
-// for this page; every fact below is copied from those already-sourced Pick entries.
+// US model FX601-02: 67W/120V, 240–540°C dial on the handle, ceramic heater with sensor, lock key, T19 tips, 68 g;
+// Pinecil V2: pine64.org Pinecil specifications: 12–24V, 88W at 24V, ~60W from 20V USB-C PD, ~12 s heat-up, no stand by default).
+// Extra Pinecil V2 details per https://pine64.org/documentation/Pinecil/Further_information/Specifications/ as cited on
+// pinecil-v2-vs-ts101-soldering-iron and pinecil-v2-review: USB-C PD 12–20V 3A and QC 3.0 12–20V 3A; DC5525 barrel
+// 12–24V, 3A minimum (a DC5521 plug breaks the connector); one power port at a time; ST-B2 short tip; 155 mm long with
+// tip; 28 g with tip; 0.69" 96 × 16 OLED; IronOS firmware. Pine64 publishes no temperature range.
+// Element resistance and the 12V wattage below are derived with P = V^2 / R from the 88W-at-24V rating and labeled
+// approximate; they are arithmetic, not measurements. Supply ceilings are V × A for the supply.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-soldering-irons/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -15,7 +21,7 @@ const link = "text-accent hover:underline";
 export const metadata = buildMetadata({
   title: "Hakko FX-601 vs Pinecil V2",
   description:
-    "Hakko FX-601 vs Pinecil V2: a mains-powered dial iron with a 540°C ceiling against a USB-C smart iron with an OLED display. Specs and which suits your bench.",
+    "Hakko FX-601 vs Pinecil V2: a 67W iron that plugs into any 120V outlet against a 28 g USB-C iron whose power depends on your charger. Supply math and verdict.",
   image: picks.find((p) => p.name === "Hakko FX-601")!.image,
   path: "/soldering-irons/hakko-fx-601-vs-pinecil-v2",
 });
@@ -25,154 +31,203 @@ const comparison: ProductComparisonContent = {
   heading: "Hakko FX-601 vs Pinecil V2",
   path,
   published: "2026-11-29",
+  updated: "2026-12-11",
   intro:
-    "Neither the Hakko FX-601 nor the Pinecil V2 needs a bulky bench station, but they get there in opposite ways. The FX-601 is a mains-powered iron with the temperature dial and heating sensor built into the handle; the Pinecil V2 is a USB-C powered smart iron with an OLED display that runs from a power bank as happily as a wall adapter.",
+    "Buy the Hakko FX-601 if your soldering happens near a 120V outlet and includes heavy wire or terminals: it gets a fixed 67W from the wall and its dial reaches 540°C. Buy the Pinecil V2 if the iron has to travel, because at 28 g it runs from a USB-C PD charger, a power bank or a 12–24V DC source. The catch is that its real wattage depends on the supply you bring.",
   a: {
     pick: picks.find((p) => p.name === "Hakko FX-601")!,
     imageAlt: "Hakko FX-601 soldering iron, front view",
     chooseIf: [
-      "You want a mains iron with no USB-C adapter or power bank to carry",
-      "You solder heavy wire, terminals or stained glass that needs real heat up to 540°C",
-      "You'd rather turn a dial than read a digital display",
+      "Your bench has a 120V outlet and you never solder away from it",
+      "You join 10–14 AWG battery leads, lugs or stained-glass came, where the 540°C ceiling helps",
+      "You share the iron and want the lock key to hold the dial where you set it",
+      "You don't want to buy or carry a separate 60W-class PD charger",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Pinecil V2")!,
     imageAlt: "Pinecil V2 USB-C soldering iron, front view",
     chooseIf: [
-      "You want to run the iron from a USB-C power bank for field repairs",
-      "You want an OLED readout instead of guessing from a dial position",
-      "You travel and want the smallest iron that still heats up fast",
+      "You fix things in a van, a boat or a customer's garage with no outlet nearby",
+      "You already own a 20V/3A USB-C PD laptop charger or power bank",
+      "You want a set number on the OLED rather than a dial position",
+      "Weight matters: 28 g with tip against the FX-601's 68 g",
     ],
   },
   extraSpecs: [
     { label: "Power", a: "67W (120V, mains)", b: "Up to 88W at 24V DC; about 60W from 20V USB-C PD" },
+    { label: "Accepted inputs", a: "120V wall outlet only (US model FX601-02)", b: "USB-C PD or QC 3.0 at 12–20V 3A; DC5525 barrel 12–24V, 3A minimum" },
     { label: "Heat-up time", a: "Not stated by Hakko", b: "About 12 seconds (with a 20V+ supply)" },
-    { label: "Temperature control", a: "Dial on handle, closed-loop, 240–540°C", b: "OLED digital display" },
-    { label: "Power source", a: "Wall outlet (mains cord)", b: "USB-C PD or DC barrel supply" },
-    { label: "Display", a: "None — dial position only", b: "OLED screen" },
-    { label: "Best for", a: "Heavy wire, terminals, stained glass", b: "Portability, field repairs" },
+    { label: "Temperature control", a: "Dial on handle, closed-loop, 240–540°C, lock key", b: "OLED digital display; range not published by Pine64" },
+    { label: "Weight", a: "68 g", b: "28 g with tip" },
+    { label: "Length", a: "Not stated", b: "155 mm with tip" },
+    { label: "Tips", a: "Hakko T19", b: "ST-B2 short tip fitted" },
+    { label: "Stand", a: "Not stated in our sources", b: "Not included by default" },
   ],
   differences: [
-    "The FX-601 plugs straight into the wall; the Pinecil V2 needs a USB-C PD source or DC supply, though that can be a power bank.",
-    "The FX-601's dial reaches a 540°C ceiling for heavy joints; the Pinecil V2's listing doesn't publish a temperature range, only that it uses an OLED display.",
-    "The Pinecil V2 shows its setting on an OLED screen; the FX-601 has no display, only a dial with a lock key.",
-    "Hakko doesn't state a heat-up time for the FX-601; the Pinecil V2 heats up in about 12 seconds with a 20V+ supply.",
-    "The FX-601's lowest dial setting is 240°C, too hot for delicate SMD work; the Pinecil V2 is a smart iron aimed at a wider range of jobs, including lighter repairs.",
-    "Pine64's own Amazon listing for the Pinecil V2 still shows the original Pinecil's specs (65W, 12–21V barrel jack) in places, so check the exact version pictured before you buy.",
+    "Power source: the FX-601 needs a 120V outlet and nothing else; the Pinecil V2 needs a 12–20V USB-C PD or QC 3.0 source at 3A, or a 12–24V DC barrel supply.",
+    "Wattage: the FX-601 is a fixed 67W; the Pinecil V2 is rated 88W only at 24V and about 60W from a 20V USB-C PD charger.",
+    "Temperature: the FX-601's dial runs 240–540°C; Pine64 publishes no temperature range for the Pinecil V2.",
+    "Mass: the Pinecil V2 weighs 28 g with its tip, less than half the FX-601's 68 g.",
+    "Readout: the Pinecil V2 shows its setting on a 0.69-inch OLED; the FX-601 has no display, just a dial with a lock key.",
+    "Heat-up: about 12 seconds for the Pinecil V2 on a 20V+ supply; Hakko states no heat-up time for the FX-601.",
+    "Tips: T19 for the FX-601, an ST-B2 short tip on the Pinecil V2. Neither fits the other.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Power source and wattage compared</h2>
+        <h2 className="text-2xl font-semibold mb-4">The supply sets the Pinecil&apos;s wattage; the FX-601 has no such variable</h2>
         <p className="text-muted leading-7 mb-4">
-          The FX-601 draws a fixed 67W from a 120V wall outlet. The Pinecil V2 is rated up to 88W, but only from a
-          24V DC supply; from a more common 20V USB-C PD charger it draws about 60W. Neither number tells you how
-          much heat reaches the tip, but it does tell you what you need to carry.
+          A resistive heater&apos;s power follows P = V² / R. Pine64 rates the Pinecil V2 at 88W from 24V, which
+          puts its heating element at roughly 24² / 88 ≈ 6.5 Ω. Feed that same element less voltage and the power
+          falls with the square: about 61W at 20V, which matches the roughly 60W the Pick quotes for a 20V PD
+          charger, and only about 22W at 12V. These are approximate figures worked from the rating, not
+          measurements.
         </p>
-        <Figure caption={<>Rated power: the FX-601&apos;s fixed mains wattage against the Pinecil V2&apos;s range, depending on supply.</>}>
+        <Figure caption={<>Heater power by supply voltage. Pinecil V2 values at 12V and 20V are approximate, derived from its 88W-at-24V rating.</>}>
           <BarChart
             items={[
-              { label: "Hakko FX-601", value: 67, display: "67W (120V mains)", highlight: true },
-              { label: "Pinecil V2 (24V)", value: 88, display: "Up to 88W at 24V DC" },
-              { label: "Pinecil V2 (20V USB-C)", value: 60, display: "About 60W from 20V PD" },
+              { label: "Hakko FX-601 (120V outlet)", value: 67, display: "67W, fixed", highlight: true },
+              { label: "Pinecil V2 on 24V DC", value: 88, display: "88W (rated)" },
+              { label: "Pinecil V2 on 20V PD", value: 61, display: "≈60W" },
+              { label: "Pinecil V2 on 12V", value: 22, display: "≈22W (derived)" },
             ]}
           />
         </Figure>
         <p className="text-muted leading-7 mt-4">
-          In practice this means the FX-601 always has its full 67W available the moment it&apos;s plugged in, where the
-          Pinecil V2&apos;s usable power depends entirely on what you connect it to — a basic 5V phone charger will run
-          it far below its rated ceiling, while a 20V+ USB-C PD charger or a 24V DC supply unlocks the higher end.
+          The FX-601 skips all of this. Any working 120V receptacle gives it the same 67W, which works out to a
+          modest 67 / 120 ≈ 0.56 A of line current. The trade is that it can&apos;t run from anything else: the
+          model we link is Hakko&apos;s US version, FX601-02, so 230V outlets and 12V batteries are both out unless
+          you add an inverter or converter sized well above 67W.
+        </p>
+        <div className="mt-4">
+          <KeyIdea title="Check the charger before you blame the iron">
+            Pine64 lists USB-C PD and QC 3.0 inputs at 12–20V and 3A. A charger or power bank that only offers 5V
+            or 9V profiles falls outside that window, and a 12V-only source leaves the Pinecil near the low end of
+            the chart above. If a Pinecil feels sluggish, read the charger&apos;s label for a 20V/3A (60W) profile
+            first; our guide on a{" "}
+            <Link href="/multimeters/usb-c-charger-not-delivering-full-power" className={link}>
+              USB-C charger not delivering full power
+            </Link>{" "}
+            walks through the checks.
+          </KeyIdea>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Joining 12 AWG leads to a battery lug on the bench</h3>
+        <p className="text-muted leading-7 mb-4">
+          A thick copper lead and a brass lug pull heat away from the tip as fast as it arrives. Solder has to
+          reach its melting point across the whole joint, about 183°C for Sn63/Pb37 and roughly 217–220°C for
+          lead-free SAC305, so the tip is normally run well above that. The FX-601 lets you dial anywhere up to
+          540°C and always has its full 67W behind it. A Pinecil V2 on a 20V charger has a similar wattage on
+          paper, but Pine64 publishes no maximum temperature and its fitted tip is a short ST-B2, so there&apos;s no
+          published figure to plan a heavy joint around. This one goes to the Hakko. For more on why fat wire
+          defeats small irons, see{" "}
+          <Link href="/soldering-irons/why-does-my-soldering-iron-fail-on-thick-wires" className={link}>
+            why a soldering iron fails on thick wires
+          </Link>
+          .
+        </p>
+        <h3 className="text-lg font-semibold mb-2">2. Repairing a trailer-light wire from a 12V vehicle battery</h3>
+        <p className="text-muted leading-7 mb-4">
+          With no outlet, the FX-601 is out of the running. The Pinecil V2 accepts 12–24V on its DC5525 barrel,
+          so a fused lead from the battery will run it, but at 12V the arithmetic above gives roughly 22W, enough
+          for a small splice and slow on anything bigger. Two ways to do better: carry a USB-C PD power bank with
+          a 20V/3A output, which brings it back to about 60W, or run it from a 24V system where one exists. Use a
+          DC5525 plug; Pine64 warns that a DC5521 plug breaks the connector, and only one power port may be
+          connected at a time.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">3. Packing a repair kit for a flight or a site visit</h3>
+        <p className="text-muted leading-7 mb-4">
+          Here the numbers are size and what else you must bring. The Pinecil V2 is 155 mm long with its tip and
+          weighs 28 g, and it can share the 60W-class USB-C charger you already carry for a laptop. The FX-601 is
+          68 g and needs a 120V outlet at the destination. Pack a stand for either: the Pinecil doesn&apos;t
+          include one by default, and our sources don&apos;t list one with the FX-601.
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Job", "Better fit", "Why"]}
+          head={["Situation", "Better fit", "Deciding spec"]}
           rows={[
-            ["Heavy-gauge wire, terminals, stained glass", "Hakko FX-601", "540°C ceiling and a steady 67W from the wall"],
-            ["Field repairs, travel, working from a power bank", "Pinecil V2", "Runs from USB-C PD; no mains cord needed"],
-            ["Wanting to read your exact temperature", "Pinecil V2", "OLED display vs. the FX-601's dial with no readout"],
-            ["A no-fuss iron that's always at full power", "Hakko FX-601", "Fixed 67W from the wall; no adapter choice to get right"],
-            ["Fine SMD or delicate electronics work", "Neither ideal", "FX-601's 240°C floor is warm for SMD; Pinecil's exact range isn't published"],
-            ["Keeping the setting from being bumped", "Hakko FX-601", "Has a lock key; Pinecil V2's locking isn't stated here"],
+            ["Garage bench, heavy battery and speaker leads", "Hakko FX-601", "540°C dial and 67W from any 120V outlet"],
+            ["Van, boat or roadside repair on a 12–24V system", "Pinecil V2", "DC5525 input accepts 12–24V; the FX-601 needs mains"],
+            ["You own a 20V/3A USB-C laptop charger", "Pinecil V2", "That charger gives it about 60W, close to the FX-601"],
+            ["Only 5V/9V phone chargers in the house", "Hakko FX-601", "The Pinecil's PD window starts at 12V"],
+            ["Stained-glass came and big lugs", "Hakko FX-601", "Published 540°C ceiling; no Pinecil range published"],
+            ["Shared bench where settings get changed", "Hakko FX-601", "Lock key holds the dial position"],
+            ["Lightest possible kit", "Pinecil V2", "28 g with tip vs 68 g"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          If portability matters more than raw wattage, see how the Pinecil V2 stacks up against another
-          USB-C smart iron in{" "}
-          <Link href="/soldering-irons/fnirsi-hs-02a-vs-pinecil-v2" className={link}>
-            FNIRSI HS-02A vs Pinecil V2
-          </Link>
-          , or against its closest rival in{" "}
+          If the Pinecil&apos;s format appeals but you want a different take on USB-C, compare it with{" "}
           <Link href="/soldering-irons/pinecil-v2-vs-ts101-soldering-iron" className={link}>
-            Pinecil V2 vs TS101
+            the Miniware TS101
+          </Link>{" "}
+          or the 100W{" "}
+          <Link href="/soldering-irons/fnirsi-hs-02a-vs-pinecil-v2" className={link}>
+            FNIRSI HS-02A
+          </Link>
+          . If what you really want is a fixed bench with a display, the{" "}
+          <Link href="/soldering-irons/pinecil-v2-vs-hakko-fx-888dx" className={link}>
+            Pinecil V2 vs Hakko FX-888DX
+          </Link>{" "}
+          comparison covers the station route. The FX-601 has its own temperature-window comparison against{" "}
+          <Link href="/soldering-irons/miniware-ts101-vs-hakko-fx-601" className={link}>
+            the Miniware TS101
           </Link>
           .
         </p>
-        <p className="text-muted leading-7 mt-4">
-          The &quot;keeping the setting from being bumped&quot; row matters more than it sounds. A dial iron
-          like the FX-601 can get knocked while it&apos;s hot — in a tool bag, on a cluttered bench, or by a
-          careless elbow — and a lock key stops that from silently changing your temperature mid-job. The Pinecil
-          V2&apos;s setting lives in firmware and is changed through its own menu system rather than a physical dial,
-          so the failure mode is different: nothing to accidentally bump, but no hardware lock either.
-        </p>
       </section>
 
-      <Callout title="Both tips get hot enough to burn skin">
-        The FX-601 reaches up to 540°C and the Pinecil V2 heats in about 12 seconds — both are well past the point
-        of an instant burn. Always rest a hot iron in a stand, tip up and away from cords and flammable material,
-        and let it cool before you pack it away, especially the Pinecil V2 after travel.
+      <Callout title="Battery-powered and mains-powered heat both need a safe rest">
+        Running an iron from a vehicle battery adds a hazard a wall outlet doesn&apos;t: a shorted lead on a lead-acid
+        battery can deliver hundreds of amps, so put an inline fuse close to the battery terminal and keep the
+        clips apart. Either tip, the FX-601&apos;s at up to 540°C or a Pinecil on a 20V supply, will burn skin and
+        scorch a car seat instantly. Rest it in a stand, unplug it when you walk away and let it cool before it
+        goes back in a bag.
       </Callout>
     </>
   ),
   bottomLine:
-    "Pick the Hakko FX-601 if you want a simple mains iron with real heat for heavy wire and terminals and don't mind a dial with no display. Pick the Pinecil V2 if portability matters — it runs from a USB-C power source, shows its setting on an OLED screen, and heats up in about 12 seconds once you give it enough power.",
+    "The FX-601 is the simpler buy for a fixed bench with a 120V outlet and heavy joints: full 67W every time, a 540°C dial and a lock key. The Pinecil V2 wins anywhere without an outlet, but budget for a 20V/3A USB-C PD supply, because on 12V it drops to roughly a third of that power.",
   faqs: [
     {
-      question: "Does the Hakko FX-601 have a temperature display?",
+      question: "Can I run the Pinecil V2 straight from a 12V car battery?",
       answer:
-        "No. The FX-601's temperature control is a dial on the handle with a closed-loop ceramic heater and sensor, covering 240–540°C, but there's no digital readout — you set it by dial position, not by a number on a screen.",
+        "Yes, through its DC5525 barrel input, which Pine64 rates for 12–24V at 3A or more. Expect a slow iron, though: working from the 88W-at-24V rating, a 12V supply gives roughly 22W. Fit an inline fuse near the battery, use a DC5525 plug rather than a DC5521, and consider a 20V PD power bank for anything thicker than small hookup wire.",
     },
     {
-      question: "Can the Pinecil V2 run from a USB-C power bank?",
+      question: "What charger do I need for the Pinecil V2?",
       answer:
-        "Yes, as long as the power bank supports USB-C PD. Full rated power needs a 20V+ PD source or a 24V DC supply; a basic power bank without PD will still run it, just at lower wattage than the Pinecil V2's rated maximum.",
+        "One that offers a 20V/3A (60W) USB-C PD profile, such as many laptop chargers, gets you the roughly 60W the Pick quotes. Pine64 lists PD and QC 3.0 inputs from 12V to 20V. Phone chargers limited to 5V or 9V fall below that window, and 88W needs a 24V barrel supply instead of USB-C.",
     },
     {
-      question: "What's the lowest temperature each iron reaches?",
+      question: "Can I use the Hakko FX-601 outside the US?",
       answer:
-        "The Hakko FX-601's dial starts at 240°C, which is too hot for delicate SMD work. Pinecil's own listing for this model doesn't publish a temperature range in the specs we have, only that it uses an OLED digital display.",
+        "Not the version we link. It's Hakko's US model, FX601-02, rated for 120V. Plugging it into a 230V outlet would be unsafe, and it can't run from DC at all. Anyone on a 230V supply needs an iron rated for their mains, and should buy from a trusted seller, since Hakko warns that counterfeit FX-601 units are sold through third parties.",
     },
     {
-      question: "Which iron heats up faster?",
+      question: "How much lighter is the Pinecil V2 than the Hakko FX-601?",
       answer:
-        "We only have a figure for one side: the Pinecil V2 heats up in about 12 seconds with a 20V+ supply. Hakko doesn't state a heat-up time for the FX-601, so we can't make a direct comparison on that point.",
+        "Pine64 lists 28 g with the tip fitted; Hakko lists 68 g for the FX-601, so the Pinecil weighs about 40% as much. The FX-601 also trails a mains cord, while the Pinecil's USB-C cable can be as light as you choose. Whether that matters depends on how long you hold the iron; for short field fixes the bigger difference is the power source.",
     },
     {
-      question: "Is the Pinecil V2 listing on Amazon accurate?",
+      question: "Does either iron include a stand?",
       answer:
-        "Check carefully. Pine64's own Amazon listing for the Pinecil V2 still describes the original Pinecil's specs (65W, 12–21V barrel jack) in places, so confirm which version is actually pictured and shipped before you buy.",
-    },
-    {
-      question: "Does the Hakko FX-601 have a lock to stop the setting changing by accident?",
-      answer:
-        "Yes. The FX-601 has a physical lock key on the handle that keeps the dial from being knocked to a different temperature while it's in a bag or on a crowded bench. The Pinecil V2's setting is controlled through its own on-device menu rather than a dial, so there's no equivalent lock, but there's also nothing for a bump to accidentally turn.",
-    },
-    {
-      question: "Are counterfeit units a concern for either iron?",
-      answer:
-        "Hakko specifically warns that the FX-601 is sold by third parties on Amazon and that counterfeits exist, so buy from a seller you trust. We don't have a counterfeit warning on file for the Pinecil V2, but Pine64's own listing mixing up the current and original Pinecil's specs is its own reason to double-check what you're actually buying.",
+        "The Pinecil V2 Pick notes that no stand is included by default, so budget for one. Our Hakko source doesn't list a stand with the FX-601 either. A stationless iron without a stand ends up lying on the bench, which is how cords get melted, so treat a stand as part of the purchase for both.",
     },
   ],
   roundup: { label: "See the full soldering iron roundup", href: "/soldering-irons/best-soldering-irons" },
   related: [
     { label: "Pinecil V2 review", href: "/soldering-irons/pinecil-v2-review" },
+    { label: "Miniware TS101 vs Hakko FX-601", href: "/soldering-irons/miniware-ts101-vs-hakko-fx-601" },
     { label: "FNIRSI HS-02A vs Pinecil V2", href: "/soldering-irons/fnirsi-hs-02a-vs-pinecil-v2" },
-    { label: "Pinecil V2 vs TS101", href: "/soldering-irons/pinecil-v2-vs-ts101-soldering-iron" },
     { label: "Pinecil V2 vs Hakko FX-888DX", href: "/soldering-irons/pinecil-v2-vs-hakko-fx-888dx" },
-    { label: "How to tin a soldering iron tip", href: "/soldering-irons/how-to-tin-a-soldering-iron-tip" },
+    { label: "What wattage soldering iron do I need?", href: "/soldering-irons/what-wattage-soldering-iron-do-i-need" },
   ],
 };
 

@@ -1,6 +1,6 @@
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -35,26 +35,27 @@ const comparison: ProductComparisonContent = {
   heading: "Hantek DSO2C10 vs FNIRSI 1014D for Beginners",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Hantek DSO2C10 vs FNIRSI 1014D for beginners looks like a tie at first glance: both are two-channel, 100 MHz, 1 GSa/s benchtops with an 8-bit converter and a 7-inch 800 × 480 screen. Underneath they are built for different first projects. The Hantek adds serial decoding, 8 Mpts of documented memory and a long list of trigger types, but no signal output. The FNIRSI adds a DDS generator, with memory FNIRSI describes only loosely.",
+    "For a beginner whose first projects are microcontroller boards, the Hantek DSO2C10 is the better scope: it decodes UART, I2C, SPI, CAN and LIN and documents 8 Mpts of memory. For a beginner who owns no other test gear and is drawn to analog circuits, the FNIRSI 1014D is the better box, because its built-in generator lets you create the signal you then measure. Both are 100 MHz, two-channel, 1 GSa/s benchtops with a 7-inch 800 × 480 screen, so the choice rests on that one extra each brings.",
   a: {
     pick: hantek,
     imageAlt: "Hantek DSO2C10 two-channel 100 MHz benchtop oscilloscope, front panel",
     chooseIf: [
-      "Your first projects are microcontroller boards talking UART, I2C or SPI to sensors and displays",
-      "You want every key spec published, including memory and the two-channel sample rate",
-      "You expect to need pulse-width, runt-style or pattern triggers to catch faults",
-      "You already have an Arduino, a Raspberry Pi Pico or a generator to make test signals",
+      "Your first build is an Arduino, ESP32 or Pico talking to a sensor or display over I2C or SPI",
+      "You want to read a boot log or GPS sentence on a UART line without counting bits",
+      "A future car, e-bike or robot project will put you on a CAN or LIN bus",
+      "You already have a source of test signals, even if it's just a spare microcontroller pin",
     ],
   },
   b: {
     pick: fnirsi,
     imageAlt: "FNIRSI 1014D two-channel benchtop oscilloscope with built-in signal generator",
     chooseIf: [
-      "You own no other test equipment and want a signal source in the same box",
-      "You are more interested in analog circuits, filters and audio than digital buses",
-      "You want a kit that already includes a 100X probe for higher-voltage signals",
-      "You want a scope that runs from a 5 V adapter rather than a mains cord",
+      "This is your only piece of test gear and you want practice signals the day it arrives",
+      "You want to sweep RC filters, op-amp stages or a tone control and watch the response",
+      "You'd like the 100X probe in the box for looking at higher-voltage waveforms",
+      "Your bench has a 5 V supply or USB adapter but no spare mains socket",
     ],
   },
   extraSpecs: [
@@ -63,306 +64,198 @@ const comparison: ProductComparisonContent = {
     { label: "Vertical resolution", a: "8-bit; high-res mode up to 12-bit", b: "8-bit" },
     { label: "Display", a: "7-inch, 800 × 480", b: "7-inch, 800 × 480" },
     { label: "Serial trigger and decode", a: "UART/RS232, I2C, SPI, CAN, LIN", b: "Not listed by FNIRSI" },
-    { label: "Trigger types", a: "Edge, pulse, video, slope, overtime, window, pattern, interval, under-amplitude, serial", b: "Rising or falling edge" },
-    { label: "Automatic measurements", a: "32, with statistics", b: "12" },
-    { label: "Built-in signal generator", a: "None", b: "1-ch DDS: sine to 10 MHz, other waveforms to 2 MHz, 2.5 Vpp" },
+    { label: "Trigger types", a: "Edge, pulse, video, slope, overtime, window, pattern, interval, under-amplitude, serial", b: "Rising or falling edge; external trigger input 0–40 V" },
+    { label: "Automatic measurements", a: "32, with statistics; 2 DVMs; 6-digit hardware counter", b: "12, plus cursors" },
+    { label: "Built-in signal generator", a: "None", b: "1-ch DDS: sine to 10 MHz, other waveforms to 2 MHz, custom to 1 MHz, 2.5 Vpp, 1 Hz resolution" },
+    { label: "Rise time", a: "3.5 ns (typical)", b: "Under 3 ns" },
+    { label: "Storage", a: "USB host and device", b: "1 GB internal (1000 screenshots + 1000 waveforms), USB export" },
     { label: "Power", a: "Mains, under 30 W", b: "5 V adapter" },
     { label: "Weight", a: "1.9 kg", b: "3.46 lb (about 1.6 kg, Amazon listing)" },
   ],
   differences: [
-    "Generator: the 1014D has a one-channel DDS source (sine to 10 MHz, other waveforms to 2 MHz, 2.5 Vpp). Hantek's table shows none for the DSO2C10, even though its front panel carries WAVE GEN and GEN OUT labels.",
-    "Decoding: Hantek lists UART/RS232, I2C, SPI, CAN and LIN triggering and decoding on the DSO2C10. FNIRSI lists no serial decoding for the 1014D.",
-    "Memory: 8 Mpts on one channel and 4 Mpts on two for the Hantek, against a figure FNIRSI writes only as \"240Kbit\".",
-    "Two-channel sampling: Hantek states 500 MSa/s with both channels on; FNIRSI gives only the 1 GSa/s maximum.",
-    "Triggering and measurements: the DSO2C10 lists nine trigger types plus serial triggers and 32 automatic measurements; the 1014D lists edge triggering and 12 automatic parameters, plus FFT, X-Y and roll modes.",
-    "Same 100 MHz bandwidth, same 1 GSa/s peak, same 8-bit converter and the same 7-inch 800 × 480 screen size; the Hantek adds a high-resolution mode up to 12-bit.",
-    "Both rate 4.3 in our roundup; neither has our Hands-on Tested badge.",
+    "Signal source: the 1014D has a one-channel DDS generator (sine to 10 MHz, other waveforms to 2 MHz, 2.5 Vpp). Hantek's table lists none for the DSO2C10, despite the WAVE GEN and GEN OUT labels on its shared front panel.",
+    "Protocol tools: the DSO2C10 triggers on and decodes UART/RS232, I2C, SPI, CAN and LIN; FNIRSI lists no serial triggering or decoding for the 1014D.",
+    "Memory: Hantek gives 8 Mpts on one channel and 4 Mpts on two. FNIRSI quotes \"240Kbit\" with no point count, so capture length can't be worked out.",
+    "Two-channel rate: Hantek states 500 MSa/s with both inputs on; FNIRSI publishes only the 1 GSa/s peak.",
+    "Measurement help: 32 automatic measurements with statistics, two DVM readouts and a hardware counter on the Hantek, against 12 parameters on the FNIRSI.",
+    "Identical: 100 MHz bandwidth, 1 GSa/s peak, an 8-bit converter, two channels and a 7-inch 800 × 480 screen. Both carry a 4.3 rating in our roundup; neither is hands-on tested.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Where the two scopes actually differ</h2>
         <p className="text-muted leading-7 mb-4">
-          Bandwidth gives no separation here, so the charts skip it and focus on the figures that do differ. Where
-          FNIRSI publishes no number, the chart says so rather than guessing one. Hantek&apos;s figures come from its
-          DSO2000 series table; FNIRSI&apos;s from its 1014D specification table.
+          Put the headline specs side by side and you get a draw. The useful comparison is the set of numbers that
+          shape a beginner&apos;s first year: how long a capture lasts at full speed, how much the scope measures for
+          you, and how fast a test signal you can make without buying anything else.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Sample rate by channels in use. Both peak at 1 GSa/s; only Hantek publishes the two-channel figure.</>}>
+          <Figure caption={<>Readouts that do arithmetic for you: automatic measurements as listed by each maker.</>}>
             <BarChart
               items={[
-                { label: "DSO2C10, 1 ch", value: 1000, display: "1 GSa/s", highlight: true },
-                { label: "DSO2C10, 2 ch", value: 500, display: "500 MSa/s" },
-                { label: "1014D, maximum", value: 1000, display: "1 GSa/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Automatic measurements listed by each maker: 32 on the Hantek, 12 on the FNIRSI.</>}>
-            <BarChart
-              items={[
-                { label: "Hantek DSO2C10", value: 32, display: "32", highlight: true },
+                { label: "Hantek DSO2C10", value: 32, display: "32 + statistics", highlight: true },
                 { label: "FNIRSI 1014D", value: 12, display: "12" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Highest built-in generator frequency, log scale. The DSO2C10 has no generator.</>}>
+          <Figure caption={<>The 1014D&apos;s generator ceiling by waveform type, log scale. The DSO2C10 has no output to chart.</>}>
             <BarChart
               log
               items={[
-                { label: "1014D, sine", value: 10_000_000, display: "10 MHz", highlight: true },
-                { label: "1014D, other waveforms", value: 2_000_000, display: "2 MHz" },
-                { label: "1014D, custom waveform", value: 1_000_000, display: "1 MHz" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Capture window at full sample rate, from Hantek&apos;s memory and rate figures. FNIRSI&apos;s memory figure doesn&apos;t allow the same calculation.</>}>
-            <DataTable
-              head={["Channels on", "DSO2C10", "1014D"]}
-              rows={[
-                ["1", "8 Mpts ÷ 1 GSa/s = 8 ms", "Not calculable"],
-                ["2", "4 Mpts ÷ 500 MSa/s = 8 ms", "Not calculable"],
+                { label: "Sine", value: 10_000_000, display: "10 MHz", highlight: true },
+                { label: "Square, triangle and others", value: 2_000_000, display: "2 MHz" },
+                { label: "Custom waveform", value: 1_000_000, display: "1 MHz" },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The last table is the practical meaning of the memory figure. Whether you use one channel or two, the
-          DSO2C10 can hold about 8 ms of signal before it has to sample more slowly; at a slower timebase it keeps
-          more samples per division than a short-memory scope would. That window comfortably holds a complete I2C
-          transaction at 100 kHz or several UART bytes at 115,200 baud. For how the rate relates to what appears on
-          screen, see{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
+          Hantek&apos;s memory figure turns into something concrete: 8 Mpts ÷ 1 GSa/s and 4 Mpts ÷ 500 MSa/s both
+          give about 8 ms of signal before the scope has to slow its sampling. FNIRSI&apos;s &quot;240Kbit&quot;
+          can&apos;t be converted the same way, since it doesn&apos;t say how many bits make a point or how the memory
+          splits across channels. If capture length matters to you, that gap in documentation is itself a difference.
+          The background is in{" "}
+          <Link href="/oscilloscopes/oscilloscope-memory-depth-explained" className={link}>
+            oscilloscope memory depth explained
           </Link>
           .
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Hantek DSO2C10 vs FNIRSI 1014D for beginners</h2>
+        <h2 className="text-2xl font-semibold mb-4">Four beginner projects, step by step</h2>
+        <h3 className="text-lg font-semibold mb-2">Project 1: finding the cutoff of an RC low-pass filter</h3>
         <p className="text-muted leading-7 mb-4">
-          Most people buy a first scope because something in a project isn&apos;t working. What that project is
-          decides which of these two helps more, so start by being honest about what is on your bench.
+          Build a filter with 1.6 kΩ and 100 nF (illustrative values). Theory says the cutoff is 1 ÷ (2π × 1,600 ×
+          0.0000001) ≈ 995 Hz. On the 1014D, feed a 1 V sine from the generator into the filter, put channel 1 on the
+          input and channel 2 on the output, then raise the frequency until the output falls to about 0.71 of the input,
+          the −3 dB point. You can watch the phase lag grow toward 45° at the same moment. The DSO2C10 can measure all of
+          this too, but only once you find a sine source; a microcontroller pin gives a square wave, which is the wrong
+          test signal. <strong>1014D.</strong>
         </p>
-        <h3 className="text-lg font-semibold mb-2">If your projects are digital: the DSO2C10</h3>
+        <h3 className="text-lg font-semibold mb-2">Project 2: an SPI display that stays blank</h3>
         <p className="text-muted leading-7 mb-4">
-          A beginner&apos;s typical microcontroller fault is a sensor or display that won&apos;t answer. On a scope
-          without decoding you see a burst of square edges and must count bits by hand against the protocol. With
-          the DSO2C10 you set up I2C, SPI or UART decoding and read the address and data bytes printed over the
-          trace, so you can see straight away whether the device acknowledged or the address was wrong. The serial
-          triggers mean you can wait for one specific frame instead of scrolling through traffic. CAN and LIN are
-          on the list too, which matters if a car or robot project follows.
+          Clip channel 1 to SCK and channel 2 to MOSI. On the DSO2C10, enable SPI decoding and trigger on the first
+          clock edge after the display is reset; the bytes appear under the trace, so you can compare them with the
+          init sequence in the display&apos;s datasheet. If nothing appears, the clock isn&apos;t running. On the 1014D
+          you see the same edges but must read each byte by counting eight clock pulses and noting MOSI at each one.
+          With two inputs, both scopes leave chip select and MISO for a second look. <strong>DSO2C10.</strong>
         </p>
-        <h3 className="text-lg font-semibold mb-2">If your projects are analog: the 1014D</h3>
+        <h3 className="text-lg font-semibold mb-2">Project 3: reading a boot message at 115200 baud</h3>
         <p className="text-muted leading-7 mb-4">
-          Amplifiers, tone controls, RC filters and op-amp stages don&apos;t produce a signal of their own; you have
-          to drive them. The 1014D&apos;s generator does that from the same box: FNIRSI lists 14 standard signals in
-          its spec table (its description elsewhere says 12) plus one custom or captured waveform, with 1 Hz
-          resolution. Feed the circuit, put the input on channel 1 and the output on channel 2, and you can watch
-          gain, clipping and phase as you turn the frequency. With the DSO2C10 the same experiment needs a separate
-          generator or a microcontroller pin, which covers square waves well and sine waves poorly.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">Trusting what you see</h3>
-        <p className="text-muted leading-7 mb-4">
-          Beginners lean on automatic measurements while they learn to read a graticule. The DSO2C10 lists 32 with
-          statistics, two DVM readouts and a six-digit hardware frequency counter; the 1014D lists 12 parameters plus
-          cursors. Documentation matters too. Hantek publishes the two-channel sample rate and the memory depth per
-          channel; FNIRSI publishes neither in a directly usable form, so a 1014D owner learning about record length
-          and sample-rate trade-offs has less to go on.
-        </p>
-        <KeyIdea title="Edge triggering is enough at first, not forever">
-          Every beginner starts with a rising or falling edge trigger, and that is all FNIRSI lists for the 1014D.
-          It covers stable display of clocks, PWM and repeating waveforms. The DSO2C10&apos;s pulse, window,
-          under-amplitude and pattern triggers become useful later, when you hunt a glitch that happens once in
-          thousands of cycles. Our guides to{" "}
-          <Link href="/oscilloscopes/how-to-trigger-an-oscilloscope" className={link}>
-            triggering an oscilloscope
+          A 50-character line at 115200 baud is 50 × 10 bits × 8.68 µs ≈ 4.3 ms long. That fits inside the
+          DSO2C10&apos;s 8 ms window at full sample rate, and its UART decoder prints the text. On the 1014D you can
+          capture the burst, but with no decoder and an unstated memory depth you&apos;ll be reading start bits by hand
+          and may need to zoom in section by section. Our{" "}
+          <Link href="/oscilloscopes/how-to-use-an-oscilloscope-to-diagnose-a-uart-communication-problem" className={link}>
+            UART troubleshooting guide
           </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/how-to-trigger-an-oscilloscope-on-a-runt-pulse" className={link}>
-            catching a runt pulse
-          </Link>{" "}
-          show the difference.
+          covers the bit timing. <strong>DSO2C10.</strong>
+        </p>
+        <h3 className="text-lg font-semibold mb-2">Project 4: learning the controls on day one</h3>
+        <p className="text-muted leading-7 mb-4">
+          A new scope with nothing connected to it teaches very little. The 1014D can loop its own generator into
+          channel 1, so you can practice volts per division, timebase and trigger level on a known 1 kHz sine, then
+          switch to a square wave and see its edges, or use it as the reference for{" "}
+          <Link href="/oscilloscopes/how-to-compensate-an-oscilloscope-probe" className={link}>
+            probe compensation
+          </Link>
+          . With the DSO2C10 you need something else to measure first, usually a microcontroller pin running a PWM
+          sketch, which gives you square waves and little variety. <strong>1014D.</strong>
+        </p>
+        <KeyIdea title="A tie on bandwidth means a tie on reach">
+          Both scopes are rated 100 MHz, so by the usual three-to-five-times rule both show waveforms up to roughly
+          20–33 MHz with their shape intact. That covers mains, audio, PWM, I2C at 400 kHz and SPI clocks of several
+          MHz. Neither gives you more reach than the other; what changes is how much help you get understanding what is
+          on screen.
         </KeyIdea>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">What both can and can&apos;t measure</h2>
-        <p className="text-muted leading-7 mb-4">
-          With identical 100 MHz ratings, the measurement ceiling is the same for both: by the usual three-to-five-
-          times rule, signals up to roughly 20–33 MHz display accurately. That spans every common beginner signal,
-          from 50/60 Hz waveforms through audio, PWM, 400 kHz I2C and multi-megahertz SPI clocks. Rise-time estimates
-          are close too: Hantek quotes 3.5 ns typical for the DSO2C10 and FNIRSI under 3 ns for the 1014D. Read our{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            bandwidth explainer
-          </Link>{" "}
-          for why the rated figure isn&apos;t the usable one.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          Where they part is in what happens around the measurement. With both channels running, the DSO2C10 still
-          takes five samples per cycle of a 100 MHz sine at its stated 500 MSa/s; for the 1014D FNIRSI doesn&apos;t
-          say. The DSO2C10 can capture a long, slow event at a fast rate thanks to its memory; the 1014D can create
-          the stimulus for an experiment. Neither offers more than two analog inputs, so a four-wire SPI bus has to
-          be viewed two lines at a time on either.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-4 items-start mb-4">
-          <Figure
-            caption={
-              <>
-                Illustration, not a capture: an I2C-style clock (CH1) and data line (CH2). The DSO2C10 can print the
-                decoded bytes over traces like these; on the 1014D you would read the bits by eye.
-              </>
-            }
-          >
-            <ScopeScreen
-              wave="square"
-              cycles={8}
-              amplitude={1.2}
-              offset={1.8}
-              second={{ wave: "pulse", cycles: 3, amplitude: 1.2, offset: -1.8, label: "CH2 data" }}
-              labels={{ left: "CH1 clock", right: "illustrative" }}
-            />
-          </Figure>
-          <DataTable
-            head={["Beginner task", "DSO2C10", "1014D"]}
-            rows={[
-              ["Read I2C, SPI or UART bytes", "Yes, decoded", "Bits by eye"],
-              ["Drive a filter or amplifier", "Needs external source", "Built-in, sine to 10 MHz"],
-              ["Catch a one-off glitch", "Pulse, window, pattern triggers", "Edge trigger"],
-              ["Long capture at full rate", "8 ms (1 or 2 ch)", "Not calculable"],
-              ["Read frequency precisely", "6-digit hardware counter", "Automatic parameters, cursors"],
-            ]}
-          />
-        </div>
-        <Callout title="Mains-powered bench, earthed ground">
-          The DSO2C10 runs from mains, and the probe ground on a mains-powered bench scope is normally bonded to
-          mains earth; the 1014D&apos;s ground connects through its adapter and USB lead. On either, never clip a
-          ground lead onto a mains-referenced point such as the primary side of an off-line supply. The 1014D
-          kit&apos;s 100X probe raises the displayable voltage but doesn&apos;t change that rule.
-        </Callout>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Buyer or job", "Better fit", "Why"]}
+          head={["If you are...", "Pick", "Because"]}
           rows={[
-            ["Arduino, ESP32 or Pico projects with sensors and displays", "Hantek DSO2C10", "UART, I2C and SPI decoding and serial triggers"],
-            ["First scope, no other test gear at all", "FNIRSI 1014D", "Built-in generator supplies practice and test signals"],
-            ["Audio amplifiers, guitar pedals and filters", "FNIRSI 1014D", "Sine to 10 MHz to drive the circuit under test"],
-            ["Car or robot projects with CAN or LIN", "Hantek DSO2C10", "CAN and LIN trigger and decode listed"],
-            ["Intermittent faults that need a specific trigger", "Hantek DSO2C10", "Nine trigger types plus serial triggers"],
-            ["Learning from fully published specs", "Hantek DSO2C10", "Memory and two-channel rate both stated"],
-            ["Higher-voltage signals with the probe included", "FNIRSI 1014D", "Amazon kit adds a P4100 100X probe"],
+            ["A coding-first maker wiring up sensors", "Hantek DSO2C10", "I2C, SPI and UART decoding with serial triggers"],
+            ["An electronics student doing filter and amplifier labs at home", "FNIRSI 1014D", "Sine source to 10 MHz in the same box"],
+            ["Starting from zero with no other instruments", "FNIRSI 1014D", "Practice signals without extra purchases"],
+            ["Planning a vehicle or robot project with CAN", "Hantek DSO2C10", "CAN and LIN trigger and decode listed"],
+            ["Chasing a fault that shows up once a minute", "Hantek DSO2C10", "Pulse, window and under-amplitude triggers plus 8 Mpts"],
+            ["Saving lots of screenshots for class notes", "FNIRSI 1014D", "1 GB internal storage for 1000 screenshots"],
+            ["Tuning an oscillator to an exact frequency", "Hantek DSO2C10", "6-digit hardware frequency counter"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          Want the generator and the decoding together? The{" "}
+          If you want decoding and a generator together, the{" "}
           <Link href="/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" className={link}>
             Hantek DSO2C10 vs DSO2D10
           </Link>{" "}
-          page covers the generator-equipped version of this Hantek, and our{" "}
-          <Link href="/oscilloscopes/hantek-dso2d10-review" className={link}>
-            DSO2D10 review
-          </Link>{" "}
-          goes deeper. For other 1014D match-ups, see{" "}
+          comparison covers the generator-equipped version of this Hantek. To see the 1014D against a handheld, read{" "}
           <Link href="/oscilloscopes/fnirsi-2c53t-vs-fnirsi-1014d" className={link}>
-            FNIRSI 2C53T vs 1014D
-          </Link>{" "}
-          (handheld against bench) and{" "}
+            FNIRSI 2C53T vs FNIRSI 1014D
+          </Link>
+          ; against a 12-bit step up, read{" "}
           <Link href="/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" className={link}>
             Rigol DHO804 vs FNIRSI 1014D
           </Link>
-          . The{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            beginner oscilloscope roundup
-          </Link>{" "}
-          ranks both, and the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
-          </Link>{" "}
-          explains each spec from scratch.
+          .
         </p>
+        <div className="mt-4">
+          <Callout title="Mind the generator and the probe ground together">
+            When the 1014D&apos;s generator drives a circuit that the same scope measures, the generator return and the
+            probe grounds share a common reference, so clip every ground lead to the same node. On the mains-powered
+            DSO2C10, probe grounds are tied to earth. Neither scope is meant for clipping onto the line side of a power
+            supply, and the 1014D&apos;s 100X probe extends the voltage it can display, not what is safe to touch. See{" "}
+            <Link href="/oscilloscopes/how-to-avoid-overdriving-an-oscilloscope" className={link}>
+              how to avoid overdriving an oscilloscope
+            </Link>
+            .
+          </Callout>
+        </div>
       </section>
     </>
   ),
   bottomLine:
-    "For a beginner whose projects are mostly microcontroller boards, the Hantek DSO2C10 is the better first scope: the same 100 MHz and 1 GSa/s as the FNIRSI, plus serial decoding, 8 Mpts of documented memory, far more trigger types and 32 automatic measurements. The FNIRSI 1014D is the better buy for a beginner with no other test gear who leans toward analog circuits, because its built-in generator lets you drive what you measure.",
+    "Microcontroller beginners should buy the Hantek DSO2C10: same 100 MHz and 1 GSa/s as the FNIRSI, plus serial decoding, documented 8 Mpts memory, 14 trigger types and 32 automatic measurements. Analog-minded beginners with an empty bench should buy the FNIRSI 1014D, whose built-in sine-to-10 MHz generator turns it into a two-instrument starter kit.",
   chooseNeitherIf:
-    "You need to view a full four-wire SPI bus at once: neither offers more than two analog inputs, so chip select, clock, MOSI and MISO have to be viewed two lines at a time on either one — a four-channel scope is what that job actually needs.",
+    "Your first serious project needs four signals at once, such as a full SPI bus (chip select, clock, MOSI and MISO) or a three-phase motor driver: both scopes have two analog inputs, and a four-channel scope is the right tool.",
   faqs: [
     {
-      question: "Are the Hantek DSO2C10 and FNIRSI 1014D the same speed?",
+      question: "Is a built-in signal generator worth it for a beginner?",
       answer:
-        "On headline figures, yes: both are rated 100 MHz with a 1 GSa/s maximum sample rate and an 8-bit converter. The difference is documentation. Hantek states 500 MSa/s per channel with both channels on, while FNIRSI gives only the 1 GSa/s maximum, so the 1014D's two-channel rate is unknown.",
+        "It depends on what you build. For analog work such as filters, amplifiers and audio, a generator is the other half of every experiment, and the 1014D's sine to 10 MHz covers that range. For digital projects the circuit already makes its own signals, so the DSO2C10's decoding saves more time than a generator would.",
     },
     {
-      question: "Does the Hantek DSO2C10 have a signal generator?",
+      question: "Can the FNIRSI 1014D's generator test its own inputs?",
       answer:
-        "No. Hantek's DSO2000 series table shows no generator for the DSO2C10; the one-channel generator is on the DSO2D10. The DSO2C10's front panel still carries WAVE GEN and GEN OUT labels shared with that model, so go by the specification, not the panel. The FNIRSI 1014D does have a built-in DDS generator.",
+        "Yes. Connect the generator output to channel 1 with a BNC lead or probe and you can display a known sine, square or custom waveform. It is a good way to learn timebase, volts per division and trigger level, and to check that a probe is compensated. The generator's 2.5 Vpp output keeps the signal at a comfortable level.",
     },
     {
-      question: "Can the FNIRSI 1014D decode I2C, SPI or UART?",
+      question: "Does the DSO2C10's high-resolution mode matter for beginners?",
       answer:
-        "FNIRSI doesn't list serial decoding or serial triggering for the 1014D; its specification lists edge triggering, FFT, X-Y and roll modes. You can still view I2C, SPI or UART signals and read the bits by hand. The DSO2C10 lists trigger and decode for UART/RS232, I2C, SPI, CAN and LIN.",
+        "Occasionally. Hantek lists an 8-bit converter with a high-resolution mode of up to 12 bits, which helps when you zoom in on small signals such as supply ripple or sensor noise. For digital buses, PWM and most audio work, 8 bits is enough. FNIRSI lists the 1014D as 8-bit with no high-resolution mode.",
     },
     {
-      question: "Which is easier for a complete beginner to learn on?",
+      question: "Can I save waveforms to a computer from either scope?",
       answer:
-        "If you have nothing to measure yet, the 1014D, because its generator produces known waveforms to practice triggering and timebase settings. If you are learning while fixing an Arduino or ESP32 project, the DSO2C10 is easier day to day: decoded bytes, 32 automatic measurements and a frequency counter save a lot of manual reading.",
+        "Yes. FNIRSI lists 1 GB of internal storage for 1000 screenshots and 1000 waveforms on the 1014D, exported over USB. Hantek lists USB host and device ports on the DSO2C10, so you can save to a flash drive or connect to a PC, and it also supports SCPI commands for scripted capture.",
     },
     {
-      question: "How much memory does each scope have?",
+      question: "Which is easier to power on a small bench?",
       answer:
-        "Hantek lists 8 Mpts on one channel and 4 Mpts with both channels on, enough for about 8 ms at full sample rate either way. FNIRSI writes the 1014D's memory as 240Kbit without a per-channel point count, so it can't be compared directly; expect shorter captures at fast timebases.",
+        "The FNIRSI 1014D runs from a 5 V adapter, so it can share a USB-style supply. The Hantek DSO2C10 uses a mains cord and draws under 30 W per Hantek. Neither has a battery, so both stay on the bench; for a scope you can carry, compare handhelds such as the FNIRSI 2C53T.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
     { label: "Hantek DSO2D10 review", href: "/oscilloscopes/hantek-dso2d10-review" },
-    { label: "FNIRSI 2C53T vs FNIRSI 1014D", href: "/oscilloscopes/fnirsi-2c53t-vs-fnirsi-1014d" },
-    { label: "PicoScope 2204A vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2204a-vs-hantek-6022be" },
     { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
+    { label: "HANMATEK DOS1102 vs Hantek DSO2C10", href: "/oscilloscopes/hanmatek-dos1102-vs-hantek-dso2c10" },
+    { label: "FNIRSI 2C53T vs FNIRSI 1014D", href: "/oscilloscopes/fnirsi-2c53t-vs-fnirsi-1014d" },
+    { label: "FNIRSI 1014D vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-1014d-vs-hantek-dso2d10" },
     { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
-    { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
+    { label: "Best oscilloscope for Arduino projects", href: "/oscilloscopes/best-oscilloscope-for-arduino-projects" },
+    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
   ],
 };
 

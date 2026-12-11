@@ -68,16 +68,18 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 117 vs Klein Tools MM400",
   path,
   published: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Fluke 117 vs Klein Tools MM400 is not a match of equals. Both are CAT III 600V, auto-ranging meters for residential and light commercial electrical work, but the Fluke 117 is True RMS, has a 6,000-count display, a low-impedance AutoVolt mode and built-in VoltAlert NCV. The Klein MM400 is not True RMS, uses a 4,000-count display and answers with temperature and a lighter body. Klein has also discontinued the MM400, and Amazon now sells it only through third-party offers.",
+    "For remodel and service wiring, the Fluke 117 is the better meter, because its low-impedance AutoVolt input tells a dead conductor that shows phantom voltage from a live one, and the Klein MM400 has no LoZ mode. The MM400's case rests on temperature from an included thermocouple and a 232 g body. Klein has discontinued it, and Amazon sells it only through third-party offers.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 117")!,
     reviewHref: "/multimeters/fluke-117-review",
     imageAlt: "Fluke 117 electrician's True RMS multimeter, front view",
     chooseIf: [
-      "You work on building wiring, where LoZ separates ghost voltage from a live feed",
-      "You want non-contact voltage detection built into the meter for a fast first check",
-      "You measure dimmers, LED drivers or motor drives, where True RMS keeps AC readings honest",
+      "You open boxes with abandoned or shared runs, where a 3 kΩ LoZ input unmasks induced voltage",
+      "You want VoltAlert to flag a live cable before the leads go anywhere near it",
+      "You measure loads on LED dimmers or drives, where its True RMS input matters",
+      "You want a current model with a 3-year warranty rather than remaining stock",
     ],
   },
   b: {
@@ -85,55 +87,50 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/multimeters/klein-mm400-review",
     imageAlt: "Klein Tools MM400 auto-ranging multimeter with thermocouple, front view",
     chooseIf: [
-      "You find one at a clear discount and mostly measure ordinary sine-wave mains",
-      "You want temperature from an included thermocouple in the same meter",
-      "You want a lighter meter: 232 g against the Fluke's 550 g",
+      "You check HVAC supply and return temperatures with the included thermocouple",
+      "You read PWM duty cycle on fan or dimmer controls",
+      "You carry the meter all day and value 232 g over 550 g",
+      "A sealed, discounted offer turns up and your work is plain resistive loads on utility power",
     ],
   },
   extraSpecs: [
     { label: "Display", a: "6,000 counts + 33-segment bar graph", b: "4,000 counts" },
     { label: "Low-impedance (LoZ) mode", a: "Yes, AutoVolt, about 3 kΩ", b: "No" },
     { label: "Non-contact voltage", a: "Yes, VoltAlert", b: "No" },
-    { label: "Current", a: "6A and 10A AC/DC", b: "10A AC/DC, plus a fused 500 mA input" },
+    { label: "Current", a: "6 A and 10 A ranges, AC and DC", b: "10 A AC/DC; separate input fused at 500 mA" },
     { label: "Capacitance", a: "1 nF to 9,999 µF", b: "Up to 200 µF" },
-    { label: "Frequency", a: "To 50 kHz", b: "1 Hz to 50 kHz, plus duty cycle" },
-    { label: "Temperature", a: "No (Fluke 116 only, per datasheet)", b: "0 to 1000°F (-18 to 538°C), thermocouple included" },
+    { label: "Frequency / duty cycle", a: "To 50 kHz / no", b: "1 Hz–50 kHz / yes" },
+    { label: "Temperature", a: "Not on the 117 (the 116 has it)", b: "0 to 1000°F (-18 to 538°C), thermocouple included" },
+    { label: "Drop rating", a: "Not stated", b: "1 m" },
     { label: "Size / weight", a: "167 × 84 × 46 mm, 550 g", b: "152 × 80 × 45 mm, 232 g" },
     { label: "Battery", a: "One 9V, 400 h typical", b: "2 × AAA" },
     { label: "Status", a: "Current model; 3-year warranty", b: "Discontinued by Klein (MM420 replaces it)" },
   ],
   differences: [
-    "The Fluke 117 is True RMS; Klein's feature chart shows the MM400 is not, so its AC readings drift on distorted waveforms.",
-    "Only the Fluke has a low-impedance AutoVolt input and VoltAlert non-contact detection.",
-    "The Fluke's 6,000-count display and bar graph resolve finer steps than the MM400's 4,000 counts.",
-    "The MM400 measures temperature with an included thermocouple and adds duty cycle; Fluke's datasheet gives temperature to the 116, not the 117.",
-    "The MM400 weighs 232 g against the Fluke's 550 g.",
-    "Klein lists the MM400 as no longer in production, replaced by the MM420, and Amazon sells it only through third-party offers.",
+    "Ghost-voltage handling: the 117 has an AutoVolt input of about 3 kΩ; the MM400 has no LoZ mode, and Klein doesn't publish its input impedance.",
+    "Live check: VoltAlert non-contact detection is built into the 117; the MM400 has no NCV.",
+    "AC response: True RMS on the 117, average-responding on the MM400 per Klein's feature chart.",
+    "HVAC extras: the MM400 reads 0 to 1000°F with its included thermocouple and shows duty cycle; the 117 does neither.",
+    "Capacitance tops out at 9,999 µF on the 117 and 200 µF on the MM400; both resolve 40 MΩ, 10 A and 50 kHz.",
+    "The MM400 weighs 232 g and has a 1 m drop rating; the 117 weighs 550 g. Klein has replaced the MM400 with the MM420.",
   ],
   sections: (
     <>
       <section>
         <h2 className="text-2xl font-semibold mb-4">Fluke 117 vs MM400 spec by spec</h2>
         <p className="text-muted leading-7 mb-4">
-          On ranges alone the two look close: both read 600V AC and DC, 10A, 40 MΩ and frequency to 50 kHz. The gaps are
-          in how they read AC, what else they detect, and capacitance. The charts below use only the figures Fluke and
-          Klein publish.
+          Line the ranges up and the two meters look alike: 600V AC and DC, 10A, 40 MΩ and 50 kHz on both. They part
+          ways on what each one does before and after a measurement: the 117 checks for voltage without contact and
+          rejects induced readings; the MM400 adds a temperature probe in a much lighter case.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Display counts, per Fluke and Klein.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 117", value: 6000, display: "6,000", highlight: true },
-                { label: "Klein MM400", value: 4000, display: "4,000" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Top capacitance range in µF, log scale. The Fluke reaches about 50 times higher.</>}>
+          <Figure caption={<>Illustrative phantom reading on an open conductor coupled through 500 pF to a 120 V run, by meter input impedance (log scale).</>}>
             <BarChart
               log
               items={[
-                { label: "Fluke 117", value: 9999, display: "9,999 µF", highlight: true },
-                { label: "Klein MM400", value: 200, display: "200 µF" },
+                { label: "10 MΩ input (typical)", value: 106, display: "≈106 V" },
+                { label: "1 MΩ input", value: 22, display: "≈22 V" },
+                { label: "117 AutoVolt, ≈3 kΩ", value: 0.07, display: "≈0.07 V", highlight: true },
               ]}
             />
           </Figure>
@@ -155,9 +152,10 @@ const comparison: ProductComparisonContent = {
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The capacitance gap matters for power supply filter and motor-start capacitors, which can exceed 200 µF. Most
-          HVAC run capacitors are much smaller and fit either meter. The weight gap is real too: the 117 runs from a 9V
-          battery in a larger case, the MM400 from two AAA cells.
+          The phantom-voltage chart is arithmetic, worked through in the next section; the 1 MΩ row is
+          120 ÷ √(1 + 5.3²) ≈ 22 V. It shows why input impedance, a number most spec sheets bury, decides whether a dead
+          wire looks dead. The weight gap is the MM400&apos;s clearest win: it runs from two AAA cells in a case under
+          half the 117&apos;s mass, which suits a meter that lives on a belt.
         </p>
       </section>
 
@@ -186,9 +184,9 @@ const comparison: ProductComparisonContent = {
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          With an MM400 you can still unmask a phantom reading by adding a load across the leads, a method our guide to{" "}
+          With an MM400 you can still unmask a phantom reading by adding a load across the leads, as explained in{" "}
           <Link href="/multimeters/how-to-measure-voltage-on-a-floating-ground-circuit" className={link}>
-            measuring voltage on a floating circuit
+            how to measure voltage on a floating ground circuit
           </Link>{" "}
           covers. The 117 does it at the turn of the dial. For more on the 117&apos;s three electrician features, see{" "}
           <Link href="/multimeters/fluke-115-vs-fluke-117" className={link}>
@@ -197,16 +195,44 @@ const comparison: ProductComparisonContent = {
           .
         </p>
         <div className="mt-4">
-          <KeyIdea title="Discontinued doesn't mean unsafe, but check the offer">
-            Klein no longer makes the MM400, and when we checked Amazon there was no buy box, only third-party offers.
-            The meter itself is still a CAT III 600V instrument, but buy it new and sealed from a seller with a solid
-            rating, or look at the Klein MM420 that replaces it. Compare the MM400 with the 117&apos;s sibling in{" "}
+          <KeyIdea title="Buying from remaining stock">
+            With no Amazon buy box when we checked, every MM400 offer comes from a third-party seller. Look for a new,
+            sealed unit from a well-rated seller, and confirm the thermocouple is in the box. The True RMS side of this
+            matchup, with the waveform arithmetic, is covered on{" "}
             <Link href="/multimeters/fluke-115-vs-klein-mm400" className={link}>
               Fluke 115 vs Klein MM400
             </Link>
-            .
+            ; the 115 and 117 share that input.
           </KeyIdea>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three remodel and service jobs</h2>
+        <h3 className="text-lg font-semibold mb-2">An old kitchen with an abandoned run</h3>
+        <p className="text-muted leading-7 mb-4">
+          You find a capped cable in a box that also carries a live circuit. The MM400 on V AC shows 40-something
+          volts (illustrative), which could be a real feed through a failing connection or coupling from the
+          neighbor. Switch the 117 to AutoVolt on the same conductor: a reading that collapses toward zero says
+          induced; one that holds near line voltage says it is fed from somewhere. Either way, find and lock out the
+          source before cutting it.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">An attic air handler that seems weak</h3>
+        <p className="text-muted leading-7 mb-4">
+          A first check is the temperature split across the coil. With the MM400&apos;s thermocouple, read the return
+          air, then the supply: 76°F and 57°F (illustrative) is a 19°F split, which you compare with the equipment
+          maker&apos;s target. The 117 has no temperature input, so this is the MM400&apos;s job, or a Fluke 116&apos;s.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">A dimmed LED circuit that trips a GFCI</h3>
+        <p className="text-muted leading-7 mb-4">
+          Measuring the circuit&apos;s current through the meter&apos;s 10 A input on a dimmed LED load is where
+          True RMS matters: the MM400&apos;s average-responding input can misstate the current. The 117 reads it
+          correctly. Our{" "}
+          <Link href="/multimeters/why-does-my-gfci-outlet-keep-tripping" className={link}>
+            GFCI tripping guide
+          </Link>{" "}
+          covers what else to check.
+        </p>
       </section>
 
       <section>
@@ -215,23 +241,23 @@ const comparison: ProductComparisonContent = {
           head={["You are…", "Better fit", "Why"]}
           rows={[
             ["Residential or commercial electrician", "Fluke 117", "LoZ, NCV and True RMS on the same CAT III 600V rating"],
-            ["Homeowner replacing switches and outlets", "Fluke 117", "VoltAlert and LoZ cut the two most common misreads"],
+            ["Homeowner replacing switches and outlets", "Fluke 117", "A live check before contact, and no false alarms on dead wires"],
             ["HVAC tech who needs temperature", "Klein MM400, or Fluke 116", "The 117 has no temperature input"],
             ["Working on dimmers, LED drivers or VFDs", "Fluke 117", "True RMS reads distorted AC correctly"],
-            ["Bargain hunter with a clean sealed offer", "Klein MM400", "Capable on sine-wave mains if the price is right"],
+            ["Remodeler opening old boxes with mixed runs", "Fluke 117", "AutoVolt LoZ sorts induced from fed conductors"],
             ["Wants a light toolbag meter", "Klein MM400", "232 g against 550 g"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          For more options by trade, see our{" "}
+          Other meters, sorted by who uses them:{" "}
           <Link href="/multimeters/best-multimeter-for-electricians" className={link}>
             best multimeter for electricians
           </Link>{" "}
           and{" "}
           <Link href="/multimeters/best-multimeter-for-home-use" className={link}>
             best multimeter for home use
-          </Link>{" "}
-          guides.
+          </Link>
+          .
         </p>
       </section>
 
@@ -244,27 +270,27 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "The Fluke 117 is the better electrician's meter: True RMS, a 6,000-count display, a LoZ mode and NCV on the same CAT III 600V rating, and it carries our Hands-on Tested badge. The Klein MM400 is a capable but discontinued general-purpose meter; buy it only from a reputable seller at a clear discount, or if temperature readings matter more to you than True RMS and LoZ.",
+    "Pick the Fluke 117 for wiring work: its LoZ input and VoltAlert answer the question \"is this conductor really live?\" faster and more reliably, and it adds True RMS and a 3-year warranty. Pick the Klein MM400 only if temperature and duty cycle matter more to you than LoZ, and you find a sealed unit at a clear discount.",
   faqs: [
+    {
+      question: "Why does my meter show voltage on a wire that's switched off?",
+      answer:
+        "Usually because a high-impedance meter is reading voltage coupled from a nearby live cable. Meters like the MM400 draw almost no current, so even weak coupling shows tens of volts. The Fluke 117's AutoVolt position loads the conductor through about 3 kΩ, and induced voltage collapses toward zero. A reading that stays high on LoZ means the wire is genuinely fed.",
+    },
+    {
+      question: "Does VoltAlert on the Fluke 117 replace a separate voltage tester?",
+      answer:
+        "Not entirely. VoltAlert is a convenient first check that saves carrying a separate pen, but non-contact sensing can miss voltage inside shielded or metal-clad cable and can't detect DC. Treat a silent VoltAlert as \"probably dead\" and confirm with the test leads. The Klein MM400 has no NCV, so its owners need a separate pen anyway.",
+    },
+    {
+      question: "Can the Klein MM400 check an AC system's temperature split?",
+      answer:
+        "Yes. It ships with a thermocouple and reads 0 to 1000°F (-18 to 538°C), so you can measure return and supply air in turn and subtract. The Fluke 117 has no temperature function; in Fluke's 110 Series only the 116 does. For refrigerant line temperatures, a pipe-clamp probe is more practical than a bead thermocouple.",
+    },
     {
       question: "Do the Fluke 117 and Klein MM400 have the same safety rating?",
       answer:
-        "Yes. Both are rated CAT III 600V, the category for distribution panels, feeders and fixed building wiring. Neither carries a CAT IV rating, so neither should be used at the service drop, meter base or outdoor feeders. For that work, look at a CAT IV 600V meter such as the Fluke 87V or Fluke 179.",
-    },
-    {
-      question: "Is the Klein MM400 True RMS?",
-      answer:
-        "No. Klein's multimeter feature chart lists True RMS and low impedance for its higher models, not the MM400. On a clean sine wave, such as a standard outlet, its AC readings are fine. On dimmers, LED drivers and variable-speed drives the reading drifts, which is where the Fluke 117's True RMS input earns its keep.",
-    },
-    {
-      question: "What replaced the Klein MM400?",
-      answer:
-        "Klein lists the MM420 as the newer model that replaces the MM400, which it describes as no longer in production. If you like Klein's layout but want a current model, start there and check its spec sheet for True RMS and LoZ before buying, since features vary across Klein's range.",
-    },
-    {
-      question: "Can the Fluke 117 measure temperature?",
-      answer:
-        "No. Fluke's 110 Series datasheet gives the thermocouple input to the Fluke 116, not the 117. If you need temperature in a Fluke of this size, the 116 is the HVAC model; if you need temperature with CAT IV, the Fluke 179 reads it with its supplied probe. The MM400 includes a thermocouple.",
+        "Yes. Both are CAT III 600V, the category for panels, feeders and fixed building wiring. Neither carries CAT IV, so neither belongs on the line side of the main breaker or at outdoor feeders. For that work, a CAT IV 600V meter such as the Fluke 87V or Fluke 179 is the right class of tool.",
     },
     {
       question: "Is the Fluke 117 worth it for a homeowner?",

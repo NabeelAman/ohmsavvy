@@ -1,6 +1,21 @@
+// Hantek DSO5102P per this site's Pick (100 MHz, 2 channels, 1 GSa/s real-time, 8-bit, 7-inch 800 x 480, mains; record
+// length 24K in Hantek's datasheet vs 40K on the product page; no serial decoding, generator or logic channels listed)
+// and https://www.hantek.com/products/detail/26 (DSO5000P series, checked 2026-11-08) as cited on
+// /oscilloscopes/hantek-dso2c10-vs-hantek-dso5102p: rise time 3.5 ns typical; triggers edge, video, pulse, slope,
+// overtime, alternative; trigger sources CH1, CH2, EXT, EXT/5, AC line; 6-digit trigger frequency counter; 32
+// measurements; math + - x / and 1024-point FFT; 1 MOhm || 20 pF; CAT I and CAT II 300 Vrms (10X), CAT III 150 Vrms
+// (1X); 2 mV/div-10 V/div; 2 ns/div-80 s/div; under 30 W; 385 x 200 x 245 mm; 2.08 kg without packing.
+// Rigol DHO804 per this site's Pick and Rigol's DHO800 data sheet as cited on /oscilloscopes/siglent-sds1104x-u-vs-rigol-dho804
+// (checked 2026-11-07): 70 MHz, 5 ns typical rise, 4 channels, 12-bit, 1.25 GSa/s / 625 MSa/s / 312.5 MSa/s,
+// 25 / 10 / 5 Mpts, 30,000 wfms/s and 1,000,000 UltraAcquire, 500 uV/div (magnified 1 mV/div) to 10 V/div, decode
+// Parallel/RS232-UART/I2C/SPI/CAN, 7-inch 1024 x 600 touchscreen, HDMI, USB-C 15 V 3 A (45 W max),
+// 265.35 x 161.75 x 77.38 mm, 1.78 kg. No EXT trigger input listed (per /oscilloscopes/rigol-dho804-vs-rigol-dho802).
+// Vertical screen of +/-4 div per the DHO800 datasheet; Hantek's division count isn't in our sources, so 8 divisions is
+// used as an illustrative assumption for both in the resolution arithmetic. No DHO804 CAT rating is in our sources.
+// The DHO804 is owner-tested (handsOnTested); no measurements from that unit are published here.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -10,7 +25,7 @@ const path = "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804";
 export const metadata = buildMetadata({
   title: "Hantek DSO5102P vs Rigol DHO804: Value",
   description:
-    "Hantek DSO5102P vs Rigol DHO804: 100 MHz and 2 channels against 70 MHz, 4 channels and 12 bits. Charts, use cases and which scope offers better value.",
+    "Hantek DSO5102P vs Rigol DHO804: 8-bit, 100 MHz and mains power against 12-bit, 70 MHz and USB-C. Resolution maths, triggers, bench space and which to buy.",
   path: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804",
 });
 
@@ -21,323 +36,248 @@ const comparison: ProductComparisonContent = {
   heading: "Hantek DSO5102P vs Rigol DHO804",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Hantek DSO5102P vs Rigol DHO804 is a question of value: what you get for your money, not just which number is bigger. The Hantek is a plain two-channel, 100 MHz, 8-bit mains benchtop. The Rigol is a four-channel, 70 MHz, 12-bit scope with a touchscreen, standard serial decoding and memory measured in millions of points. The Hantek wins on one headline spec; the Rigol wins on almost everything else.",
+    "The Rigol DHO804 is the better value for almost everyone: 12-bit resolution, four channels, millions of points of memory and standard decoding in a 77 mm-deep box that runs from USB-C. The Hantek DSO5102P makes sense only if you specifically want its 100 MHz bandwidth, its external and AC-line trigger inputs, and a conventional mains benchtop at a lower price.",
   a: {
     pick: picks.find((p) => p.name === "Hantek DSO5102P")!,
-    imageAlt: "Hantek DSO5102P two-channel 100MHz digital storage oscilloscope, front panel",
+    imageAlt: "Hantek DSO5102P two-input benchtop oscilloscope, front view",
     chooseIf: [
-      "Bandwidth is the spec you care about most and 100 MHz matters more to you than 70 MHz",
-      "Two channels cover your work and you mostly look at repetitive signals",
-      "You want built-in math, FFT, 32 automatic measurements and pass/fail testing on a conventional mains benchtop",
-      "You can buy it for clearly less than the DHO804 at the time you shop",
+      "You trigger from a generator's sync output and want both channels free for signals, using the EXT input",
+      "You chase mains-synchronous hum or flicker and want an AC-line trigger source",
+      "You look at edges near 5 to 10 ns, where 3.5 ns typical rise time beats 5 ns",
+      "You find it at a clear discount and two channels with no decoding are enough",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Rigol DHO804")!,
-    imageAlt: "Rigol DHO804 12-bit four-channel oscilloscope, front panel",
+    imageAlt: "Rigol DHO804 touchscreen oscilloscope with four inputs",
     chooseIf: [
-      "You debug microcontroller projects and want UART, I2C, SPI or CAN decoding included",
-      "You need three or four signals on screen at once",
-      "You want deep memory to capture long or one-off events at a high sample rate",
-      "You look at small signals, ripple or noise where 12-bit resolution shows more detail",
+      "You need to see small details on top of a large signal, where 12-bit beats 8-bit",
+      "You decode UART, I2C, SPI or CAN on microcontroller projects",
+      "You want a scope that runs from a USB-C supply and fits a shallow shelf",
+      "You want the hands-on tested pick of this pair",
     ],
   },
   extraSpecs: [
-    { label: "Vertical resolution", a: "8-bit", b: "12-bit" },
-    { label: "Record length", a: "24K (datasheet) or 40K (product page); Hantek's sources disagree", b: "25 Mpts (1 ch); 5 Mpts (4 ch)" },
-    { label: "Display", a: "7-inch, 800 × 480", b: "7-inch, 1024 × 600 capacitive touchscreen" },
+    { label: "Vertical resolution", a: "8-bit (256 levels)", b: "12-bit (4,096 levels)" },
+    { label: "Rise time", a: "3.5 ns typical", b: "5 ns typical" },
+    { label: "Record length", a: "24K (datasheet) or 40K (product page); Hantek's sources disagree", b: "25 Mpts (1 ch); 10 Mpts (2 ch); 5 Mpts (4 ch)" },
+    { label: "Most sensitive range", a: "2 mV/div", b: "500 µV/div (1 mV/div magnified)" },
+    { label: "Trigger sources", a: "CH1, CH2, EXT, EXT/5, AC line", b: "Analog channels; no EXT input listed" },
     { label: "Serial decoding", a: "None listed", b: "Standard: UART, I2C, SPI, CAN, parallel" },
-    { label: "Power", a: "Mains", b: "USB-C" },
-    { label: "Generator / logic channels", a: "None listed", b: "None" },
+    { label: "Display", a: "7-inch, 800 × 480", b: "7-inch, 1024 × 600 capacitive touchscreen; HDMI out" },
+    { label: "Power", a: "Mains, under 30 W", b: "USB-C, 15 V 3 A (45 W max)" },
+    { label: "Size and weight", a: "385 × 200 × 245 mm; 2.08 kg", b: "265 × 162 × 77 mm; 1.78 kg" },
+    { label: "Safety rating", a: "CAT II 300 Vrms (10X); CAT III 150 Vrms (1X)", b: "Not stated in our sources" },
   ],
   differences: [
-    "Bandwidth: 100 MHz on the Hantek against 70 MHz on the Rigol. This is the one headline spec where the DSO5102P leads.",
-    "Channels: the DHO804 has 4; the DSO5102P has 2.",
-    "Memory: the DHO804 records up to 25 Mpts with one channel on (5 Mpts with four). Hantek lists 24K in its datasheet and 40K on its product page, roughly 600 to 1,000 times less than the Rigol's single-channel figure.",
-    "Resolution: 12-bit (4,096 levels) on the Rigol against 8-bit (256 levels) on the Hantek.",
-    "Serial decoding of UART, I2C, SPI, CAN and parallel buses is standard on the DHO804; Hantek lists no serial decoding for the DSO5102P.",
-    "The Hantek lists math, FFT, 32 automatic measurements and pass/fail testing; our verified DHO804 data doesn't cover those functions, so we don't compare them here.",
-    "The Rigol has a 1024 × 600 capacitive touchscreen, HDMI output and USB-C power; the Hantek has an 800 × 480 display and runs from mains.",
-    "The DHO804 carries our Hands-on Tested badge; the Hantek DSO5102P assessment is desk research from Hantek's published specs.",
+    "Resolution: 12-bit on the Rigol (4,096 levels) against 8-bit on the Hantek (256), a 16-fold finer vertical step at the same setting.",
+    "Bandwidth and edges: 100 MHz and 3.5 ns typical rise time on the Hantek against 70 MHz and 5 ns on the Rigol, the Hantek's one clear speed lead.",
+    "Channels: four on the Rigol, two on the Hantek, which instead adds an EXT trigger input and an AC-line trigger source.",
+    "Memory: 25 Mpts on one Rigol channel against 24K or 40K on the Hantek (Hantek's own sources disagree), more than 600 times deeper.",
+    "Decoding: UART, I2C, SPI, CAN and parallel standard on the Rigol; Hantek lists none.",
+    "Footprint and power: 77 mm deep and 1.78 kg on USB-C for the Rigol, against 245 mm deep and 2.08 kg on mains for the Hantek.",
+    "The DHO804 carries our Hands-on Tested badge; the DSO5102P is desk research from Hantek's published specs.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">What 12 bits buys over 8 bits</h2>
         <p className="text-muted leading-7 mb-4">
-          On a spec sheet&apos;s front line these two look close: about the same peak sample rate, and bandwidth
-          that favors the Hantek. The gaps open up further down, in channel count, memory and vertical
-          resolution. Every number below comes from each maker&apos;s published specs; the memory chart uses a log
-          scale because the difference runs to three orders of magnitude.
+          An 8-bit scope divides its full vertical range into 256 steps; a 12-bit scope divides it into 4,096. The
+          size of one step depends on the volts-per-division setting. Assuming a screen 8 divisions tall (Rigol
+          states ±4 divisions for the DHO800; Hantek&apos;s figure isn&apos;t in our sources), the arithmetic below
+          shows the smallest change each scope can register.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth (−3 dB point): the Hantek&apos;s is about 43% higher.</>}>
+        <DataTable
+          head={["Setting (illustrative)", "Full screen", "8-bit step (DSO5102P)", "12-bit step (DHO804)"]}
+          rows={[
+            ["10 mV/div", "80 mV", "≈ 0.31 mV", "≈ 0.02 mV"],
+            ["100 mV/div", "0.8 V", "≈ 3.1 mV", "≈ 0.2 mV"],
+            ["1 V/div", "8 V", "≈ 31 mV", "≈ 2 mV"],
+          ]}
+        />
+        <div className="grid sm:grid-cols-2 gap-4 mt-4">
+          <Figure caption={<>Distinct vertical levels across the screen: 4,096 against 256.</>}>
             <BarChart
               items={[
-                { label: "Hantek DSO5102P", value: 100, display: "100 MHz", highlight: true },
-                { label: "Rigol DHO804", value: 70, display: "70 MHz" },
+                { label: "Rigol DHO804 (12-bit)", value: 4096, display: "4,096 levels", highlight: true },
+                { label: "Hantek DSO5102P (8-bit)", value: 256, display: "256 levels" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Maximum sample rate. Hantek quotes 1 GSa/s real-time without a per-channel breakdown in our data; Rigol quotes 1.25 GSa/s with one channel and 312.5 MSa/s per channel with four.</>}>
+          <Figure caption={<>Smallest step at 1 V/div on an assumed 8-division screen, in millivolts.</>}>
             <BarChart
               items={[
-                { label: "Hantek DSO5102P", value: 1000, display: "1 GSa/s" },
-                { label: "Rigol DHO804 (1 ch)", value: 1250, display: "1.25 GSa/s", highlight: true },
-                { label: "Rigol DHO804 (4 ch)", value: 312.5, display: "312.5 MSa/s" },
+                { label: "Hantek DSO5102P", value: 31, display: "≈ 31 mV" },
+                { label: "Rigol DHO804", value: 2, display: "≈ 2 mV", highlight: true },
               ]}
             />
-          </Figure>
-          <Figure caption={<>Record length, log scale. Hantek&apos;s two sources give 24K and 40K points; the Rigol records 25 Mpts on one channel and 5 Mpts with all four on.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Hantek DSO5102P (datasheet)", value: 24_000, display: "24K pts" },
-                { label: "Hantek DSO5102P (product page)", value: 40_000, display: "40K pts" },
-                { label: "Rigol DHO804 (4 ch)", value: 5_000_000, display: "5 Mpts" },
-                { label: "Rigol DHO804 (1 ch)", value: 25_000_000, display: "25 Mpts", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Input channels, and vertical levels per the ADC resolution (8-bit = 256, 12-bit = 4,096).</>}>
-            <BarChart
-              items={[
-                { label: "Hantek DSO5102P", value: 2, display: "2 channels" },
-                { label: "Rigol DHO804", value: 4, display: "4 channels", highlight: true },
-              ]}
-            />
-            <div className="mt-4">
-              <BarChart
-                log
-                items={[
-                  { label: "Hantek DSO5102P (8-bit)", value: 256, display: "256 levels" },
-                  { label: "Rigol DHO804 (12-bit)", value: 4096, display: "4,096 levels", highlight: true },
-                ]}
-              />
-            </div>
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          Both scopes sample comfortably fast for their bandwidth. At its 100 MHz limit the Hantek takes 10
-          samples per cycle at 1 GSa/s. The Rigol takes about 18 per cycle at 70 MHz with one channel on, and
-          about 4.5 with all four running, still above the Nyquist minimum of two, though fewer points make fast
-          edges look coarser. For what these figures mean, see{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            what oscilloscope bandwidth is
+          When the signal is small and you can turn the sensitivity up, 8 bits is often enough: the Hantek reaches
+          2 mV/div, so a few millivolts of noise still spans many steps. The gap shows when a small detail rides on
+          a large signal and you can&apos;t zoom in without clipping the rest. That is the case on audio waveforms,
+          DC-coupled supply rails and sensor outputs with an offset. Our explainer on{" "}
+          <Link href="/oscilloscopes/how-to-measure-noise-floor-with-an-oscilloscope" className={link}>
+            measuring a scope&apos;s noise floor
           </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
-          </Link>
-          .
+          covers the other half of the story: resolution only helps if the front end&apos;s own noise is lower
+          than the step.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Which Offers Better Value?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Who should pick which</h2>
+        <ul className="list-disc pl-6 space-y-2 text-muted leading-7">
+          <li>
+            <strong>An audio-amplifier builder looking for crossover distortion:</strong> the Rigol. The kink
+            is a few millivolts on a waveform several volts tall, below an 8-bit step at the setting that fits
+            the whole wave.
+          </li>
+          <li>
+            <strong>A repair tech with a function generator on the bench:</strong> the Hantek can trigger from
+            the generator&apos;s sync output via EXT and keep both channels for the circuit; the Rigol uses one of
+            its four inputs for that instead, which still leaves three.
+          </li>
+          <li>
+            <strong>Someone chasing 60 Hz hum or lamp flicker:</strong> the Hantek&apos;s AC-line trigger locks
+            the display to the mains cycle without a probe on the mains.
+          </li>
+          <li>
+            <strong>An embedded developer with a small desk:</strong> the Rigol. Decode is standard, it is 77 mm
+            deep, and it runs from a USB-C supply.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Crossover distortion on a 4 V audio sine</h3>
         <p className="text-muted leading-7 mb-4">
-          We don&apos;t quote prices here because Amazon prices move; use the links above to see today&apos;s.
-          Value is what each scope lets you do for what it costs, so the useful question is what the DHO804&apos;s
-          extras are worth to you, and whether the Hantek&apos;s extra bandwidth is.
+          Feed a class-AB amplifier a 1 kHz tone and look at a 4 V peak-to-peak output with a small step of
+          about 20 mV where the waveform crosses zero (illustrative). To see the whole sine you need about
+          1 V/div. On the Hantek one step is about 31 mV, bigger than the defect, so the kink is lost in
+          quantization. On the Rigol one step is about 2 mV, so the 20 mV step spans roughly ten levels and
+          shows as a visible flat spot. The Rigol wins clearly.
         </p>
+        <h3 className="text-lg font-semibold mb-2">2. Locking onto mains-synchronous flicker</h3>
         <p className="text-muted leading-7 mb-4">
-          The case for the Hantek rests on one number: 100 MHz against 70 MHz. By the 3–5× rule, that moves the
-          comfortable signal ceiling from roughly 14–23 MHz on the Rigol to roughly 20–33 MHz on the Hantek. That
-          matters if you work on fast clocks or sharp digital edges, and it doesn&apos;t if your signals are
-          microcontroller buses at hobby speeds, audio or most switching supplies, which sit well inside both
-          scopes&apos; range. The Hantek also lists math, FFT, 32 automatic measurements and pass/fail testing, a
-          useful basic toolkit.
+          An LED lamp flickers on a dimmer and you want to see its driver current waveform against the mains
+          cycle. Set the Hantek&apos;s trigger source to AC line: the display locks to the mains frequency while
+          both channels stay on the low-voltage side of the driver. The DHO804 lists no line trigger in our
+          sources, so you would trigger on the signal itself or use a spare channel on a safely isolated
+          reference. This is a real Hantek advantage, if a niche one. See{" "}
+          <Link href="/oscilloscopes/how-to-stop-an-oscilloscope-waveform-from-drifting" className={link}>
+            stopping a waveform from drifting
+          </Link>{" "}
+          for trigger setup.
         </p>
+        <h3 className="text-lg font-semibold mb-2">3. A 400kHz I2C bus on a sensor board</h3>
         <p className="text-muted leading-7 mb-4">
-          The case for the Rigol is breadth. Twice the channels lets you watch clock, data, chip select and an
-          output together. Standard serial decoding turns an I2C or UART trace into readable bytes, which on the
-          Hantek you&apos;d have to work out by eye from the waveform. Sixteen times as many vertical levels shows
-          ripple and noise riding on a larger signal without the trace breaking into steps. And a record length
-          hundreds of times longer is what lets a scope keep its sample rate high on slow timebases.
+          Fast-mode I2C runs at 400kHz, a 2.5 µs clock period, well inside both scopes&apos; bandwidth. The
+          difference is what you can read. The DHO804 decodes I2C as standard, so addresses and data bytes appear
+          under the trace, and 25 Mpts (10 Mpts with two channels on) holds many transactions at a high rate. The
+          Hantek shows SDA and SCL but no decode, and its 24K–40K record holds only a short slice at full speed.
+          The Rigol is the practical tool.
         </p>
-        <p className="text-muted leading-7 mb-4">
-          On paper, then, the DHO804 delivers more capability per unit of spend unless the Hantek is offered at a
-          clear discount to it. Our roundup describes the DHO804 as bringing 12-bit resolution to a beginner
-          budget, and it carries the higher OhmSavvy rating (4.8 against 4.2). The DSO5102P is better value only
-          for a narrow buyer: someone who needs the extra bandwidth on two channels, doesn&apos;t need decoding or
-          deep memory, and finds it noticeably cheaper on the day.
-        </p>
+        <KeyIdea title="Bandwidth is the Hantek's only speed win">
+          On paper 100 MHz beats 70 MHz, and the Hantek&apos;s 3.5 ns typical rise time beats the Rigol&apos;s
+          5 ns. In root-sum-square terms a true 10 ns edge reads about 10.6 ns on the Hantek and 11.2 ns on the
+          Rigol. That matters on fast edges, but most hobby signals are far slower. See{" "}
+          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
+            what oscilloscope bandwidth is
+          </Link>
+          .
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["If you are…", "Pick", "Why"]}
+          head={["Your situation", "Pick", "Deciding spec"]}
           rows={[
-            ["Debugging Arduino or other microcontroller projects", "Rigol DHO804", "UART, I2C, SPI and CAN decoding standard; 4 channels"],
-            ["Watching clock, data and chip select together", "Rigol DHO804", "4 channels against 2"],
-            ["Catching a one-off glitch or a slow power-up", "Rigol DHO804", "25 Mpts against 24K–40K points of memory"],
-            ["Looking at supply ripple or small sensor signals", "Rigol DHO804", "12-bit: 4,096 vertical levels against 256"],
-            ["Measuring fast edges or clocks in the 20–30 MHz range", "Hantek DSO5102P", "100 MHz bandwidth against 70 MHz"],
-            ["Doing basic two-channel bench checks at the lowest cost", "Hantek DSO5102P", "Only if it is clearly cheaper when you buy"],
-            ["Wanting a scope that can run from a portable power source", "Rigol DHO804", "USB-C powered; the Hantek runs from mains"],
+            ["Audio distortion or small detail on a big signal", "Rigol DHO804", "12-bit: ≈2 mV steps at 1 V/div against ≈31 mV"],
+            ["Triggering from a generator's sync output", "Hantek DSO5102P", "EXT and EXT/5 inputs keep both channels free"],
+            ["Mains-synchronous hum or flicker", "Hantek DSO5102P", "AC-line trigger source"],
+            ["Decoding I2C, SPI, UART or CAN", "Rigol DHO804", "Standard decode; none listed on the Hantek"],
+            ["Edges near 5–10 ns", "Hantek DSO5102P", "3.5 ns typical rise time against 5 ns"],
+            ["Shallow shelf or portable bench", "Rigol DHO804", "77 mm deep, 1.78 kg, USB-C power"],
+            ["Watching three or four signals", "Rigol DHO804", "Four channels against two"],
           ]}
         />
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
+        <h2 className="text-2xl font-semibold mb-4">Ratings, power and what we couldn&apos;t verify</h2>
         <p className="text-muted leading-7 mb-4">
-          A scope&apos;s bandwidth is the frequency at which a sine wave is shown about 3 dB low, roughly 70% of
-          its true amplitude. The usual rule of thumb is 3–5 times the signal frequency for an accurate shape, and
-          more for square waves, whose edges contain harmonics well above the fundamental. Bandwidth, though, is
-          only one limit. How long a scope can record at full speed, and how many channels it has, decide what
-          you can actually capture.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">Hantek DSO5102P: fast, repetitive, two-channel</h3>
-        <p className="text-muted leading-7 mb-4">
-          With 100 MHz the DSO5102P is comfortable on signals up to roughly 20–33 MHz, and a common approximation
-          (rise time ≈ 0.35 ÷ bandwidth) puts its own rise time near 3.5 ns. It suits repetitive signals you can
-          trigger on cleanly: clocks, PWM, oscillator outputs, input-versus-output on an amplifier. Its weak point
-          is memory. At 1 GSa/s, 24K points fill in about 24 µs (40 µs at 40K), so on longer timebases it has to
-          drop its sample rate, and a single long capture such as a power-up sequence or a burst of serial data
-          will be recorded coarsely. With two channels and no listed decoding, bus debugging means reading bits by
-          eye.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">Rigol DHO804: general electronics with depth</h3>
-        <p className="text-muted leading-7 mb-4">
-          At 70 MHz the DHO804 is comfortable up to roughly 14–23 MHz, with a rise time near 5 ns by the same
-          approximation. That covers UART, I2C and SPI at typical hobby speeds, PWM motor drives and most switching
-          supplies. In principle, 25 Mpts at 1.25 GSa/s holds about 20 ms of signal at full rate, and 5 Mpts at
-          312.5 MSa/s holds about 16 ms with four channels on: hundreds of times longer than the Hantek&apos;s
-          window. Real scopes manage this trade automatically, but the gap is large either way. Where it runs short
-          is the fastest edges and clocks above its comfortable range, and it has no generator or logic channels.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>A fast square wave on a scope with ample bandwidth: sharp edges, true shape. Illustration, not a capture.</>}>
-            <ScopeScreen wave="square" cycles={3} amplitude={2.5} labels={{ left: "Plenty of bandwidth" }} />
-          </Figure>
-          <Figure caption={<>The same signal near a scope&apos;s bandwidth limit: rounded edges, so rise time and overshoot can&apos;t be trusted. Illustration, not a capture.</>}>
-            <ScopeScreen wave="square-under" cycles={3} amplitude={2.5} labels={{ left: "Too little bandwidth" }} />
-          </Figure>
-        </div>
-        <div className="mt-4">
-          <KeyIdea title="Bandwidth versus memory">
-            The Hantek&apos;s extra 30 MHz shows up only on fast edges near the top of the Rigol&apos;s range. The
-            Rigol&apos;s memory advantage shows up every time you widen the timebase to see a whole event, which for
-            most hobby and student work happens far more often. Our{" "}
-            <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-              oscilloscope buying guide
-            </Link>{" "}
-            explains how to weigh the two.
-          </KeyIdea>
-        </div>
-        <div className="mt-4">
-          <Callout title="Mains and high voltage">
-            On a mains-powered benchtop like the DSO5102P, the probe ground clip is normally tied to mains earth
-            through the power cord, so clipping it to a live or non-earthed point creates a short through the scope.
-            The DHO804 runs from USB-C, but don&apos;t assume its ground floats: that depends on the power source.
-            Use a differential probe or proper isolation for any mains work.
-          </Callout>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Other comparisons</h2>
-        <p className="text-muted leading-7">
-          Neither scope has a full OhmSavvy review yet; both are covered in our{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            beginner oscilloscope roundup
-          </Link>
-          . If the DHO804 appeals, see how it compares with the{" "}
+          Hantek publishes CAT I and CAT II 300 Vrms with a 10X probe and CAT III 150 Vrms at 1X for the
+          DSO5102P. Our Rigol sources don&apos;t state a CAT rating for the DHO804, nor whether its ground floats
+          when powered from a battery, so assume it is earth-referenced like any bench scope. Hantek&apos;s own
+          record-length figures disagree (24K in the datasheet, 40K on the product page). Hantek also lists math, a
+          1024-point FFT, 32 automatic measurements, pass/fail testing and a 6-digit trigger frequency counter;
+          our verified DHO804 data doesn&apos;t cover those functions, so we don&apos;t score them. The DHO804 is covered in
+          our{" "}
           <Link href="/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" className={link}>
-            Rigol DS1054Z
+            DHO804 vs DS1054Z
           </Link>{" "}
-          and the{" "}
-          <Link href="/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" className={link}>
-            Hantek DSO2D10
-          </Link>
-          , or its two-channel sibling in{" "}
-          <Link href="/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" className={link}>
-            Rigol DHO802 vs Hantek DSO2D10
-          </Link>
-          . Other bench matchups:{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" className={link}>
-            Rigol DS1054Z vs Siglent SDS1104X-E
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" className={link}>
-            Rigol DS1054Z vs Hantek DSO2D10
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" className={link}>
-            Hantek DSO2D10 vs Siglent SDS1104X-E
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" className={link}>
-            Rigol DS1054Z vs OWON SDS1102
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" className={link}>
-            Rigol DS1054Z vs OWON VDS1022I
-          </Link>
-          . For handheld and pocket options, see{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" className={link}>
-            Rigol DS1054Z vs FNIRSI DSO152
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" className={link}>
-            FNIRSI DSO152 vs Hantek DSO2D10
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" className={link}>
-            FNIRSI DSO152 vs Siglent SDS1104X-E
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" className={link}>
-            FNIRSI DSO-TC3 vs FNIRSI DSO152
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" className={link}>
-            FNIRSI 1014D vs FNIRSI DSO-TC3
+          comparison and the{" "}
+          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
+            beginner roundup
           </Link>
           .
         </p>
+        <Callout title="Line trigger is not a mains probe">
+          The Hantek&apos;s AC-line trigger takes its timing from the scope&apos;s own power input, so you never
+          need to connect a probe to mains for it. Don&apos;t clip either scope&apos;s ground lead into a lamp
+          driver or dimmer circuit that is mains-referenced: the ground lead connects to earth and will short the
+          live side. Measure such circuits through a rated differential probe or an isolation transformer, or have
+          a qualified electrician do it.
+        </Callout>
       </section>
     </>
   ),
   bottomLine:
-    "For most hobbyists and students, the Rigol DHO804 offers better value: four channels, 12-bit resolution, standard serial decoding, a touchscreen and memory hundreds of times deeper, for the cost of 30 MHz of bandwidth. The Hantek DSO5102P makes sense when 100 MHz on two channels is what you need, basic math, FFT and automatic measurements are enough, and it is clearly cheaper than the Rigol when you buy.",
+    "The Rigol DHO804 is the better buy for most people: 12-bit resolution, four channels, deep memory, standard decoding and a compact USB-C body, and it is the hands-on tested pick here. The Hantek DSO5102P is worth it only at a clear discount, and mainly for buyers who value its 100 MHz bandwidth, EXT input and AC-line trigger over everything else.",
   faqs: [
     {
-      question: "Is the Hantek DSO5102P or the Rigol DHO804 better value?",
+      question: "Can 12-bit resolution show distortion that an 8-bit scope misses?",
       answer:
-        "For most buyers, the Rigol DHO804. It adds two more channels, 12-bit resolution, standard UART, I2C, SPI and CAN decoding, and up to 25 Mpts of memory against the Hantek's 24K to 40K points. The Hantek's advantage is 100 MHz of bandwidth against 70 MHz, which matters only for fast edges and clocks above roughly 14 to 23 MHz.",
+        "Yes, when the distortion is small compared with the whole waveform. Assuming an 8-division screen at 1 V/div, an 8-bit scope like the DSO5102P resolves about 31 mV per step, while the 12-bit DHO804 resolves about 2 mV. A 20 mV kink on a 4 V audio sine disappears on the first and spans about ten steps on the second.",
     },
     {
-      question: "Does 100 MHz on the Hantek beat 70 MHz on the Rigol?",
+      question: "How do I trigger from a function generator's sync output on each scope?",
       answer:
-        "Only on fast signals. By the 3 to 5 times rule the Hantek is comfortable to roughly 20 to 33 MHz and the Rigol to roughly 14 to 23 MHz. Microcontroller buses at hobby speeds, audio and most switching supplies sit well inside both ranges, so the extra bandwidth rarely decides everyday hobby work.",
+        "On the Hantek DSO5102P, connect the sync output to the EXT input (or EXT/5 for larger levels) and select it as the trigger source, leaving CH1 and CH2 for the circuit. The DHO804 has no EXT input in our sources, so feed the sync signal into one of its four channels and trigger on that, which still leaves three inputs for measurement.",
     },
     {
-      question: "How much memory does the Hantek DSO5102P have?",
+      question: "Is the Hantek DSO5102P faster on edges than the DHO804?",
       answer:
-        "Hantek's own sources disagree: its datasheet lists a 24K record length, while its product page and launch notice say 40K. Either figure is far below the Rigol DHO804's 25 Mpts with one channel on, or 5 Mpts with all four, which limits how long the Hantek can record at full sample rate.",
+        "Slightly. Hantek lists a 3.5 ns typical rise time and Rigol 5 ns for the DHO804. Using the root-sum-square approximation, a true 10 ns edge reads about 10.6 ns on the Hantek and 11.2 ns on the Rigol. For edges slower than about 20 ns, typical of hobby microcontroller signals, the difference is a few percent at most.",
     },
     {
-      question: "Can the Hantek DSO5102P decode I2C or UART?",
+      question: "Which one takes up less bench space?",
       answer:
-        "Hantek lists no serial decoding for the DSO5102P, so you would read bus traffic bit by bit from the waveform. The Rigol DHO804 includes UART, I2C, SPI, CAN and parallel decoding as standard, which is one of the main reasons it offers more for microcontroller work.",
+        "The Rigol DHO804 by a wide margin. Rigol lists 265 × 162 × 77 mm and 1.78 kg; Hantek lists 385 × 200 × 245 mm and 2.08 kg for the DSO5102P. The Hantek is more than three times as deep, which matters on a shallow shelf. The Rigol also runs from a USB-C supply rather than a mains cord.",
     },
     {
-      question: "Do either of these scopes have a signal generator?",
+      question: "What safety rating does the Hantek DSO5102P carry?",
       answer:
-        "No. Rigol lists no built-in generator or logic channels for the DHO800 series, and Hantek lists neither for the DSO5102P. If you need a generator, budget for a separate one or look at a scope that includes it; our beginner roundup notes which picks do.",
+        "Hantek lists CAT I and CAT II at 300 Vrms with a 10X probe, and CAT III at 150 Vrms with the probe at 1X. CAT II covers circuits plugged into outlets, not panels or feeders. The rating isn't permission to clip the earthed ground lead onto a live conductor; use a differential probe for mains-referenced measurements.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
     { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
+    { label: "Rigol DHO804 vs Rigol DHO802", href: "/oscilloscopes/rigol-dho804-vs-rigol-dho802" },
+    { label: "Hantek DSO5102P vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso5102p-vs-hantek-dso2d10" },
+    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
+    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
+    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
+    { label: "How to measure noise floor", href: "/oscilloscopes/how-to-measure-noise-floor-with-an-oscilloscope" },
+    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
   ],
 };
 

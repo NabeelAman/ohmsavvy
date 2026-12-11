@@ -92,26 +92,27 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 117 vs Fluke T5-600",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Fluke 117 vs Fluke T5-600 is the question many electricians ask before buying their first Fluke. The 117 is a True RMS multimeter with VoltAlert non-contact detection, AutoVolt and a low-impedance mode for ghost voltages. The T5-600 is a tester: it can't match the 117's measurements, but it reads AC current up to 100A without opening the circuit and is built to survive a 3 m drop.",
+    "Choose the Fluke 117 if you need numbers you can act on: tenths of a volt, True RMS, capacitance and resistance to 40 MΩ. Choose the Fluke T5-600 if you mostly need fast live-or-dead answers and running amps up to 100A from a tool that survives a 3 m drop. The deciding spec is resolution: the T5-600 shows whole volts, which is fine for \"is it live?\" and too coarse for a voltage-drop check.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 117")!,
     reviewHref: "/multimeters/fluke-117-review",
     imageAlt: "Fluke 117 electrician's True RMS multimeter",
     chooseIf: [
-      "You work on variable-speed drives, LED lighting or electronic controls where True RMS matters",
-      "You want LoZ to rule out ghost voltages before you touch a conductor",
-      "You need capacitance, frequency, DC current or resistance above 1,000 Ω",
+      "You check voltage drop on long runs and need 0.1 V resolution on the 600 V range",
+      "You work on variable-speed drives or LED drivers, where its True RMS input matters",
+      "You want LoZ to rule out ghost voltages on remodel jobs before you touch a conductor",
+      "You test run capacitors, DC sensor supplies or anything above 1,000 Ω",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke T5-600")!,
     imageAlt: "Fluke T5-600 electrical tester with open-jaw current fork",
     chooseIf: [
-      "You check motor and appliance current above 10A",
-      "You want current readings without breaking the circuit",
-      "You want a tester that stores its probes in the back and shrugs off falls",
+      "You read pump, motor and appliance running current between 10A and 100A",
+      "You want an amp reading without opening the circuit or swapping lead jacks",
+      "You work off ladders and lifts, where a 3 m drop rating and stored probes earn their keep",
     ],
   },
   extraSpecs: [
@@ -130,21 +131,21 @@ const comparison: ProductComparisonContent = {
     { label: "Warranty", a: "3 years", b: "2 years" },
   ],
   differences: [
-    "The 117 is True RMS; Fluke lists the T5-600's AC response as averaging.",
-    "The 117 has LoZ, AutoVolt and VoltAlert non-contact detection; the T5-600 has automatic AC/DC selection but no LoZ or NCV.",
-    "The T5-600 reads up to 100A AC through its open jaw without breaking the circuit; the 117 reads up to 10A with its leads in series, but on DC as well.",
-    "The 117 measures capacitance to 9,999 µF, frequency to 50 kHz and resistance to 40 MΩ; the T5-600 stops at 1,000 Ω and has neither of the others.",
-    "The 117 resolves 0.1 V on its 600 V range; the T5-600 shows whole volts.",
-    "The T5-600 is lighter at 300 g against 550 g and is rated for a 3 m drop.",
+    "Voltage resolution: 0.1 V on the 117's 600 V range against whole volts on the T5-600, with AC tolerances of ±(1.0% + 3) and ±(1.5% + 2).",
+    "Current: up to 100.0A AC through the T5-600's 12.9 mm open jaw, against 10A AC or DC through the 117's leads in series.",
+    "AC response: the 117 is True RMS; Fluke lists the T5-600 as averaging.",
+    "Dead-circuit tools: the 117 has a LoZ input and VoltAlert NCV; the T5-600 offers automatic AC/DC selection and a volts LED at 30 V AC, but neither LoZ nor NCV.",
+    "Extra functions: capacitance to 9,999 µF, frequency to 50 kHz and resistance to 40 MΩ on the 117; resistance to 1,000 Ω only on the T5-600.",
+    "Build: the T5-600 weighs 300 g against 550 g and is rated for a 3 m drop; battery life is identical at 400 hours typical.",
   ],
   sections: (
     <>
       <section>
         <h2 className="text-2xl font-semibold mb-4">Two ways to read current</h2>
         <p className="text-muted leading-7 mb-4">
-          This is the biggest practical difference. To read amps the 117 must become part of the circuit, so
-          you switch off, open the circuit and connect the leads in series. The T5-600 slides its fork around a
-          single live conductor and reads the AC current flowing through it.
+          Reading amps on the 117 means switching off, opening the circuit, moving the red lead to the A jack and
+          restoring power with the meter in the current path. The T5-600 skips all of that: its fork slides around
+          one live conductor and the reading appears.
         </p>
         <Figure caption={<>Series measurement on the 117 against the T5-600&apos;s open jaw.</>}>
           <CurrentMethodDiagram />
@@ -186,30 +187,41 @@ const comparison: ProductComparisonContent = {
               ]}
             />
           </Figure>
-          <Figure caption={<>Highest resistance each can read, on a log scale.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 117", value: 40_000_000, display: "40 MΩ", highlight: true },
-                { label: "Fluke T5-600", value: 1000, display: "1,000 Ω" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Weight in grams, per Fluke.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 117", value: 550, display: "550 g" },
-                { label: "Fluke T5-600", value: 300, display: "300 g", highlight: true },
-              ]}
-            />
-          </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
           The arithmetic behind the voltage chart: 1.0% of 120 V is 1.2 V, and 3 counts of 0.1 V add 0.3 V, so the
           117 is good to ±1.5 V. On the T5-600, 1.5% of 120 V is 1.8 V and 2 counts of 1 V add 2 V, giving ±3.8 V.
-          Either answers &quot;is it live?&quot; The 117 also answers &quot;is it sagging?&quot; Current works the
-          same way: at a 20.0 A reading the T5-600 is within about ±0.9 A, which is fine for spotting an overloaded
-          motor but not for fine comparisons. Battery life is a tie at 400 hours typical on Fluke&apos;s figures.
+          Current works the same way: at a 20.0 A reading the T5-600 is within about ±0.9 A, which is plenty for
+          spotting an overloaded motor and coarse for comparing two similar loads.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Voltage drop: where whole volts fall short</h2>
+        <p className="text-muted leading-7 mb-4">
+          A common complaint on a long branch circuit is lights dimming when a saw or compressor starts. The check
+          is to measure voltage at the panel and at the far outlet with the load running, then compare the drop with
+          the widely used 3% guideline for branch circuits. Worked through with illustrative readings:
+        </p>
+        <DataTable
+          head={["Step", "Fluke 117 (0.1 V steps)", "Fluke T5-600 (1 V steps)"]}
+          rows={[
+            ["Panel voltage under load", "121.4 V", "121 V"],
+            ["Far-outlet voltage under load", "117.6 V", "118 V"],
+            ["Indicated drop", "3.8 V = 3.1%", "3 V = 2.5%"],
+            ["Verdict against 3%", "Just over; worth investigating", "Looks fine, but rounding alone can hide up to 1 V"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Illustrative readings. Using the same meter at both points cancels much of the percentage error, because
+          a meter that reads 1% high reads high at both ends. What it can&apos;t cancel is resolution: with whole-volt
+          steps, each reading can be up to 0.5 V off from rounding alone, and on a 120 V circuit 1 V is almost a
+          full percentage point of drop. The 117&apos;s tenth-of-a-volt display is what makes this test worth doing.
+          For what high current does to a circuit, see{" "}
+          <Link href="/multimeters/circuit-drawing-too-much-current" className={link}>
+            circuit drawing too much current
+          </Link>
+          .
         </p>
       </section>
 
@@ -233,14 +245,15 @@ const comparison: ProductComparisonContent = {
           survival: probes stored in the back and a 3 m drop rating suit a tool that rides in a pouch all day.
         </p>
         <div className="mt-4">
-          <KeyIdea title="Why True RMS matters on modern loads">
-            Drives, dimmers and switch-mode supplies distort the current waveform, and an average-responding
-            tool can read them low or high. The 117 measures the true heating value; the T5-600 is calibrated for
-            clean sine waves. Read more in our{" "}
-            <Link href="/multimeters/fluke-117-review" className={link}>
-              Fluke 117 review
-            </Link>
-            .
+          <KeyIdea title="Averaging on drive circuits">
+            On the output side of a variable-speed drive, or the input of a bank of LED drivers, the T5-600&apos;s
+            averaging response can misstate current, while the 117 reads the true RMS value. The worked arithmetic
+            is on our{" "}
+            <Link href="/multimeters/fluke-115-vs-klein-mm400" className={link}>
+              Fluke 115 vs Klein MM400
+            </Link>{" "}
+            page; the 117 behaves like the 115 there. On resistive heaters and plain motors on utility power, the
+            T5-600 is fine.
           </KeyIdea>
         </div>
       </section>
@@ -281,32 +294,32 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "If you can own only one, the Fluke 117 is the more complete electrician's instrument: True RMS, LoZ, NCV and full multimeter functions with finer resolution. The T5-600 wins on current, up to 100A without opening the circuit, and on toughness, which is why it makes an excellent second tool beside a 117 rather than a replacement for it.",
+    "The Fluke 117 is the instrument for measurements you'll compare against a limit, such as voltage drop, capacitor tolerance or drive current, thanks to 0.1 V resolution, True RMS and LoZ. The T5-600 is the faster, tougher tool for live checks and running amps up to 100A, and it pairs well with a 117 in the same pouch.",
   faqs: [
     {
-      question: "Is the Fluke T5-600 True RMS?",
+      question: "Can the Fluke T5-600 read current on an extension cord?",
       answer:
-        "No. Fluke lists its AC response as averaging, calibrated to the RMS value of a sine wave. On resistive loads and clean mains that is accurate enough, but on drives, LED drivers and switch-mode supplies it can read noticeably off. The Fluke 117 is True RMS on both AC volts and AC amps.",
+        "Not on the cord as a whole. Fluke says the OpenJaw isn't for multi-conductor cords, because the hot and neutral currents cancel inside the fork. Use a line splitter that separates one conductor, or measure at a single wire in a panel or junction box. The jaw opening is 12.9 mm, enough for conductors up to 1/0 THHN.",
     },
     {
-      question: "Can the Fluke 117 measure 100 amps?",
+      question: "Can the Fluke 117 measure a 30 amp dryer circuit's current?",
       answer:
-        "No. Its current ranges stop at 10A continuous, with 20A allowed for 30 seconds, and the circuit has to be opened so the meter sits in series. For higher currents use a clamp meter or the T5-600's open jaw, which reads up to 100A AC around a single conductor.",
+        "No. The 117 is rated for 10A continuous through its leads, with 20A allowed for 30 seconds, and it has to be wired in series, which on a 30 A circuit is neither practical nor wise. The T5-600 reads up to 100.0A AC with its fork around one hot conductor, so the dryer's running current is a quick check.",
     },
     {
-      question: "Does the T5-600 have a low-impedance mode?",
+      question: "Does the Fluke T5-600 warn you when voltage is present?",
       answer:
-        "Fluke doesn't list one, and it has no non-contact voltage sensor either; its automatic AC/DC selection is a convenience, not a LoZ input. The 117's AutoVolt position drops the input to about 3 kΩ, which is the feature to use when you suspect ghost voltage on a disconnected wire.",
+        "Yes, in a limited way. Fluke lists a volts LED that lights at 30 V AC, which gives a visual warning in a noisy or dim space. It isn't a substitute for reading the value, and like any indicator it can't prove a circuit is dead. The 117 has no indicator LED but does have VoltAlert non-contact detection.",
     },
     {
-      question: "Can the Fluke T5-600 measure DC current?",
+      question: "Which is better for chasing ghost voltage, the 117 or the T5-600?",
       answer:
-        "No. Its OpenJaw sensor reads AC current only, from 0.1 A resolution up to 100.0 A, and Fluke's FAQ confirms it can't measure DC amps. For DC current on battery, solar or automotive circuits, the 117 reads up to 10 A DC with its leads in series.",
+        "The 117. Its AutoVolt position drops the input impedance to about 3 kΩ, which loads induced voltage on an open conductor down toward zero. Fluke lists no low-impedance input for the T5-600, so a phantom reading on a disconnected wire looks like a real one. On remodel work with abandoned runs, that difference saves time.",
     },
     {
-      question: "What warranty do the Fluke 117 and T5-600 carry?",
+      question: "Are the Fluke 117 and T5-600 covered by the same warranty?",
       answer:
-        "Fluke gives the 117 three years and the T5-600 two years. Both are sold by Fluke in the US. The T5-600 is also built for rough handling: Fluke says it withstands a 3 m (10 ft) drop, a figure Fluke doesn't publish for the 117.",
+        "No. Fluke gives the 117 three years and the T5-600 two years. Both run about 400 hours on a set of batteries by Fluke's figures, though the 117 uses one 9V cell and the T5-600 two AA cells.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

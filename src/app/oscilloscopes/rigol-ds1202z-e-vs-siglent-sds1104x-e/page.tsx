@@ -75,111 +75,124 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DS1202Z-E vs Siglent SDS1104X-E",
   path,
   published: "2026-11-24",
+  updated: "2026-12-11",
   intro:
-    "Rigol DS1202Z-E vs Siglent SDS1104X-E comes down to one trade: bandwidth or channels. The Rigol gives you 200 MHz on two channels with 24 Mpts of memory. The Siglent gives you 100 MHz on four channels, a 100,000 wfm/s capture rate and free CAN and LIN decoding alongside I2C, SPI and UART. Both sample at 1 GSa/s on one channel and use a 7-inch 800 × 480 screen. The SDS1104X-E carries our Hands-on Tested badge; the DS1202Z-E is desk research.",
+    "For a bench that will grow, the Siglent SDS1104X-E is the safer buy: four inputs, an optional 16-channel logic add-on, LAN and browser control, and CAN and LIN decode included, and it is the hands-on tested model of the two. The Rigol DS1202Z-E is the better tool only if your problem is raw speed on two signals: 200 MHz, an estimated 1.75 ns rise time and 24 Mpts of memory.",
   a: {
     pick: rigol,
-    imageAlt: "Rigol DS1202Z-E two-channel 200 MHz digital oscilloscope",
+    imageAlt: "Rigol DS1202Z-E bench oscilloscope, 200 MHz with two inputs",
     chooseIf: [
-      "Your work involves fast edges, RF-adjacent signals or clocks in the tens of MHz",
-      "Two channels cover your measurements, such as input against output",
-      "You want long records: 24 Mpts on one channel, 12 Mpts on two",
-      "You decode parallel buses as well as UART, I2C and SPI",
+      "You check MCU or FPGA clocks of 25 to 50 MHz and want their edges, not just their frequency",
+      "Every job you do fits two probes, such as a clock against its data or an amplifier's input and output",
+      "You want 24 Mpts on one channel for long single captures",
+      "You already run a DS1000Z-series Rigol and want the same menus with more bandwidth",
     ],
   },
   b: {
     pick: siglent,
-    imageAlt: "Siglent SDS1104X-E four-channel 100 MHz digital oscilloscope",
+    imageAlt: "Siglent SDS1104X-E bench oscilloscope, 100 MHz with four inputs",
     chooseIf: [
-      "You debug buses with three or four lines, such as SPI, or three-phase and multi-rail power",
-      "You want CAN and LIN decoding included for automotive work",
-      "You hunt rare glitches and want 100,000 wfm/s plus an 80,000-frame history",
-      "You want LAN and browser control, and a path to an optional 16-channel MSO",
+      "You debug full SPI buses, three-phase drives or several supply rails at once",
+      "You expect to need logic channels later, through the optional 16-channel MSO",
+      "You want to view and control the scope from a PC over LAN",
+      "You want the hands-on tested pick, with CAN and LIN decode included",
     ],
   },
   extraSpecs: [
     { label: "Sample rate, all channels on", a: "Not broken out in our sources", b: "500 MSa/s per channel" },
     { label: "Memory depth", a: "24 Mpts (1 ch); 12 Mpts (2 ch)", b: "14 Mpts interleaved; 7 Mpts per channel" },
     { label: "Capture rate", a: "Up to 30,000 wfm/s", b: "100,000 wfm/s; 400,000 in sequence mode" },
-    { label: "Decode, included", a: "Parallel, UART/RS232, I2C, SPI", b: "I2C, SPI, UART/RS232, CAN, LIN" },
+    { label: "Decode, included", a: "Parallel, UART/RS232, I2C, SPI (2 buses)", b: "I2C, SPI, UART/RS232, CAN, LIN" },
     { label: "Estimated rise time (0.35 / BW)", a: "About 1.75 ns", b: "About 3.5 ns" },
     { label: "History frames", a: "Not stated in our sources", b: "Up to 80,000" },
+    { label: "FFT", a: "Not stated in our sources", b: "1 Mpt" },
     { label: "Remote control", a: "Not stated in our sources", b: "LAN, web browser" },
     { label: "Logic channels", a: "None", b: "Optional 16-channel MSO" },
+    { label: "Vertical resolution", a: "8-bit", b: "8-bit" },
     { label: "Display", a: "7-inch, 800 × 480", b: "7-inch, 800 × 480" },
   ],
   differences: [
-    "Bandwidth: 200 MHz on the Rigol against 100 MHz on the Siglent, which halves the estimated rise time the scope adds to fast edges.",
-    "Channels: two on the Rigol, four on the Siglent.",
-    "Capture rate: Siglent lists 100,000 wfm/s, or 400,000 in sequence mode; Rigol lists up to 30,000 wfm/s.",
-    "Decoding: both include UART, I2C and SPI. Siglent adds CAN and LIN; Rigol adds parallel-bus decode.",
-    "Memory: Rigol lists 24 Mpts on one channel and 12 Mpts on two; Siglent lists 14 Mpts interleaved and 7 Mpts per channel.",
-    "Testing: the SDS1104X-E is owner-tested at OhmSavvy; the DS1202Z-E assessment comes from Rigol's published specs.",
+    "Bandwidth: 200 MHz against 100 MHz, so the Rigol's estimated rise time (about 1.75 ns) is half the Siglent's (about 3.5 ns).",
+    "Inputs and expansion: two fixed inputs on the Rigol; four on the Siglent, plus an optional 16-channel MSO for logic signals.",
+    "Connectivity: Siglent lists LAN and web-browser control; our Rigol sources don't state the DS1202Z-E's remote options.",
+    "Capture rate and history: 100,000 wfm/s (400,000 in sequence mode) and up to 80,000 history frames on the Siglent, against up to 30,000 wfm/s on the Rigol.",
+    "Decode: both include UART, I2C and SPI. The Siglent adds CAN and LIN; the Rigol adds parallel.",
+    "Memory: 24 Mpts on one Rigol channel and 12 Mpts on two, against 14 Mpts interleaved and 7 Mpts per channel on the Siglent.",
+    "Identical: 1 GSa/s with one channel on, 8-bit resolution and a 7-inch 800 × 480 screen. The SDS1104X-E carries our Hands-on Tested badge; the DS1202Z-E is desk research.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Bandwidth against channels, in numbers</h2>
+        <h2 className="text-2xl font-semibold mb-4">Speed now or room to grow</h2>
         <p className="text-muted leading-7 mb-4">
-          Each scope doubles the other on one headline figure. The Rigol has twice the bandwidth; the Siglent has twice
-          the channels and more than three times the capture rate. Memory goes to the Rigol on a single channel.
+          Most comparisons of a two-channel and a four-channel scope stop at the channel count. This pair also
+          differs in what each can become. The DS1202Z-E is a finished instrument: two inputs, no logic option,
+          and no remote control listed in our sources. The SDS1104X-E starts with four inputs and can add 16
+          logic channels and be driven over a network. Against that, the Rigol has twice the bandwidth today.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Rated analog bandwidth.</>}>
+          <Figure caption={<>Signals on screen at once, analog plus the optional logic channels.</>}>
             <BarChart
               items={[
-                { label: "Rigol DS1202Z-E", value: 200, display: "200 MHz", highlight: true },
-                { label: "Siglent SDS1104X-E", value: 100, display: "100 MHz" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Analog input channels.</>}>
-            <BarChart
-              items={[
-                { label: "Siglent SDS1104X-E", value: 4, display: "4", highlight: true },
+                { label: "SDS1104X-E with MSO option", value: 20, display: "4 + 16 = 20", highlight: true },
+                { label: "SDS1104X-E as shipped", value: 4, display: "4" },
                 { label: "Rigol DS1202Z-E", value: 2, display: "2" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Waveform capture rate, normal mode. Siglent also lists 400,000 wfm/s in sequence mode.</>}>
+          <Figure caption={<>Estimated rise time the scope adds (0.35 ÷ bandwidth), in nanoseconds; lower is faster.</>}>
             <BarChart
               items={[
-                { label: "Siglent SDS1104X-E", value: 100_000, display: "100,000/s", highlight: true },
-                { label: "Rigol DS1202Z-E", value: 30_000, display: "30,000/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Deepest memory on one channel.</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DS1202Z-E", value: 24, display: "24 Mpts", highlight: true },
-                { label: "Siglent SDS1104X-E", value: 14, display: "14 Mpts" },
+                { label: "Siglent SDS1104X-E", value: 3.5, display: "≈ 3.5 ns" },
+                { label: "Rigol DS1202Z-E", value: 1.75, display: "≈ 1.75 ns", highlight: true },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          Bandwidth sets how fast an edge the scope can show. Using the common 0.35 ÷ bandwidth estimate, the Rigol
-          adds roughly 1.75 ns of rise time and the Siglent roughly 3.5 ns. On a 10 MHz clock, whose period is 100 ns,
-          both draw a clean square wave. On a 50 MHz clock, the third harmonic sits at 150 MHz, inside the Rigol&apos;s
-          passband and outside the Siglent&apos;s, so the Siglent shows it closer to a sine wave. See{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            what oscilloscope bandwidth means
-          </Link>{" "}
-          and{" "}
+          Which matters more depends on the bench. A shop or teaching lab that will meet new kinds of jobs for
+          years gets more from expansion. A designer who already knows the work is fast and two-signal gets more
+          from the bandwidth. The rise-time estimate is the standard approximation, not a figure either maker
+          gives for these models; see{" "}
           <Link href="/oscilloscopes/how-to-measure-rise-time-with-oscilloscope-cursors" className={link}>
-            how to measure rise time with cursors
+            measuring rise time with cursors
           </Link>
           .
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">When two channels run out</h2>
+        <h2 className="text-2xl font-semibold mb-4">Who should pick which</h2>
+        <ul className="list-disc pl-6 space-y-2 text-muted leading-7">
+          <li>
+            <strong>A university or maker-space lab:</strong> the Siglent. Four inputs serve more experiments,
+            browser control lets an instructor show a scope on a projector, and the MSO option covers digital
+            courses later.
+          </li>
+          <li>
+            <strong>An FPGA designer checking fast clock edges:</strong> the Rigol. A 50 MHz clock&apos;s third
+            harmonic at 150 MHz is inside its 200 MHz passband.
+          </li>
+          <li>
+            <strong>A repair shop that documents waveforms for customers:</strong> the Siglent, whose LAN
+            connection lets you grab screens and control it from a PC.
+          </li>
+          <li>
+            <strong>An audio or RF hobbyist working on two-port circuits:</strong> the Rigol, if input against
+            output covers every job and the extra bandwidth will get used.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. A full SPI exchange with an SD card</h3>
         <p className="text-muted leading-7 mb-4">
-          A lot of bench work fits in two channels: input and output of an amplifier, a PWM signal and the current it
-          drives, a trigger and its response. But serial buses and power stages often have more lines than that. An SPI
-          transaction uses chip select, clock and two data lines, and the bug is often in how they line up.
+          An SD card in SPI mode uses chip select, clock, MOSI and MISO, and a failed read often shows up in how
+          the reply on MISO lines up with the command on MOSI. The SDS1104X-E puts all four lines on screen at
+          500 MSa/s each and decodes SPI. The DS1202Z-E sees two lines at a time: capture clock and MOSI, move a
+          probe to MISO and repeat. That works if the card fails the same way every time and falls apart if it
+          fails once in fifty reads. The Siglent is the right tool.
         </p>
         <Figure
           caption={
@@ -191,88 +204,103 @@ const comparison: ProductComparisonContent = {
         >
           <SpiChannelsDiagram />
         </Figure>
-        <p className="text-muted leading-7 mt-4">
-          With two channels you can still watch SPI: capture clock and MOSI, then
-          move a probe to MISO and repeat the transfer. It works, but you lose the single picture of
-          a whole exchange. For three-phase motor drives or a board with three supply rails, the same problem shows up:
-          four channels let you see them start up together.
+        <h3 className="text-lg font-semibold mb-2 mt-4">2. Edge quality on a 50 MHz FPGA clock</h3>
+        <p className="text-muted leading-7 mb-4">
+          A 50 MHz clock has a 20 ns period. Its square shape comes from odd harmonics at 150 MHz and 250 MHz. The
+          Rigol&apos;s 200 MHz front end passes the 150 MHz third harmonic, so you see recognizable edges and can
+          judge overshoot; on one channel at 1 GSa/s it takes 20 samples per cycle. The Siglent&apos;s 100 MHz
+          passes only the fundamental, so the clock looks nearly sinusoidal. Frequency and duty cycle read fine on
+          both; edge quality needs the Rigol.
         </p>
-        <KeyIdea title="Capture rate is the hidden spec">
-          Between triggers a scope is blind while it processes the last capture. At 100,000 wfm/s the Siglent spends far
-          less time blind than the Rigol at 30,000 wfm/s, so a glitch that happens once every few thousand cycles is more
-          likely to land on screen. Siglent&apos;s 80,000-frame history adds a way to scroll back through past triggers
-          and find the odd one out.
+        <h3 className="text-lg font-semibold mb-2">3. An 8-bit parallel display bus</h3>
+        <p className="text-muted leading-7 mb-4">
+          A character LCD in 8-bit mode uses eight data lines plus register-select and enable, ten signals in all.
+          Rigol lists parallel decode on the DS1202Z-E, but with two analog inputs and no logic channels you
+          can&apos;t connect a wide bus at once. The SDS1104X-E with the optional 16-channel MSO can take all ten
+          lines on logic channels and keep its four analog inputs for the supply and contrast voltage. Without the
+          option, neither scope handles this job well; a separate logic analyzer is the cheaper fix.
+        </p>
+        <KeyIdea title="History frames turn a glitch into a record">
+          The SDS1104X-E keeps up to 80,000 past triggers in its history, and its 100,000 wfm/s capture rate
+          leaves less blind time between them. After an intermittent fault you can scroll back to the frame where
+          it happened instead of waiting for it to recur. Our guide to{" "}
+          <Link href="/oscilloscopes/how-to-use-oscilloscope-segmented-memory-for-intermittent-faults" className={link}>
+            segmented memory for intermittent faults
+          </Link>{" "}
+          explains the workflow.
         </KeyIdea>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Pick by project</h2>
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Project", "Better fit", "Why"]}
+          head={["Bench or job", "Better fit", "Deciding spec"]}
           rows={[
-            ["Checking a 25 MHz or 50 MHz MCU clock's edges", "Rigol DS1202Z-E", "200 MHz keeps the harmonics that shape the edges"],
-            ["Debugging an SPI display or SD card", "Siglent SDS1104X-E", "All four bus lines in one capture"],
-            ["Reading CAN traffic on a car or robot", "Siglent SDS1104X-E", "CAN and LIN decode included"],
-            ["Capturing a long, slow event at high resolution", "Rigol DS1202Z-E", "24 Mpts on one channel"],
-            ["Finding an intermittent glitch on a power rail", "Siglent SDS1104X-E", "100,000 wfm/s and history frames"],
-            ["Amplifier input against output", "Either", "Two channels are enough"],
+            ["SD card, flash or display on SPI", "Siglent SDS1104X-E", "All four lines in one capture, 500 MSa/s each"],
+            ["Edges of a 25–50 MHz clock", "Rigol DS1202Z-E", "200 MHz passes the third harmonic"],
+            ["Teaching lab or maker space", "Siglent SDS1104X-E", "Four inputs, LAN and browser control, MSO option"],
+            ["Wide parallel bus plus analog rails", "Siglent SDS1104X-E (with MSO)", "16 logic channels plus 4 analog"],
+            ["CAN or LIN on a vehicle or machine", "Siglent SDS1104X-E", "CAN and LIN decode included"],
+            ["Long single capture on one channel", "Rigol DS1202Z-E", "24 Mpts against 14 Mpts"],
+            ["Amplifier input against output", "Either", "Two inputs are enough"],
           ]}
         />
-        <div className="mt-4">
-          <Callout title="Bench scopes and mains">
-            Both are mains-powered bench scopes whose probe ground clips connect to earth through the power cord. Clipping
-            a ground lead to a live, non-isolated point, such as the primary side of an offline power supply, shorts it
-            to earth and can destroy the probe or the circuit. Use an isolation transformer on the device under test or a
-            differential probe, and never defeat the scope&apos;s earth connection.
-          </Callout>
-        </div>
-        <p className="text-muted leading-7 mt-4">
-          For neighbors, read{" "}
-          <Link href="/oscilloscopes/rigol-ds1202z-e-vs-siglent-sds1202x-e" className={link}>
-            Rigol DS1202Z-E vs Siglent SDS1202X-E
-          </Link>{" "}
-          for a two-channel 200 MHz pair,{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" className={link}>
-            Rigol DS1054Z vs Siglent SDS1104X-E
-          </Link>{" "}
-          for a four-channel pair, or the{" "}
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Sources, testing and a safety note</h2>
+        <p className="text-muted leading-7 mb-4">
+          The SDS1104X-E is one of the scopes our owner has bought and tested; see the{" "}
           <Link href="/oscilloscopes/siglent-sds1104x-e-review" className={link}>
             Siglent SDS1104X-E review
           </Link>
+          . The DS1202Z-E figures come from Rigol&apos;s DS1000Z-E datasheet and the official Amazon listing, which
+          don&apos;t break out its two-channel sample rate, history depth or remote interfaces. For the same Rigol
+          against a two-channel Siglent, see{" "}
+          <Link href="/oscilloscopes/rigol-ds1202z-e-vs-siglent-sds1202x-e" className={link}>
+            DS1202Z-E vs SDS1202X-E
+          </Link>
           .
         </p>
+        <Callout title="FPGA and SPI boards are low voltage; their power bricks aren't">
+          The jobs above are on low-voltage logic, where clipping the ground lead to board ground is safe. The
+          adapter or open-frame supply feeding the board is a different matter: its primary side is at mains
+          potential, and an earthed scope&apos;s ground lead there causes a short. Probe only the secondary side
+          of a supply, use a rated differential probe for anything else, and leave mains-side faults to a
+          qualified technician.
+        </Callout>
       </section>
     </>
   ),
   bottomLine:
-    "Buy the Rigol DS1202Z-E if speed is your bottleneck: 200 MHz and 24 Mpts on two channels suit fast clocks, edges and long single captures. Buy the Siglent SDS1104X-E if you need to see more than two signals at once or decode CAN and LIN: four channels, 100,000 wfm/s and free decoding cover more of a typical embedded or automotive bench, and it is the one we have tested hands-on.",
+    "Buy the Siglent SDS1104X-E for a bench that will take on new kinds of work: four inputs, an optional 16-channel MSO, LAN control and CAN and LIN decode, and it is the one we have tested hands-on. Buy the Rigol DS1202Z-E if your jobs are two-signal and fast, where 200 MHz and 24 Mpts on one channel do more than extra inputs would.",
   chooseNeitherIf:
     "You need 200 MHz and four channels in one instrument. Neither scope offers both, so budget for a four-channel 200 MHz model, a clear step up in price from either.",
   faqs: [
     {
-      question: "Is 200 MHz worth more than four channels?",
+      question: "Can I add logic channels to either scope?",
       answer:
-        "Only if your signals are fast. If you work with clocks above about 20 to 30 MHz, or need to see sharp edges accurately, the Rigol's 200 MHz helps. For Arduino, Raspberry Pi, audio, power supplies and most serial buses, 100 MHz is ample, and the Siglent's extra two channels will get used far more often.",
+        "Only to the Siglent. Siglent lists an optional 16-channel MSO for the SDS1104X-E, which adds digital inputs alongside its four analog channels, useful for parallel buses and multi-line state machines. The DS1202Z-E has no logic option in our sources; its two analog inputs are all it will ever have, so wide digital buses need a separate logic analyzer.",
     },
     {
-      question: "Does the Rigol DS1202Z-E include serial decoding?",
+      question: "Can the SDS1104X-E be controlled from a web browser?",
       answer:
-        "Yes. Rigol's DS1000Z-E datasheet lists RS232/UART, I2C and SPI triggering and parallel, RS232/UART, I2C and SPI decoding on two buses with no option code. The Siglent SDS1104X-E includes I2C, SPI, UART/RS232, CAN and LIN. If you need CAN or LIN, only the Siglent covers it out of the box.",
+        "Yes. Siglent lists LAN connectivity and web-browser control for the SDS1104X-E, so you can view the screen and change settings from a PC on the same network, handy for teaching or for saving waveforms into a report. Our sources for the Rigol DS1202Z-E don't state its remote-control options, so check Rigol's datasheet if you need that.",
     },
     {
-      question: "Which has more memory, the DS1202Z-E or SDS1104X-E?",
+      question: "Which scope shows a 50 MHz clock more accurately?",
       answer:
-        "The Rigol: 24 Mpts with one channel on and 12 Mpts with both on. The Siglent lists 14 Mpts interleaved and 7 Mpts per channel. More memory keeps the sample rate high over long time spans, which helps when you capture a slow event but still want to zoom into fast detail afterwards.",
+        "The Rigol DS1202Z-E. A 50 MHz square wave's third harmonic sits at 150 MHz, inside the Rigol's 200 MHz bandwidth but outside the Siglent's 100 MHz, so the Siglent draws it closer to a sine. Both measure its frequency and duty cycle correctly. Below about 20 to 30 MHz, both show clean edges.",
     },
     {
-      question: "Has OhmSavvy tested these scopes?",
+      question: "Does the SDS1104X-E keep 500 MSa/s with all four channels on?",
       answer:
-        "The Siglent SDS1104X-E is one of the products the site owner has bought and tested hands-on, which is why it carries our Hands-on Tested badge. The Rigol DS1202Z-E has not been tested by us; everything on this page about it comes from Rigol's datasheet and its official Amazon listing.",
+        "Yes. Siglent gives the SDS1104X-E 1 GSa/s on one channel and 500 MSa/s per channel with all four on, which is 5 samples per cycle at its 100 MHz limit. Our sources for the DS1202Z-E give its 1 GSa/s headline but don't break out the rate with both channels on, so the two-channel comparison can't be made exactly.",
     },
     {
-      question: "Can either scope be upgraded later?",
+      question: "What is the 80,000-frame history on the SDS1104X-E for?",
       answer:
-        "Siglent lists an optional 16-channel MSO add-on for the SDS1104X-E, which adds logic channels to its four analog ones. Neither maker lists a bandwidth upgrade for these models in the sources we used. The DS1202Z-E shares its platform with the 100 MHz DS1102Z-E, but that is a separate model, not an upgrade path.",
+        "It stores recent triggered captures so you can scroll back through them after the fact. If a glitch appears once in thousands of triggers, you stop the scope and step back to the frame that shows it, rather than waiting for a repeat. Our sources don't state a comparable history depth for the Rigol DS1202Z-E.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
@@ -288,7 +316,7 @@ const comparison: ProductComparisonContent = {
   ],
 };
 
-export default function RigolDs1202zeVsSiglentSds1104xePage() {
+export default function RigolDs1202zEVsSiglentSds1104xEPage() {
   return (
     <>
       <ProductComparison comparison={comparison} />

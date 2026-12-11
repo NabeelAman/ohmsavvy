@@ -37,8 +37,9 @@ const comparison: ProductComparisonContent = {
   heading: "HANMATEK HO52 vs OWON HDS272S",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "The HANMATEK HO52 vs OWON HDS272S choice is between two pocket-sized scope-meters whose published specs line up almost row for row: two channels, 250 MSa/s on one channel and 125 MSa/s on two, an 8K record, a 3.5-inch 320 × 240 screen and a 20,000-count true-RMS multimeter. The OWON adds two things: 70 MHz of bandwidth instead of 50 MHz, and a single-channel signal generator. Here is when those two extras are worth paying for.",
+    "Buy the OWON HDS272S if you will ever need to feed a circuit a test signal: its 25 MHz generator is the one feature the HANMATEK HO52 lacks, and it also brings 70 MHz of bandwidth against 50 MHz. Buy the HO52 if you only measure, because both handhelds sample at the same 250 MSa/s (125 MSa/s on two channels), share an 8K record and a 3.5-inch 320 × 240 screen, and carry matching 20,000-count true-RMS meters.",
   a: {
     pick: ho52,
     imageAlt: "HANMATEK HO52 handheld two-channel oscilloscope and multimeter, front view",
@@ -135,9 +136,36 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
+        <h2 className="text-2xl font-semibold mb-4">Two jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">Is the 12 MHz crystal on this board running cleanly?</h3>
+        <p className="text-muted leading-7 mb-4">
+          Many USB microcontroller boards use a 12 MHz crystal (an illustrative but common value). With one channel on,
+          both handhelds sample at 250 MSa/s, which is about 21 samples per cycle, enough to see the waveform&apos;s
+          shape. The difference is in the harmonics that make a clock look square: the third harmonic sits at 36 MHz,
+          inside both front ends, but the fifth at 60 MHz passes only the HDS272S&apos;s 70 MHz. Expect the HO52 to show
+          a rounder, more sine-like clock. Turn on the second channel and each drops to 125 MSa/s, about 10 samples per
+          cycle, so the gap narrows further. <strong>HDS272S, by a small margin, on one channel.</strong> See{" "}
+          <Link href="/oscilloscopes/how-to-use-an-oscilloscope-to-check-a-crystal-oscillator" className={link}>
+            checking a crystal oscillator
+          </Link>
+          .
+        </p>
+        <h3 className="text-lg font-semibold mb-2">Does this e-bike controller still answer the throttle?</h3>
+        <p className="text-muted leading-7 mb-4">
+          A hall-effect throttle sends a slowly varying voltage, typically somewhere around 1 to 4 V (illustrative). With
+          the HO52, read the throttle voltage on the meter, then switch to scope mode to watch the controller&apos;s
+          motor-phase PWM respond as you twist. That job never needs a signal source. If the throttle itself is
+          suspect, the HDS272S can stand in for it: a slow ramp from its generator (OWON lists ramp up to
+          1 MHz) can sweep the controller input while CH1 watches the output. Check the input&apos;s expected range
+          first: OWON quotes up to 2.5 Vpp, and the specs we verified don&apos;t give a DC offset range. <strong>HO52 for diagnosis; HDS272S if you need to fake
+          the throttle.</strong>
+        </p>
+      </section>
+
+      <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Buyer or job", "Better fit", "Why"]}
+          head={["Job in the toolbag", "Better handheld", "Reason"]}
           rows={[
             ["Checking a car sensor or relay coil plus battery voltage", "HANMATEK HO52", "Scope and meter cover it; a generator adds nothing"],
             ["Testing a guitar pedal or small amplifier stage", "OWON HDS272S", "Its generator supplies the input sine for CH1 and CH2"],
@@ -153,9 +181,8 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">What 50 MHz and 70 MHz handhelds can measure</h2>
         <p className="text-muted leading-7 mb-4">
-          The usual rule is to buy three to five times more bandwidth than the highest frequency you want to see with
-          its shape intact. That puts the HO52&apos;s comfortable range at roughly 10 to 17 MHz and the HDS272S&apos;s
-          at roughly 14 to 23 MHz. Either covers audio, servo and PWM signals, switching regulators in the hundreds of
+          Divide each rated bandwidth by three to five, the customary margin for keeping a waveform&apos;s shape, and
+          the HO52 is at home up to roughly 10 to 17 MHz, the HDS272S up to roughly 14 to 23 MHz. Either covers audio, servo and PWM signals, switching regulators in the hundreds of
           kilohertz, UART and I2C, and the clocks on most 8-bit and many 32-bit hobby boards. Our{" "}
           <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
             bandwidth explainer
@@ -302,55 +329,14 @@ const comparison: ProductComparisonContent = {
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "HANMATEK DOS1102 vs Hantek DSO2C10", href: "/oscilloscopes/hanmatek-dos1102-vs-hantek-dso2c10" },
-    { label: "FNIRSI 1013D Plus vs FNIRSI 1014D", href: "/oscilloscopes/fnirsi-1013d-plus-vs-fnirsi-1014d" },
-    { label: "Hantek DSO2D15 vs FNIRSI 1014D", href: "/oscilloscopes/hantek-dso2d15-vs-fnirsi-1014d" },
-    { label: "Hantek 1008B vs Hantek 6022BE", href: "/oscilloscopes/hantek-1008b-vs-hantek-6022be" },
-    { label: "MINIWARE DS213 vs FNIRSI DSO152", href: "/oscilloscopes/miniware-ds213-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "FNIRSI 2C53T vs FNIRSI 1014D", href: "/oscilloscopes/fnirsi-2c53t-vs-fnirsi-1014d" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
+    { label: "OWON HDS2202S vs HANMATEK HO52", href: "/oscilloscopes/owon-hds2202s-vs-hanmatek-ho52" },
+    { label: "Hantek 2D72 vs OWON HDS272S", href: "/oscilloscopes/hantek-2d72-vs-owon-hds272s" },
+    { label: "OWON HDS272S vs FNIRSI 2C53T", href: "/oscilloscopes/owon-hds272s-vs-fnirsi-2c53t" },
     { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2C10 vs FNIRSI 1014D", href: "/oscilloscopes/hantek-dso2c10-vs-fnirsi-1014d" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
-    { label: "PicoScope 2204A vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2204a-vs-hantek-6022be" },
-    { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
+    { label: "FNIRSI 2C53T vs FNIRSI 1014D", href: "/oscilloscopes/fnirsi-2c53t-vs-fnirsi-1014d" },
+    { label: "HANMATEK DOS1102 vs Hantek DSO2C10", href: "/oscilloscopes/hanmatek-dos1102-vs-hantek-dso2c10" },
+    { label: "Best oscilloscopes for electronics repair", href: "/oscilloscopes/best-oscilloscopes-for-electronics-repair" },
+    { label: "Oscilloscope vs multimeter", href: "/oscilloscopes/oscilloscope-vs-multimeter" },
   ],
 };
 

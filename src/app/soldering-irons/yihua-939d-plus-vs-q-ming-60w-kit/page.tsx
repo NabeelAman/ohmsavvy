@@ -3,6 +3,13 @@
 // 939D+ page for a 220V model; Q-MING 60W Kit: official Amazon listing B098JD8HD3). No new external
 // research performed for this comparison; all facts below are restated from those already-sourced
 // Pick entries.
+// YIHUA 939D+ (Pick): "75W equivalent" per the listing, 120W in its spec table; 200–480°C; PID; ESD-safe station and
+// 907E detachable iron; °C/°F; calibration; error detection; built-in transformer; brushed aluminum front panel;
+// separate metal stand; 900M tips; 110–127V; sleep mode not stated for the US version. YIHUA's 220V-model page:
+// ±1°C static, 200–450°C.
+// Q-MING 60W Kit (Pick): 60W; ~15 s heat-up; adjustable dial 200–450°C with no digital readout; ceramic heating
+// element; 5 tips and a stand; build suited to light, occasional use; ESD rating and tip series not stated.
+// Solder melting points (Sn63/Pb37 183°C; SAC305 about 217–220°C) are standard alloy data.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
@@ -15,7 +22,7 @@ const path = "/soldering-irons/yihua-939d-plus-vs-q-ming-60w-kit";
 export const metadata = buildMetadata({
   title: "YIHUA 939D+ vs Q-MING 60W Kit",
   description:
-    "YIHUA 939D+ vs Q-MING 60W Kit: an ESD-safe PID station with a detachable iron against a simple dial-controlled starter kit. Specs and which to buy.",
+    "YIHUA 939D+ vs Q-MING 60W Kit: a first station you grow into against a starter kit you can use tonight. Readout, ESD, tips and the spec conflicts, explained.",
   image: picks.find((p) => p.name === "YIHUA 939D+")!.image,
   path: "/soldering-irons/yihua-939d-plus-vs-q-ming-60w-kit",
 });
@@ -27,15 +34,17 @@ const comparison: ProductComparisonContent = {
   heading: "YIHUA 939D+ vs Q-MING 60W Kit",
   path,
   published: "2026-11-29",
+  updated: "2026-12-11",
   intro:
-    "The YIHUA 939D+ and Q-MING 60W Kit sit at opposite ends of the entry-level soldering shelf. The 939D+ is a transformer-based, ESD-safe station with PID control, a detachable iron and a brushed aluminum panel. The Q-MING is a simpler dial-controlled kit with no digital readout and no ESD rating, but it comes complete with five tips and a stand at a lower price point.",
+    "Buy the Q-MING 60W Kit if you want to learn to solder this week for the least money: five tips, a stand and a 200–450°C dial in one box. Buy the YIHUA 939D+ if you already know you'll keep going, especially into boards with static-sensitive parts: it adds a PID-controlled digital readout, calibration, an ESD-safe station and a detachable iron on common 900M tips. The question is whether you're buying a first tool or a first bench.",
   a: {
     pick: picks.find((p) => p.name === "YIHUA 939D+")!,
     imageAlt: "YIHUA 939D+ ESD-safe digital soldering station with detachable iron",
     chooseIf: [
-      "You need ESD-safe equipment for sensitive electronics work",
-      "You want PID temperature control with a digital °C/°F readout",
-      "You want a detachable 907E iron rather than one wired directly into the station",
+      "You'll repair drones, ESCs or microcontroller boards where MOSFETs and CMOS chips need an ESD-safe iron",
+      "You want to set 330°C and see 330°C on the display, with calibration if it drifts",
+      "You want an iron that unplugs from the station, so a damaged handpiece doesn't retire the whole unit",
+      "You'd rather buy 900M tips, a widely stocked family, than hunt for an unnamed tip series",
     ],
   },
   b: {
@@ -43,81 +52,133 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/soldering-irons/q-ming-60w-soldering-iron-kit-review",
     imageAlt: "Q-MING 60W soldering iron kit with stand and tips",
     chooseIf: [
-      "You're buying your first iron and want the lowest reasonable price",
-      "You want a complete kit (5 tips plus a stand) in one box",
-      "You don't need ESD safety or a digital temperature readout",
+      "You're trying soldering for the first time and don't know yet if you'll stick with it",
+      "Your projects are through-hole kits, speaker wire and the odd broken lead",
+      "You want five tip shapes to experiment with before you know which you prefer",
+      "You'll solder a few times a month, which fits a build the Pick rates for light, occasional use",
     ],
   },
   extraSpecs: [
     { label: "Power", a: "\"75W equivalent\" (listing); spec table says 120W", b: "60W" },
-    { label: "Temperature control", a: "PID, LED display, °C/°F", b: "Adjustable dial, no digital readout" },
-    { label: "Temperature range", a: "200–480°C", b: "200–450°C" },
+    { label: "Temperature control", a: "PID, LED display, °C/°F, calibration", b: "Adjustable dial, no digital readout" },
+    { label: "Temperature range", a: "200–480°C (listing); 200–450°C on YIHUA's 220V-model page", b: "200–450°C" },
+    { label: "Stability", a: "±1°C static (YIHUA's 220V-model page)", b: "Not stated" },
     { label: "Heat-up time", a: "Not stated by YIHUA", b: "~15 seconds" },
     { label: "ESD safety", a: "Station and 907E iron both ESD safe", b: "Not stated" },
-    { label: "Iron", a: "Detachable 907E, takes 900M tips", b: "Integrated, not stated as detachable" },
-    { label: "Construction", a: "Transformer-based, brushed aluminum panel", b: "Not specified beyond basic kit build" },
-    { label: "Kit contents", a: "Station, 907E iron, stand (per listing)", b: "Iron, 5 tips, a stand" },
+    { label: "Iron", a: "Detachable 907E, takes 900M tips", b: "Integrated; tip series not stated" },
+    { label: "Construction", a: "Built-in transformer, brushed aluminum panel, separate metal stand", b: "Ceramic heating element; basic kit build" },
+    { label: "Sleep mode", a: "Not stated for the US version", b: "Not stated" },
+    { label: "In the box", a: "Station, 907E iron, stand", b: "Iron, 5 tips, stand" },
   ],
   differences: [
-    "The 939D+ uses PID control with a digital °C/°F display; the Q-MING has only an adjustable dial with no readout of the set temperature.",
-    "The 939D+ and its 907E iron are both ESD safe; ESD safety isn't stated for the Q-MING kit at all.",
-    "The 939D+'s iron is detachable from the station (the 907E, taking 900M tips); the Q-MING's Pick doesn't describe its iron as detachable.",
-    "The 939D+ reaches 480°C against the Q-MING's 450°C, a 30°C higher ceiling, though both share the same 200°C floor.",
-    "The Q-MING states a ~15 second heat-up time; YIHUA doesn't state a heat-up time for the 939D+.",
-    "The 939D+'s own sources conflict on power (listing says \"75W equivalent\" but its spec table says 120W); the Q-MING's 60W figure has no such conflict in its listing.",
+    "Readout: the 939D+ shows its set temperature digitally in °C or °F; the Q-MING's dial has no readout, so the setting is an estimate.",
+    "Control: the 939D+ uses PID with a calibration function and error detection; the Q-MING's control method beyond the dial isn't stated.",
+    "ESD: both the 939D+ station and its 907E iron are listed as ESD safe; no ESD rating is stated for the Q-MING.",
+    "Range: both start at 200°C. The 939D+ listing claims 480°C against the Q-MING's 450°C, but YIHUA's own page for a 220V model says 450°C, so the 30°C gap may not be real.",
+    "Power: 60W for the Q-MING; the 939D+ is \"75W equivalent\" in its listing text and 120W in the same listing's spec table.",
+    "Heat-up: about 15 seconds for the Q-MING; YIHUA doesn't state one for the 939D+.",
+    "Tips: the 939D+ takes YIHUA's common 900M series; the Q-MING ships with five tips but its tip series isn't named.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Temperature range and control method</h2>
+        <h2 className="text-2xl font-semibold mb-4">What the spec sheets agree on, and where they don&apos;t</h2>
         <p className="text-muted leading-7 mb-4">
-          Both irons start at the same 200°C floor, but the 939D+ reaches 30°C higher at 480°C against the
-          Q-MING&apos;s 450°C ceiling. The bigger practical difference is how you set and read that temperature: the
-          939D+&apos;s PID control shows an exact number on its display, while the Q-MING&apos;s dial has no readout at all,
-          so you&apos;re estimating the setting from the dial&apos;s position alone.
+          Most of the 939D+&apos;s headline numbers come with an asterisk. Its listing gives two power figures and a
+          480°C ceiling, while YIHUA&apos;s own page, written for a 220V version, quotes a 450°C maximum. Put the
+          stated values side by side and the two irons look closer than the marketing suggests.
         </p>
-        <Figure caption={<>Maximum stated temperature for each.</>}>
-          <BarChart
-            items={[
-              { label: "YIHUA 939D+", value: 480, display: "480°C", highlight: true },
-              { label: "Q-MING 60W Kit", value: 450, display: "450°C" },
-            ]}
-          />
-        </Figure>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Figure caption={<>Stated maximum temperature by source. The 939D+ has two different published ceilings.</>}>
+            <BarChart
+              items={[
+                { label: "939D+ (US listing)", value: 480, display: "480°C", highlight: true },
+                { label: "939D+ (YIHUA 220V page)", value: 450, display: "450°C" },
+                { label: "Q-MING 60W Kit", value: 450, display: "450°C" },
+              ]}
+            />
+          </Figure>
+          <Figure caption={<>Stated power by source. The 939D+ listing contradicts itself; the Q-MING gives one figure.</>}>
+            <BarChart
+              items={[
+                { label: "939D+ (spec table)", value: 120, display: "120W" },
+                { label: "939D+ (listing text)", value: 75, display: "\"75W equivalent\"", highlight: true },
+                { label: "Q-MING 60W Kit", value: 60, display: "60W" },
+              ]}
+            />
+          </Figure>
+        </div>
         <p className="text-muted leading-7 mt-4">
-          Power is where the 939D+&apos;s own sources disagree: the Amazon listing&apos;s description calls it &quot;75W
-          equivalent,&quot; but the same listing&apos;s spec table states 120W. YIHUA&apos;s own page for a 220V model quotes a
-          450°C maximum rather than 480°C, so treat the headline numbers on the 939D+ with some caution and lean on
-          the temperature range as the more consistent figure. The Q-MING&apos;s 60W rating carries no such conflict in
-          its own listing.
+          So the real differences aren&apos;t the ceiling or the wattage. They&apos;re the things that are stated
+          consistently: a PID-controlled digital readout with calibration, ESD-safe construction, a detachable iron
+          and a named tip family on the YIHUA, against a lower price, a stated 15-second heat-up and five tips in
+          the box on the Q-MING.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">ESD safety and build quality</h2>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. A first through-hole kit with leaded solder</h3>
         <p className="text-muted leading-7 mb-4">
-          The 939D+&apos;s station and its detachable 907E iron are both stated as ESD safe, which matters if you work
-          on static-sensitive components like MOSFETs, CMOS logic or modern microcontrollers. The Q-MING kit&apos;s
-          listing doesn&apos;t state an ESD rating at all, so treat it as a general-purpose iron for hobby work rather
-          than a bench tool for sensitive parts.
+          Leaded Sn63/Pb37 melts at 183°C, so the joints in a beginner kit need modest heat, and both irons cover
+          the range easily. The Q-MING does this job. The friction is the dial: without a number, you find a
+          setting by trial, watching whether solder flows within a second or two, and you&apos;ll repeat that if
+          the dial gets bumped. The 939D+ removes that guesswork, but it doesn&apos;t make the joints better on its
+          own. For a first kit, the Q-MING&apos;s five tips are arguably the more useful extra. Our{" "}
+          <Link href="/soldering-irons/how-to-use-a-soldering-iron" className={link}>
+            how to use a soldering iron
+          </Link>{" "}
+          guide covers the basics for either.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">2. Replacing a MOSFET on a drone speed controller</h3>
+        <p className="text-muted leading-7 mb-4">
+          Now the part is static-sensitive and the board has wide copper pours that pull heat. Two specs matter.
+          ESD: the 939D+ station and iron are both listed as ESD safe, which is the reason to choose it for this
+          work; no rating is stated for the Q-MING. Repeatability: with lead-free SAC305 melting at about
+          217–220°C, you&apos;ll want a higher setting for a ground pour, and being able to read and return to the
+          same number between joints helps. This job belongs to the 939D+.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">3. A year of tips</h3>
+        <p className="text-muted leading-7 mb-4">
+          Tips wear, and a hobbyist who solders weekly will replace a few. The 939D+ takes YIHUA&apos;s 900M series,
+          one of the commonly stocked tip families, so a chisel or bevel shape is easy to add. The Q-MING ships
+          with five tips, which covers the first stretch, but its listing doesn&apos;t name the tip series, so
+          finding exact replacements later is harder to plan. If you expect to keep soldering past the first
+          year, that tilts toward the YIHUA. Our{" "}
+          <Link href="/soldering-irons/soldering-iron-tip-types" className={link}>
+            soldering iron tip types
+          </Link>{" "}
+          guide explains which shapes to add first.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Who should pick which</h2>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Teenager or adult trying a first kit:</strong> the Q-MING. It&apos;s complete, it covers leaded
+          and lead-free temperatures, and if soldering doesn&apos;t stick you haven&apos;t spent station money.
         </p>
         <p className="text-muted leading-7 mb-4">
-          Build quality follows a similar split. The 939D+ uses a transformer-based design with a brushed aluminum
-          front panel, a construction choice that tends to run quieter and more electrically stable than a simple
-          switching supply, though YIHUA doesn&apos;t publish independent figures to confirm that for this specific
-          unit. The Q-MING&apos;s listing doesn&apos;t go beyond describing it as a basic kit, which lines up with its lower
-          price and simpler feature set rather than suggesting a quality shortfall on its own.
+          <strong>Hobbyist moving into drones, RC and microcontroller repair:</strong> the 939D+, for ESD-safe
+          construction and a readout you can return to.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Makerspace or school bench with several users:</strong> the 939D+. A detachable iron means a
+          damaged handpiece doesn&apos;t retire the station, and the digital display lets an instructor say
+          &quot;set it to 330&quot; and mean it.
+        </p>
+        <p className="text-muted leading-7">
+          <strong>Someone who only fixes a cable twice a year:</strong> the Q-MING; a station is more than the job
+          needs.
         </p>
         <div className="mt-4">
-          <KeyIdea title="A detachable iron matters more than it sounds">
-            The 939D+&apos;s 907E iron detaches from the station and uses YIHUA&apos;s common 900M-series tips, so a worn
-            iron or a different tip style can be swapped without replacing the whole unit. The Q-MING Pick doesn&apos;t
-            describe its iron as detachable, which typically means replacing tips is still possible but swapping
-            the iron itself isn&apos;t as straightforward. See our{" "}
+          <KeyIdea title="ESD safety is a system, not a sticker">
+            An ESD-safe iron helps only when the work surface and you are grounded too: a mat and wrist strap matter
+            as much as the iron. If you buy the 939D+ for static-sensitive work, budget for both. Our{" "}
             <Link href="/soldering-irons/soldering-iron-vs-soldering-station" className={link}>
               soldering iron vs soldering station
             </Link>{" "}
-            guide for how that distinction plays out across the category.
+            guide covers the other differences between these two formats.
           </KeyIdea>
         </div>
       </section>
@@ -125,79 +186,78 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Job", "Better fit", "Why"]}
+          head={["If you", "Better fit", "Deciding spec"]}
           rows={[
-            ["Static-sensitive electronics (MOSFETs, logic ICs)", "YIHUA 939D+", "Station and iron both ESD safe; not stated for the Q-MING"],
-            ["A first iron on the smallest budget", "Q-MING 60W Kit", "Lower price, complete kit with 5 tips and a stand"],
-            ["Reading an exact set temperature", "YIHUA 939D+", "PID control with a digital °C/°F display"],
-            ["Swapping the iron itself over time", "YIHUA 939D+", "907E iron detaches and uses common 900M tips"],
-            ["Occasional, light use without ESD concerns", "Q-MING 60W Kit", "Simple dial control is enough for basic repairs"],
-            ["Wanting a stated heat-up time", "Q-MING 60W Kit", "~15 seconds stated; YIHUA doesn&apos;t state one for the 939D+"],
+            ["Want to start this week on the smallest outlay", "Q-MING 60W Kit", "Complete kit: iron, 5 tips, stand"],
+            ["Work on MOSFETs, CMOS chips or microcontrollers", "YIHUA 939D+", "ESD-safe station and iron; not stated for the Q-MING"],
+            ["Want to read and repeat an exact setting", "YIHUA 939D+", "PID with a °C/°F display and calibration"],
+            ["Share the iron with other people", "YIHUA 939D+", "Detachable 907E iron; settings shown on screen"],
+            ["Solder a few times a month at most", "Q-MING 60W Kit", "Pick rates its build for light, occasional use"],
+            ["Want a published heat-up time", "Q-MING 60W Kit", "About 15 s; YIHUA states none"],
+            ["Need more than 450°C regularly", "Neither, reliably", "The 939D+'s 480°C conflicts with YIHUA's own 450°C"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          For a different budget comparison involving the Q-MING, see{" "}
+          For another step up from the Q-MING, see{" "}
           <Link href="/soldering-irons/pinecil-v2-vs-q-ming-60w-kit" className={link}>
             Pinecil V2 vs Q-MING 60W Kit
-          </Link>{" "}
-          or{" "}
-          <Link href="/soldering-irons/yihua-862bd-plus-vs-q-ming-60w-kit" className={link}>
-            YIHUA 862BD+ vs Q-MING 60W Kit
+          </Link>
+          . To see how the 939D+ fares against a cheaper YIHUA station, read{" "}
+          <Link href="/soldering-irons/yihua-939d-plus-vs-yihua-926-iii" className={link}>
+            YIHUA 939D+ vs YIHUA 926 III
+          </Link>
+          , or against Hakko&apos;s station in{" "}
+          <Link href="/soldering-irons/hakko-fx-888dx-vs-yihua-939d-plus" className={link}>
+            Hakko FX-888DX vs YIHUA 939D+
           </Link>
           .
         </p>
-        <Callout title="ESD safety only helps if the whole setup is grounded">
-          An ESD-safe iron reduces static risk only as part of a properly grounded workstation — a wrist strap and
-          grounded mat matter as much as the iron itself. Either iron&apos;s tip reaches well over 200°C: let it cool on
-          its stand before storing or handling the shaft near the tip.
-        </Callout>
       </section>
+
+      <Callout title="A first iron needs a first safety routine">
+        Both tips sit at 200°C or more the moment they&apos;re on, hot enough to burn skin instantly and melt a
+        phone charger cable. Always return the iron to its stand, keep the cord where an elbow can&apos;t drag it off
+        the bench, and unplug it when you walk away: sleep mode isn&apos;t stated for either iron. Solder with a
+        window open or a fume extractor running, wash your hands after handling leaded solder, and keep the bench
+        out of reach of young children.
+      </Callout>
     </>
   ),
   bottomLine:
-    "Pick the YIHUA 939D+ if ESD safety, a digital readout and a detachable iron matter for your work. Pick the Q-MING 60W Kit if you want the lowest reasonable price for a complete starter kit and don't need ESD protection or a temperature display.",
+    "The Q-MING 60W Kit is the sensible way to find out whether you enjoy soldering: everything is in the box and it covers the temperatures beginners need. The YIHUA 939D+ is the better buy once you're sure, or once your boards carry static-sensitive parts, because its ESD-safe construction, digital readout and 900M tips are the things its sources state consistently.",
   faqs: [
     {
-      question: "Is the YIHUA 939D+ ESD safe?",
+      question: "Does the YIHUA 939D+ really reach 480°C?",
       answer:
-        "Yes — both the station and its detachable 907E iron are stated as ESD safe per the official Amazon listing. The Q-MING 60W Kit's listing doesn't state an ESD rating.",
+        "The sources disagree. The US Amazon listing states 200–480°C, while YIHUA's own 939D+ page, written for a 220V model, gives 200–450°C. Until YIHUA's US documentation confirms it, plan as if the ceiling were 450°C, the same as the Q-MING's. For ordinary electronics work that's ample; settings above 450°C are mostly for heavy wire and large terminals.",
     },
     {
-      question: "Does the Q-MING kit show the set temperature?",
+      question: "What does the calibration function on the 939D+ do?",
       answer:
-        "No. The Q-MING uses an adjustable dial with no digital readout, so you estimate the temperature from the dial's position. The YIHUA 939D+ has PID control with a digital °C/°F display showing the exact set point.",
+        "It lets you correct the displayed temperature if it disagrees with the real tip temperature, typically checked with a tip thermometer. The listing names calibration and error detection as features. A dial iron like the Q-MING offers no stated way to do that, so the dial marks are the only reference you have.",
     },
     {
-      question: "How much power does the YIHUA 939D+ actually use?",
+      question: "Does the YIHUA 939D+ come with spare tips like the Q-MING kit?",
       answer:
-        "It's unclear — the Amazon listing's description calls it \"75W equivalent\" but the same listing's spec table says 120W. We quote both figures rather than picking one, since the sources conflict. The Q-MING's 60W rating has no such conflict.",
+        "Our sources list the station, the detachable 907E iron and a separate metal stand, without a tip assortment. The Q-MING kit includes five tips. The 939D+ takes YIHUA's 900M series, which is commonly stocked, so adding a chisel or bevel tip is straightforward. Budget for one or two extra shapes when you order.",
     },
     {
-      question: "Can you replace the iron on the YIHUA 939D+?",
+      question: "Do I need an ESD-safe iron for Arduino projects?",
       answer:
-        "Yes — its 907E iron detaches from the station and uses YIHUA's common 900M-series tips, so the iron itself can be swapped. The Q-MING Pick doesn't describe its iron as detachable from the unit.",
+        "Not always. Through-hole resistors, LEDs and headers aren't especially fragile, and many hobbyists build Arduino shields on non-ESD irons. The risk rises with MOSFETs, CMOS logic and bare microcontroller chips, where static discharge can damage a part without visible signs. If those parts make up much of your work, the 939D+'s ESD-safe station and iron, plus a grounded mat, are the cautious choice.",
     },
     {
-      question: "Which reaches a higher temperature?",
+      question: "Can I start with the Q-MING and upgrade to the 939D+ later?",
       answer:
-        "The YIHUA 939D+, at 480°C against the Q-MING's 450°C. Both share the same 200°C floor, so the practical difference is a 30°C higher ceiling on the 939D+.",
-    },
-    {
-      question: "Does either kit come with helping hands or solder?",
-      answer:
-        "Per the listing, the 939D+ ships with the station, the 907E iron and a stand. The Q-MING ships with the iron, 5 tips and a stand. Neither listing we checked mentions helping hands or solder in the box, so budget for those separately if you don't already own them.",
-    },
-    {
-      question: "Is the 939D+ worth the step up from the Q-MING for a beginner?",
-      answer:
-        "It depends on what you're soldering. If you're just starting with basic through-hole kits and hobby repairs, the Q-MING's lower price and simpler dial are enough. If you expect to touch static-sensitive boards or want a readable temperature setting from day one, the 939D+'s ESD safety and PID display are worth the step up.",
+        "Yes, and it's a common path. The Q-MING's tip series isn't named, so don't expect its tips to carry over; the 939D+ uses 900M tips. What carries over is technique: tinning, heat control and joint inspection. If you outgrow the dial within a few months, that's usually the sign a readout and repeatable settings will be worth paying for.",
     },
   ],
   roundup: { label: "See the full soldering iron roundup", href: "/soldering-irons/best-soldering-irons" },
   related: [
     { label: "Q-MING 60W Kit review", href: "/soldering-irons/q-ming-60w-soldering-iron-kit-review" },
+    { label: "YIHUA 939D+ vs YIHUA 926 III", href: "/soldering-irons/yihua-939d-plus-vs-yihua-926-iii" },
+    { label: "Hakko FX-888DX vs YIHUA 939D+", href: "/soldering-irons/hakko-fx-888dx-vs-yihua-939d-plus" },
     { label: "Pinecil V2 vs Q-MING 60W Kit", href: "/soldering-irons/pinecil-v2-vs-q-ming-60w-kit" },
-    { label: "YIHUA 862BD+ vs Q-MING 60W Kit", href: "/soldering-irons/yihua-862bd-plus-vs-q-ming-60w-kit" },
     { label: "Soldering iron vs soldering station", href: "/soldering-irons/soldering-iron-vs-soldering-station" },
   ],
 };

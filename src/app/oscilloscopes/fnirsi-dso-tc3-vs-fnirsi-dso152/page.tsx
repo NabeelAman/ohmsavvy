@@ -12,7 +12,10 @@ import { SCOPE_TOPICS } from "@/lib/sources";
 // voltage, 1 MOhm input, generator sine/square/pulse/triangle/ramp 1-100 kHz at 0-3.3 V plus DC; component tester
 // capacitance 25 pF-100 mF, resistance 0.01 Ohm-50 MOhm, inductance 10 uH-1000 mH; size 79x103x31 mm; ADC bits and
 // memory not stated. Weight 250 g per the Amazon listing B0BV9X733J.
-// FNIRSI DSO152: 200 kHz, 1 channel, 2.5 MSa/s per this site's Pick. Edge-rounding diagram uses the standard
+// FNIRSI DSO152: 200 kHz, 1 channel, 2.5 MSa/s per this site's Pick. 2.8-inch 320 x 240 LCD, 1000mAh battery (about
+// 4 hours), USB-C charging 5V/1A, AC/DC coupling, 10mV/div to 20V/div, 10us/div to 50s/div, 40V (x1) / 400V (x10) max
+// input, 99 x 68.3 x 19.5 mm, 100 g per https://www.fnirsi.com/products/dso-152 (checked 2026-10-24, as cited on
+// rigol-dho802-vs-fnirsi-dso152). No generator or component tester is listed for the DSO152. Edge-rounding diagram uses the standard
 // single-pole approximation (rise time ~ 0.35 / bandwidth, tau = rise time / 2.2) and is labeled illustrative.
 
 const path = "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152";
@@ -20,7 +23,7 @@ const path = "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152";
 export const metadata = buildMetadata({
   title: "FNIRSI DSO-TC3 vs DSO152 for Beginners",
   description:
-    "FNIRSI DSO-TC3 vs FNIRSI DSO152 for beginners: a 500kHz scope with a component tester and generator against a 200kHz pocket scope. Charts and verdict.",
+    "FNIRSI DSO-TC3 vs FNIRSI DSO152 for beginners: a three-in-one learning box with a tester and generator, or a lighter 100 g pocket scope with a bigger screen.",
   path: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152",
 });
 
@@ -86,22 +89,24 @@ function EdgeRoundingDiagram() {
   );
 }
 
+
 const comparison: ProductComparisonContent = {
   sources: SCOPE_TOPICS,
   category: "oscilloscopes",
   heading: "FNIRSI DSO-TC3 vs FNIRSI DSO152",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "FNIRSI DSO-TC3 vs FNIRSI DSO152 is a choice between two single-channel pocket scopes from the same maker, aimed at people learning what a waveform looks like. The DSO152 is a plain oscilloscope: 200kHz of bandwidth and 2.5 MSa/s. The DSO-TC3 raises that to 500kHz and 10 MSa/s and adds a component tester and a 6-waveform signal generator, on a 2.4-inch screen with a built-in rechargeable battery.",
+    "For a beginner teaching themselves at a desk, the FNIRSI DSO-TC3 is the better buy, because its built-in generator and component tester give you something to measure from day one. For a scope that lives in a jacket pocket or toolbox, the DSO152 wins: at 100 g and 19.5 mm thick it is less than half the DSO-TC3's weight, and its 2.8-inch screen is larger. Both are single-channel scopes for slow signals, so pick by what else you want in the box.",
   a: {
     pick: picks.find((p) => p.name === "FNIRSI DSO-TC3")!,
     imageAlt: "FNIRSI DSO-TC3 pocket oscilloscope, component tester and signal generator",
     chooseIf: [
-      "You want a signal generator to feed known waveforms into the scope while you learn",
-      "You also want to identify and check transistors, MOSFETs, diodes, capacitors, resistors and inductors",
-      "Your signals reach past the audio band, toward 100kHz",
-      "You want a stated built-in rechargeable battery with USB-C charging",
+      "You are learning scope controls alone and want a known 1–100 kHz waveform to practice on",
+      "You build from salvaged parts and need to check capacitors from 25 pF to 100 mF and transistors",
+      "You look at square waves up to about 100 kHz and want edges that don't look like shark fins",
+      "You prefer a tool that sits on a fold-out stand on the bench",
     ],
   },
   b: {
@@ -109,189 +114,126 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/oscilloscopes/fnirsi-dso152-review",
     imageAlt: "FNIRSI DSO152 pocket digital oscilloscope",
     chooseIf: [
-      "You only want a scope, as the simplest and most affordable way to see a waveform",
-      "Your signals are audio-range or slower",
-      "You already own a signal source and a component tester, or don't need them",
+      "You want the lightest, slimmest scope to carry: 100 g and 99 × 68.3 × 19.5 mm",
+      "You check ripple and want FNIRSI's stated AC coupling with a 10 mV/div range",
+      "Your signals are audio, linear-supply ripple or slow PWM, all under about 40 kHz",
+      "You already own a component tester or never need one",
     ],
   },
   extraSpecs: [
-    { label: "Form factor", a: "Pocket-sized, fold-out stand", b: "Pocket-sized" },
-    { label: "Comfortable signal range (3–5× rule)", a: "Up to roughly 100–170kHz", b: "Up to roughly 40–65kHz" },
-    { label: "Signal generator", a: "Sine, square, pulse, triangle, ramp 1–100 kHz at 0–3.3 V, plus DC", b: "Not in our verified data" },
-    { label: "Component tester ranges", a: "C 25 pF–100 mF, R 0.01 Ω–50 MΩ, L 10 µH–1,000 mH", b: "Not in our verified data" },
-    { label: "Max test voltage", a: "400 V (per FNIRSI)", b: "Not in our verified data" },
-    { label: "Size / weight", a: "79 × 103 × 31 mm, 250 g", b: "Not in our verified data" },
+    { label: "Screen", a: "2.4-inch", b: "2.8-inch, 320 × 240" },
+    { label: "Signal generator", a: "Sine, square, pulse, triangle, ramp 1–100 kHz at 0–3.3 V, plus DC", b: "None listed" },
+    { label: "Component tester ranges", a: "C 25 pF–100 mF, R 0.01 Ω–50 MΩ, L 10 µH–1,000 mH", b: "None listed" },
+    { label: "Input coupling", a: "Not stated in our data", b: "AC or DC" },
+    { label: "Vertical range", a: "Not stated in our data", b: "10 mV/div to 20 V/div" },
+    { label: "Fastest time base", a: "Not stated in our data", b: "10 µs/div" },
+    { label: "Max input", a: "400 V max test voltage (per FNIRSI)", b: "40 V with ×1 probe, 400 V with ×10" },
+    { label: "Battery", a: "Built-in 3.7 V lithium, USB-C charging", b: "1,000 mAh (about 4 hours), USB-C 5 V / 1 A" },
+    { label: "Size / weight", a: "79 × 103 × 31 mm, 250 g", b: "99 × 68.3 × 19.5 mm, 100 g" },
   ],
   differences: [
-    "Bandwidth: 500kHz on the DSO-TC3 against 200kHz on the DSO152, 2.5 times more. By the 3–5× rule that moves the comfortable ceiling from roughly 40–65kHz to roughly 100–170kHz.",
-    "Sample rate: 10 MSa/s against 2.5 MSa/s, four times faster, so the DSO-TC3 takes 20 samples per cycle at its bandwidth limit against 12.5 on the DSO152.",
-    "The DSO-TC3 adds a component tester (transistors, MOSFETs, diodes, capacitance, resistance, inductance) and a 6-waveform signal generator up to 100kHz. Neither function is in our verified data for the DSO152.",
-    "Both have one input channel, so neither can show two signals side by side.",
-    "FNIRSI states the DSO-TC3's 2.4-inch screen, built-in rechargeable battery and USB-C charging. Our verified DSO152 data does not state its screen size or power source, so we can't compare those directly.",
-    "FNIRSI does not state the DSO-TC3's ADC resolution or memory depth, and neither appears in our DSO152 data either.",
+    "Bandwidth is 500 kHz on the DSO-TC3 and 200 kHz on the DSO152, so the DSO-TC3 stays accurate on signals about 2.5 times faster.",
+    "The DSO-TC3 samples at 10 MSa/s, four times the DSO152's 2.5 MSa/s.",
+    "Only the DSO-TC3 has a signal generator (five shapes from 1 to 100 kHz at up to 3.3 V, plus DC) and a component tester; the DSO152 is a scope and nothing else.",
+    "The DSO152 is the smaller tool: 100 g against 250 g, and 19.5 mm thick against 31 mm.",
+    "The DSO152's screen is larger, 2.8 inches at 320 × 240, against the DSO-TC3's 2.4 inches.",
+    "FNIRSI lists AC/DC coupling and 10 mV/div to 20 V/div for the DSO152; those figures aren't in our DSO-TC3 sources. Both have one input channel and both charge over USB-C.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Two kinds of pocket scope</h2>
         <p className="text-muted leading-7 mb-4">
-          These two are far closer than a pocket scope and a bench scope, so the charts use a linear scale. The
-          gaps are real but modest: 2.5 times the bandwidth and 4 times the sample rate. Every number comes from
-          the maker&apos;s published specs in our beginner roundup; the last chart is derived from them.
+          These look like the same product at two price points. They aren&apos;t. The DSO152 is built to be carried:
+          thin, light, with the larger of the two screens and a battery FNIRSI rates at about four hours. The
+          DSO-TC3 is built to be a small bench on its own: it is thicker and heavier because it holds three
+          instruments, and its fold-out stand says it expects to sit on a table.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth (the −3 dB point): the DSO-TC3 has 2.5 times the DSO152&apos;s.</>}>
+          <Figure caption={<>Weight in grams, per FNIRSI and the DSO-TC3&apos;s Amazon listing. The DSO152 weighs 40% as much.</>}>
             <BarChart
               items={[
-                { label: "FNIRSI DSO-TC3", value: 500_000, display: "500kHz", highlight: true },
-                { label: "FNIRSI DSO152", value: 200_000, display: "200kHz" },
+                { label: "DSO-TC3 (scope, tester, generator)", value: 250, display: "250 g" },
+                { label: "DSO152 (scope only)", value: 100, display: "100 g", highlight: true },
               ]}
             />
           </Figure>
-          <Figure caption={<>Maximum sample rate: 10 MSa/s against 2.5 MSa/s, four times faster.</>}>
+          <Figure caption={<>Thickness in millimeters, the dimension that decides whether it fits a shirt pocket.</>}>
             <BarChart
               items={[
-                { label: "FNIRSI DSO-TC3", value: 10_000_000, display: "10 MSa/s", highlight: true },
-                { label: "FNIRSI DSO152", value: 2_500_000, display: "2.5 MSa/s" },
+                { label: "DSO-TC3", value: 31, display: "31 mm" },
+                { label: "DSO152", value: 19.5, display: "19.5 mm", highlight: true },
               ]}
             />
           </Figure>
-          <Figure caption={<>Samples per cycle at each scope&apos;s own bandwidth limit (sample rate ÷ bandwidth). Both are well above the Nyquist minimum of 2.</>}>
+          <Figure caption={<>Rated bandwidth in kHz. The DSO-TC3&apos;s front end reaches 2.5 times higher.</>}>
             <BarChart
               items={[
-                { label: "FNIRSI DSO-TC3", value: 20, display: "20 per cycle", highlight: true },
-                { label: "FNIRSI DSO152", value: 12.5, display: "12.5 per cycle" },
+                { label: "DSO-TC3", value: 500, display: "500 kHz", highlight: true },
+                { label: "DSO152", value: 200, display: "200 kHz" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Highest signal frequency each is comfortable on, using the 5× end of the 3–5× rule (bandwidth ÷ 5).</>}>
+          <Figure caption={<>Estimated edge time from the 0.35 ÷ bandwidth approximation, in microseconds (shorter is sharper).</>}>
             <BarChart
               items={[
-                { label: "FNIRSI DSO-TC3", value: 100_000, display: "≈100kHz", highlight: true },
-                { label: "FNIRSI DSO152", value: 40_000, display: "≈40kHz" },
+                { label: "DSO-TC3", value: 0.7, display: "≈0.7 µs", highlight: true },
+                { label: "DSO152", value: 1.75, display: "≈1.75 µs" },
               ]}
             />
           </Figure>
-        </div>
-        <div className="mt-4">
-          <DataTable
-            head={["Function", "FNIRSI DSO-TC3", "FNIRSI DSO152"]}
-            rows={[
-              ["Oscilloscope", "1 channel, 500kHz, 10 MSa/s", "1 channel, 200kHz, 2.5 MSa/s"],
-              ["Component tester", "Yes: transistors, MOSFETs, diodes, C, R, L", "Not in our verified data"],
-              ["Signal generator", "Yes: 6 waveforms, up to 100kHz", "Not in our verified data"],
-              ["Screen", "2.4-inch", "Not stated in our verified data"],
-              ["Power", "Built-in rechargeable battery, USB-C charging", "Not stated in our verified data"],
-              ["ADC resolution / memory depth", "Not stated by FNIRSI", "Not stated in our verified data"],
-            ]}
-          />
         </div>
         <p className="text-muted leading-7 mt-4">
-          For what bandwidth and sample rate actually mean on screen, see{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            what oscilloscope bandwidth is
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
-          </Link>
-          . The same ideas apply at MSa/s, just a thousand times slower.
+          The speed gap is real but narrow next to any bench scope. Using the common rule of keeping a signal three to
+          five times below the rated bandwidth, the DSO152 is comfortable to roughly 40–65 kHz and the DSO-TC3 to
+          roughly 100–170 kHz. Neither reaches the megahertz clocks of microcontroller buses.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Which is better for beginners?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Learning, ripple, ultrasonics and parts: four real tasks</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Your first evening with a scope</h3>
         <p className="text-muted leading-7 mb-4">
-          For most beginners the DSO-TC3 is the better learning tool, and the reason isn&apos;t its extra
-          bandwidth. It is the built-in signal generator. When you first use a scope, the hardest part is often
-          having something sensible to look at. With the DSO-TC3 you can generate a waveform of a known shape
-          and frequency, feed it into the scope input, and practice setting the timebase, the volts per division
-          and the trigger until the trace sits still. Because you know what the answer should be, every mistake
-          in your settings shows up straight away. The DSO152 can teach the same controls, but only if you
-          already have a circuit or a separate generator producing a signal.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          The component tester is the second beginner advantage. Sorting out which leg of a transistor is which,
-          checking whether a salvaged capacitor is still within its value, or confirming a diode&apos;s direction
-          are everyday jobs when you start building circuits, and the DSO-TC3 covers them in the same box. FNIRSI
-          lists wide ranges, capacitance from 25 pF to 100 mF, resistance from 0.01 Ω to 50 MΩ and inductance from
-          10 µH to 1,000 mH, but doesn&apos;t state the tester&apos;s accuracy, so treat it as a sorting and
-          sanity-check tool rather than a precision instrument.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          The DSO152 makes more sense when you want the simplest possible scope and nothing else. Its data calls
-          it an extremely affordable entry point, and for a beginner who mostly wants to watch audio signals or a
-          slow PWM pin, its 200kHz is enough. Its review covers that role in more detail:{" "}
-          <Link href="/oscilloscopes/fnirsi-dso152-review" className={link}>
-            FNIRSI DSO152 review
-          </Link>
-          .
-        </p>
-        <KeyIdea title="Neither one is a bench scope">
-          Both have a single channel, and both top out below the speed of most digital buses. A beginner who
-          already knows they will debug Arduino or microcontroller projects should look at a 2- or 4-channel bench
-          scope instead; our{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            beginner oscilloscope roundup
+          On the DSO-TC3, set the generator to a 1 kHz square wave and connect it to the scope input. One cycle lasts
+          1 ms, so a time base of 200 µs per division puts five divisions on each cycle. Adjust the trigger level
+          until the trace stops drifting, then switch to a sine and a ramp and watch how each shape looks. Because you
+          set the signal, you always know the right answer, which is the fastest way to learn the controls. The DSO152
+          teaches the same lessons only once you have a circuit or a separate generator to provide the signal. Our
+          guide on{" "}
+          <Link href="/oscilloscopes/how-to-trigger-an-oscilloscope" className={link}>
+            how to trigger an oscilloscope
           </Link>{" "}
-          and the{" "}
-          <Link href="/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" className={link}>
-            FNIRSI 1014D vs FNIRSI DSO-TC3
-          </Link>{" "}
-          comparison cover that step.
-        </KeyIdea>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
-        <DataTable
-          head={["If you are…", "Pick", "Why"]}
-          rows={[
-            ["A complete beginner learning scope controls", "FNIRSI DSO-TC3", "Its built-in generator gives you known signals to practice on"],
-            ["Building your first circuits from parts", "FNIRSI DSO-TC3", "The component tester checks transistors, diodes, capacitors and more"],
-            ["Watching audio signals only", "FNIRSI DSO152", "200kHz covers the audio band; it is the simpler scope-only tool"],
-            ["Checking signals between about 40kHz and 100kHz", "FNIRSI DSO-TC3", "Its 500kHz bandwidth keeps that range within the 3–5× rule"],
-            ["Spending as little as possible to try a scope", "FNIRSI DSO152", "Its verified data calls it an extremely affordable entry point"],
-            ["Needing to compare two signals at once", "Neither", "Both are single-channel; look at a 2- or 4-channel scope"],
-            ["Debugging I2C, SPI or fast logic", "Neither", "Those clocks and edges need megahertz of bandwidth"],
-          ]}
-        />
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
-        <p className="text-muted leading-7 mb-4">
-          A scope&apos;s bandwidth is the frequency at which a sine wave is shown about 3 dB low, roughly 70% of
-          its true amplitude. The usual rule of thumb is to pick a scope with 3–5 times the frequency of the
-          signal you want to see, and more for square waves, whose sharp edges contain harmonics well above the
-          fundamental.
+          walks through the trigger step.
         </p>
-        <h3 className="text-lg font-semibold mb-2">FNIRSI DSO152: audio range and slower</h3>
+        <h3 className="text-lg font-semibold mb-2">2. Ripple on a linear 12 V supply</h3>
         <p className="text-muted leading-7 mb-4">
-          At 200kHz, the DSO152 is comfortable up to roughly 40–65kHz. That covers the audio band (up to about
-          20kHz), the ripple on a linear power supply, slow sensor outputs and low-frequency PWM. A square wave of
-          a few kilohertz will look square; one at 50kHz will already show softened edges.
+          A full-wave rectified supply on 60 Hz mains ripples at 120 Hz. Illustrative case: 60 mV peak-to-peak riding
+          on 12 V. FNIRSI lists AC coupling and a 10 mV/div range for the DSO152, so you can block the 12 V and spread
+          the 60 mV over six divisions. Our DSO-TC3 sources don&apos;t state its coupling or vertical ranges, so we
+          can&apos;t say it does the same. On the time axis both are fine: 120 Hz is far below either bandwidth, and
+          at 2 ms per division a 10-division screen shows about two and a half ripple cycles.
         </p>
-        <h3 className="text-lg font-semibold mb-2">FNIRSI DSO-TC3: a little further</h3>
+        <h3 className="text-lg font-semibold mb-2">3. A 40 kHz ultrasonic sensor drive</h3>
         <p className="text-muted leading-7 mb-4">
-          At 500kHz, the DSO-TC3 is comfortable up to roughly 100–170kHz. That takes in everything the DSO152 can
-          show, plus higher-frequency PWM and ultrasonic signals around 40kHz with more margin. A 100kHz I2C clock
-          sits right at the edge of its comfortable range: you can see that it is toggling, but don&apos;t trust
-          its edge shape. Megahertz SPI clocks, most switching regulators and fast logic are beyond both scopes.
+          Hobby ultrasonic range sensors commonly work at 40 kHz, a period of 25 µs. At the DSO152&apos;s fastest
+          10 µs/div that is two and a half divisions per cycle, with about 62 samples per cycle at 2.5 MSa/s. The
+          DSO-TC3 takes about 250. The bigger difference is edge shape: with a half-cycle of 12.5 µs, the DSO152&apos;s
+          estimated 1.75 µs edge takes up about 14% of it and the DSO-TC3&apos;s about 6%. Both show the burst; the
+          DSO-TC3 shows a squarer one.
         </p>
-        <KeyIdea title="How rounded the edges get">
-          A common approximation puts a scope&apos;s own fastest displayable rise time at about 0.35 divided by its
-          bandwidth: roughly 0.7 µs for the DSO-TC3 and 1.75 µs for the DSO152. A 100kHz square wave spends only 5
-          µs in each half-cycle, so on the DSO152 each edge eats about a third of that, and on the DSO-TC3 about a
-          seventh. The exact figure depends on each front end&apos;s response, but the DSO-TC3&apos;s edges will
-          look noticeably sharper on the same signal.
-        </KeyIdea>
+        <h3 className="text-lg font-semibold mb-2">4. A bag of pulled components</h3>
+        <p className="text-muted leading-7 mb-4">
+          Only the DSO-TC3 can help here. FNIRSI lists capacitance from 25 pF to 100 mF, resistance from 0.01 Ω to
+          50 MΩ and inductance from 10 µH to 1,000 mH, plus transistor, MOSFET and diode checks. FNIRSI doesn&apos;t
+          state the tester&apos;s accuracy, so use it to sort good parts from dead ones and to confirm pinouts, not to
+          match precision values.
+        </p>
         <div className="mt-4">
           <Figure
             caption={
               <>
-                Illustrative, not a measurement: a 100 kHz square wave as a simple single-pole model of each scope&apos;s
-                bandwidth would draw it, using the 0.35 ÷ bandwidth rise-time estimate.
+                Illustrative, not a measurement: one cycle of a 100 kHz square wave as a single-pole model of each
+                scope&apos;s bandwidth would draw it.
               </>
             }
           >
@@ -299,45 +241,50 @@ const comparison: ProductComparisonContent = {
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The model makes the 3–5× rule visible. At 100 kHz the DSO-TC3&apos;s trace reaches the top within about a
-          seventh of each half-cycle and then sits flat, so the waveform still reads as a square wave. The DSO152 spends
-          about a third of each half-cycle climbing, which turns the same signal into something closer to a shark fin.
-          Drop the signal to 20 kHz, inside the DSO152&apos;s comfortable range, and each half-cycle stretches to 25 µs;
-          its 1.75 µs edge then takes only 7% of that, and both scopes draw a convincing square wave.
+          The diagram shows where the two part ways. At 100 kHz each half-cycle lasts 5 µs; the DSO-TC3 climbs to the
+          top in a small part of that and then sits flat, while the DSO152 spends about a third of each half-cycle
+          still rising. Slow the signal to 10 kHz and the half-cycle grows to 50 µs, so both traces look square.
         </p>
-        <div className="mt-4">
-          <Callout title="Mains and high voltage">
-            FNIRSI lists a 400 V maximum test voltage for the DSO-TC3, and the DSO152&apos;s rating isn&apos;t in our
-            verified data. A maximum input figure is not a safety category, so don&apos;t connect either one to mains
-            wiring or high-voltage circuits; leave those to a licensed electrician. Low-voltage hobby circuits are what
-            these pocket tools are for.
-          </Callout>
-        </div>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Where to go next</h2>
-        <p className="text-muted leading-7">
-          If either pocket scope leaves you wanting a second channel or more bandwidth, the next step is a bench
-          scope. See{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" className={link}>
-            Rigol DS1054Z vs FNIRSI DSO152
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" className={link}>
-            FNIRSI DSO152 vs Hantek DSO2D10
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" className={link}>
-            FNIRSI DSO152 vs Siglent SDS1104X-E
-          </Link>{" "}
-          and{" "}
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
+        <DataTable
+          head={["You want…", "Pick", "Deciding spec"]}
+          rows={[
+            ["To learn scope controls with no other gear", "FNIRSI DSO-TC3", "Built-in 1–100 kHz generator"],
+            ["A scope that slips into a shirt pocket", "FNIRSI DSO152", "100 g, 19.5 mm thick"],
+            ["To test salvaged transistors and capacitors", "FNIRSI DSO-TC3", "Component tester with C, R and L ranges"],
+            ["To check ripple on a bench supply", "FNIRSI DSO152", "Stated AC coupling and 10 mV/div"],
+            ["Cleaner square waves between 40 and 100 kHz", "FNIRSI DSO-TC3", "500 kHz vs 200 kHz bandwidth"],
+            ["The larger screen for reading traces", "FNIRSI DSO152", "2.8-inch vs 2.4-inch"],
+            ["Two signals side by side", "Neither", "Both have a single input"],
+          ]}
+        />
+        <KeyIdea title="When to skip both">
+          If your projects involve an Arduino, ESP32 or any serial bus, neither single 200–500 kHz input will follow
+          them. A two-channel bench scope is the better first buy; see{" "}
           <Link href="/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" className={link}>
             FNIRSI 1014D vs FNIRSI DSO-TC3
-          </Link>
-          , or start from the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
+          </Link>{" "}
+          for the step up within FNIRSI&apos;s range.
+        </KeyIdea>
+        <div className="mt-4">
+          <Callout title="Pocket size, pocket voltages">
+            The DSO152&apos;s stated limit is 40 V with a ×1 probe and 400 V with ×10, and FNIRSI gives the DSO-TC3 a
+            400 V maximum test voltage, but neither maker figure is a CAT safety rating. A small battery tool with a
+            thin probe lead is the wrong thing to hold against a live mains circuit. Keep both on battery-powered and
+            low-voltage projects, and call a licensed electrician for faults in household wiring.
+          </Callout>
+        </div>
+        <p className="text-muted leading-7 mt-4">
+          Read the full{" "}
+          <Link href="/oscilloscopes/fnirsi-dso152-review" className={link}>
+            FNIRSI DSO152 review
+          </Link>{" "}
+          for more on the scope-only model. If you&apos;re choosing a first bench scope instead, start with{" "}
+          <Link href="/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" className={link}>
+            Rigol DS1054Z vs FNIRSI DSO152
           </Link>
           .
         </p>
@@ -345,52 +292,44 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "For a beginner, the FNIRSI DSO-TC3 is the better buy of the two: 2.5 times the bandwidth, four times the sample rate, and a signal generator and component tester that make learning faster. The FNIRSI DSO152 still makes sense as the simplest, most affordable scope-only way to see audio-range waveforms. Neither replaces a multi-channel bench scope for microcontroller or digital work.",
-  chooseNeitherIf:
-    "Neither if your work is microcontroller or digital-bus debugging: both are single-channel entry scopes, so you need a multi-channel bench scope like the Rigol DS1054Z instead.",
+    "Choose the FNIRSI DSO-TC3 if you are learning at a desk or working with salvaged parts: the generator and component tester make it three tools in one, with sharper edges up to about 100 kHz. Choose the DSO152 if the scope has to travel, since it is far lighter and thinner, has the larger screen and lists AC coupling for ripple checks.",
   faqs: [
     {
-      question: "Is the FNIRSI DSO-TC3 better than the DSO152 for a beginner?",
+      question: "Which FNIRSI pocket scope has the longer battery life?",
       answer:
-        "For most beginners, yes. Its 500kHz bandwidth and 10 MSa/s beat the DSO152's 200kHz and 2.5 MSa/s, and its built-in signal generator gives you known waveforms to practice scope controls on. The DSO152 is the simpler scope-only choice if you only want to watch audio-range signals.",
+        "FNIRSI rates the DSO152's 1,000 mAh battery at about four hours and charges it over USB-C at 5 V and 1 A. For the DSO-TC3, FNIRSI lists a built-in 3.7 V lithium battery with USB-C charging but no runtime figure in the sources we used, so a direct comparison isn't possible.",
     },
     {
-      question: "Does the FNIRSI DSO152 have a signal generator or component tester?",
+      question: "Is the DSO-TC3 small enough to carry in a pocket?",
       answer:
-        "Neither appears in our verified DSO152 data, which describes it as a pocket-sized single-channel scope. The DSO-TC3 is the one with both: a 6-waveform generator up to 100kHz and a tester for transistors, MOSFETs, diodes, capacitance, resistance and inductance.",
+        "In a jacket pocket or tool pouch, yes; in a shirt pocket, less so. FNIRSI lists it at 79 × 103 × 31 mm and the Amazon listing gives 250 g. The DSO152 measures 99 × 68.3 × 19.5 mm and weighs 100 g, so it is longer but much thinner and lighter, which is why it suits everyday carry better.",
     },
     {
-      question: "Can either FNIRSI pocket scope show two signals at once?",
+      question: "Is the DSO152's bigger screen worth giving up the tester?",
       answer:
-        "No. The DSO-TC3 and the DSO152 each have a single input channel, so you can't compare an input with an output or a clock with a data line. For that you need a two-channel scope such as the FNIRSI 1014D or a four-channel bench scope.",
+        "Only if the scope is all you want. The DSO152's 2.8-inch, 320 × 240 display is larger than the DSO-TC3's 2.4 inches, which helps when reading small amplitude changes. If you also sort parts or need a test signal, the DSO-TC3's extra functions matter more than 0.4 inch of screen.",
     },
     {
-      question: "Can the FNIRSI DSO-TC3 check I2C or Arduino signals?",
+      question: "Can either pocket scope check a car battery or alternator?",
       answer:
-        "Only roughly. A 100kHz I2C clock sits at the edge of the DSO-TC3's comfortable range of about 100–170kHz, so you can confirm activity but not trust the edge shape. Faster I2C modes, SPI and most microcontroller timing work need a bench scope with megahertz of bandwidth and at least two channels.",
+        "A 12 V battery and alternator ripple are well inside the DSO152's 40 V limit with a ×1 probe, and the DSO152's AC coupling helps isolate the ripple. Our DSO-TC3 sources state a 400 V maximum test voltage but not its coupling options. Keep away from ignition coils, whose spikes reach far beyond what either pocket tool is meant to see.",
     },
     {
-      question: "What does FNIRSI not state about the DSO-TC3?",
+      question: "How accurate is the DSO-TC3 component tester?",
       answer:
-        "FNIRSI does not state the DSO-TC3's ADC resolution or memory depth. Those affect how fine vertical detail looks and how long a stretch of signal you can capture at full sample rate, so we can't compare them against other scopes. Our verified DSO152 data doesn't state either figure.",
+        "FNIRSI publishes the tester's ranges, such as 25 pF to 100 mF for capacitance, but not its accuracy. That makes it good for deciding whether a part is dead, shorted or roughly the marked value, and for identifying transistor pins. For precise values, such as matching resistors for a filter, use a multimeter or an LCR meter.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "FNIRSI DSO152 review", href: "/oscilloscopes/fnirsi-dso152-review" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
     { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
+    { label: "MINIWARE DS213 vs FNIRSI DSO152", href: "/oscilloscopes/miniware-ds213-vs-fnirsi-dso152" },
+    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
+    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
     { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
+    { label: "How to trigger an oscilloscope", href: "/oscilloscopes/how-to-trigger-an-oscilloscope" },
+    { label: "All oscilloscope comparisons", href: "/oscilloscopes/comparisons" },
   ],
 };
 

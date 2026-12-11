@@ -35,7 +35,7 @@
 // against the sources above.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
@@ -157,8 +157,9 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 87V MAX vs Fluke 289: Real-Time Meter or Logging Flagship?",
   path,
   published: "2026-11-19",
+  updated: "2026-12-11",
   intro:
-    "The question isn't which Fluke has the better spec sheet - on paper the 289 wins most rows. It's whether you need to see a logged, graphed trend on the meter's own screen, or whether a fast analog-style bar graph and an instant reading are what you actually use on site. The Fluke 87V MAX is Fluke's toughest real-time field meter: IP67 sealed, drop-tested to 4 m, 800 hours on three AA cells, with Min/Max/Avg and a 250 µs peak catch but no logging memory. The Fluke 289 is the logging flagship: 50,000 counts, a 50 Ω low-ohm range and TrendCapture, which graphs a session on the meter itself so you can scroll and zoom it later. Neither is hands-on tested by OhmSavvy; every figure below comes from Fluke's own documentation.",
+    "Pick the Fluke 87V MAX if the meter lives in a truck and works outdoors: it's IP67 sealed, drop-tested to 4 m and runs about 800 hours on three AA cells, but it records nothing beyond Min/Max/Avg and a 250 µs peak. Pick the Fluke 289 if you need evidence after the fact: TrendCapture graphs an unattended session on its own screen, and its 50,000 counts and 50 Ω low-ohm range out-resolve the MAX on almost every row. On paper the 289 wins the spec sheet; on a wet, dusty site the MAX is the one Fluke publishes a survival rating for.",
   a: {
     pick: all.find((p) => p.name === "Fluke 87V MAX")!,
     imageAlt: "Fluke 87V MAX IP67-sealed True RMS industrial multimeter, front view",
@@ -170,11 +171,12 @@ const comparison: ProductComparisonContent = {
   },
   b: {
     pick: all.find((p) => p.name === "Fluke 289")!,
-    imageAlt: "Fluke 289 True RMS logging multimeter with TrendCapture, front view",
+    imageAlt: "Fluke 289 handheld logging multimeter with its dot-matrix screen, front view",
     chooseIf: [
-      "You need to leave the meter connected and come back to a graphed trend of what happened, not just a held number",
-      "You check contact or busbar resistance where a 50 Ω range at 1 mΩ resolution helps",
-      "You want 50,000 counts and 0.025% basic DC accuracy for calibration-adjacent work, not just field troubleshooting",
+      "A fault comes and goes overnight and you want a timestamped graph of the whole shift, not one held extreme",
+      "You check bolted lugs and breaker contacts, where 1 mΩ resolution on a 50 Ω range shows what 0.1 Ω can't",
+      "You verify drift on controls or references, where 50,000 counts and 0.025% basic DC accuracy pay off",
+      "Your work is mostly indoors, so a published IP or drop rating matters less than resolution",
     ],
   },
   extraSpecs: [
@@ -194,7 +196,6 @@ const comparison: ProductComparisonContent = {
     { label: "Battery", a: "3 AA, about 800 h typical", b: "6 AA alkaline, 100 h minimum, 200 h in logging mode" },
     { label: "Weight", a: "698.5 g with holster", b: "870.9 g" },
     { label: "Warranty", a: "Limited lifetime", b: "Limited lifetime" },
-    { label: "OhmSavvy status", a: "Desk research against Fluke's specs", b: "Desk research against Fluke's specs" },
   ],
   differences: [
     "Logging is the real split: the 87V MAX has no on-screen trend graph or logging memory, only Min/Max/Avg and a 250 µs Peak Min/Max catch. The 289's TrendCapture logs a session and graphs it on the meter, with zoom to 14x.",
@@ -204,7 +205,7 @@ const comparison: ProductComparisonContent = {
     "The 289 shows far more resolution, 50,000 counts against the MAX's 6,000 (19,999 in high-resolution mode), and about ten times tighter basic DC accuracy.",
     "Only the 289 has a dedicated low-ohm range (50 Ω at 1 mΩ) and a wider temperature span (to 1350 °C instead of 1090 °C).",
     "Fluke's own 289 product page states two different logging-memory figures - 15,000 readings in the specifications and 10,000 events in the features text - a discrepancy we flag rather than pick a side on.",
-    "Both carry the same CAT IV 600V / CAT III 1000V rating, though the 289's current product page doesn't restate it - we took that figure from Fluke's 287/289 Users Manual instead.",
+    "Both carry the same CAT IV 600V / CAT III 1000V rating, though for the 289 that figure comes from its 287/289 Users Manual because the current product page leaves it out.",
   ],
   sections: (
     <>
@@ -336,63 +337,98 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Who should buy or skip each meter</h2>
-        <InfoCards
-          items={[
-            { label: "Buy the 87V MAX", desc: "Field techs and electricians who need a tough, fast meter and don't need it to log anything." },
-            { label: "Skip the 87V MAX", desc: "If you need unattended logging or a graphed trend - it has neither." },
-            { label: "Buy the 289", desc: "Maintenance and controls techs documenting trends, resistance checks or calibration-grade accuracy." },
-            { label: "Skip the 289", desc: "If your site is rough on gear; Fluke states no IP or drop rating for it." },
-            { label: "Residential only", desc: "Neither - a CAT III 600V meter like the Fluke 117 covers homes for far less." },
-            { label: "Need both toughness and logging", desc: "No single Fluke under this price does both; see chooseNeitherIf below." },
-          ]}
-        />
+        <h2 className="text-2xl font-semibold mb-4">Three jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. A pump that trips sometime overnight</h3>
+        <p className="text-muted leading-7 mb-4">
+          The fault never happens while you&apos;re there. Clip the 289 across the supply at the end of the day,
+          start a TrendCapture session, and the real-time clock stamps each sag when it happens. Power is the
+          planning question: Fluke rates the 289 at 200 h in logging mode, which is 200 / 24 ≈ 8 days of
+          continuous recording on one set of six AA cells. The 87V MAX can hold the lowest and highest reading in
+          Min/Max/Avg, but it can&apos;t tell you when either occurred or what the voltage did in between. This job
+          belongs to the 289.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">2. Checking a bolted lug on a feeder (de-energized)</h3>
+        <p className="text-muted leading-7 mb-4">
+          A bolted joint in good condition normally measures in the milliohm range or below. Take an illustrative reading of 0.012 Ω. The
+          87V MAX&apos;s resistance function resolves 0.1 Ω, so it shows 0.0 Ω and you learn nothing. The
+          289&apos;s 50 Ω low-ohm range resolves 1 mΩ and drives a 10 mA source current, so the meter sees
+          10 mA × 0.012 Ω = 0.12 mV across the joint and shows 0.012 Ω, after REL mode has zeroed out the test
+          leads. Compare it against the same joint on the other phases: an outlier is the one to clean and
+          re-torque. Our{" "}
+          <Link href="/multimeters/best-multimeters-for-measuring-low-resistance" className={link}>
+            low-resistance meter guide
+          </Link>{" "}
+          covers the four-wire options for even smaller values.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">3. A week of outdoor lift-station calls in the rain</h3>
+        <p className="text-muted leading-7 mb-4">
+          Here the measurements are ordinary (line voltage, motor-lead continuity, a control fuse), and the
+          environment is the problem. The 87V MAX is IP67 and drop-tested to 4 m, and its 800 h battery rating means
+          about 100 working days at 8 hours a day before a change. Fluke publishes no IP or drop figure for the 289,
+          and its 100 h minimum on six AA cells covers about 100 / 8 ≈ 12 working days. Buy
+          the MAX for this one.
+        </p>
       </section>
-
-      <Callout title="Same rating, same precautions on either meter">
-        CAT IV 600V / CAT III 1000V covers the service entrance and meter base on both meters, but a rating isn&apos;t
-        a substitute for PPE, lockout/tagout, or proving a meter on a known live source before and after you check a
-        circuit is dead. Logging the 289 unattended on an energized circuit doesn&apos;t remove the need to isolate
-        and verify before you connect or disconnect leads.
-      </Callout>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">How we checked this</h2>
+        <h2 className="text-2xl font-semibold mb-4">Buyer profiles for this pair</h2>
         <p className="text-muted leading-7 mb-4">
-          Every figure above comes from Fluke&apos;s own product pages and, for the 289&apos;s CAT rating, its
-          287/289 Users Manual, cited in the comment block at the top of this page&apos;s source file. OhmSavvy
-          hasn&apos;t bought or bench-tested either meter, so neither carries our Hands-on Tested badge - both
-          columns are desk research against the manufacturer&apos;s documentation, not a measurement we made
-          ourselves.
+          <strong>Municipal water or wastewater electrician:</strong> the 87V MAX. Wet pits, ladders and outdoor
+          panels are where IP67 and a 4 m drop rating are worth more than extra counts.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Plant reliability or power-quality tech:</strong> the 289. Unattended TrendCapture sessions and
+          milliohm joint checks are routine for you, and the work happens mostly indoors.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Controls tech who calibrates as well as troubleshoots:</strong> the 289, for 0.025% basic DC
+          accuracy and 50,000 counts when you trim a setpoint or watch a reference drift.
         </p>
         <p className="text-muted leading-7">
-          We also couldn&apos;t directly re-verify either Amazon listing today: fetching both product pages returned
-          an HTTP error, and a web search for each ASIN surfaced third-party retailers and a matching UPC rather than
-          an amazon.com result. Both ASINs already carry this site&apos;s own Amazon-buyable verification from the
-          past month in our multimeter catalog, which is what this page relies on. If toughness without logging is
-          the deciding factor, our{" "}
-          <Link href="/multimeters/fluke-28-ii-vs-fluke-87v-max" className={link}>
-            Fluke 28 II vs Fluke 87V MAX
+          <strong>Service contractor with one meter for everything:</strong> usually the 87V MAX, then a separate
+          logger when a job calls for one, because a dropped or flooded 289 has no published rating to fall back on.
+          If the extra resolution and logging matter more to you than toughness, the{" "}
+          <Link href="/multimeters/fluke-289-review" className={link}>
+            Fluke 289 review
           </Link>{" "}
-          comparison looks at another sealed, drop-rated option.
+          goes deeper on what it does.
         </p>
       </section>
+
+      <Callout title="Unattended logging on live gear">
+        Leaving a 289 clipped to an energized circuit overnight means its leads stay on live terminals with nobody
+        watching. Attach and remove them only with the circuit isolated where you can, use leads and clips rated for
+        the CAT IV 600V / CAT III 1000V category both meters share, route them so a panel door can&apos;t pinch them,
+        and label the panel so nobody else disturbs the setup. The 87V MAX&apos;s sealing protects the meter, not you:
+        a wet hand on a probe is still a wet hand. If the circuit is a service entrance, bring in a qualified
+        electrician.
+      </Callout>
+
+      <p className="text-muted leading-7">
+        Both meters are desk research: OhmSavvy hasn&apos;t bench-tested either, and every figure here is from Fluke,
+        with the 289&apos;s CAT rating taken from its 287/289 Users Manual because the current product page omits it.
+        For another sealed, drop-rated option, see{" "}
+        <Link href="/multimeters/fluke-28-ii-vs-fluke-87v-max" className={link}>
+          Fluke 28 II vs Fluke 87V MAX
+        </Link>
+        .
+      </p>
     </>
   ),
   chooseNeitherIf:
     "You need both IP67 ruggedness and on-screen session logging in the same handheld, and no current Fluke model under this price combines them - the sealed, drop-rated meters (87V MAX, 28 II) skip logging, and the loggers (289, 287, 1587 FC) don't publish an IP or drop rating. If you genuinely need both, plan on a rugged field meter for daily use plus a separate clamp-on logger or power-quality recorder for the sessions that need a graph.",
   bottomLine:
-    "Buy the Fluke 87V MAX if your work is live, hands-on troubleshooting in rough conditions: the same CAT IV 600V protection, a fast analog-style bar graph, IP67 sealing, a 4 m drop rating and about 800 hours per set of batteries, with no logging to speak of. Buy the Fluke 289 if you need to record and graph what a circuit does while you're not watching, check milliohm-level contacts, or want 50,000 counts and tighter basic accuracy. It's the documentation and precision meter, not a tougher 87V.",
+    "For outdoor, wet or drop-prone work, the 87V MAX is the safer buy: IP67, a 4 m drop rating and about 800 hours per set of AA cells, with Min/Max/Avg and peak capture covering what you see in person. For faults that happen when nobody is watching, milliohm joint checks or calibration-grade readings, the 289's TrendCapture, 1 mΩ low-ohm range and 50,000 counts are worth its shorter battery life and missing ruggedness rating.",
   faqs: [
     {
-      question: "What is the main difference between the Fluke 87V MAX and the Fluke 289?",
+      question: "How long can the Fluke 289 log on one set of batteries?",
       answer:
-        "Toughness versus logging. The 87V MAX is IP67 sealed, drop-tested to 4 m, and runs about 800 hours on three AA batteries, but its recording is limited to Min/Max/Avg and a 250 µs Peak Min/Max catch - Fluke lists no on-screen logging or trend graph for it. The 289 has no published IP or drop rating but adds TrendCapture, which graphs a logged session on the meter with up to 14x zoom, plus 50,000 counts and a dedicated low-ohm range.",
+        "Fluke rates the 289 at 200 hours in logging mode on six AA alkaline cells, or at least 100 hours in normal use. Continuous logging at that rating is roughly eight days. Fluke's page states memory two ways, up to 15,000 readings in the specifications and up to 10,000 events in the feature text, so plan long sessions around the smaller figure.",
     },
     {
-      question: "Does the Fluke 87V MAX have TrendCapture or any data logging?",
+      question: "Can the Fluke 87V MAX record readings to look at later?",
       answer:
-        "Not according to Fluke's current 87V MAX product page, which lists Min/Max/Avg recording and 250 µs Peak Min/Max capture but no TrendCapture, logging memory, or real-time clock. If you need to leave a meter connected and review a graphed trend afterward, that is the Fluke 289's job, not the 87V MAX's.",
+        "Only as held values. Fluke lists Min/Max/Avg recording and 250 µs Peak Min/Max capture on the 87V MAX, which keep the extremes of a session on screen, but nothing that stores, plots or timestamps a session. You'll know the lowest voltage reached, not when it happened. For a timestamped graph, the 289's TrendCapture is the tool.",
     },
     {
       question: "Is the Fluke 289 as rugged as the Fluke 87V MAX?",
@@ -405,9 +441,14 @@ const comparison: ProductComparisonContent = {
         "The 289 on paper: Fluke lists 0.025% basic DC accuracy for the 289 against ±(0.05% + 1) for the 87V MAX, and the 289 displays up to 50,000 counts against the MAX's 19,999 in high-resolution mode. For everyday troubleshooting both are far tighter than the job needs; the gap matters most for calibration-adjacent work or spotting slow drift.",
     },
     {
-      question: "Can I get both the 87V MAX's ruggedness and the 289's logging in one meter?",
+      question: "Which is better for testing large capacitors, the 87V MAX or the 289?",
       answer:
-        "Not from Fluke's current lineup, based on the specifications in this comparison. The sealed, drop-rated meters (87V MAX, 28 II) don't publish logging or trend-graph features, and the logging meters (289, 287, 1587 FC) don't publish an IP or drop rating. If you need both regularly, expect to carry a rugged field meter alongside a separate logger rather than one meter that does everything.",
+        "The 289 reaches further. Fluke lists capacitance to 100 mF on the 289 against 9,999 µF on the 87V MAX, about ten times higher, which matters for large filter banks and supercapacitors. For motor-run capacitors and most power-supply electrolytics, both ranges are ample, and the MAX's ±(1% + 2) is close to the 289's 1.0% basic figure.",
+    },
+    {
+      question: "Does the 87V MAX's 20 kHz AC bandwidth matter compared with the 289's 100 kHz?",
+      answer:
+        "For mains, motor and drive work, rarely: 50/60 Hz fundamentals and their low-order harmonics sit well inside 20 kHz, and the MAX's low-pass filter is there to strip drive switching noise anyway. The 289's 100 kHz bandwidth helps on audio, higher-frequency inverters or electronics benches, where AC components above 20 kHz would otherwise be under-read.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

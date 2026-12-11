@@ -1,6 +1,6 @@
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, KeyIdea, SamplingChart } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -11,6 +11,9 @@ import { buildMetadata } from "@/lib/metadata";
 // Hantek 6022BE: 1 MΩ / 25 pF, DC coupling, 20 mV–5 V/div, rising/falling edge trigger (Auto/Normal/Single),
 // X-Y mode, FFT and +, −, ×, ÷ math, cursors, 205 × 120 × 35 mm, Windows software (Win10/8/7/NT/XP/Vista listed),
 // memory not clearly assigned to this model per https://hantek.com/products/detail/31 (checked 2026-10-24).
+// Hantek 6022BE timebase 4 ns to 5 ks, 23 measurement functions and pass/fail, SDK with LabVIEW/VB/VC examples, no
+// protocol decoding stated, per the same Hantek page as cited on hantek-6022be-vs-hantek-1008c (checked 2026-11-07).
+// Rise-time figures on this page use the standard approximation t_r ≈ 0.35 / bandwidth; they are derived, not maker specs.
 
 const path = "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be";
 const fnirsi = picks.find((p) => p.name === "FNIRSI DSO152")!;
@@ -31,27 +34,28 @@ const comparison: ProductComparisonContent = {
   heading: "FNIRSI DSO152 vs Hantek 6022BE",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "FNIRSI DSO152 vs Hantek 6022BE pits two of the cheapest ways to own an oscilloscope against each other, and they solve the problem in opposite ways. The DSO152 is a complete pocket instrument: one channel, 200kHz, 2.5 MSa/s, a 2.8-inch screen and a battery. The 6022BE has no screen or battery at all: it is a two-channel, 20 MHz, 48 MS/s box that draws power from a Windows PC over USB and shows its traces in Hantek's software.",
+    "Buy the Hantek 6022BE if your first scope will live beside a Windows laptop and you want to see two signals at once; buy the FNIRSI DSO152 if you want a scope that works on its own, in a pocket, on battery. The deciding question isn't bandwidth so much as where the trace appears: on the DSO152's own 2.8-inch screen, or in Hantek's software on your PC.",
   a: {
     pick: fnirsi,
     reviewHref: "/oscilloscopes/fnirsi-dso152-review",
     imageAlt: "FNIRSI DSO152 pocket digital oscilloscope",
     chooseIf: [
-      "You want to measure away from a computer, on battery, with the waveform on the device itself",
-      "You need AC coupling to look at ripple or a small signal riding on a DC level",
-      "You use a Mac, Linux or a tablet rather than a Windows PC",
-      "Your signals stay in the audio range or slower",
+      "Your bench is a car seat, a garage shelf or a loft hatch with no laptop in reach",
+      "You plan to look at the ripple on wall adapters and battery packs, where its AC coupling strips off the DC",
+      "Your computer is a Mac, a Chromebook or a Linux box, none of which Hantek lists for the 6022BE",
+      "You want a 100 g tool that is ready the moment you press the power button",
     ],
   },
   b: {
     pick: hantek,
     imageAlt: "Hantek 6022BE two-channel USB PC oscilloscope",
     chooseIf: [
-      "You always work next to a Windows laptop and want two channels for the lowest outlay",
-      "You need to compare two signals, such as an input and an output or a clock and its data",
-      "Your signals run into the hundreds of kHz or low MHz, past the DSO152's ceiling",
-      "You want X-Y mode, FFT and math on a big screen",
+      "You learn electronics at a Windows desk and want the trace on a full-size laptop display",
+      "You want to watch a microcontroller's TX and RX lines, or an input and an output, at the same moment",
+      "Your projects reach a few MHz, such as a 1 MHz crystal or a 400kHz I2C bus",
+      "You like to script or log measurements, using Hantek's SDK with LabVIEW, VB and VC examples",
     ],
   },
   extraSpecs: [
@@ -59,265 +63,204 @@ const comparison: ProductComparisonContent = {
     { label: "Power", a: "1000mAh battery, about 4 hours; USB-C charging", b: "USB 2.0 bus power from the PC" },
     { label: "Input coupling", a: "AC/DC", b: "DC only" },
     { label: "Vertical range", a: "10mV/div to 20V/div", b: "20 mV/div to 5 V/div" },
+    { label: "Timebase", a: "10µs/div to 50s/div", b: "4 ns to 5 ks (per Hantek)" },
     { label: "Trigger modes", a: "Auto, Normal, Single", b: "Auto, Normal, Single; rising or falling edge" },
+    { label: "Maximum input", a: "±40V with x1, ±400V with x10", b: "Diode-clamp protection; no voltage figure stated" },
     { label: "Size", a: "99 × 68.3 × 19.5 mm, 100 g", b: "205 × 120 × 35 mm (weight not stated by Hantek)" },
-    { label: "Comfortable signal range (3–5× rule)", a: "Up to roughly 40–65kHz", b: "Up to roughly 4–7 MHz" },
+    { label: "Approximate rise time (0.35 ÷ bandwidth)", a: "About 1.75 µs", b: "About 17.5 ns" },
   ],
   differences: [
-    "Screen and power: the DSO152 has its own 2.8-inch display and a battery rated for about 4 hours; the 6022BE has neither and runs only when plugged into a computer.",
-    "Bandwidth: 20 MHz on the Hantek against 200kHz on the FNIRSI, 100 times higher.",
-    "Sample rate: 48 MS/s maximum on the 6022BE against 2.5 MSa/s, about 19 times faster. Hantek doesn't state the rate per channel with both channels running.",
-    "Channels: two on the Hantek, one on the FNIRSI.",
-    "Coupling: FNIRSI lists AC and DC coupling; Hantek lists DC coupling only for the 6022BE.",
-    "Software: Hantek lists Windows versions only, so the 6022BE needs a Windows PC. The DSO152 needs nothing else to show a trace.",
-    "Analysis: Hantek lists X-Y mode, FFT, add/subtract/multiply/divide math and cursors for the 6022BE.",
-    "Neither carries our Hands-on Tested badge; both assessments are desk research from the makers' published specs.",
+    "Where the trace appears: the DSO152 has a 2.8-inch, 320 × 240 screen and a 1000mAh battery rated for about 4 hours; the 6022BE has no screen or battery and shows its traces in Hantek's Windows software.",
+    "Bandwidth: 20 MHz against 200kHz, a factor of 100. That puts the 6022BE's approximate rise time near 17.5 ns and the DSO152's near 1.75 µs.",
+    "Sample rate: 48 MS/s maximum against 2.5 MSa/s, about 19 times more. Hantek doesn't give a figure for both channels running together.",
+    "Channels: two on the 6022BE, one on the DSO152, so only the Hantek can show timing between two signals.",
+    "Coupling and sensitivity: the DSO152 has AC and DC coupling and goes down to 10mV/div; the 6022BE is DC-coupled only and starts at 20 mV/div.",
+    "Software tools: Hantek lists X-Y mode, FFT, four-function math, cursors, 23 automatic measurements and pass/fail for the 6022BE. Neither maker lists protocol decoding.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">The numbers that decide this pair</h2>
         <p className="text-muted leading-7 mb-4">
-          On speed the 6022BE is ahead by one to two orders of magnitude, so the first two charts use a log scale. The
-          other two show what you trade for that speed: a box twice as long that must stay tethered to a computer, and
-          a sample rate that sits unusually close to its own bandwidth.
+          Bandwidth and sample rate tell you which signals each scope can follow. Rise time, worked out from bandwidth
+          with the usual 0.35 rule, tells you how sharp an edge can look on screen: no scope draws a step faster than its
+          own front end allows. All three gaps are wide enough that a log scale is the only fair way to draw them.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth at the −3 dB point, log scale: 20 MHz is 100 times 200kHz.</>}>
+          <Figure caption={<>Fastest edge each front end can draw (0.35 ÷ bandwidth), log scale. Lower is better: the 6022BE resolves edges about 100 times sharper.</>}>
             <BarChart
               log
               items={[
-                { label: "Hantek 6022BE", value: 20_000_000, display: "20 MHz", highlight: true },
-                { label: "FNIRSI DSO152", value: 200_000, display: "200kHz" },
+                { label: "FNIRSI DSO152", value: 1750, display: "≈1.75 µs" },
+                { label: "Hantek 6022BE", value: 17.5, display: "≈17.5 ns", highlight: true },
               ]}
             />
           </Figure>
-          <Figure caption={<>Maximum sample rate, log scale. Hantek gives 48 MS/s as a maximum without a two-channel figure.</>}>
+          <Figure caption={<>Samples landing inside one 115200-baud UART bit (8.68 µs), log scale, at each scope&apos;s top sample rate.</>}>
             <BarChart
               log
               items={[
-                { label: "Hantek 6022BE", value: 48_000_000, display: "48 MS/s", highlight: true },
-                { label: "FNIRSI DSO152", value: 2_500_000, display: "2.5 MSa/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Samples per cycle at each scope&apos;s rated bandwidth (sample rate ÷ bandwidth). The Hantek sits just above the Nyquist floor of 2.</>}>
-            <BarChart
-              items={[
-                { label: "FNIRSI DSO152", value: 12.5, display: "12.5 per cycle", highlight: true },
-                { label: "Hantek 6022BE", value: 2.4, display: "2.4 per cycle" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Longest dimension per each maker: the DSO152 is less than half the length of the 6022BE, and the 6022BE also needs a laptop.</>}>
-            <BarChart
-              items={[
-                { label: "Hantek 6022BE", value: 205, display: "205 mm" },
-                { label: "FNIRSI DSO152", value: 99, display: "99 mm", highlight: true },
+                { label: "Hantek 6022BE", value: 417, display: "≈417 samples", highlight: true },
+                { label: "FNIRSI DSO152", value: 21.7, display: "≈21.7 samples" },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The third chart is the one that changes how you should read the 6022BE&apos;s headline. At 48 MS/s it takes
-          2.4 samples per cycle of a 20 MHz sine, barely past the theoretical minimum, so the trace at that frequency is
-          mostly reconstruction. For a waveform whose shape you can trust without heavy interpolation, ten or so samples
-          per cycle is a common working target, which puts the 6022BE&apos;s practical ceiling near 5 MHz on one channel,
-          and possibly lower with both on since Hantek doesn&apos;t give that figure. That still leaves it about 100
-          times above the DSO152 in usable range. See{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
+          The second chart holds a surprise. Twenty-odd samples per bit is plenty to read a serial byte by eye, so the
+          DSO152 can display a 115200-baud UART line even though its 200kHz bandwidth softens every edge into a slope of
+          roughly 1.75 µs, about a fifth of the bit width. The 6022BE draws the same line with crisp edges and, more
+          usefully, can show TX and RX together. Where the DSO152 runs out is anything faster: a 1 MHz clock has a
+          1 µs period, shorter than its own rise time. For the theory behind these sums, see{" "}
+          <Link href="/oscilloscopes/oscilloscope-sample-rate-explained" className={link}>
+            oscilloscope sample rate explained
           </Link>{" "}
-          for the sampling side and{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            what oscilloscope bandwidth means
-          </Link>{" "}
-          for the −3 dB side.
+          and{" "}
+          <Link href="/oscilloscopes/how-to-measure-rise-time-with-oscilloscope-cursors" className={link}>
+            measuring rise time with cursors
+          </Link>
+          .
         </p>
-        <div className="grid sm:grid-cols-2 gap-4 mt-4">
-          <Figure caption={<>About 10 samples per cycle: the joined dots follow the real sine closely. Illustration.</>}>
-            <SamplingChart cycles={2} samples={20} label="Ten samples per cycle tracing a sine wave" />
-          </Figure>
-          <Figure caption={<>About 2.4 samples per cycle, the 6022BE at 20 MHz: the dots still mark the frequency but not the shape. Illustration.</>}>
-            <SamplingChart cycles={5} samples={12} label="About 2.4 samples per cycle on a sine wave" />
-          </Figure>
-        </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three first-week jobs, worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Is this 9 V wall adapter noisy?</h3>
+        <p className="text-muted leading-7 mb-4">
+          Say the adapter carries about 80 mV of ripple at 120 Hz (illustrative figures for a cheap unregulated supply).
+          On the DSO152, switch to AC coupling, set 10mV/div or 20mV/div and a few milliseconds per division: the 9 V
+          disappears and two or three ripple cycles fill the screen. On the 6022BE, which is DC-coupled only, the 9 V
+          stays in the trace. At its most sensitive 20 mV/div that is 9 ÷ 0.02 = 450 divisions above zero, so you must
+          zoom out until the 80 mV ripple is a thin smear, or add a blocking capacitor in series with the probe.{" "}
+          <strong>Winner: DSO152.</strong> The full method is in{" "}
+          <Link href="/oscilloscopes/how-to-measure-ripple-voltage-with-an-oscilloscope" className={link}>
+            how to measure ripple voltage
+          </Link>
+          .
+        </p>
+        <h3 className="text-lg font-semibold mb-2">2. Why won&apos;t my Arduino talk to this sensor?</h3>
+        <p className="text-muted leading-7 mb-4">
+          Serial faults are about two lines and their timing. With the 6022BE, put channel 1 on TX and channel 2 on
+          RX, trigger on the falling start bit and you can see whether the sensor answers at all, and how long it waits.
+          At 9600 baud each bit lasts about 104 µs; at 115200 baud about 8.68 µs. Both are easy for 48 MS/s. The DSO152
+          can check that TX is toggling and at roughly the right baud rate, but with one channel it can&apos;t show the
+          reply against the request. <strong>Winner: 6022BE.</strong> See{" "}
+          <Link href="/oscilloscopes/how-to-use-an-oscilloscope-to-diagnose-a-uart-communication-problem" className={link}>
+            diagnosing a UART problem with a scope
+          </Link>
+          .
+        </p>
+        <h3 className="text-lg font-semibold mb-2">3. Does the crank sensor on my lawn tractor still pulse?</h3>
+        <p className="text-muted leading-7 mb-4">
+          Small-engine and car sensors switch at tens to a few thousand hertz, well inside both scopes. The job is
+          getting to the engine. The DSO152 fits in a shirt pocket at 99 × 68.3 × 19.5 mm and runs from its own battery,
+          so you clip on, crank and watch. The 6022BE needs a laptop balanced on the mower deck and a USB cable to it.{" "}
+          <strong>Winner: DSO152</strong>, unless you need to compare two sensors, in which case the Hantek&apos;s second
+          channel is worth the clutter.
+        </p>
+        <KeyIdea title="Why 20 MHz doesn't mean 20 MHz waveforms">
+          At 48 MS/s the 6022BE takes 2.4 samples per cycle of a 20 MHz sine, just above the Nyquist minimum of two.
+          That proves a signal is there but can&apos;t show its shape. With a working target of around ten samples per
+          cycle, plan on clean waveforms up to roughly 5 MHz on one channel, and treat the rest of the rated band as
+          detection only. That margin is still about 100 times the DSO152&apos;s.
+        </KeyIdea>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Buyer or job", "Pick", "One-line reason"]}
+          head={["Your situation", "Pick", "The spec that settles it"]}
           rows={[
-            ["Working in a car, on a ladder or anywhere without a laptop", "FNIRSI DSO152", "Own screen and a battery rated for about 4 hours"],
-            ["Mac or Linux user", "FNIRSI DSO152", "Hantek lists Windows software only for the 6022BE"],
-            ["Comparing an amplifier's input and output", "Hantek 6022BE", "Two channels; the DSO152 has one"],
-            ["Looking at a 1 MHz crystal or a 500kHz switching node", "Hantek 6022BE", "Inside its range; far past the DSO152's 200kHz"],
-            ["Checking ripple on a 12V or 5V rail", "FNIRSI DSO152", "AC coupling removes the DC level; the 6022BE is DC-coupled only"],
-            ["Plotting a Lissajous figure or phase between two signals", "Hantek 6022BE", "Hantek lists X-Y mode; it needs two channels"],
-            ["Saving traces for a report or a forum question", "Hantek 6022BE", "The waveform is already on the computer, ready to capture"],
+            ["Repairing guitar pedals or small audio amps at a desk", "Hantek 6022BE", "Two channels show input against output"],
+            ["Keeping a scope in the car's glovebox", "FNIRSI DSO152", "100 g, own screen, about 4 hours of battery"],
+            ["Learning on a MacBook", "FNIRSI DSO152", "Hantek lists Windows versions only"],
+            ["Checking a 16 MHz or 1 MHz clock on a dev board", "Hantek 6022BE", "1 MHz is clean; 16 MHz is detection only. The DSO152 can't follow either"],
+            ["Hunting noise on a battery pack or USB charger", "FNIRSI DSO152", "AC coupling and 10mV/div"],
+            ["Drawing a Lissajous figure in a physics class", "Hantek 6022BE", "X-Y mode needs two inputs"],
+            ["Logging a slow sensor overnight", "Hantek 6022BE", "Timebase to 5 ks per Hantek, with the PC doing the storage"],
           ]}
         />
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
+        <h2 className="text-2xl font-semibold mb-4">What each one will frustrate you with</h2>
         <p className="text-muted leading-7 mb-4">
-          A scope&apos;s bandwidth rating is the frequency where a sine wave shows about 30% smaller than it really is.
-          The rule of thumb is to buy three to five times the highest frequency you care about, and more for square
-          waves, because their sharp edges contain harmonics well above the fundamental.
+          <strong>DSO152:</strong> the screen is 320 × 240 pixels, so reading fine detail means changing the scale rather
+          than squinting. Its fastest timebase is 10µs/div, which limits how far you can stretch a short pulse. One input
+          also means every timing question, such as &quot;does the output follow the input?&quot;, becomes guesswork.
         </p>
-        <h3 className="text-lg font-semibold mb-2">FNIRSI DSO152: slow signals, anywhere</h3>
         <p className="text-muted leading-7 mb-4">
-          Its 200kHz front end is comfortable up to roughly 40–65kHz. That includes everything a person can hear, the
-          output of temperature, light and pressure sensors, servo pulses, LED dimming PWM and the ripple on a linear
-          power supply. AC coupling is the quiet advantage here: switch it on and a 12V rail&apos;s DC disappears,
-          leaving only the ripple, which at 10mV/div can be scaled to fill the 2.8-inch screen. The limits are speed and
-          count. A 100kHz I2C clock is already past its comfortable range, and anything at megahertz rates will be
-          rounded or missed. One channel means no timing between two events, and with 10µs/div as its fastest
-          timebase, the shortest pulses it can spread across the screen are tens of microseconds long.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">Hantek 6022BE: faster and two-channel, but tethered</h3>
-        <p className="text-muted leading-7 mb-4">
-          By the bandwidth rule the 6022BE suits signals up to roughly 4–7 MHz, and the sample-rate limit above puts the
-          sensible ceiling for waveform shape near the bottom of that band. That still covers a 9600-baud or 115200-baud
-          UART line, a 100kHz or 400kHz I2C bus, an Arduino&apos;s PWM outputs and many switching regulators. Two
-          channels let you trigger on one signal and watch another, and Hantek&apos;s X-Y mode and FFT run on a laptop
-          screen far larger than any pocket scope&apos;s. The catches are practical. It is DC-coupled only, so a small
-          ripple on a large DC rail is hard to examine at a sensitive setting; its most sensitive range is 20 mV/div,
-          against 10mV/div on the FNIRSI; and Hantek doesn&apos;t clearly state its memory depth. It also does nothing
-          without a Windows computer beside it.
-        </p>
-        <div className="mt-4">
-          <KeyIdea title="Why DC-only coupling matters for ripple">
-            Suppose a 12V supply carries 50 mV of ripple. To see that ripple in detail you want something like 20 mV/div,
-            but at that setting a DC-coupled trace sits 600 divisions above the center line, far off screen, unless the
-            scope can offset it back. AC coupling blocks the 12V and centers the ripple automatically. FNIRSI lists AC
-            coupling for the DSO152; Hantek lists only DC for the 6022BE and doesn&apos;t quantify its offset range, so
-            plan on a blocking capacitor or a different scope if ripple is a regular job.
-          </KeyIdea>
-        </div>
-        <div className="mt-4">
-          <Callout title="USB scopes and ground">
-            Hantek doesn&apos;t list USB isolation for the 6022BE, so treat its probe ground clips as connected to your
-            computer&apos;s ground, and through a desktop PC or a grounded laptop charger, to mains earth. Clipping that
-            ground to a non-earthed or live point can short it through the scope and the computer. The DSO152 running on its battery,
-            with the charging cable unplugged, isn&apos;t tied to earth, but FNIRSI&apos;s ±400V figure (with a x10 probe) is a measuring range rather than
-            a safety category. For mains circuits, use a differential probe or a properly rated isolated instrument with
-            either one.
-          </Callout>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Pocket screen or laptop screen</h2>
-        <p className="text-muted leading-7 mb-4">
-          The bigger question behind this pair is where you look at the waveform. The DSO152 puts a 320 × 240 picture in
-          your hand: small, but always on, ready after one press of AUTO and usable in a car&apos;s footwell or behind a
-          cabinet. The 6022BE borrows your laptop&apos;s display, which gives far more room for two traces, cursors and an
-          FFT, and makes screenshots trivial. In return you carry a 205 × 120 × 35 mm box, two probes and a laptop, and
-          you need a free USB port.
+          <strong>6022BE:</strong> it is only as portable as your laptop, and it depends on Hantek&apos;s Windows
+          software continuing to run on your machine. Hantek doesn&apos;t clearly assign a memory depth to this model,
+          so long captures at high sample rates are an unknown. And because it is DC-coupled only, small signals sitting
+          on a large DC level need extra work, as job 1 showed.
         </p>
         <p className="text-muted leading-7">
-          For a learner, both are low-stakes ways to start. Buy the DSO152 if you want to grab it and look; buy the
-          6022BE if you already sit at a Windows laptop and want two channels and a hundred times the bandwidth. Other
-          PC-scope options are compared on{" "}
-          <Link href="/oscilloscopes/owon-vds1022i-vs-hantek-6022be" className={link}>
-            OWON VDS1022I vs Hantek 6022BE
+          If both sets of limits sound like deal-breakers, the next step up is a standalone two-channel bench scope:{" "}
+          <Link href="/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" className={link}>
+            Hantek 6022BE vs Hantek DSO2D10
           </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/picoscope-2206b-vs-hantek-6022be" className={link}>
-            PicoScope 2206B vs Hantek 6022BE
-          </Link>
-          , and a 3-in-1 handheld on{" "}
-          <Link href="/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" className={link}>
-            OWON HDS2202S vs FNIRSI DSO152
-          </Link>
-          . If neither is enough, the{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" className={link}>
-            Rigol DS1054Z vs Hantek 6022BE
+          covers that jump from the PC side, and{" "}
+          <Link href="/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" className={link}>
+            FNIRSI DSO152 vs Hantek DSO2D10
           </Link>{" "}
-          page covers the step to a bench scope, and the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            buying guide
-          </Link>{" "}
-          explains each spec.
+          from the pocket side.
         </p>
+        <div className="mt-4">
+          <Callout title="Your laptop becomes part of the ground path">
+            With the 6022BE, the probe&apos;s ground clip connects through the USB cable to your laptop, and from there to
+            mains earth whenever the charger has an earth pin or the PC is a desktop. Hantek lists diode-clamp input
+            protection but no voltage rating, and no USB isolation. Keep it on low-voltage circuits, run the laptop on
+            battery when you can, and never clip ground onto anything mains-connected. The DSO152 on battery floats, but
+            FNIRSI&apos;s ±400V (x10) figure is an input range, not a safety rating. More in{" "}
+            <Link href="/oscilloscopes/how-to-connect-an-oscilloscope-probe-correctly" className={link}>
+              connecting a probe correctly
+            </Link>
+            .
+          </Callout>
+        </div>
       </section>
     </>
   ),
   bottomLine:
-    "If you work at a Windows laptop and your signals go beyond audio, the Hantek 6022BE gives two channels and 100 times the bandwidth for very little money, though it is DC-coupled only and useless away from the computer. The FNIRSI DSO152 is the better pick if you want a self-contained, battery-powered scope with AC coupling, use a Mac or Linux machine, or mostly look at slow signals.",
+    "For a learner who sits at a Windows laptop, the Hantek 6022BE is the more capable instrument: two channels, 100 times the bandwidth and the PC's big screen, as long as you accept DC-only inputs and a tether. The FNIRSI DSO152 wins wherever the work moves away from a desk or onto a non-Windows computer, and for supply ripple thanks to AC coupling.",
   faqs: [
     {
-      question: "Does the Hantek 6022BE work without a computer?",
+      question: "Can the FNIRSI DSO152 read a 115200-baud serial signal?",
       answer:
-        "No. The 6022BE has no screen, controls or battery. It draws power over USB 2.0 and shows its traces in Hantek's software, which Hantek lists for Windows versions only. The FNIRSI DSO152 is the self-contained option of these two: it has a 2.8-inch screen and a 1000mAh battery rated for about 4 hours.",
+        "It can show it. A 115200-baud bit lasts about 8.68 µs, and at 2.5 MSa/s the DSO152 takes about 21 samples per bit, enough to read ones and zeros by eye. Edges will look sloped because its 200kHz bandwidth gives a rise time near 1.75 µs. It can't decode the bytes, and with one channel it can't show TX and RX together.",
     },
     {
-      question: "Can I use the Hantek 6022BE on a Mac?",
+      question: "Does the Hantek 6022BE need drivers or special software?",
       answer:
-        "Hantek lists Windows 10, 8, 7, NT, XP and Vista for the 6022BE and no macOS or Linux software, so plan on a Windows PC. If you only have a Mac, a tablet or no computer at the bench, the FNIRSI DSO152 needs nothing else to display a waveform.",
+        "Yes. The 6022BE has no controls of its own, so everything runs through Hantek's PC software and driver, which Hantek lists for Windows 10, 8, 7, NT, XP and Vista. Hantek also offers an SDK with LabVIEW, VB and VC examples for people who want to write their own capture programs. The DSO152 needs no software at all.",
     },
     {
-      question: "Is 48 MS/s enough for a 20 MHz scope?",
+      question: "Can I see a 16 MHz Arduino clock on either scope?",
       answer:
-        "It is enough to detect a 20 MHz signal but not to draw its shape well. 48 MS/s gives 2.4 samples per cycle at 20 MHz, just above the Nyquist minimum of 2. Aiming for about ten samples per cycle puts the 6022BE's realistic limit for waveform shape near 5 MHz, still far beyond the DSO152's 200kHz.",
+        "Only as a rough presence check, and only on the 6022BE. At 48 MS/s it gets three samples per 16 MHz cycle, so it will confirm that something is oscillating near that frequency without showing a clean square wave. The DSO152's 200kHz bandwidth is about 80 times too low for a 16 MHz clock, so its trace would be flat or meaningless.",
     },
     {
-      question: "Which is better for checking power supply ripple?",
+      question: "How long does the DSO152 run compared with a USB scope on a laptop?",
       answer:
-        "The FNIRSI DSO152, for supplies with low-frequency ripple. FNIRSI lists AC coupling and a 10mV/div setting, so the DC level can be blocked and the ripple enlarged. Hantek lists DC coupling only for the 6022BE, which keeps the rail's DC voltage in the trace. For switching-supply ripple at hundreds of kHz, the DSO152's bandwidth is too low.",
+        "FNIRSI rates the DSO152's 1000mAh battery for about 4 hours and charges it over USB-C at 5V/1A. The 6022BE has no battery: it takes its power from the laptop's USB port, so its runtime is whatever your laptop has left, and it adds load to that battery while it runs.",
     },
     {
-      question: "Which is the better first oscilloscope for a beginner?",
+      question: "Is 10mV/div on the DSO152 more sensitive than the 6022BE?",
       answer:
-        "It depends on where you'll use it. At a Windows laptop the 6022BE teaches more, because two channels let you compare signals and 20 MHz covers typical Arduino work. Away from a computer, or on a Mac, the DSO152 is the simpler start: switch it on, press AUTO and the waveform appears on its own screen.",
+        "On paper, yes. The DSO152's most sensitive setting is 10mV/div against 20 mV/div on the 6022BE, so a small signal fills twice as many divisions. Combined with AC coupling, that makes the FNIRSI easier for millivolt-level ripple. Sensitivity isn't the same as accuracy, though: Hantek quotes ±3% DC accuracy for the 6022BE, and FNIRSI's page doesn't give an accuracy figure.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "FNIRSI DSO152 review", href: "/oscilloscopes/fnirsi-dso152-review" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
     { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
     { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
+    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
+    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
+    { label: "Best oscilloscope for Arduino projects", href: "/oscilloscopes/best-oscilloscope-for-arduino-projects" },
+    { label: "How to measure ripple voltage", href: "/oscilloscopes/how-to-measure-ripple-voltage-with-an-oscilloscope" },
+    { label: "Oscilloscope sample rate explained", href: "/oscilloscopes/oscilloscope-sample-rate-explained" },
   ],
 };
 

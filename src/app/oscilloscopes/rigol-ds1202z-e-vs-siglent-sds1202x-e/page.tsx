@@ -80,33 +80,34 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DS1202Z-E vs Siglent SDS1202X-E: Which Is Better?",
   path,
   published: "2026-10-25",
+  updated: "2026-12-11",
   intro:
-    "Both of these are 200 MHz, two-channel scopes at 1 GSa/s, which puts them head-to-head on headline bandwidth. The real differences show up underneath: Siglent documents a far faster waveform capture rate and adds CAN and LIN to its standard serial trigger and decode, while Rigol's datasheet gives deeper memory on one channel or two.",
+    "Choose the Siglent SDS1202X-E if you hunt rare glitches or work on CAN and LIN buses; choose the Rigol DS1202Z-E if you capture long single events and want the most memory. Bandwidth, channel count and screen are identical at 200 MHz, two inputs and 7 inches, so the decision rests on 100,000 against 30,000 waveforms per second versus 24 against 14 Mpts.",
   a: {
     pick: ds1202ze,
-    imageAlt: "Rigol DS1202Z-E two-channel 200 MHz oscilloscope, front panel",
+    imageAlt: "Rigol DS1202Z-E 200 MHz bench oscilloscope with two inputs",
     chooseIf: [
-      "You want the deepest documented single-channel memory for long captures",
-      "You already know Rigol's DS1000Z menu system from another model",
-      "Your captures are mostly single, longer events rather than rapid glitch-hunting",
-      "You want the widest range of DS1000Z accessories and community guides",
+      "You record one long event, such as a motor start or a supply brown-out, and zoom in afterwards",
+      "You want 24 Mpts on one channel, about 70% more than the Siglent's 14 Mpts",
+      "You already use a DS1000Z-series Rigol and want the same menus at 200 MHz",
+      "Your buses are UART, I2C and SPI, which it triggers on and decodes as standard",
     ],
   },
   b: {
     pick: sds1202xe,
-    imageAlt: "Siglent SDS1202X-E two-channel 200 MHz oscilloscope, front panel",
+    imageAlt: "Siglent SDS1202X-E 200 MHz bench oscilloscope with two inputs",
     chooseIf: [
-      "You need CAN or LIN trigger and decode, not just I2C, SPI and UART",
-      "You're hunting infrequent or intermittent glitches that need a fast capture rate",
-      "You want Siglent's well-regarded user interface",
-      "You want the option to grow into a four-channel X-E model later with a familiar UI",
+      "You hunt an intermittent glitch and want the scope blind for less of the time",
+      "You work on vehicle or industrial networks that need CAN and LIN decode",
+      "You capture bursts of short events, where 400,000 wfm/s sequence mode helps",
+      "You want a published 500 MSa/s figure per channel with both inputs on",
     ],
   },
   extraSpecs: [
     { label: "Bandwidth", a: "200MHz", b: "200MHz" },
     { label: "Channels", a: "2", b: "2" },
     { label: "Sample rate, 1 channel", a: "1 GSa/s", b: "1 GSa/s" },
-    { label: "Sample rate, 2 channels", a: "Not broken out in this Pick's sourcing", b: "500 MSa/s" },
+    { label: "Sample rate, 2 channels", a: "Not stated in our sources", b: "500 MSa/s" },
     { label: "Memory depth", a: "24 Mpts (1 ch); 12 Mpts (2 ch)", b: "14 Mpts (1 ch); 7 Mpts per channel (2 ch)" },
     { label: "Waveform capture rate", a: "Up to 30,000 wfm/s", b: "100,000 wfm/s (400,000 in sequence mode)" },
     { label: "Serial trigger", a: "RS232/UART, I2C, SPI", b: "I2C, SPI, UART, CAN, LIN (standard)" },
@@ -115,22 +116,23 @@ const comparison: ProductComparisonContent = {
     { label: "Expandability", a: "Shares DS1000Z-E platform with the 100MHz DS1102Z-E", b: "MSO/AWG/Bode/Wi-Fi options on 4-channel X-E models only" },
   ],
   differences: [
-    "Waveform capture rate: Siglent documents 100,000 wfm/s (400,000 in sequence mode) against Rigol's up to 30,000 wfm/s — more than a 3x difference, which matters for catching infrequent glitches.",
-    "Serial decode: both decode UART, I2C and SPI out of the box. Siglent adds CAN and LIN trigger and decode; Rigol's datasheet adds parallel-bus decode instead.",
-    "Memory depth: Rigol's datasheet gives 24 Mpts on one channel and 12 Mpts with both on, against Siglent's 14 Mpts and 7 Mpts per channel — an advantage for long single captures.",
-    "Both are rated 200 MHz with 1 GSa/s single-channel sampling and a 7-inch 800 × 480 display.",
-    "Siglent's four-channel X-E siblings add MSO, AWG, Bode plot and Wi-Fi options; those options don't extend to either two-channel model compared here.",
+    "Capture rate: Siglent lists 100,000 wfm/s (400,000 in sequence mode); Rigol lists up to 30,000 wfm/s, so the Siglent re-arms more than three times as often.",
+    "Memory: Rigol's datasheet gives 24 Mpts with one channel and 12 Mpts with two; Siglent gives 14 Mpts and 7 Mpts per channel.",
+    "Bus coverage: both trigger on and decode UART, I2C and SPI as standard. Siglent adds CAN and LIN; Rigol adds parallel decode.",
+    "Two-channel sample rate: Siglent publishes 500 MSa/s per channel with both on; our Rigol sources don't break that figure out.",
+    "Identical: 200 MHz bandwidth, two inputs, 1 GSa/s on one channel and a 7-inch 800 × 480 screen.",
+    "Neither takes logic channels or a generator: Siglent keeps MSO, AWG, Bode plot and Wi-Fi for its four-channel X-E models.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">The two numbers that actually differ</h2>
         <p className="text-muted leading-7 mb-4">
-          With identical headline bandwidth and single-channel sample rate, the meaningful differences are capture
-          rate, memory and serial decode — not the numbers that show up first on a spec sheet.
+          Put the spec sheets side by side and almost every line matches. Two don&apos;t, and they pull in opposite
+          directions: the Siglent redraws far more often, the Rigol stores more per capture.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Waveform capture rate: Siglent&apos;s is more than 3x faster in normal mode.</>}>
+          <Figure caption={<>Rated waveforms per second. The Siglent&apos;s normal mode is about 3.3 times the Rigol&apos;s figure.</>}>
             <BarChart
               items={[
                 { label: "SDS1202X-E, sequence mode", value: 400_000, display: "400,000 wfm/s", highlight: true },
@@ -139,31 +141,36 @@ const comparison: ProductComparisonContent = {
               ]}
             />
           </Figure>
-          <Figure caption={<>Documented memory depth: Rigol&apos;s datasheet figure is higher.</>}>
+          <Figure caption={<>Points stored per capture, one input and both inputs on.</>}>
             <BarChart
               items={[
-                { label: "DS1202Z-E", value: 24, display: "24 Mpts", highlight: true },
-                { label: "SDS1202X-E", value: 14, display: "14 Mpts" },
+                { label: "DS1202Z-E, 1 ch", value: 24, display: "24 Mpts", highlight: true },
+                { label: "SDS1202X-E, 1 ch", value: 14, display: "14 Mpts" },
+                { label: "DS1202Z-E, 2 ch", value: 12, display: "12 Mpts each" },
+                { label: "SDS1202X-E, 2 ch", value: 7, display: "7 Mpts each" },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          A faster capture rate means fewer &quot;dead time&quot; gaps between acquisitions, which raises the odds of
-          actually seeing a rare glitch the first time it happens, rather than needing to get lucky on a later
-          trigger. Deeper memory instead buys a longer single window at full sample rate for one capture. Which
-          matters more depends on whether your problem is &quot;catch the rare event&quot; or &quot;see the whole event once
-          triggered.&quot;
+          Memory turns into time once you fix a sample rate. At 1 GSa/s on one input, the Rigol&apos;s 24 Mpts hold
+          24 ms and the Siglent&apos;s 14 Mpts hold 14 ms. With both inputs on, the Siglent samples each at 500 MSa/s,
+          so its 7 Mpts per channel still cover 14 ms. Rigol doesn&apos;t publish its two-channel rate in our
+          sources, so we can&apos;t convert its 12 Mpts into a time with the same confidence. For the general idea,
+          see{" "}
+          <Link href="/oscilloscopes/oscilloscope-memory-depth-explained" className={link}>
+            oscilloscope memory depth explained
+          </Link>
+          .
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Dead time: why capture rate decides who sees the glitch</h2>
         <p className="text-muted leading-7 mb-4">
-          A digital scope doesn&apos;t watch continuously. It records a window, then spends time processing and drawing
-          it before it can arm again, and anything that happens during that gap is simply never seen. The maximum
-          capture rate tells you how short the whole cycle can get: 30,000 wfm/s works out to one acquisition every
-          33 µs or so on the Rigol, and 100,000 wfm/s to one every 10 µs on the Siglent.
+          A digital scope records a window, then processes and draws it before it can arm again, and anything that
+          happens in that gap goes unseen. The maximum capture rate sets how short the full cycle can get: about
+          one acquisition every 33 µs at 30,000 wfm/s, and one every 10 µs at 100,000 wfm/s.
         </p>
         <Figure
           caption={
@@ -178,10 +185,8 @@ const comparison: ProductComparisonContent = {
         </Figure>
         <p className="text-muted leading-7 mt-4">
           With that assumed 2 µs window, the Rigol is live for about 2 ÷ 33 ≈ 6% of the time and the Siglent for
-          about 2 ÷ 10 = 20%, so a glitch that comes and goes at random is roughly three times as likely to land in a
-          Siglent capture on any given cycle. Sequence mode pushes the Siglent to 400,000 wfm/s by recording many
-          short segments back to back and drawing them later. Neither number turns a scope into a gap-free recorder,
-          which is why techniques such as{" "}
+          about 2 ÷ 10 = 20%. A random glitch is therefore roughly three times as likely to land in a Siglent capture
+          on any cycle. Neither scope becomes a gap-free recorder, which is why{" "}
           <Link href="/oscilloscopes/how-to-use-oscilloscope-persistence-to-find-intermittent-glitches" className={link}>
             persistence
           </Link>{" "}
@@ -194,30 +199,61 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Rigol DS1202Z-E vs Siglent SDS1202X-E: which is better?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Who should pick which</h2>
+        <ul className="list-disc pl-6 space-y-2 text-muted leading-7">
+          <li>
+            <strong>An automotive or e-bike electronics tinkerer:</strong> the Siglent, for CAN and LIN trigger
+            and decode on a two-wire bus that fits its two inputs.
+          </li>
+          <li>
+            <strong>A test engineer chasing a clock glitch that appears every few minutes:</strong> the Siglent.
+            More live time per second shortens the wait.
+          </li>
+          <li>
+            <strong>A motor-control or power hobbyist recording start-up events:</strong> the Rigol. One long
+            capture at a high rate, examined afterwards, is where 24 Mpts pays off.
+          </li>
+          <li>
+            <strong>A DS1054Z or DS1102Z-E owner adding a faster second scope:</strong> the Rigol shares the
+            DS1000Z-E platform, so the menus will already be familiar.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. A body-control module that drops off the CAN bus</h3>
         <p className="text-muted leading-7 mb-4">
-          With bandwidth tied, the decision comes down to what kind of signal problem you&apos;re usually chasing and
-          whether serial decode matters to your work.
+          Probe CAN_H on channel 1 and CAN_L on channel 2, referenced to the module&apos;s ground. At a typical
+          500 kbit/s each bit lasts 2 µs, trivial for either scope&apos;s 200 MHz. On the Siglent, set a CAN trigger
+          on the module&apos;s frame ID and let decode list the frames, so you can see whether its messages stop or
+          turn into error frames. The DS1202Z-E has no CAN decode or trigger in Rigol&apos;s datasheet, so you would
+          read bits by eye. The Siglent is the clear choice.
         </p>
-        <h3 className="text-lg font-semibold mb-2">If you work with CAN or LIN, or a wider mix of buses: the SDS1202X-E</h3>
+        <h3 className="text-lg font-semibold mb-2">2. A 20 ms motor start with a short spike</h3>
         <p className="text-muted leading-7 mb-4">
-          Both scopes trigger on and decode UART, I2C and SPI as standard, so a sensor or display project is covered
-          either way. Siglent goes further with CAN and LIN trigger and decode, which matters if you work on vehicle
-          modules, industrial controllers or anything else that talks over those buses. Rigol&apos;s extra is
-          parallel-bus decode, handy for older parallel interfaces such as character LCDs.
+          You want the whole 20 ms inrush on one channel, through a current probe or shunt, and need to zoom later
+          on a spike that lasts about 50 ns (illustrative). At 1 GSa/s the Rigol&apos;s 24 Mpts cover 24 ms, so the
+          whole start fits at full rate: the spike is about 50 samples wide. The Siglent&apos;s 14 Mpts cover only
+          14 ms at 1 GSa/s; to fit 20 ms it must drop to roughly 700 MSa/s (14 Mpts ÷ 20 ms), so the spike gets
+          about 35 samples. Both see it, the Rigol with more margin. Our guide to{" "}
+          <Link href="/oscilloscopes/how-to-capture-a-power-supply-transient-with-an-oscilloscope" className={link}>
+            capturing a power-supply transient
+          </Link>{" "}
+          shows the trigger setup.
         </p>
-        <h3 className="text-lg font-semibold mb-2">If you capture long single events: the DS1202Z-E</h3>
+        <h3 className="text-lg font-semibold mb-2">3. A runt pulse on a 10 MHz clock, once in a while</h3>
         <p className="text-muted leading-7 mb-4">
-          Rigol&apos;s datasheet documents 24 Mpts on one channel against Siglent&apos;s 14 Mpts, and 12 Mpts against 7 Mpts per channel with both on. For a single long capture at full sample
-          rate — say, an extended analog event rather than a burst of digital traffic — that extra memory lets you
-          zoom into detail later without having to recapture at a slower timebase.
+          With persistence on and a short timebase, the scope stacks every capture on the screen. In one minute
+          the Siglent can draw up to about 6 million waveforms (100,000 × 60) and the Rigol up to about 1.8 million
+          (30,000 × 60). If the runt appears once in every few million clock cycles, the Siglent is more likely to
+          show it within the first minute. Here the faster capture rate is the deciding spec.
         </p>
-        <KeyIdea title="Capture rate and memory solve different problems">
-          A fast waveform capture rate helps you find a rare, unpredictable glitch faster, because the scope spends
-          less time &quot;blind&quot; between triggers. Deep memory helps you examine a single known event in more detail
-          once you&apos;ve triggered on it. If you don&apos;t yet know which one of these problems you&apos;ll run into more
-          often, lean toward whichever feature — decode or capture rate — matches the kind of debugging you expect
-          to do most.
+        <KeyIdea title="Find it, then measure it">
+          The two strengths fit two stages of debugging. Capture rate helps you find a fault you can&apos;t
+          predict; memory helps you study a fault you can trigger on. If you expect more of the first, take the
+          Siglent; if you mostly know what you&apos;re triggering on, the Rigol&apos;s memory gives more detail per
+          capture.
         </KeyIdea>
       </section>
 
@@ -226,51 +262,46 @@ const comparison: ProductComparisonContent = {
         <DataTable
           head={["Buyer or job", "Better fit", "Why"]}
           rows={[
-            ["Debugging CAN or LIN buses", "Siglent SDS1202X-E", "CAN and LIN trigger and decode are standard"],
-            ["Debugging UART, I2C or SPI only", "Either", "Both list these as standard; decide on capture rate vs memory"],
-            ["Hunting rare or intermittent glitches", "Siglent SDS1202X-E", "100,000-400,000 wfm/s capture rate"],
-            ["Long single captures at full sample rate", "Rigol DS1202Z-E", "24 Mpts documented memory depth"],
-            ["Already invested in Rigol's ecosystem", "Rigol DS1202Z-E", "Shares DS1000Z-E platform and accessories"],
-            ["Want room to grow into 4-channel, MSO or AWG later", "Siglent SDS1202X-E", "Shares a platform with Siglent's upgraded X-E models"],
+            ["CAN or LIN networks in vehicles and machines", "Siglent SDS1202X-E", "CAN and LIN trigger and decode included"],
+            ["UART, I2C or SPI only", "Either", "Both trigger on and decode these as standard"],
+            ["An intermittent glitch you can't predict", "Siglent SDS1202X-E", "100,000 wfm/s, 400,000 in sequence mode"],
+            ["One long event at full sample rate", "Rigol DS1202Z-E", "24 Mpts: 24 ms at 1 GSa/s against 14 ms"],
+            ["Bursts of short packets with gaps", "Siglent SDS1202X-E", "Sequence mode re-arms with little dead time"],
+            ["Second scope beside a DS1000Z-series Rigol", "Rigol DS1202Z-E", "Same DS1000Z-E platform and menus"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          Want to see the 100 MHz version of this Rigol instead? See{" "}
-          <Link href="/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z" className={link}>
-            Rigol DS1102Z-E vs DS1054Z
-          </Link>
-          . The{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            beginner oscilloscope roundup
-          </Link>{" "}
-          ranks both scopes, and the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
-          </Link>{" "}
-          explains every spec from scratch.
-        </p>
-        <Callout title="Both are 200 MHz — bandwidth isn't the deciding factor here">
-          Unlike most comparisons on this site, these two scopes tie on bandwidth. Don&apos;t let the headline number
-          decide this one; look at capture rate and serial decode instead, since those are where they actually
-          differ.
-        </Callout>
-        <p className="text-muted leading-7 mt-4">
-          If you would trade the Rigol&apos;s 200 MHz for four channels, compare{" "}
+          If you would trade 200 MHz for more inputs, compare{" "}
           <Link href="/oscilloscopes/rigol-ds1202z-e-vs-siglent-sds1104x-e" className={link}>
             Rigol DS1202Z-E vs Siglent SDS1104X-E
           </Link>
+          ; for the 100 MHz version of this Rigol, see{" "}
+          <Link href="/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1202z-e" className={link}>
+            DS1102Z-E vs DS1202Z-E
+          </Link>
+          . Both scopes here are desk research from each maker&apos;s published specs and appear in the{" "}
+          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
+            beginner oscilloscope roundup
+          </Link>
           .
         </p>
+        <Callout title="Vehicle work: stay on the 12 V side">
+          A car&apos;s 12 V network is low voltage, but two things change that. If the scope is plugged into an
+          earthed outlet while a battery charger is connected, ground leads can create unexpected current paths, so
+          clip ground only to chassis or module ground. And on hybrid and electric vehicles, never probe the orange
+          high-voltage cabling or its components: that is hundreds of volts DC and a job for a trained EV
+          technician with insulated tools.
+        </Callout>
       </section>
     </>
   ),
   bottomLine:
-    "Both the Rigol DS1202Z-E and Siglent SDS1202X-E are 200 MHz, two-channel, 1 GSa/s scopes, so bandwidth won't decide this one. Choose the Siglent if you need CAN or LIN decode or a fast capture rate for catching rare glitches; choose the Rigol if you want the deepest documented memory for long single captures or you're already in Rigol's ecosystem.",
+    "These two tie on bandwidth, inputs and screen, so pick by the kind of fault you chase. The Siglent SDS1202X-E finds rare glitches faster and adds CAN and LIN decode; the Rigol DS1202Z-E holds 24 Mpts for long single captures and shares the menus of Rigol's DS1000Z family.",
   faqs: [
     {
-      question: "Are the Rigol DS1202Z-E and Siglent SDS1202X-E the same bandwidth?",
+      question: "Which one holds a longer capture at full sample rate?",
       answer:
-        "Yes — both are rated 200 MHz with a 1 GSa/s single-channel sample rate. The meaningful differences are waveform capture rate (Siglent is faster) and documented memory depth (Rigol is deeper), not bandwidth.",
+        "The Rigol DS1202Z-E. With one input at 1 GSa/s, its 24 Mpts last 24 ms against 14 ms for the Siglent SDS1202X-E's 14 Mpts. With both inputs on, the Siglent's 7 Mpts per channel at 500 MSa/s still cover 14 ms; Rigol's two-channel sample rate isn't in our sources, so its 12 Mpts can't be turned into a time as precisely.",
     },
     {
       question: "Does the Rigol DS1202Z-E have serial decode?",
@@ -278,30 +309,36 @@ const comparison: ProductComparisonContent = {
         "Yes. Rigol's DS1000Z-E datasheet lists parallel, RS232/UART, I2C and SPI decoding on up to two buses, with RS232/UART, I2C and SPI triggers, and gives no option code for them. What it lacks next to the Siglent SDS1202X-E is CAN and LIN, so for vehicle or industrial bus work the Siglent is the better fit.",
     },
     {
-      question: "Which has the faster waveform capture rate?",
+      question: "What sample rate does each scope reach with both channels on?",
       answer:
-        "The Siglent SDS1202X-E, by a wide margin: up to 100,000 waveforms per second in normal mode and 400,000 in sequence mode, against the Rigol DS1202Z-E's documented 30,000 wfm/s.",
+        "Siglent publishes 500 MSa/s per channel for the SDS1202X-E with both inputs on, 2.5 samples per cycle at its 200 MHz limit, so fine detail near full bandwidth relies on interpolation. Our Rigol sources give the DS1202Z-E's 1 GSa/s headline but don't break out the two-channel figure, so check Rigol's datasheet if two-channel timing at full speed matters.",
     },
     {
-      question: "Can either of these grow into a four-channel scope later?",
+      question: "Is 200 MHz overkill for a hobbyist?",
       answer:
-        "Not directly — both are fixed two-channel models. Siglent's four-channel X-E siblings add MSO, AWG, Bode plot and Wi-Fi options that aren't available on either two-channel model here, so growing into those features means a separate purchase either way.",
+        "Often, yes. By the 3 to 5 times rule, 200 MHz shows sine shapes to roughly 40 to 67 MHz, and the 0.35 ÷ bandwidth estimate puts each scope's rise time near 1.75 ns. That suits fast logic, switching supplies and RF work. If your signals are Arduino-speed, the 100 MHz DS1102Z-E on the same Rigol platform is the cheaper option.",
     },
     {
       question: "What is waveform capture rate and why does it matter?",
       answer:
-        "It is how many acquisitions a scope can record and display per second. Between acquisitions the scope is blind, so a higher rate means less dead time and a better chance of catching a rare glitch. The Siglent SDS1202X-E is rated 100,000 wfm/s (400,000 in sequence mode) and the Rigol DS1202Z-E 30,000 wfm/s, both as maximums that vary with timebase.",
+        "It is how many acquisitions a scope can record and display per second. Between acquisitions the scope is blind, so a higher rate means less dead time and a better chance of catching a rare glitch. The Siglent SDS1202X-E is rated 100,000 wfm/s (400,000 in sequence mode) and the Rigol DS1202Z-E 30,000 wfm/s, both maximums that vary with timebase.",
+    },
+    {
+      question: "Can either of these grow into a four-channel scope later?",
+      answer:
+        "No. Both are fixed two-channel models, and neither can add logic channels. Siglent's four-channel X-E siblings offer MSO, AWG, Bode plot and Wi-Fi options that the SDS1202X-E can't take, so getting those features means buying a different scope. If you expect to need more inputs, start with a four-channel model instead.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
+    { label: "Rigol DS1202Z-E vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1202z-e-vs-siglent-sds1104x-e" },
+    { label: "Rigol DS1102Z-E vs Rigol DS1202Z-E", href: "/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1202z-e" },
+    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
+    { label: "Rigol DHO924S vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho924s-vs-siglent-sds1202x-e" },
+    { label: "Rigol DS1202Z-E vs Rigol DHO802", href: "/oscilloscopes/rigol-ds1202z-e-vs-rigol-dho802" },
+    { label: "Using persistence to find glitches", href: "/oscilloscopes/how-to-use-oscilloscope-persistence-to-find-intermittent-glitches" },
+    { label: "Best oscilloscopes for automotive diagnostics", href: "/oscilloscopes/best-oscilloscopes-for-automotive-diagnostics" },
     { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "Rigol DS1102Z-E vs Rigol DS1054Z", href: "/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z" },
-    { label: "Rigol DHO814 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho814-vs-rigol-dho804" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D15", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d15" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
   ],
 };
 

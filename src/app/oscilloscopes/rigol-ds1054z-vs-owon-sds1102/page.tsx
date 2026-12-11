@@ -1,6 +1,20 @@
+// Rigol DS1054Z: 50 MHz, 4 channels, 1 GSa/s single channel (250 MSa/s with 3-4 on), 7-inch display per this site's
+// Pick (rigolna.com and the DS1000Z datasheet). Per Rigol's DS1000Z data sheet as cited on
+// /oscilloscopes/siglent-sds1104x-u-vs-rigol-ds1054z (checked 2026-11-07): 7 ns calculated rise time,
+// 1 GSa/s / 500 MSa/s / 250 MSa/s (1 / 2 / 4 channels), 24 / 12 / 6 Mpts, 1 mV/div to 10 V/div, 30,000 wfms/s,
+// decode Parallel/RS232-UART/I2C/SPI, 7-inch 800 x 480, 313.1 x 160.8 x 122.4 mm, 3.2 kg. Conflict: Rigol's product
+// page lists 12 Mpts standard (24 Mpts optional) and decode as options; the page says so.
+// OWON SDS1102: 100 MHz, 2 ch, 1 GSa/s real time, 8-bit, 7-inch 800 x 480, 10K record length, edge and video triggers,
+// no generator, logic channels or serial decoding, 301 x 152 x 70 mm, about 1.1 kg per OWON's SDS1000 series product
+// page and technical specification (as verified for this site's Pick, 2026-10-24). Per the Amazon listing
+// https://www.amazon.com/dp/B0781CXRP5 (checked 2026-11-07), as cited on /oscilloscopes/fnirsi-1014d-vs-owon-sds1102:
+// horizontal scale 5 ns/div-1000 s/div, DC/AC/GND coupling, 5 mV/div-5 V/div, Auto/Normal/Single trigger modes,
+// math + - x / invert FFT, 30 auto-measurement options, SCPI and LabVIEW supported, item weight 2.2 lb (OWON says
+// about 1.1 kg). OWON's sources don't give a per-channel sample-rate split or a rise time.
+// The DS1054Z is owner-tested (handsOnTested); no measurements from that unit are published here.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -10,7 +24,7 @@ const path = "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102";
 export const metadata = buildMetadata({
   title: "Rigol DS1054Z vs OWON SDS1102 Compared",
   description:
-    "Rigol DS1054Z vs OWON SDS1102: four channels at 50MHz against two at 100MHz. Spec charts, record length, triggers and which bench scope fits your work.",
+    "Rigol DS1054Z vs OWON SDS1102: millions of points of memory against 10K, four channels against two. How long each can record, and which bench scope to buy.",
   path: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102",
 });
 
@@ -21,247 +35,233 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DS1054Z vs OWON SDS1102",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Rigol DS1054Z vs OWON SDS1102 is a trade between channels and bandwidth. Both are benchtop scopes with 7-inch displays and 1 GSa/s headline sample rates. The Rigol gives you four channels at 50MHz; the OWON gives you two channels at 100MHz in a slim, light body, but with a short 10K-point record and only edge and video triggers.",
+    "For most buyers the Rigol DS1054Z is the better bench scope, because its memory is measured in millions of points where the OWON SDS1102 holds 10K, and it has four channels to the OWON's two. The OWON earns a look only if you need its 100MHz bandwidth on two channels, or a bench scope that is 70 mm deep and about 1.1 kg.",
   a: {
     pick: picks.find((p) => p.name === "Rigol DS1054Z")!,
     reviewHref: "/oscilloscopes/rigol-ds1054z-review",
-    imageAlt: "Rigol DS1054Z 4-channel digital bench oscilloscope",
+    imageAlt: "Rigol DS1054Z benchtop oscilloscope with four probe inputs",
     chooseIf: [
-      "You need to watch three or four signals at once, such as clock, data, chip select and output",
-      "Your signals sit comfortably below about 10MHz: microcontrollers, audio, typical hobby buses",
-      "You value strong community support and documentation while you learn",
-      "You'd rather buy the hands-on tested pick in this pairing",
+      "You capture one-off events, such as a power-up sequence or a burst of serial data",
+      "You want to zoom into a long capture afterwards without losing fine detail",
+      "You need three or four traces at once, for example SPI's clock, data and chip select",
+      "You want bus decoding and the hands-on tested pick of this pair",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "OWON SDS1102")!,
-    imageAlt: "OWON SDS1102 two-channel benchtop oscilloscope",
+    imageAlt: "OWON SDS1102 slim two-channel bench oscilloscope",
     chooseIf: [
-      "Two channels are enough and you want more bandwidth headroom than 50MHz",
-      "You want a slim, light bench scope (OWON lists about 1.1 kg) for a small desk",
-      "Your measurements are simple edge-triggered looks at repetitive signals",
+      "Your signals are repetitive, so a short 10K record refreshes fine",
+      "You probe clocks between about 10 and 30MHz, where 100MHz bandwidth keeps edges square",
+      "Shelf or desk depth is tight: OWON lists 70 mm deep against the Rigol's 122 mm",
     ],
   },
   extraSpecs: [
-    { label: "Display", a: "7-inch", b: "7-inch, 800 × 480" },
-    { label: "Form factor", a: "Benchtop", b: "Slim benchtop, 301 × 152 × 70 mm, about 1.1 kg" },
-    { label: "Comfortable signal range (3–5× rule)", a: "Up to roughly 10–17MHz", b: "Up to roughly 20–33MHz" },
+    { label: "Record length", a: "24 / 12 / 6 Mpts with 1 / 2 / 4 channels (data sheet); 12 Mpts standard per product page", b: "10K points" },
+    { label: "Sample rate per channel", a: "1 GSa/s (1 ch), 500 MSa/s (2 ch), 250 MSa/s (3–4 ch)", b: "1 GSa/s real-time; per-channel split not stated" },
+    { label: "Vertical range", a: "1 mV/div to 10 V/div", b: "5 mV/div to 5 V/div (Amazon listing)" },
+    { label: "Trigger types", a: "Not listed in our sources", b: "Edge and video" },
+    { label: "Serial decode", a: "Parallel, UART, I2C, SPI (option per product page)", b: "None" },
+    { label: "Display", a: "7-inch, 800 × 480", b: "7-inch, 800 × 480" },
+    { label: "Size and weight", a: "313 × 161 × 122 mm; 3.2 kg", b: "301 × 152 × 70 mm; about 1.1 kg (Amazon lists 2.2 lb)" },
+    { label: "Usable sine range, 3–5× headroom", a: "Roughly 10–17MHz", b: "Roughly 20–33MHz" },
   ],
   differences: [
-    "Channels: 4 on the Rigol against 2 on the OWON. If you need to see more than two signals at the same moment, only the Rigol can do it.",
-    "Bandwidth: 100MHz on the OWON against 50MHz on the Rigol. By the 3–5× rule the OWON is comfortable to roughly 20–33MHz, the Rigol to roughly 10–17MHz.",
-    "Sample rate: both quote 1 GSa/s. Rigol's figure is for one channel and drops to 250 MSa/s per channel with three or four channels on; OWON quotes 1 GSa/s real-time, and the specs we verified don't give a per-channel split.",
-    "Record length: OWON lists 10K points for the SDS1102, which limits how long a window you can capture at full sample rate. The DS1054Z's memory depth isn't part of the pick data we verified, so we don't put a number on it here.",
-    "Triggers and features: OWON lists edge and video triggers only, with no serial decoding, generator or logic channels.",
-    "The Rigol carries our Hands-on Tested badge; the OWON assessment is desk research based on OWON's published specs.",
+    "Memory: OWON lists a 10K-point record; Rigol's data sheet gives the DS1054Z 24 Mpts with one channel, 12 Mpts with two and 6 Mpts with four (its product page says 12 Mpts standard). That is at least 600 times deeper.",
+    "Channels: four on the Rigol, two on the OWON.",
+    "Bandwidth: 100MHz on the OWON against 50MHz on the Rigol, so the OWON keeps faster clocks square.",
+    "Sample rate: both quote 1 GSa/s. The Rigol drops to 500 MSa/s with two channels and 250 MSa/s with three or four; OWON doesn't publish its split.",
+    "Triggering and decode: OWON lists edge and video triggers only and no decoding; the Rigol lists Parallel, UART, I2C and SPI decode, an option per Rigol's product page.",
+    "Size: identical 7-inch 800 × 480 screens, but the OWON is 70 mm deep and about 1.1 kg against 122 mm and 3.2 kg.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">The capture window: what 10K points really means</h2>
         <p className="text-muted leading-7 mb-4">
-          On paper these two pull in opposite directions: the OWON doubles the bandwidth, the Rigol doubles the
-          channel count. The charts below use only the figures each maker publishes, which is why the
-          OWON&apos;s sample rate appears once, without a per-channel breakdown.
+          Record length decides how much time a scope can store at a given sample rate. The arithmetic is simple:
+          capture time equals points divided by sample rate. At 1 GSa/s the OWON&apos;s 10K points last
+          10 µs. The Rigol&apos;s 12 Mpts last 12 ms, and the 24 Mpts in Rigol&apos;s data sheet last 24 ms.
+          Ask either scope for a longer window and it has to slow its sampling to fit.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth (−3 dB point): the OWON&apos;s is twice the Rigol&apos;s.</>}>
+          <Figure caption={<>Time stored at 1 GSa/s, log scale. The Rigol figures depend on which Rigol source you trust.</>}>
             <BarChart
+              log
               items={[
-                { label: "Rigol DS1054Z", value: 50, display: "50MHz" },
-                { label: "OWON SDS1102", value: 100, display: "100MHz", highlight: true },
+                { label: "Rigol, 24 Mpts (data sheet)", value: 24_000, display: "24 ms", highlight: true },
+                { label: "Rigol, 12 Mpts (product page)", value: 12_000, display: "12 ms" },
+                { label: "OWON SDS1102, 10K", value: 10, display: "10 µs" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Input channels: the Rigol shows twice as many signals at once.</>}>
+          <Figure caption={<>Sample rate left over for a 50 ms window (points ÷ 50 ms), log scale.</>}>
             <BarChart
+              log
               items={[
-                { label: "Rigol DS1054Z", value: 4, display: "4 channels", highlight: true },
-                { label: "OWON SDS1102", value: 2, display: "2 channels" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Maximum sample rate as each maker states it. Rigol gives 250 MSa/s per channel with three or four channels on; OWON doesn&apos;t state a split in the specs we verified.</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DS1054Z (1 ch)", value: 1_000_000_000, display: "1 GSa/s" },
-                { label: "Rigol DS1054Z (3–4 ch)", value: 250_000_000, display: "250 MSa/s" },
-                { label: "OWON SDS1102", value: 1_000_000_000, display: "1 GSa/s (real-time)" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Highest signal frequency each is comfortable on, using the 5× end of the 3–5× rule (bandwidth ÷ 5).</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DS1054Z", value: 10, display: "≈10MHz" },
-                { label: "OWON SDS1102", value: 20, display: "≈20MHz", highlight: true },
+                { label: "Rigol, 24 Mpts", value: 480_000_000, display: "480 MSa/s", highlight: true },
+                { label: "Rigol, 12 Mpts", value: 240_000_000, display: "240 MSa/s" },
+                { label: "OWON, 10K", value: 200_000, display: "200 kSa/s" },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          Both sample fast enough for their bandwidth. At 50MHz the Rigol takes 20 samples per cycle on one
-          channel, or 5 with three or four channels on. If the OWON&apos;s 1 GSa/s applies to the channel in use,
-          it takes 10 samples per cycle at 100MHz. All of these are well above the Nyquist minimum of two. For
-          background, see{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            what oscilloscope bandwidth is
+          On repetitive signals such as a clock or a PWM output, this gap barely shows: the scope redraws a short
+          window thousands of times and you see a steady trace. It matters when the event happens once. Then the
+          memory decides whether the record still has the fine detail you need when you zoom in. Our explainer on{" "}
+          <Link href="/oscilloscopes/oscilloscope-memory-depth-explained" className={link}>
+            oscilloscope memory depth
           </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
+          walks through the same trade with more examples.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Who should pick which</h2>
+        <ul className="list-disc pl-6 space-y-2 text-muted leading-7">
+          <li>
+            <strong>A maker chasing a board that resets at power-up:</strong> the Rigol. You need one long
+            capture of the supply ramp and the reset line together, with enough points to see a short dip.
+          </li>
+          <li>
+            <strong>A firmware developer reading SPI or UART traffic:</strong> the Rigol. Four channels cover a
+            full SPI bus, and decode turns the waveform into bytes.
+          </li>
+          <li>
+            <strong>A radio or clock hobbyist checking oscillators near 20MHz:</strong> the OWON. Its 100MHz
+            bandwidth keeps a 20MHz square wave&apos;s edges sharper than the Rigol&apos;s 50MHz can.
+          </li>
+          <li>
+            <strong>A student with a shelf, not a bench:</strong> the OWON fits where a 122 mm-deep scope
+            won&apos;t, as long as two channels and repetitive signals cover your coursework.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three captures worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. A brief dip during a 50 ms power-up</h3>
+        <p className="text-muted leading-7 mb-4">
+          Suppose a 3.3 V rail takes about 50 ms to come up and dips for 20 ns partway through (illustrative
+          numbers). To see the whole ramp, set the timebase so the screen spans 50 ms and use a single trigger.
+          The OWON must spread 10K points over 50 ms, which leaves 200 kSa/s, one sample every 5 µs. A 20 ns dip
+          falls between samples and vanishes. The Rigol, with both channels on, has 12 Mpts (data sheet) over the
+          same 50 ms, or 240 MSa/s, a sample about every 4.2 ns, so the dip appears as several points. Our guide
+          to{" "}
+          <Link href="/oscilloscopes/how-to-measure-power-supply-startup-time-with-an-oscilloscope" className={link}>
+            measuring power-supply startup time
+          </Link>{" "}
+          shows the trigger setup.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">2. A 20-byte UART message at 115,200 baud</h3>
+        <p className="text-muted leading-7 mb-4">
+          Each byte takes 10 bit times (start, eight data, stop) at about 8.7 µs per bit, so 20 bytes last about
+          1.74 ms. Fitting 2 ms into the OWON&apos;s 10K points gives 5 MSa/s, roughly 43 samples per bit: the bits
+          are readable, but you decode them by eye, byte by byte. The Rigol holds the same window at full rate
+          and, with decode enabled, prints the characters under the trace. The OWON can show the message; the
+          Rigol tells you what it says. See{" "}
+          <Link href="/oscilloscopes/how-to-use-an-oscilloscope-to-diagnose-a-uart-communication-problem" className={link}>
+            diagnosing a UART problem with a scope
           </Link>
           .
         </p>
+        <h3 className="text-lg font-semibold mb-2">3. A 20MHz oscillator&apos;s edges</h3>
+        <p className="text-muted leading-7 mb-4">
+          A 20MHz square wave has a 50 ns period. Its shape depends on harmonics at three and five times the
+          fundamental, 60MHz and 100MHz. The Rigol&apos;s 50MHz front end passes the fundamental but not those
+          harmonics, so the wave looks closer to a sine. The OWON&apos;s 100MHz keeps the third harmonic and
+          shows recognizable edges. Rigol states a 7 ns calculated rise time; OWON doesn&apos;t publish one,
+          though the standard 0.35 ÷ bandwidth estimate gives about 3.5 ns. This is the OWON&apos;s job.
+        </p>
+        <KeyIdea title="Repetitive versus single-shot">
+          A short record is a small handicap on signals that repeat and a big one on signals that don&apos;t.
+          Before you choose, list your typical jobs and mark which are one-off events: start-up, faults, a
+          button press, a single packet. If most are, memory should outrank bandwidth in your decision.
+        </KeyIdea>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["If you are…", "Pick", "Why"]}
+          head={["Your job", "Better fit", "Deciding spec"]}
           rows={[
-            ["Debugging SPI, with clock, data, chip select and output", "Rigol DS1054Z", "Four signals at once; the OWON can show two"],
-            ["Checking an amplifier's input against its output", "Either", "Two channels and far more bandwidth than audio needs"],
-            ["Looking at signals in the 10–20MHz range", "OWON SDS1102", "100MHz keeps it inside the 3–5× rule; 50MHz is marginal"],
-            ["Capturing a long event, like a supply start-up, at a fast sample rate", "Neither on our data", "The OWON's 10K points are short; the Rigol's depth isn't in our verified data"],
-            ["Needing pulse-width or serial triggers", "Not the OWON", "OWON lists edge and video triggers only"],
-            ["Short on desk space", "OWON SDS1102", "Slim body, 70 mm deep, about 1.1 kg per OWON"],
-            ["Wanting the pick with the most learning resources", "Rigol DS1054Z", "Strong community support and documentation"],
+            ["Catching a glitch during a long power-up", "Rigol DS1054Z", "Millions of points against 10K"],
+            ["Reading UART or I2C traffic as text", "Rigol DS1054Z", "Bus decode listed; the OWON has none"],
+            ["Watching SPI clock, data and chip select together", "Rigol DS1054Z", "Four channels"],
+            ["Checking a 15–25MHz clock's edge shape", "OWON SDS1102", "100MHz against 50MHz"],
+            ["Viewing a steady audio tone or PWM signal", "Either", "Repetitive signals don't need deep memory"],
+            ["A scope for a narrow shelf", "OWON SDS1102", "70 mm deep, about 1.1 kg"],
+            ["Small ripple on a supply rail", "Rigol DS1054Z", "1 mV/div against 5 mV/div"],
           ]}
         />
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
+        <h2 className="text-2xl font-semibold mb-4">Where the specs come from, and the gaps</h2>
         <p className="text-muted leading-7 mb-4">
-          Bandwidth is the frequency at which a sine wave is shown about 3 dB low, roughly 70% of its real
-          amplitude. The usual rule of thumb is to buy 3–5 times the frequency you want to see accurately, and
-          more for square waves, whose sharp edges are made of harmonics well above the fundamental. Both scopes
-          clear the bar for the bulk of hobby work; the differences show up at the edges.
+          Two caveats apply. Rigol&apos;s own documents disagree on the DS1054Z&apos;s memory: the data sheet lists
+          24 Mpts and decoding in the spec table, the product page says 12 Mpts standard with 24 Mpts and decoding
+          as options. Our worked examples use the lower figure where it matters. On the OWON side, OWON lists
+          about 1.1 kg while the Amazon listing gives 2.2 lb, and the listing&apos;s photos show an SDS1022 rather
+          than an SDS1102, so check the model on arrival. The Rigol carries our Hands-on Tested badge; the OWON is
+          desk research from OWON&apos;s specifications.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Rigol DS1054Z: wide, at moderate speed</h3>
-        <p className="text-muted leading-7 mb-4">
-          With 50MHz the DS1054Z is comfortable to roughly 10–17MHz. That covers UART, I2C and SPI at typical
-          hobby clock rates, PWM motor drives, audio, and many switching regulators. Its strength is breadth:
-          with four channels you can trigger on a chip select and see clock, data and the resulting output in the
-          same capture, which is how most timing faults get found. Its limit is speed. A 20MHz clock or a fast
-          logic edge is past its comfortable range, so rise times and overshoot on those signals can&apos;t be
-          trusted, and its review flags it as modest for RF.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">OWON SDS1102: faster, but narrower</h3>
-        <p className="text-muted leading-7 mb-4">
-          With 100MHz the SDS1102 is comfortable to roughly 20–33MHz, so faster clocks and edges look closer to
-          their true shape. The trade-offs are elsewhere. Two channels means a four-wire bus can only be seen two
-          lines at a time. Edge and video triggers suit repetitive signals, but there&apos;s no pulse-width trigger
-          to catch a single short glitch. And the 10K-point record limits capture time: at 1 GSa/s, 10,000 points
-          fill in 10 µs. To capture a 10 ms event, any scope with 10K points has to drop to about 1 MSa/s, and
-          then the 100MHz bandwidth no longer helps much.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>A fast square wave on a scope with ample bandwidth: sharp edges, true shape. Illustration, not a capture.</>}>
-            <ScopeScreen wave="square" cycles={3} amplitude={2.5} labels={{ left: "Plenty of bandwidth" }} />
-          </Figure>
-          <Figure caption={<>The same signal near a scope&apos;s bandwidth limit: edges rounded off. This is what a 20MHz clock risks on a 50MHz scope. Illustration, not a capture.</>}>
-            <ScopeScreen wave="square-under" cycles={3} amplitude={2.5} labels={{ left: "Near the limit" }} />
-          </Figure>
-        </div>
-        <div className="mt-4">
-          <KeyIdea title="Record length decides your real sample rate">
-            Capture time equals record length divided by sample rate. A scope only holds its top sample rate while
-            the screen&apos;s time window fits in memory; beyond that it slows down. With 10K points, the
-            SDS1102 runs at 1 GSa/s only up to a 10 µs window. That is fine for looking at repeating clocks and
-            PWM, and a real limit for one-off events like start-up transients or a burst of serial data.
-          </KeyIdea>
-        </div>
-        <div className="mt-4">
-          <Callout title="Mains and high voltage">
-            On a mains-powered bench scope like the Rigol, the probe ground clip is normally tied to mains earth
-            through the power cord. Clipping it to a live or non-earthed point creates a short through the scope.
-            Treat any mains benchtop the same way, use a differential probe or proper isolation for mains work, and
-            check the OWON&apos;s manual for its input ratings, which aren&apos;t in our verified data.
-          </Callout>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Before you order</h2>
-        <p className="text-muted leading-7">
-          We show no photo of the SDS1102 on this page on purpose. Neither OWON&apos;s product page nor the Amazon
-          listing we link shows a unit marked SDS1102 (the listing&apos;s main photo shows an SDS1022), so check
-          the model name in the listing title before you buy. If neither scope fits, the{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" className={link}>
-            Rigol DS1054Z vs Siglent SDS1104X-E
-          </Link>{" "}
-          comparison covers a four-channel 100MHz option, and{" "}
-          <Link href="/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" className={link}>
-            Hantek DSO5102P vs Rigol DHO804
-          </Link>{" "}
-          sets another two-channel 100MHz benchtop against a four-channel scope. Other matchups include{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" className={link}>
-            Rigol DS1054Z vs Hantek DSO2D10
-          </Link>
-          ,{" "}
-          <Link href="/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" className={link}>
-            Rigol DHO804 vs Rigol DS1054Z
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" className={link}>
-            Rigol DS1054Z vs OWON VDS1022I
-          </Link>
-          , or start with the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
+        <Callout title="Both are earthed bench scopes">
+          Both scopes run from mains, and on mains-powered scopes the probe ground lead normally connects to
+          protective earth. Keep that lead on circuit ground of low-voltage, earth-referenced or isolated
+          circuits. For anything on the line side of a power supply, use an isolation transformer on the device
+          under test or a differential probe, and if you&apos;re unsure, leave it to a qualified technician. See{" "}
+          <Link href="/oscilloscopes/how-to-connect-an-oscilloscope-probe-correctly" className={link}>
+            connecting a probe correctly
           </Link>
           .
-        </p>
+        </Callout>
       </section>
     </>
   ),
   bottomLine:
-    "For most beginners and hobbyists the Rigol DS1054Z is the better buy: four channels let you see cause and effect across a whole bus, and 50MHz covers most microcontroller, audio and power work. The OWON SDS1102 makes sense when two channels are enough and you want 100MHz of headroom in a slim, light body, as long as a 10K-point record and edge and video triggers suit your measurements.",
+    "The Rigol DS1054Z is the stronger all-round choice: deep memory for one-off events, four channels and listed bus decode, and it carries our Hands-on Tested badge. The OWON SDS1102 fits a narrower set of buyers who probe faster repetitive signals on two channels and want 100MHz in a slim 1.1 kg body.",
   faqs: [
     {
-      question: "Is the OWON SDS1102 better than the Rigol DS1054Z because it has 100MHz?",
+      question: "Why does the OWON SDS1102 lower its sample rate on slow timebases?",
       answer:
-        "Only for faster signals. Its 100MHz bandwidth keeps signals up to roughly 20–33MHz accurate, against roughly 10–17MHz on the Rigol. But it has two channels instead of four, a 10K-point record and only edge and video triggers. For most hobby work below 10MHz, the Rigol's extra channels matter more than the extra bandwidth.",
+        "Because its 10K-point record has to cover the whole screen. If the screen spans 10 ms, 10K points means one sample per microsecond, or 1 MSa/s, far below the 1 GSa/s headline. Every scope does this, but deeper memory delays it: the DS1054Z can spread millions of points over the same 10 ms and keep its full rate.",
     },
     {
-      question: "Do both scopes really sample at 1 GSa/s?",
+      question: "Can the OWON SDS1102 trigger on a pulse width or a runt pulse?",
       answer:
-        "Both quote 1 GSa/s. Rigol's figure is for a single channel and falls to 250 MSa/s per channel with three or four channels on. OWON quotes 1 GSa/s real-time for the SDS1102, but the specs we verified don't state whether that rate is shared when both channels run.",
+        "Not according to OWON's specifications, which list edge and video triggers only, with Auto, Normal and Single modes. Edge triggering handles most repetitive signals, but catching an occasional short pulse or an under-height runt needs those advanced trigger types. Our guide on triggering on a runt pulse explains what they do and how to work around their absence.",
     },
     {
-      question: "Is 10K points of record length enough?",
+      question: "How much lighter is the OWON SDS1102 than the Rigol DS1054Z?",
       answer:
-        "For repetitive signals like clocks, PWM and audio tones, usually yes, because the scope redraws them continuously. For one-off events it is limiting: at 1 GSa/s, 10K points cover only 10 µs, so longer windows force the sample rate down. If you plan to capture start-up transients or long serial bursts, look for deeper memory.",
+        "OWON lists the SDS1102 at about 1.1 kg, while Amazon's listing gives 2.2 lb (about 1 kg), so the sources differ slightly. Rigol's data sheet gives the DS1054Z 3.2 kg, roughly three times as much. The OWON is also 70 mm deep against the Rigol's 122 mm, with the same 7-inch screen.",
     },
     {
-      question: "Can the OWON SDS1102 decode I2C or SPI?",
+      question: "Which one shows smaller signals?",
       answer:
-        "Not according to OWON's specifications: it lists no serial decoding, no logic channels and only edge and video triggers. You can still view I2C or SPI waveforms two lines at a time and read bits by eye, but a scope with decoding saves a lot of time on bus debugging.",
+        "The Rigol DS1054Z. Its most sensitive setting is 1 mV per division, against 5 mV per division on the OWON SDS1102 per its Amazon listing. A 10 mV ripple waveform fills ten divisions on the Rigol and two on the OWON. For power-supply ripple, sensor outputs and audio preamps, that fivefold difference makes small details easier to read.",
     },
     {
-      question: "Which is better for a small desk?",
+      question: "Which is better for an ESP32 project with a fast SPI display?",
       answer:
-        "The OWON SDS1102. OWON lists it at 301 × 152 × 70 mm and about 1.1 kg, a slim body for a benchtop scope with a 7-inch display. Our verified data for the Rigol DS1054Z doesn't include its dimensions or weight, so we can't give an exact comparison, but it is a conventional benchtop design.",
+        "Usually the Rigol DS1054Z. A display bus needs clock, data and chip select visible together, which takes three channels, and the Rigol has four. Its 50MHz bandwidth handles SPI clocks of a few megahertz cleanly. For clocks of 10MHz or more, edges get soft on the Rigol; the OWON keeps them sharper but shows only two lines.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "Rigol DS1054Z review", href: "/oscilloscopes/rigol-ds1054z-review" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
+    { label: "Oscilloscope memory depth explained", href: "/oscilloscopes/oscilloscope-memory-depth-explained" },
+    { label: "How to trigger on a runt pulse", href: "/oscilloscopes/how-to-trigger-an-oscilloscope-on-a-runt-pulse" },
+    { label: "FNIRSI 1014D vs OWON SDS1102", href: "/oscilloscopes/fnirsi-1014d-vs-owon-sds1102" },
+    { label: "HANMATEK DOS1102 vs OWON SDS1102", href: "/oscilloscopes/hanmatek-dos1102-vs-owon-sds1102" },
+    { label: "OWON SDS1102 vs Hantek DSO2C10", href: "/oscilloscopes/owon-sds1102-vs-hantek-dso2c10" },
     { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
     { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
     { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
   ],
 };
 

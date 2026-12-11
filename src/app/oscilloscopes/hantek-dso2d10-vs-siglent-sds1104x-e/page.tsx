@@ -1,6 +1,6 @@
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -15,6 +15,11 @@ import { SCOPE_TOPICS } from "@/lib/sources";
 // 1 GSa/s (500 MSa/s per channel with all on), 7 Mpts/CH non-interleaved / 14 Mpts/CH interleaved, 100,000 wfm/s
 // (400,000 in sequence mode), standard serial trigger and decode I2C, SPI, UART/RS232, CAN, LIN, 8-bit, 7-inch 800x480,
 // 100-240 V AC 50 W max; MSO (16 digital ch) and USB AWG are options for the 4-channel models.
+// Also: SDS1104X-E 500 uV/div, 80,000-frame history, dropout trigger in its trigger list, Bode plot for four-channel models,
+// SAG1021I listed as an accessory without a per-model split (per siglent-sds1104x-e-vs-siglent-sds1202x-e and
+// rigol-dho914s-vs-siglent-sds1104x-e source notes). DSO2D10 2 mV/div, external trigger input, 3.5 ns rise at the BNC, sine
+// to 25 MHz and square/arbitrary to 10 MHz per hantek.com/products/detail/17182 as cited on hantek-dso2d15-vs-hantek-dso2d10.
+// SDS1104X-E is owner-tested (handsOnTested); no measurements are published here. Record-time figures are memory ÷ rate.
 
 const path = "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e";
 
@@ -86,17 +91,17 @@ const comparison: ProductComparisonContent = {
   heading: "Hantek DSO2D10 vs Siglent SDS1104X-E",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "The Hantek DSO2D10 vs Siglent SDS1104X-E choice is unusual because the headline numbers match: both are 100MHz bench scopes with a 1 GSa/s maximum sample rate, a 7-inch 800 × 480 screen and standard serial decoding. What differs is what surrounds that front end. The Hantek has two channels and a built-in one-channel waveform generator (to 25 MHz); the Siglent has four channels, keeps 500 MSa/s per channel with all of them on, and has deeper memory per channel.",
+    "These two match on speed: both are 100 MHz scopes that give every active channel 500 MSa/s. So the decision is inputs against outputs. The Siglent SDS1104X-E gives you four inputs at that rate plus a faster display update, and our owner has tested it. The Hantek DSO2D10 gives you two inputs and a built-in signal generator, which suits a bench that tests circuits by driving them.",
   a: {
     pick: picks.find((p) => p.name === "Hantek DSO2D10")!,
     reviewHref: "/oscilloscopes/hantek-dso2d10-review",
     imageAlt: "Hantek DSO2D10 oscilloscope with built-in waveform generator",
     chooseIf: [
-      "You need a signal source as well as a scope and have room for only one instrument",
-      "Your work is stimulus-and-response testing: filters, amplifiers and sensor inputs",
-      "Two channels cover what you measure at the same time",
+      "Most of your tests start with a signal you supply: a tone into an amplifier, a sweep into a filter, a pulse into a sensor input",
+      "You'd rather have the generator built in now than buy Siglent's USB AWG module later",
+      "Two traces plus an external trigger cover every capture you make",
     ],
   },
   b: {
@@ -104,293 +109,220 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/oscilloscopes/siglent-sds1104x-e-review",
     imageAlt: "Siglent SDS1104X-E 4-channel digital oscilloscope",
     chooseIf: [
-      "You need to watch three or four signals at once, such as a clock against several data lines",
-      "You already own a signal source, or rarely need one",
-      "You want the Hands-on Tested pick with a well-regarded, intuitive interface",
+      "Your firmware talks to sensors over I2C or SPI and you want the bus, an interrupt and a reset line in one capture",
+      "You hunt intermittent faults with persistence and want Siglent's 100,000 wfm/s update rate",
+      "You need finer vertical scales: 500 µV/div against the Hantek's 2 mV/div",
     ],
   },
   extraSpecs: [
-    { label: "Sample rate, all channels on", a: "500 MSa/s per channel (2 ch)", b: "500 MSa/s per channel (4 ch)" },
-    { label: "Memory depth", a: "8 Mpts (1 ch), 4 Mpts (2 ch)", b: "14 Mpts/ch interleaved, 7 Mpts/ch non-interleaved" },
+    { label: "Inputs", a: "2 + external trigger", b: "4" },
+    { label: "Sample rate, every channel on", a: "500 MSa/s per channel (2 ch)", b: "500 MSa/s per channel (4 ch)" },
+    { label: "Memory depth", a: "8 Mpts (1 ch), 4 Mpts (2 ch)", b: "14 Mpts interleaved, 7 Mpts per channel" },
     { label: "Waveform update rate", a: "Not stated by Hantek", b: "100,000 wfm/s (400,000 in sequence mode)" },
-    { label: "Vertical resolution", a: "8-bit, 12-bit high-res mode", b: "8-bit" },
+    { label: "Most sensitive scale", a: "2 mV/div", b: "500 µV/div" },
+    { label: "Vertical resolution", a: "8-bit, high-res mode up to 12-bit", b: "8-bit" },
     { label: "Display", a: "7-inch, 800 × 480", b: "7-inch, 800 × 480" },
     { label: "Serial trigger and decode", a: "UART/RS232, I2C, SPI, CAN, LIN (standard)", b: "I2C, SPI, UART/RS232, CAN, LIN (standard)" },
-    { label: "Signal generator", a: "Built in: 1 channel, to 25 MHz", b: "None built in (USB AWG is a Siglent option)" },
+    { label: "Signal generator", a: "Built in: 1 ch, sine to 25 MHz, square to 10 MHz", b: "None built in (USB AWG module is an option)" },
     { label: "Digital channels", a: "None", b: "16 with the MSO option" },
     { label: "Power", a: "AC, under 30 W", b: "100–240 V AC, 50 W max" },
     { label: "Hands-on tested by OhmSavvy", a: "No", b: "Yes" },
   ],
   differences: [
-    "Bandwidth is identical: both are rated at 100MHz, so neither shows a fast edge more faithfully than the other on paper.",
-    "Both peak at 1 GSa/s and both give 500 MSa/s per channel with every channel on: two channels on the Hantek, four on the Siglent.",
-    "Channels: 2 on the Hantek against 4 on the Siglent, the biggest practical difference between them.",
-    "The Hantek has a built-in waveform generator (one channel, to 25 MHz); the Siglent has none built in, though Siglent sells a USB AWG option for its four-channel models.",
-    "Memory: with two channels on, the Hantek has 4 Mpts each; the Siglent keeps 7 Mpts per channel even with all four on. Siglent also states 100,000 wfm/s; Hantek doesn't state an update rate.",
-    "The SDS1104X-E carries our Hands-on Tested badge and a 4.8 rating; the Hantek DSO2D10 (4.3) assessment is desk research against Hantek's specifications.",
+    "Bandwidth, maximum sample rate, screen size and resolution are the same: 100 MHz, 1 GSa/s, 7-inch 800 × 480, both 8-bit converters (the Hantek adds a high-res mode).",
+    "With every input on, each channel gets 500 MSa/s on both. The Siglent simply has twice as many channels at that rate.",
+    "Only the Hantek has a built-in generator (sine to 25 MHz, square and arbitrary to 10 MHz); Siglent offers a USB AWG module as an option.",
+    "Memory per channel with all inputs on: 7 Mpts on the Siglent against 4 Mpts on the Hantek.",
+    "Siglent lists 100,000 wfm/s (400,000 in sequence mode); Hantek doesn't publish an update rate.",
+    "Both decode the same five buses as standard: UART/RS232, I2C, SPI, CAN and LIN.",
+    "The SDS1104X-E carries our Hands-on Tested badge; the DSO2D10 is desk research.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Identical speed, different bench</h2>
         <p className="text-muted leading-7 mb-4">
-          Most scope comparisons are decided by bandwidth. This one isn&apos;t. Both scopes are rated at 100MHz and both
-          peak at 1 GSa/s, so on a single channel they are evenly matched. The charts below show where they part ways:
-          how many signals you can watch together, how long each channel can record, and whether you also get a signal
-          source. The Rigol DS1054Z appears in the bandwidth chart as a familiar 50MHz reference point.
+          Many scope comparisons hinge on bandwidth or sample rate. This one can&apos;t, because the two match on
+          the front-end numbers. What changes is how many signals you can see, how many you can make, and how fast
+          the display refreshes when you leave it running.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Rated bandwidth: a tie at 100MHz, double the 50MHz Rigol DS1054Z.</>}>
+          <Figure caption={<>Signal connections on each scope: inputs you can watch and outputs you can drive.</>}>
             <BarChart
               items={[
-                { label: "Hantek DSO2D10", value: 100, display: "100MHz", highlight: true },
-                { label: "Siglent SDS1104X-E", value: 100, display: "100MHz", highlight: true },
-                { label: "Rigol DS1054Z (reference)", value: 50, display: "50MHz" },
+                { label: "SDS1104X-E inputs", value: 4, display: "4 analog", highlight: true },
+                { label: "DSO2D10 inputs", value: 2, display: "2 analog + EXT" },
+                { label: "DSO2D10 outputs", value: 1, display: "1 generator", highlight: true },
+                { label: "SDS1104X-E outputs", value: 0.05, display: "0 built in (AWG option)" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Analog input channels: the Siglent watches twice as many signals at once.</>}>
+          <Figure caption={<>Longest full-speed record per channel with every input on: memory ÷ 500 MSa/s.</>}>
             <BarChart
               items={[
-                { label: "Hantek DSO2D10", value: 2, display: "2 channels" },
-                { label: "Siglent SDS1104X-E", value: 4, display: "4 channels", highlight: true },
+                { label: "SDS1104X-E: 7 Mpts", value: 14, display: "14 ms on each of 4", highlight: true },
+                { label: "DSO2D10: 4 Mpts", value: 8, display: "8 ms on each of 2" },
               ]}
             />
           </Figure>
-          <Figure
-            caption={
-              <>
-                Memory per channel with every channel on, per the makers. The Siglent keeps more per channel while running
-                twice as many.
-              </>
-            }
-          >
-            <BarChart
-              items={[
-                { label: "Hantek, 2 ch on", value: 4, display: "4 Mpts" },
-                { label: "Siglent, 4 ch on", value: 7, display: "7 Mpts", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Record length at 500 MSa/s with every channel on (memory ÷ sample rate). Longer is better for slow events.</>}>
-            <BarChart
-              items={[
-                { label: "Hantek, 2 ch on", value: 8, display: "8 ms" },
-                { label: "Siglent, 4 ch on", value: 14, display: "14 ms", highlight: true },
-              ]}
-            />
-          </Figure>
-        </div>
-        <div className="mt-4">
-          <DataTable
-            head={["Spec", "Hantek DSO2D10", "Siglent SDS1104X-E", "Same?"]}
-            rows={[
-              ["Bandwidth", "100MHz", "100MHz", "Same"],
-              ["Peak sample rate", "1 GSa/s", "1 GSa/s", "Same"],
-              ["Per channel, all on", "500 MSa/s × 2", "500 MSa/s × 4", "Siglent runs more"],
-              ["Memory, all channels on", "4 Mpts each", "7 Mpts each", "Siglent"],
-              ["Update rate", "Not stated", "100,000 wfm/s", "Unknown"],
-              ["Screen", "7-inch, 800 × 480", "7-inch, 800 × 480", "Same"],
-              ["Decoding", "UART, I2C, SPI, CAN, LIN", "I2C, SPI, UART, CAN, LIN", "Same"],
-              ["Generator", "1 ch, to 25 MHz", "None built in", "Hantek"],
-            ]}
-          />
         </div>
         <p className="text-muted leading-7 mt-4">
-          The record-length chart is simple arithmetic: 4 million points at 500 MSa/s fill in 8 ms, and 7 million fill in
-          14 ms. That matters when you want one capture to hold a whole event, such as a burst of serial packets or a
-          power-up sequence, and still zoom into individual edges afterwards. Both are generous for a hobby bench; the
-          Siglent simply holds a longer window per channel while running twice as many.
+          The second chart matters more than it first appears. With all inputs running, the Siglent records four
+          channels for 14 ms each at full speed, against two channels for 8 ms on the Hantek, so it captures
+          3.5 times as many channel-milliseconds per trigger. For a boot sequence or a burst of bus traffic, that is
+          the difference between one capture and several.
         </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Two ways to use 100MHz: a test loop or a full bus</h2>
-        <p className="text-muted leading-7 mb-4">
-          The diagram shows the job each scope is shaped for. The Hantek can feed its own circuit: the generator output
-          drives a filter or amplifier, channel 1 watches the input and channel 2 the output. The Siglent can&apos;t make a
-          signal, but it can put a probe on every line of a four-wire bus, such as SPI&apos;s chip select, clock, MOSI and
-          MISO, and capture them all on one trigger.
-        </p>
-        <Figure caption={<>Top: the DSO2D10&apos;s generator loop uses both of its channels. Bottom: the SDS1104X-E covers all four SPI lines at once.</>}>
+        <Figure
+          caption={
+            <>
+              The two benches each scope is built for: the Hantek drives a circuit and watches both sides; the Siglent
+              watches four lines of a bus.
+            </>
+          }
+        >
           <SetupDiagram />
         </Figure>
-        <p className="text-muted leading-7 mt-4">
-          Notice what the top setup costs: once the Hantek&apos;s generator is driving a circuit, both of its inputs are spoken
-          for by input and output, so there is no spare channel for a third node such as a supply rail. The bottom setup
-          shows the opposite limit: the Siglent can see the whole bus, but if the circuit needs an external stimulus you
-          must bring one, either a separate generator or Siglent&apos;s optional USB AWG.
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 1: an I2C sensor that hangs after a few minutes</h2>
+        <p className="text-muted leading-7 mb-4">
+          A common microcontroller fault: an accelerometer on I2C works at power-up, then the bus locks with SDA held
+          low (illustrative). You want SDA, SCL, the sensor&apos;s interrupt pin and the board&apos;s reset line on one
+          screen when it happens.
+        </p>
+        <ol className="list-decimal pl-6 space-y-2 text-muted leading-7 mb-4">
+          <li>On the SDS1104X-E, put SDA and SCL on CH1 and CH2, the interrupt on CH3 and reset on CH4.</li>
+          <li>Turn on I2C decode, and use the dropout trigger from Siglent&apos;s trigger list to fire when SDA stops toggling.</li>
+          <li>Use the history buffer to step back through earlier triggers and see what the last good transaction was.</li>
+          <li>Check whether the interrupt fired mid-transaction, a classic cause of a stuck bus.</li>
+        </ol>
+        <p className="text-muted leading-7">
+          The DSO2D10 decodes I2C too, but its two channels are taken by SDA and SCL, leaving the interrupt and reset
+          unseen. You can use its external trigger input on one of them, which helps time the capture but doesn&apos;t
+          draw that line. For four-signal timing problems the Siglent finds the cause in fewer runs.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
+        <h2 className="text-2xl font-semibold mb-4">Job 2: measuring an active filter&apos;s cutoff</h2>
         <p className="text-muted leading-7 mb-4">
-          Start with what they share. Rated bandwidth is the frequency at which a sine wave is shown about 3 dB low,
-          roughly 70% of its true amplitude, so a scope reads a signal accurately only well below that figure. The common
-          3–5x rule says the scope&apos;s bandwidth should be three to five times the highest frequency you care about. At
-          100MHz, both are comfortable on signals up to roughly 20–33MHz: microcontroller clocks, PWM, UART, I2C and most
-          SPI, audio, and the switching frequency of typical hobby power supplies. Square waves need more margin than
-          sines because their edges carry harmonics well above the fundamental, so treat the lower end of that range as
-          the safe limit for clean edges. Our guide to{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            oscilloscope bandwidth
-          </Link>{" "}
-          explains the rule in more depth.
+          Now a job that starts with a stimulus. An illustrative second-order low-pass filter for an audio project is
+          designed for a 3.4 kHz cutoff. The DSO2D10 handles the full test alone: generator to the filter input and
+          CH1, CH2 on the output, then step from 1 kHz to 10 kHz and note where the output falls to 0.707 of the
+          input. At 2 Vpp in, that is about 1.41 Vpp out.
         </p>
         <p className="text-muted leading-7 mb-4">
-          Sample rate is closer than it first looks. Both reach 1 GSa/s on one channel, which is ten samples per cycle of a
-          100MHz sine, and both drop to 500 MSa/s per channel with every input running: Hantek states this for its two
-          channels, Siglent for its four. Five samples per cycle at 100MHz is still well above the Nyquist minimum of two.
-          For what the GSa/s figure means in practice, see{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
+          The SDS1104X-E can do the same measurement, and with Siglent&apos;s options it can do more: the USB AWG
+          module adds a source, and Bode plot, which Siglent lists for its four-channel models, can sweep and draw the
+          whole response curve. That route means buying an accessory, though, and Siglent&apos;s series page lists
+          the SAG1021I generator without spelling out which models take it, so confirm compatibility first. Out of
+          the box, only the Hantek can run this test without a second instrument.
+        </p>
+        <KeyIdea title="Built-in now or add-on later">
+          The Hantek&apos;s generator is part of the purchase. The Siglent treats generation as an upgrade on a
+          four-channel scope. If you need a source on day one and two channels are enough, the Hantek is the
+          simpler buy; if you need four channels on day one, the Siglent with an optional AWG gets you both, at a
+          higher total cost.
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 3: hum and crackle in a guitar amp&apos;s preamp</h2>
+        <p className="text-muted leading-7 mb-4">
+          Crackle that appears once every few seconds is a capture-rate problem. With persistence on, a scope that
+          redraws more often paints a rare spike sooner. Siglent lists 100,000 wfm/s for the SDS1104X-E; Hantek
+          doesn&apos;t publish a figure for the DSO2D10, so we can&apos;t claim parity. The Siglent&apos;s 500 µV/div
+          scale also helps on a quiet preamp stage, where the Hantek bottoms out at 2 mV/div. For the method, see{" "}
+          <Link href="/oscilloscopes/how-to-use-oscilloscope-persistence-to-find-intermittent-glitches" className={link}>
+            using persistence to find intermittent glitches
           </Link>
           .
         </p>
-        <p className="text-muted leading-7 mb-4">
-          The real dividing line is signal count. The Hantek can watch two things at once. That covers a lot: input against
-          output of an amplifier, a PWM signal against its filtered result, a trigger pulse against a delayed response. It
-          runs out when the problem involves three or more related signals, such as an SPI transaction or several supply
-          rails coming up in sequence. Both scopes decode SPI, but the Hantek can only decode what its two probes reach,
-          so a full four-wire transaction with chip select needs the Siglent.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          The generator turns that around for analog work. To check a filter or amplifier you need a known input signal.
-          With the Hantek, the built-in output (one channel, to 25 MHz) drives the circuit while the two channels compare
-          input with output. A worked example: an RC low-pass with 1 kΩ and 10 nF has its corner at about 16 kHz (1 ÷
-          2πRC). Step the generator from 1 kHz to 100 kHz and the output on channel 2 falls to about 70% of the input near
-          16 kHz, then keeps dropping. With the Siglent you would need a separate source to run the same test.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          Waveform update rate is the one figure only one maker publishes. Siglent states up to 100,000 waveforms per
-          second (400,000 in sequence mode), which helps a rare glitch show up on screen instead of falling into the dead
-          time between captures. Hantek doesn&apos;t state an update rate for the DSO2D10, so we can&apos;t compare the two
-          on intermittent-fault hunting.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-4 items-start">
-          <Figure
-            caption={
-              <>
-                Illustration: a stimulus-response test. CH1 is the generator&apos;s signal into a filter; CH2 is the smaller,
-                delayed output. On the Hantek this uses both of its channels.
-              </>
-            }
-          >
-            <ScopeScreen
-              wave="sine"
-              cycles={2}
-              amplitude={2.5}
-              offset={1.2}
-              second={{ wave: "sine", cycles: 2, amplitude: 1.3, offset: -1.8, shift: 0.8, label: "CH2 out" }}
-              labels={{ left: "CH1 in", right: "illustrative" }}
-            />
-          </Figure>
-          <div className="space-y-4">
-            <KeyIdea title="Same bandwidth, different bottleneck">
-              Because both are rated at 100MHz, neither scope will show a fast edge more faithfully than the other. Choose
-              on the constraint you will hit first: running out of channels (Siglent) or lacking a signal source (Hantek).
-            </KeyIdea>
-            <Callout title="Mains and high-voltage circuits">
-              On a mains-powered bench scope the probe ground clip is normally tied to mains earth. Never clip it to a
-              mains-referenced node; use a differential probe or an isolation transformer set up by someone who knows the
-              hazards, and call a licensed electrician for building wiring.
-            </Callout>
-          </div>
-        </div>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
-        <p className="text-muted leading-7 mb-4">
-          Since the two front ends match, match the scope to how many signals you handle at once and whether you need to
-          make one of them yourself.
-        </p>
         <DataTable
-          head={["Buyer or job", "Better fit", "Why"]}
+          head={["Bench task", "Better fit", "Deciding spec"]}
           rows={[
-            ["Testing filters, amplifiers and sensor inputs", "Hantek DSO2D10", "Built-in generator supplies the test signal; two channels show input and output"],
-            ["Small bench, no separate signal source", "Hantek DSO2D10", "Scope and 25 MHz generator in one compact unit"],
-            ["SPI or parallel-bus timing (clock plus several lines)", "Siglent SDS1104X-E", "Four channels show the clock and up to three other lines together"],
-            ["Multi-rail power-up sequencing", "Siglent SDS1104X-E", "Four channels capture four rails in one acquisition"],
-            ["Hunting rare glitches", "Siglent SDS1104X-E", "Stated 100,000 wfm/s; Hantek doesn't state a figure"],
-            ["First scope, learning the controls", "Siglent SDS1104X-E", "Well-regarded interface and the higher rating (4.8 vs 4.3)"],
-            ["Single-signal checks under about 20MHz", "Either", "Same 100MHz bandwidth and 1 GSa/s peak sample rate"],
+            ["I2C or SPI sensor plus interrupt and reset", "Siglent SDS1104X-E", "Four inputs at 500 MSa/s each"],
+            ["Filter, amplifier or sensor-input testing", "Hantek DSO2D10", "Built-in source, no add-on needed"],
+            ["Rare crackle or glitch with persistence", "Siglent SDS1104X-E", "100,000 wfm/s published"],
+            ["Quiet preamp or sensor signals", "Siglent SDS1104X-E", "500 µV/div vs 2 mV/div"],
+            ["Faking a sensor for firmware development", "Hantek DSO2D10", "Square and arbitrary outputs to 10 MHz"],
+            ["Later adding 16 logic channels", "Siglent SDS1104X-E", "MSO option for four-channel models"],
+            ["Smaller power draw on a shared outlet", "Hantek DSO2D10", "Under 30 W vs 50 W max"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          For the wider field, see the{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            beginner oscilloscope roundup
-          </Link>
-          , the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
-          </Link>
-          , and our full{" "}
-          <Link href="/oscilloscopes/hantek-dso2d10-review" className={link}>
-            Hantek DSO2D10 review
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/siglent-sds1104x-e-review" className={link}>
-            Siglent SDS1104X-E review
-          </Link>
-          . If you like the Hantek but don&apos;t need the generator, the{" "}
+          If you want the Hantek without its generator, see{" "}
           <Link href="/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" className={link}>
-            Hantek DSO2C10 vs DSO2D10
+            DSO2C10 vs DSO2D10
+          </Link>
+          . For four channels with a two-output generator built in, the{" "}
+          <Link href="/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" className={link}>
+            DS1104Z-S Plus vs SDS1104X-E
           </Link>{" "}
-          comparison covers the same scope without it.
+          page compares that route. Both scopes have full write-ups: the{" "}
+          <Link href="/oscilloscopes/hantek-dso2d10-review" className={link}>
+            DSO2D10 review
+          </Link>{" "}
+          and the{" "}
+          <Link href="/oscilloscopes/siglent-sds1104x-e-review" className={link}>
+            SDS1104X-E review
+          </Link>
+          .
         </p>
+        <div className="mt-4">
+          <Callout title="Valve amps and mains-powered scopes">
+            Both scopes run from the mains, so their probe grounds connect to earth. A valve amplifier&apos;s supply
+            rails can sit at several hundred volts and its chassis may not be where you expect ground to be. Probe
+            only with the amp unplugged and its capacitors discharged unless you know the circuit, keep the probe
+            ground on signal ground, and use a differential probe or a qualified amp technician for anything near the
+            power section.
+          </Callout>
+        </div>
       </section>
     </>
   ),
   bottomLine:
-    "With bandwidth, peak sample rate, screen and decoding tied, this comes down to channels against a built-in generator. For most buyers the Siglent SDS1104X-E is the safer pick: four channels for timing and multi-signal debugging, more memory per channel, a stated 100,000 wfm/s and our Hands-on Tested badge. The Hantek DSO2D10 is the better fit if your bench has room for only one instrument and your work is mostly feeding a test signal into a circuit and watching what comes out.",
+    "Same speed, different benches. Buy the Siglent SDS1104X-E if you need to see three or four signals together, catch rare events with a fast update rate or work at sub-millivolt scales; it is also the one our owner has tested. Buy the Hantek DSO2D10 if most of your tests begin with a signal you supply and two channels are enough, since its built-in generator saves a second instrument.",
   faqs: [
     {
-      question: "Is the Hantek DSO2D10 as fast as the Siglent SDS1104X-E?",
+      question: "If both are 100 MHz, will they show a fast signal the same way?",
       answer:
-        "On paper, yes. Both are rated at 100MHz bandwidth with a 1 GSa/s maximum sample rate, and both drop to 500 MSa/s per channel with every channel on: two channels on the Hantek, four on the Siglent. Siglent also states a 100,000 wfm/s update rate, which Hantek doesn't publish for the DSO2D10.",
+        "Close to it. Both are rated 100 MHz and both give each active channel 500 MSa/s with every input on, so a single fast edge should look broadly similar. Differences come from memory, update rate and probe setup rather than bandwidth. Hantek quotes a 3.5 ns rise time at the BNC; our Siglent sources don't state one for the SDS1104X-E.",
     },
     {
-      question: "Are two channels enough, or do I need the Siglent's four?",
+      question: "Can I add a signal generator to the SDS1104X-E?",
       answer:
-        "Two channels cover input-versus-output checks, a PWM signal against its result, or one signal against a trigger. You need four when three or more related signals must line up in time, such as an SPI bus with clock, chip select and two data lines, or several supply rails powering up in sequence.",
+        "Siglent offers a USB arbitrary waveform generator module for its SDS1000X-E four-channel models, and lists Bode plot for them too. Siglent's series page shows the SAG1021I as an accessory without splitting it by model, so check compatibility with Siglent before buying. The DSO2D10's generator is already built in.",
     },
     {
-      question: "Can the Hantek DSO2D10's generator replace a separate function generator?",
+      question: "Does the DSO2D10's high-res mode beat the SDS1104X-E's 8 bits?",
       answer:
-        "For many hobby tasks, yes. It is a single output up to 25 MHz, enough to drive audio filters, amplifiers and sensor inputs while the scope watches the result. It won't help if you need two independent test signals at once, and it doesn't add scope channels, so check Hantek's documentation for waveform options.",
+        "For slow signals it can show finer steps, since Hantek lists the mode at up to 12 bits. Modes like this generally combine samples to gain resolution, so they suit low-frequency work. The SDS1104X-E has no equivalent in our sources but goes to 500 µV/div, a finer scale than the Hantek's 2 mV/div, which helps on small signals in a different way.",
     },
     {
-      question: "What signals can a 100MHz oscilloscope measure accurately?",
+      question: "Which uses less power on the bench?",
       answer:
-        "By the 3-5x rule of thumb, roughly 20-33MHz and below. That covers most microcontroller clocks, UART, I2C, much SPI, PWM, audio and typical switching supplies. Square waves need more headroom than sines because their edges contain higher harmonics, so stay toward the lower end for clean edges.",
+        "Hantek lists the DSO2D10 at under 30 W, and Siglent lists the SDS1104X-E at 50 W maximum from 100 to 240 V AC. Neither runs from batteries in our sources. The difference rarely matters on a home bench, but it can on a shared power strip or a small inverter in a van or workshop.",
     },
     {
-      question: "Which is better for a beginner, the Hantek DSO2D10 or the Siglent SDS1104X-E?",
+      question: "Which is the safer first scope for someone learning electronics?",
       answer:
-        "Usually the Siglent. Its interface is widely regarded as intuitive, its four channels leave room to grow into timing work, and it rates higher in our roundup. The Hantek suits a beginner who mainly wants to inject test signals into circuits and has no space or budget for a separate generator.",
-    },
-    {
-      question: "Do both scopes decode I2C and SPI as standard?",
-      answer:
-        "Yes. Hantek lists UART/RS232, I2C, SPI, CAN and LIN triggering and decoding as standard on the DSO2D10, and Siglent lists the same five protocols as standard on the SDS1104X-E. The practical difference is channel count: the Hantek can only decode lines its two probes reach, so four-wire SPI needs the Siglent.",
+        "The SDS1104X-E, for most learners: four channels cover more lessons, it carries our Hands-on Tested badge, and Siglent's interface is well regarded. The DSO2D10 suits a learner whose course or projects are analog-heavy, such as filters and amplifiers, because the built-in generator lets them run those experiments without buying anything else.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "Hantek DSO2D10 review", href: "/oscilloscopes/hantek-dso2d10-review" },
     { label: "Siglent SDS1104X-E review", href: "/oscilloscopes/siglent-sds1104x-e-review" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
     { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
+    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
+    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
+    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
   ],
 };
 

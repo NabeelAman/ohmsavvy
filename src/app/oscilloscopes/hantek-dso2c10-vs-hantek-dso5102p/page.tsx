@@ -84,13 +84,14 @@ const comparison: ProductComparisonContent = {
   heading: "Hantek DSO2C10 vs DSO5102P",
   path,
   published: "2026-11-08",
+  updated: "2026-12-11",
   intro:
-    "Hantek DSO2C10 vs DSO5102P compares two Hantek benches with the same headline numbers: two channels, 100 MHz, 1 GSa/s, 8-bit, a 7-inch 800 × 480 screen and a 3.5 ns rise time. Amazon first listed the DSO5102P in May 2017 and the DSO2C10 in September 2021, and the four years show. The DSO2C10 has 8 Mpts of memory against 40K, serial triggering and decoding, a high-resolution mode and a frequency counter. The DSO5102P keeps an external trigger input, an AC line trigger and published CAT ratings. For most buyers the newer DSO2C10 is the better scope.",
+    "Buy the DSO2C10 unless you specifically need an external trigger input or an AC line trigger: it is the newer Hantek, with 8 Mpts of memory against 40K and serial triggering and decoding the DSO5102P lacks. Both are two-channel, 100 MHz, 1 GSa/s benches with a 3.5 ns rise time and a 7-inch 800 × 480 screen, but Amazon first listed the DSO5102P in May 2017 and the DSO2C10 in September 2021, and the four years show in everything digital.",
   a: {
     pick: c10,
     imageAlt: "Hantek DSO2C10 two-channel 100 MHz bench oscilloscope",
     chooseIf: [
-      "You debug UART, I2C, SPI, CAN or LIN and want the bytes decoded on screen",
+      "You read microcontroller or vehicle bus traffic and want each byte labeled under the trace",
       "You capture one-off events and need deep memory (8 Mpts on one channel)",
       "You want a 12-bit high-resolution mode for small signals on slow timebases",
       "You want a 6-digit frequency counter and two DVM readouts",
@@ -122,12 +123,12 @@ const comparison: ProductComparisonContent = {
   ],
   differences: [
     "Memory: 8 Mpts against 40K is a factor of 200. Against the 24K in the DSO5102P datasheet, it is about 333.",
-    "Serial work: the DSO2C10 triggers on and decodes UART, I2C, SPI, CAN and LIN. The DSO5102P lists no serial triggers or decoding.",
+    "Serial work: the DSO2C10 can wait for a chosen UART, I2C, SPI, CAN or LIN value and label the bytes. The DSO5102P lists no serial triggers or decoding.",
     "Triggers: the DSO2C10 adds window, pattern, interval and under-amplitude triggers. The DSO5102P adds an external trigger input (EXT and EXT/5) and an AC line source.",
     "Resolution: the DSO2C10 has a high-resolution mode up to 12-bit; the DSO5102P is 8-bit.",
     "Shared: 100 MHz, 1 GSa/s, 3.5 ns rise time, 7-inch 800 × 480, 32 automatic measurements, mains power under 30 W.",
     "Paperwork: Hantek's DSO5102P figures conflict (40K vs 24K), and its Amazon bullets describe multimeter functions it doesn't have. The DSO2C10 listing claims waveform output that Hantek's table doesn't show.",
-    "Neither carries our Hands-on Tested badge; both assessments are desk research from published specs.",
+    "Both are rated from Hantek's published tables and the Amazon listings; OhmSavvy hasn't bench-tested either one.",
   ],
   sections: (
     <>
@@ -215,7 +216,7 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Buyer or job", "Pick", "One-line reason"]}
+          head={["Your bench", "Pick", "What decides it"]}
           rows={[
             ["Arduino, ESP32 or STM32 serial debugging", "Hantek DSO2C10", "UART, I2C and SPI trigger and decode"],
             ["Car or robot CAN and LIN work", "Hantek DSO2C10", "CAN and LIN decode listed"],
@@ -229,10 +230,11 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What both can and can&apos;t measure</h2>
+        <h2 className="text-2xl font-semibold mb-4">Limits the two share</h2>
         <p className="text-muted leading-7 mb-4">
-          At 100 MHz both show signals up to about 20–35 MHz at close to true size, and their 3.5 ns rise time resolves
-          edges down to roughly 10 ns. Neither has a generator per Hantek&apos;s specs; for that, Hantek sells the
+          Their shared 100 MHz rating and 3.5 ns rise time put the same ceiling on both: by the usual three-to-five-times
+          rule, waveforms up to roughly 20 to 33 MHz keep their true shape, and edges much faster than about 10 ns start to
+          look slower than they are. Neither has a generator per Hantek&apos;s specs; for that, Hantek sells the
           DSO2D10, compared on{" "}
           <Link href="/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" className={link}>
             Hantek DSO2C10 vs DSO2D10
@@ -240,16 +242,17 @@ const comparison: ProductComparisonContent = {
           . Neither has logic channels. The DSO5102P&apos;s 25 GS/s equivalent-time mode only works on repeating signals;
           it doesn&apos;t raise the 1 GSa/s real-time rate for single events.
         </p>
-        <Callout title="Mains bench scopes and earth">
-          Both plug into mains, which ties every probe ground clip to earth. Clip one to a live mains point and you cause a
-          short through the scope. Hantek&apos;s CAT I/II 300 Vrms figure for the DSO5102P applies with a 10X probe and
-          isn&apos;t a license to probe mains with a ground clip. Use a differential probe for line-side measurements, and
-          call an electrician for building wiring.
+        <Callout title="The AC line trigger is not a mains probe">
+          Triggering the DSO5102P from the AC line takes its timing from the scope&apos;s own power input; it doesn&apos;t
+          ask you to connect anything to mains. If you do probe line-side circuits, remember both scopes earth their
+          probe grounds through the power cord, so a ground clip on a live point shorts it through the instrument. The
+          CAT I/II 300 Vrms figure Hantek gives the DSO5102P assumes a 10X probe. Use a differential probe on the line
+          side and leave building wiring to an electrician.
         </Callout>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">The trust question: Hantek&apos;s own numbers</h2>
+        <h2 className="text-2xl font-semibold mb-4">Where Hantek&apos;s own paperwork disagrees</h2>
         <p className="text-muted leading-7 mb-4">
           Both listings carry errors, so lean on Hantek&apos;s product pages. The DSO5102P product page says 40K and its
           datasheet 24K, and its Amazon bullets borrow multimeter copy (resistance, diode, continuity) from a different
@@ -286,7 +289,7 @@ const comparison: ProductComparisonContent = {
   bottomLine:
     "The Hantek DSO2C10 is the better buy for most benches: same 100 MHz and 1 GSa/s as the DSO5102P, but 8 Mpts of memory instead of 40K, serial triggering and decoding for UART, I2C, SPI, CAN and LIN, and a 12-bit high-res mode. Choose the older DSO5102P only if you need its external trigger input, AC line trigger or published CAT ratings.",
   chooseNeitherIf:
-    "You need a built-in signal generator or more than two channels. Neither has a generator per Hantek's tables; look at the DSO2D10 or a four-channel scope instead.",
+    "You want to generate test signals or watch more than two lines. Hantek's tables show no generator on either model, so the DSO2D10 or a four-channel bench scope is the better starting point.",
   faqs: [
     {
       question: "Is the Hantek DSO2C10 newer than the DSO5102P?",
@@ -311,7 +314,7 @@ const comparison: ProductComparisonContent = {
     {
       question: "Which one is lighter?",
       answer:
-        "The DSO2C10, at 1.9 kg per Hantek against 2.08 kg for the DSO5102P without packing. Hantek lists the DSO2C10 at 318 × 110 × 150 mm and the DSO5102P at 385 × 200 × 245 mm. Both run from mains and draw under 30 W.",
+        "The DSO2C10. Hantek gives it 1.9 kg, while the DSO5102P weighs 2.08 kg without packing. Hantek lists the DSO2C10 at 318 × 110 × 150 mm and the DSO5102P at 385 × 200 × 245 mm. Both run from mains and draw under 30 W.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },

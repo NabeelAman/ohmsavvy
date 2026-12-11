@@ -10,9 +10,12 @@
 //   duty 1–99%; diode 2.000 V; 6,000 counts, backlit; 2 × AAA, 200 h minimum; 142 × 69 × 28 mm, 200 g; 1 m drop;
 //   2-year warranty in the box contents; "not a true-RMS" per Fluke's Q&A).
 // Worked accuracy figures below are arithmetic on those published specs, not measurements.
+// Rewritten 2026-12-11 around residential HVAC service. Relative mode on temperature and MIN MAX on volts per the
+// 15B+/17B+/18B+ users manual as cited on /multimeters/fluke-17b-plus-vs-fluke-15b-plus. Temperatures and flame-sensor
+// currents in the text are illustrative.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -23,7 +26,7 @@ const path = "/multimeters/fluke-17b-plus-vs-fluke-107";
 export const metadata = buildMetadata({
   title: "Fluke 17B+ vs Fluke 107",
   description:
-    "Fluke 17B+ vs Fluke 107: both read frequency and duty cycle, but the 17B+ adds temperature, mA ranges and MIN MAX while the 107 is half the size. Compared.",
+    "Fluke 17B+ vs Fluke 107 for HVAC service: flame-sensor microamps, a temperature probe and relative mode, or a 200 g drop-rated Fluke with the same duty cycle.",
   image: picks.find((p) => p.name === "Fluke 17B+")!.image,
   path: "/multimeters/fluke-17b-plus-vs-fluke-107",
 });
@@ -72,25 +75,26 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 17B+ vs Fluke 107",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Fluke 17B+ vs Fluke 107 is closer than it looks: unlike most pocket meters, the 107 reads frequency, duty cycle, capacitance and diodes, so it covers much of what the 17B+ does. What the bigger meter adds is temperature, microamp and milliamp ranges, MIN MAX, relative mode and a higher voltage ceiling, while the 107 counts to 6,000 in a 200 g case.",
+    "For residential HVAC service, the Fluke 17B+ is the better buy: its Type K probe reads supply and return air, relative mode turns that into a temperature split, and its 400.0 µA range reads a furnace flame sensor. The Fluke 107 matches it on capacitance, frequency and duty cycle for run capacitors and ECM blower signals, so it works well as the 200 g meter you carry up a ladder, but it can't do temperature or microamps.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 17B+")!,
     imageAlt: "Fluke 17B+ digital multimeter, front view",
     chooseIf: [
-      "You want temperature readings with a probe included",
-      "You measure small currents in µA or mA, such as standby or sensor loops",
-      "You log fluctuating readings with MIN MAX or need relative mode",
+      "You check furnace flame-sensor current, which sits in the microamp range",
+      "You measure supply and return air temperatures and want the split shown directly",
+      "You want MIN MAX to catch a sustained voltage sag while a compressor starts",
+      "You service both heating and cooling and want one meter for the whole call",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke 107")!,
     imageAlt: "Fluke 107 palm-sized digital multimeter, front view",
     chooseIf: [
-      "You want frequency and duty cycle in something that fits a pocket",
-      "You value a 6,000-count display over extra functions",
-      "You want a meter Fluke rates for a 1 m drop",
+      "Your work is mostly capacitor, contactor-coil and 24 V control checks on condensers",
+      "You read ECM blower PWM signals and want duty cycle in a pocket meter",
+      "You climb to rooftop units and want a 200 g meter Fluke rates for a 1 m drop",
     ],
   },
   extraSpecs: [
@@ -107,200 +111,210 @@ const comparison: ProductComparisonContent = {
     { label: "Battery", a: "2 × AA, 500 h minimum", b: "2 × AAA, 200 h minimum" },
   ],
   differences: [
-    "Both measure frequency, duty cycle, capacitance, diodes and continuity with the same frequency accuracy, ±(0.1% + 3), so the 107 loses less than most pocket meters.",
-    "The 17B+ adds a temperature function with a Type K probe, plus MIN MAX recording and relative mode.",
-    "The 17B+ has µA and mA current ranges on a 440 mA fused input; the 107's current starts at its 4.000 A range.",
-    "The 107's display reaches 6,000 counts; the 17B+ stops at 4,000.",
-    "The 17B+ reads up to 1000V; the 107 is limited to 600V. Both are rated CAT III 600V.",
-    "The 107 is 142 × 69 × 28 mm and 200 g, less than half the 17B+'s 455 g, and Fluke rates it for a 1 m drop.",
-    "Neither is True RMS: Fluke states the 107 is not, and makes no True RMS claim for the 17B+.",
+    "Microamps: the 17B+ has a 400.0 µA range with 0.1 µA steps; the 107's smallest current range is 4.000 A, with 1 mA steps.",
+    "Temperature: a Type K probe ships with the 17B+ and covers −55 °C to 400 °C; the 107 cannot read temperature at all.",
+    "Recording: the 17B+ can hold highs and lows (MIN MAX) or zero a reference (relative); Fluke lists neither for the 107.",
+    "Identical: frequency 10 Hz to 100 kHz at ±(0.1% + 3) and duty cycle 1% to 99% on both, plus diode test, continuity and capacitance to 1,000 µF.",
+    "Display: 6,000 counts on the 107 against 4,000 on the 17B+.",
+    "Build: the 107 is 200 g and 28 mm thick with a 1 m drop rating and a two-year warranty; the 17B+ is 455 g and lists no drop rating.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">At a glance</h2>
-        <InfoCards
-          items={[
-            { label: "Shared core", desc: "Volts, 4 A and 10 A, ohms, capacitance, diode, frequency and duty cycle." },
-            { label: "17B+ extra: temperature", desc: "Type K probe included, −55 °C to 400 °C." },
-            { label: "17B+ extra: small current", desc: "400.0 µA to 400.0 mA ranges the 107 lacks." },
-            { label: "17B+ extra: MIN MAX", desc: "Captures highs and lows, plus relative zeroing." },
-            { label: "107 extra: portability", desc: "200 g, 28 mm thick, rated for a 1 m drop." },
-            { label: "Verdict", desc: "HVAC, appliance and electronics: 17B+. Pocket and glovebox: 107." },
-          ]}
-        />
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 17B+ vs 107 spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Where the two meters overlap on an HVAC call</h2>
         <p className="text-muted leading-7 mb-4">
-          Fluke&apos;s spec tabs give the two meters identical accuracy on every function they share: ±(0.5% + 3) on DC
-          volts, ±(1.0% + 3) on AC volts, ±(1.5% + 3) on current and ±(0.1% + 3) on frequency. What differs is where
-          each one switches ranges, which functions exist at all, and the box they come in.
+          The 107 is unusual among pocket meters because it keeps frequency, duty cycle, capacitance and diode test.
+          That covers a surprising share of condenser and air-handler work. The gaps are temperature and small current,
+          and both sit on the heating side of the trade as much as the cooling side.
         </p>
+        <Figure caption={<>Functions both meters share, and those only one of them offers, per Fluke&apos;s spec tabs.</>}>
+          <OverlapDiagram />
+        </Figure>
         <DataTable
-          head={["Function", "Fluke 17B+", "Fluke 107", "Same?"]}
+          head={["HVAC task", "Function", "Fluke 17B+", "Fluke 107"]}
           rows={[
-            ["Volts ranges", "4.000 V to 1000 V", "6.000 V to 600.0 V", "Differ"],
-            ["DC volts accuracy", "±(0.5% + 3)", "±(0.5% + 3)", "Same"],
-            ["AC volts, 40–500 Hz", "±(1.0% + 3)", "±(1.0% + 3)", "Same"],
-            ["Current ranges", "400.0 µA to 10.00 A", "4.000 A and 10.00 A", "Differ"],
-            ["AC current bandwidth", "40 to 400 Hz", "40 to 200 Hz", "Differ"],
-            ["Resistance", "400.0 Ω to 40.00 MΩ", "400.0 Ω to 40.00 MΩ", "Same"],
-            ["Capacitance", "40.00 nF to 1000 µF", "50.00 nF to 1000 µF", "Near"],
-            ["Frequency", "10 Hz to 100 kHz, ±(0.1% + 3)", "10 Hz to 100 kHz, ±(0.1% + 3)", "Same"],
-            ["Duty cycle", "1% to 99%", "1% to 99%", "Same"],
-            ["Diode test", "2.000 V", "2.000 V", "Same"],
-            ["Temperature", "−55 °C to 400 °C", "No", "17B+ only"],
-            ["Battery life", "500 h minimum, 2 × AA", "200 h minimum, 2 × AAA", "Differ"],
+            ["Run capacitor µF check", "Capacitance", "Yes, to 1,000 µF", "Yes, to 1,000 µF"],
+            ["24 V thermostat and contactor coil voltage", "AC volts", "40.00 V range", "60.00 V range"],
+            ["ECM blower PWM command", "Duty cycle", "1–99%", "1–99%"],
+            ["Flame sensor signal", "DC microamps", "400.0 µA range", "No"],
+            ["Supply and return air", "Temperature", "Type K probe included", "No"],
+            ["Temperature split", "Relative mode on temperature", "Yes", "No"],
+            ["Voltage sag at compressor start", "MIN MAX on AC volts", "Yes", "No"],
           ]}
         />
-        <div className="mt-6 grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Body length and thickness in millimeters, from Fluke&apos;s specifications.</>}>
-            <BarChart
-              items={[
-                { label: "17B+ length", value: 183, display: "183 mm" },
-                { label: "107 length", value: 142, display: "142 mm", highlight: true },
-                { label: "17B+ thickness", value: 49.5, display: "49.5 mm" },
-                { label: "107 thickness", value: 28, display: "28 mm", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Smallest current step, in µA, log scale: 17B+ on its 400.0 µA range against the 107 on 4.000 A.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "17B+ (400.0 µA)", value: 0.1, display: "0.1 µA", highlight: true },
-                { label: "107 (4.000 A)", value: 1000, display: "1,000 µA" },
-              ]}
-            />
-          </Figure>
-        </div>
-        <div className="mt-4">
-          <Figure caption={<>Feature overlap, per Fluke&apos;s spec tabs. The middle column is what you keep if you choose the 107.</>}>
-            <OverlapDiagram />
-          </Figure>
-        </div>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What the temperature function is worth</h2>
+        <h2 className="text-2xl font-semibold mb-4">Furnace flame sensors: microamps or nothing</h2>
         <p className="text-muted leading-7 mb-4">
-          The 17B+ ships with a Type K probe and reads −55 °C to 400 °C. Fluke&apos;s accuracy is banded: ±2 °C from
-          0 to 50 °C, 2% ±1 °C above 50 °C, and 9% ±2 °C below freezing. Worked through, that is the spread below. It
-          is plenty for a supply-air check, a heatsink or a freezer, though a dedicated thermometer is better for
-          refrigerant superheat.
+          A gas furnace proves its flame by passing a tiny DC current through the flame to a sensor rod. That signal
+          is in the low microamps, and the furnace maker&apos;s literature gives the minimum it needs. Reading it means
+          putting a meter in series with the sensor lead on a microamp range.
         </p>
-        <Figure caption={<>Worked arithmetic on Fluke&apos;s 17B+ temperature spec, ± °C at three example readings. Not measured.</>}>
+        <Figure
+          caption={
+            <>
+              The finest current step each meter can show, in microamps, on a log scale. The 17B+&apos;s 400.0 µA
+              range resolves 10,000 times finer than the 107&apos;s 4.000 A range.
+            </>
+          }
+        >
           <BarChart
+            log
             items={[
-              { label: "−20 °C (freezer)", value: 3.8, display: "±3.8 °C" },
-              { label: "25 °C (room)", value: 2, display: "±2.0 °C", highlight: true },
-              { label: "200 °C (heatsink)", value: 5, display: "±5.0 °C" },
+              { label: "17B+ (400.0 µA range)", value: 0.1, display: "0.1 µA", highlight: true },
+              { label: "107 (4.000 A range)", value: 1000, display: "1,000 µA (1 mA)" },
             ]}
           />
         </Figure>
         <p className="text-muted leading-7 mt-4">
-          The 107 has no thermocouple input at all, so for temperature you&apos;d carry a separate thermometer. Our
-          guide to{" "}
-          <Link href="/multimeters/how-to-check-a-thermocouple-with-a-multimeter" className={link}>
-            checking a thermocouple with a multimeter
+          Worked through on an illustrative 4.0 µA reading: Fluke&apos;s ±(1.5% + 3) spec gives 0.06 µA plus three
+          0.1 µA counts, about ±0.36 µA, which is plenty to compare against a maker&apos;s minimum. The 107 would show
+          0.000 A. If flame sensing is a regular job, see our{" "}
+          <Link href="/multimeters/best-multimeters-for-measuring-microamps" className={link}>
+            best multimeters for measuring microamps
           </Link>{" "}
-          shows the millivolt side of the same job, which the 107 can only do on AC.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 17B+ vs 107: which should you buy?</h2>
-        <DataTable
-          head={["You are…", "Better fit", "Why"]}
-          rows={[
-            ["Appliance or HVAC hobbyist", "Fluke 17B+", "Temperature probe included, plus mA for small control circuits"],
-            ["Car owner chasing a battery drain", "Fluke 17B+", "Its 400.0 mA range reads the 20–50 mA a drain test needs"],
-            ["Checking PWM fans and dimmers", "Either", "Both read frequency to 100 kHz and duty cycle 1–99%"],
-            ["Glovebox or backpack meter", "Fluke 107", "200 g, 28 mm thick, 1 m drop rating"],
-            ["Electronics with 5 V rails", "Fluke 107", "Its 6.000 V range shows the millivolt digit"],
-            ["Watching a drifting reading", "Fluke 17B+", "MIN MAX captures the highs and lows for you"],
-            ["Solar or DC above 600 V", "Fluke 17B+", "Reads to 1000 V; the 107 stops at 600 V"],
-          ]}
-        />
-        <p className="text-muted leading-7 mt-4">
-          For the pocket line-up, see{" "}
-          <Link href="/multimeters/fluke-106-vs-fluke-107" className={link}>
-            Fluke 106 vs 107
-          </Link>
-          ; for the full-size step up to True RMS, see{" "}
-          <Link href="/multimeters/fluke-17b-plus-vs-fluke-117" className={link}>
-            Fluke 17B+ vs 117
+          and{" "}
+          <Link href="/multimeters/how-to-measure-microamps-with-a-multimeter" className={link}>
+            how to measure microamps
           </Link>
           .
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Use cases in practice</h2>
+        <h2 className="text-2xl font-semibold mb-4">Reading a temperature split with relative mode</h2>
         <p className="text-muted leading-7 mb-4">
-          On a workbench the 17B+ earns its size. Relative mode zeros a reference reading so
-          you see only the change, MIN MAX holds the dip when a motor starts, and the microamp range reads sleep current on a
-          battery-powered board. Its two AA cells are rated for at least 500 hours, so it rarely dies mid-job.
+          A common first look at a cooling system is the temperature split: return air minus supply air across the
+          indoor coil. The 17B+ does this with its supplied probe and relative mode, which Fluke&apos;s manual allows on
+          temperature.
         </p>
-        <p className="text-muted leading-7 mb-4">
-          Away from the bench the 107 makes more sense. It reads the frequency of a generator, the duty cycle of a
-          fan controller and the capacitance of a start capacitor, which covers most quick field checks, and
-          Fluke rates it to survive a 1 m drop. What it can&apos;t do is read a current
-          below a few tens of milliamps with useful resolution: on its 4.000 A range one count is 1 mA.
+        <ol className="list-decimal pl-6 space-y-2 text-muted leading-7 mb-4">
+          <li>Let the system run for several minutes so the readings settle.</li>
+          <li>Put the probe in the return grille and wait for a steady figure, for example 24.0 °C (illustrative).</li>
+          <li>Press relative. The display zeroes and now shows the difference from that reference.</li>
+          <li>Move the probe into a supply register close to the air handler. An illustrative −11.5 °C is your split.</li>
+          <li>Compare it with the equipment maker&apos;s expected range before drawing conclusions about charge or airflow.</li>
+        </ol>
+        <p className="text-muted leading-7">
+          Both readings fall in the 17B+&apos;s 0 to 50 °C band, where Fluke specifies ±2 °C for the meter alone. Any
+          fixed offset in the probe affects both readings the same way, so it largely cancels in the difference,
+          though Fluke doesn&apos;t publish a separate accuracy for relative readings. The 107 has no temperature input,
+          so this job needs a separate thermometer. Our{" "}
+          <Link href="/multimeters/how-to-use-a-multimeter-for-hvac" className={link}>
+            multimeter guide for HVAC
+          </Link>{" "}
+          covers the electrical checks that usually follow.
         </p>
-        <KeyIdea title="A note on True RMS">
-          Neither meter is True RMS, so both read clean sine-wave mains correctly but can misread the chopped
-          waveforms of dimmers, drives and switch-mode supplies. If that is your work, step up to a True RMS meter
-          such as the Fluke 117 or 115.
-        </KeyIdea>
       </section>
 
-      <Callout title="Safety: both are CAT III 600V meters">
-        The 17B+ displays up to 1000 V, but both meters carry a CAT III 600V rating, so neither belongs at a service
-        entrance or meter base. Check the leads are in the volts jack before probing an outlet, because a lead left in
-        the A jack shorts the circuit through the fuse. On a hot heatsink or stove element, let the 17B+&apos;s probe do the
-        touching, not your hand, and call an electrician for anything inside a panel you aren&apos;t trained to open.
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Where the 107 holds its own</h2>
+        <p className="text-muted leading-7 mb-4">
+          Run capacitors are a routine condenser check, and both meters read capacitance to 1,000 µF, so
+          the 107 tests them as well as the 17B+. It also reads ECM blower command signals: both meters share the
+          same 10 Hz to 100 kHz frequency range at ±(0.1% + 3) and 1% to 99% duty cycle. On a 24 V control circuit the
+          two show the same 10 mV step, since 24 V lands on the 17B+&apos;s 40.00 V range and the 107&apos;s 60.00 V range.
+        </p>
+        <p className="text-muted leading-7">
+          The physical differences favor the 107 on rooftops and in attics. It weighs 200 g against 455 g, is 28 mm
+          thick, and Fluke rates it for a 1 m drop and gives it a two-year warranty. Both are IP 40, so neither is meant
+          for rain. For capacitor procedure, see{" "}
+          <Link href="/multimeters/how-to-test-a-fan-motor-capacitor-with-a-multimeter" className={link}>
+            how to test a fan motor capacitor
+          </Link>
+          .
+        </p>
+        <div className="mt-4">
+          <KeyIdea title="MIN MAX catches sags, not spikes">
+            On the 17B+, MIN MAX on AC volts can record how far supply voltage falls while a compressor pulls its
+            starting current. Fluke doesn&apos;t publish the capture speed, so treat it as a check for sustained dips over
+            a second or more, not for very brief transients. The 107 has no recording mode.
+          </KeyIdea>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 17B+ vs 107 for HVAC: which should you buy?</h2>
+        <DataTable
+          head={["Your HVAC work", "Better fit", "Deciding spec"]}
+          rows={[
+            ["Residential heating and cooling, one meter", "17B+", "Microamps plus temperature in one case"],
+            ["Gas furnace no-heat calls", "17B+", "400.0 µA range for flame-sensor current"],
+            ["Cooling startups and temperature splits", "17B+", "Type K probe with relative mode"],
+            ["Condenser capacitor swaps on a route", "107", "Same 1,000 µF capacitance at 200 g"],
+            ["Rooftop units and attic air handlers", "107", "1 m drop rating, 28 mm thick"],
+            ["Variable-speed blower diagnostics", "Either", "Identical frequency and duty-cycle specs"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          Neither is True RMS, which matters on variable-speed drives and inverter compressors. If those are a large
+          part of your work, our{" "}
+          <Link href="/multimeters/best-multimeter-for-hvac-technicians" className={link}>
+            HVAC multimeter guide
+          </Link>{" "}
+          covers True RMS options. The{" "}
+          <Link href="/multimeters/fluke-107-review" className={link}>
+            Fluke 107 review
+          </Link>{" "}
+          and{" "}
+          <Link href="/multimeters/fluke-17b-plus-review" className={link}>
+            Fluke 17B+ review
+          </Link>{" "}
+          cover each meter in full.
+        </p>
+      </section>
+
+      <Callout title="Safety at the condenser and furnace">
+        Open the disconnect and confirm it dead with a meter you have just checked on a live source before touching
+        capacitor or contactor terminals, and discharge the capacitor first. Flame-sensor current is read with the
+        furnace firing, so follow the furnace maker&apos;s procedure and keep clear of the burner. Both meters are rated
+        CAT III 600V, and reading 1000 V on the 17B+ is permitted only in CAT II locations.
       </Callout>
     </>
   ),
   bottomLine:
-    "Pick the 107 if you want frequency and duty cycle in a pocket-size meter with a finer display; it covers most everyday electronics checks. Pick the 17B+ if temperature, milliamp ranges, MIN MAX logging or readings above 600V matter, and you don't mind a full-size meter.",
+    "An HVAC technician who handles heating calls should buy the 17B+: the microamp range for flame sensors and the probe with relative mode for temperature splits are jobs the 107 can't do. The 107 is a capable, tougher pocket meter for capacitor, control-voltage and blower-signal checks, best as a second meter or for a cooling-only route.",
   faqs: [
     {
-      question: "Does the Fluke 107 measure frequency like the 17B+?",
+      question: "Can the Fluke 107 test a furnace flame sensor?",
       answer:
-        "Yes. Fluke lists frequency from 10 Hz to 100 kHz and duty cycle from 1% to 99% on both meters, with the same ±(0.1% + 3) frequency accuracy. Its sibling, the Fluke 106, lacks both functions, which is the main reason to choose the 107 over the 106.",
+        "No. Flame-sensor signals are a few microamps of DC, and the 107's smallest current range is 4.000 A, where one count is 1 mA. It would read zero. The 17B+ has a 400.0 µA range with 0.1 µA resolution on a 440 mA fused input, which is the right tool for that check.",
     },
     {
-      question: "Is the Fluke 107 True RMS?",
+      question: "Can the Fluke 17B+ measure the temperature split across an evaporator coil?",
       answer:
-        "No. Fluke states plainly that the 107 is not a True RMS meter, and it makes no True RMS claim for the 17B+ either. Both read pure sine-wave mains accurately, but on variable-speed drives, LED drivers and dimmers their AC readings can be off. For that work, look at a True RMS Fluke such as the 115 or 117.",
+        "Yes. Read return air with the supplied Type K probe, press relative to zero the display, then move the probe to a supply register and the meter shows the difference directly. Fluke's manual allows relative mode on temperature. Compare the result with the equipment maker's expected range rather than a generic figure.",
     },
     {
-      question: "Can the Fluke 107 measure milliamps?",
+      question: "Is the Fluke 107 good enough for testing AC run capacitors?",
       answer:
-        "Not usefully. The 107 has only 4.000 A and 10.00 A current ranges on a single 11 A fused input, so its smallest step is 1 mA and its accuracy band on a 50 mA load is several milliamps wide. The 17B+ has dedicated 40.00 mA and 400.0 mA ranges, plus microamp ranges.",
+        "Yes. Fluke lists capacitance from 50.00 nF to 1,000 µF on the 107, which covers fan and compressor run capacitors. The 17B+ reads 40.00 nF to 1,000 µF, so for this job the two are effectively equal. Open the disconnect and discharge the capacitor before connecting either meter.",
     },
     {
-      question: "Can the Fluke 107 measure temperature?",
+      question: "Will either meter read an ECM blower motor's PWM signal?",
       answer:
-        "No. Temperature is a 17B+ feature here, using its included Type K probe across −55 °C to 400 °C. Fluke rates it at ±2 °C between 0 and 50 °C and 2% ±1 °C above that, which suits supply-air, pipe and heatsink checks. The 107 has no thermocouple input.",
+        "Both will. The 17B+ and the 107 read frequency from 10 Hz to 100 kHz at ±(0.1% + 3) and duty cycle from 1% to 99%, so either can show the command signal a control board sends to a variable-speed blower. Neither is True RMS, so don't rely on either for the motor's own AC current or voltage.",
     },
     {
-      question: "Which has more resolution, the 17B+ or the 107?",
+      question: "Which meter shows a voltage dip when the compressor starts?",
       answer:
-        "The 107, with a 6,000-count display against the 17B+'s 4,000 counts. In practice that matters between 4 V and 6 V, and between 400 V and 600 V, where the 107 stays on a finer range. A 5 V rail reads to 0.001 V on the 107 and 0.01 V on the 17B+.",
+        "The 17B+, using MIN MAX on AC volts, which records the lowest and highest readings while you watch the start. Fluke doesn't publish how fast MIN MAX captures, so treat it as a check for sustained sags rather than brief spikes. The 107 only shows the live reading, so a short dip can be missed.",
+    },
+    {
+      question: "Is the Fluke 107 rugged enough for rooftop HVAC work?",
+      answer:
+        "It is the tougher of the two on paper: Fluke rates the 107 for a 1 m drop and gives it a two-year warranty, while the 17B+'s spec tab lists no drop rating. Both are IP 40, which means no protection against water, so keep either one out of rain and condensate on a roof.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },
   related: [
-    { label: "Fluke 117 vs Fluke 107", href: "/multimeters/fluke-117-vs-fluke-107" },
-    { label: "Fluke 106 vs Fluke 107", href: "/multimeters/fluke-106-vs-fluke-107" },
+    { label: "Fluke 17B+ review", href: "/multimeters/fluke-17b-plus-review" },
+    { label: "Fluke 107 review", href: "/multimeters/fluke-107-review" },
     { label: "Fluke 17B+ vs Fluke 106", href: "/multimeters/fluke-17b-plus-vs-fluke-106" },
-    { label: "Fluke 17B+ vs Fluke 117", href: "/multimeters/fluke-17b-plus-vs-fluke-117" },
-    { label: "How to measure parasitic battery drain", href: "/multimeters/how-to-measure-parasitic-battery-drain" },
+    { label: "Fluke 106 vs Fluke 107", href: "/multimeters/fluke-106-vs-fluke-107" },
+    { label: "Best multimeter for HVAC technicians", href: "/multimeters/best-multimeter-for-hvac-technicians" },
+    { label: "How to use a multimeter for HVAC", href: "/multimeters/how-to-use-a-multimeter-for-hvac" },
   ],
 };
 

@@ -86,35 +86,37 @@ function SampleSpacingDiagram() {
   );
 }
 
+
 const comparison: ProductComparisonContent = {
   category: "oscilloscopes",
   heading: "PicoScope 2206B vs Hantek 6022BE",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "PicoScope 2206B vs Hantek 6022BE sets a well-specified USB oscilloscope against the cheapest PC scope in our roundup. Both are two-channel, 8-bit and powered over USB with no screen of their own. The PicoScope adds 50 MHz, 500 MS/s, a 32 MS buffer, a built-in generator and Pico's PicoScope 7 software; the Hantek offers 20 MHz and 48 MS/s on Windows for very little money.",
+    "Buy the PicoScope 2206B if your laptop scope has to debug microcontroller projects: its 32 MS buffer, serial decoders and built-in AWG turn a bus fault into a readable capture. Buy the Hantek 6022BE only if you want to watch audio, timer and slow PWM waveforms on a Windows PC for the least money. The deciding factor is what happens after the trigger: the Pico keeps recording at 250 MS/s or more for tens of milliseconds, while Hantek doesn't clearly state how much the 6022BE can hold.",
   a: {
     pick: pico,
     imageAlt: "PicoScope 2206B two-channel USB oscilloscope",
     chooseIf: [
-      "You debug serial buses and want them decoded on screen (Pico lists CAN, I2C, SPI, UART, LIN and more)",
-      "You want a signal source built in: a function generator and AWG up to 1 MHz",
-      "You need long captures: 32 MS of buffer memory",
-      "You work on macOS or Linux as well as Windows",
+      "You need to see a whole I2C, SPI or UART exchange decoded into bytes, not just a few edges",
+      "You want to stimulate a circuit from the same USB box: the AWG runs from 0.03 Hz to 1 MHz",
+      "You chase rare events and want 64 ms of full-rate capture after each trigger",
+      "You check supply ripple and need AC coupling down to the ±20 mV range",
     ],
   },
   b: {
     pick: hantek,
     imageAlt: "Hantek 6022BE USB PC oscilloscope",
     chooseIf: [
-      "Your budget is the deciding factor and you only want to learn the basics",
-      "You have a Windows PC and look at audio, timers and slow PWM",
-      "You are happy to read waveforms and bits manually with cursors",
-      "You want a spare scope you won't mind leaving in a toolbox",
+      "Your signals stay in the audio and low-kilohertz range, such as tones, 555 timers and fan PWM",
+      "You already own a function generator, so a built-in source adds nothing",
+      "You only run Windows and are content with an edge trigger, cursors, FFT and X-Y",
+      "You want a second, disposable scope for a classroom kit or a car glovebox",
     ],
   },
   extraSpecs: [
-    { label: "Display", a: "None: PicoScope 7 on your computer", b: "None: Hantek's Windows software" },
+    { label: "Display", a: "None: PicoScope 7 on your computer", b: "None: Hantek's own Windows program" },
     { label: "Vertical resolution", a: "8-bit (enhanced to 12-bit in software)", b: "8-bit" },
     { label: "Memory", a: "32 MS capture (shared between channels)", b: "Not clearly stated by Hantek" },
     { label: "Input coupling", a: "AC or DC", b: "DC only" },
@@ -125,74 +127,52 @@ const comparison: ProductComparisonContent = {
     { label: "Warranty", a: "5 years", b: "Not stated by Hantek" },
   ],
   differences: [
-    "Bandwidth: 50 MHz against 20 MHz, two and a half times as much.",
-    "Sample rate: 500 MS/s on one PicoScope channel and 250 MS/s on two, against a 48 MS/s maximum on the Hantek.",
-    "Memory: the PicoScope has a 32 MS buffer; Hantek's spec table doesn't clearly assign a memory figure to the 6022BE.",
-    "The PicoScope includes a function generator and arbitrary waveform generator up to 1 MHz; the Hantek has no generator.",
-    "Pico's datasheet lists serial decoding, a spectrum analyzer and mask testing in PicoScope 7; Hantek lists FFT, basic math and X-Y mode.",
-    "PicoScope 7 runs on Windows, macOS and Linux; Hantek lists Windows only. The PicoScope also offers AC coupling, where the Hantek is DC-only.",
-    "The Hantek's case for itself is price: its pick lists a very low price as the main advantage.",
+    "Bandwidth is 50 MHz on the PicoScope and 20 MHz on the Hantek, so the Pico's front end passes 2.5 times the frequency.",
+    "Sampling: Pico states 500 MS/s with one channel and 250 MS/s with both; Hantek gives a single 48 MS/s maximum and doesn't say what each channel gets with two on.",
+    "Capture memory is 32 MS on the 2206B, enough for 64 ms at full speed; Hantek publishes no buffer figure it clearly ties to the 6022BE.",
+    "Only the PicoScope has a signal source: a function generator plus a 12-bit, 20 MS/s arbitrary waveform generator up to 1 MHz.",
+    "PicoScope 7 adds serial decoding, a spectrum analyzer and mask testing; the 6022BE software lists an edge trigger, FFT, four math functions and X-Y.",
+    "Input coupling: AC or DC on the Pico, DC only on the Hantek. Both are 8-bit, two-channel and powered from the USB port.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">The numbers that decide a debugging session</h2>
         <p className="text-muted leading-7 mb-4">
-          Both devices are small boxes with two BNC inputs and a USB cable, so the difference is entirely in
-          what sits behind those inputs. The figures below are from Pico&apos;s 2000 Series datasheet and
-          Hantek&apos;s 6022BE spec table. On every number both makers publish, the PicoScope is ahead by a wide
-          margin.
+          On paper both are small boxes with two BNC sockets and a USB lead. In use, three figures decide whether you
+          leave the bench with an answer: how fast each scope samples, how long it can keep sampling after the
+          trigger, and whether the software turns those samples into something you can read. Bandwidth matters less
+          than you might think on this pair, because the Hantek runs short of samples before it runs short of
+          bandwidth.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth (−3 dB): 50 MHz against 20 MHz.</>}>
+          <Figure caption={<>Gap between samples in nanoseconds (1 ÷ sample rate); shorter gaps catch narrower glitches.</>}>
             <BarChart
               items={[
-                { label: "PicoScope 2206B", value: 50, display: "50 MHz", highlight: true },
-                { label: "Hantek 6022BE", value: 20, display: "20 MHz" },
+                { label: "PicoScope 2206B, one channel", value: 2, display: "2 ns", highlight: true },
+                { label: "PicoScope 2206B, both channels", value: 4, display: "4 ns" },
+                { label: "Hantek 6022BE, quoted maximum", value: 20.8, display: "≈20.8 ns" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Real-time sample rate, log scale. Pico states the two-channel rate; Hantek gives only a maximum.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "PicoScope 2206B (1 ch)", value: 500_000_000, display: "500 MS/s", highlight: true },
-                { label: "PicoScope 2206B (2 ch)", value: 250_000_000, display: "250 MS/s" },
-                { label: "Hantek 6022BE (max)", value: 48_000_000, display: "48 MS/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Samples per cycle of a sine at each scope&apos;s bandwidth limit (sample rate ÷ bandwidth).</>}>
+          <Figure caption={<>How many points land on one cycle of a sine at each scope&apos;s rated bandwidth.</>}>
             <BarChart
               items={[
-                { label: "PicoScope 2206B (1 ch)", value: 10, display: "10", highlight: true },
-                { label: "PicoScope 2206B (2 ch)", value: 5, display: "5" },
-                { label: "Hantek 6022BE", value: 2.4, display: "2.4" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Fastest edge each front end can show: Pico&apos;s calculated 7 ns, and about 17.5 ns for 20 MHz by the 0.35 ÷ bandwidth rule (lower is faster).</>}>
-            <BarChart
-              items={[
-                { label: "PicoScope 2206B", value: 7, display: "7 ns", highlight: true },
-                { label: "Hantek 6022BE", value: 17.5, display: "≈17.5 ns" },
+                { label: "2206B at 50 MHz, one channel", value: 10, display: "10 points", highlight: true },
+                { label: "2206B at 50 MHz, both channels", value: 5, display: "5 points" },
+                { label: "6022BE at 20 MHz", value: 2.4, display: "2.4 points" },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          Sample rate and bandwidth work together. With one channel on, the PicoScope takes ten samples per cycle
-          at its 50 MHz limit, enough to draw a recognizable sine; with both channels on, five. The Hantek&apos;s
-          48 MS/s gives 2.4 samples per cycle at 20 MHz, barely above the Nyquist minimum of two, so the
-          6022BE&apos;s usable range ends well before its rated bandwidth. For repetitive signals Pico also lists
-          equivalent-time sampling (ETS) at 5 GS/s, which builds a waveform from many triggers. More on these
-          specs in{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            our bandwidth explainer
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
+          Two points per cycle is the Nyquist floor: below it a sine can&apos;t be reconstructed at all, and close to
+          it the scope can report a frequency but not a shape. The 6022BE sits at 2.4 points at its own 20 MHz
+          rating, so treat it as a low-megahertz instrument. The PicoScope keeps five or more points per cycle all
+          the way to 50 MHz, and Pico also lists 5 GS/s equivalent-time sampling for repetitive signals. For the
+          theory, see{" "}
+          <Link href="/oscilloscopes/oscilloscope-sample-rate-explained" className={link}>
+            oscilloscope sample rate explained
           </Link>
           .
         </p>
@@ -200,109 +180,104 @@ const comparison: ProductComparisonContent = {
           <Figure
             caption={
               <>
-                One 20 MHz signal, two sample clocks. At 48 MS/s the Hantek takes roughly five samples across two
-                cycles, so the trace it draws is a jagged outline; at 250 MS/s the PicoScope takes 25 and the drawn
-                line follows the real sine.
+                A 20 MHz sine drawn by each scope. The Hantek&apos;s sample clock leaves about five points across two
+                cycles; the PicoScope, with both channels running, places 25.
               </>
             }
           >
             <SampleSpacingDiagram />
           </Figure>
         </div>
-        <p className="text-muted leading-7 mt-4">
-          The spacing between dots is simply one divided by the sample rate: about 20.8 ns on the Hantek and 4 ns on
-          the PicoScope with both channels running (2 ns with one). A 20 MHz sine completes a cycle every 50 ns, so the
-          Hantek lands only two or three points on each cycle and the software has to guess the rest. That is why
-          the 6022BE can confirm a 20 MHz signal exists but can&apos;t tell you whether it is clean, clipped or
-          ringing, while the 2206B still draws a usable shape at the same frequency.
-        </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What you can measure with each</h2>
+        <h2 className="text-2xl font-semibold mb-4">Four debugging jobs on a laptop bench</h2>
+        <h3 className="text-lg font-semibold mb-2">1. A sensor that answers wrongly over I2C</h3>
         <p className="text-muted leading-7 mb-4">
-          Apply the 3–5× rule and the PicoScope covers signals up to roughly 10–17 MHz with good fidelity, while
-          the Hantek&apos;s 20 MHz suggests 4–7 MHz. Because of its sample rate, the 6022BE is realistically a
-          tool for signals in the low megahertz and below.
+          Say an Arduino polls a sensor at 400 kHz and occasionally reads garbage. Illustrative arithmetic: each bit
+          lasts 2.5 µs, a byte plus its acknowledge is 9 bits, so a 40-byte read takes about 900 µs. On the
+          PicoScope with SDA and SCL on both channels at 250 MS/s, that read is roughly 225,000 samples per channel,
+          a small slice of the 32 MS buffer, and PicoScope 7 lays the decoded addresses and data bytes under the
+          waveform. You can trigger on the start condition and scroll through the whole transfer looking for the
+          missing acknowledge. The 6022BE can show that the lines toggle, but Hantek lists no decoder and no
+          protocol trigger, so you would count 360 bits by eye with cursors, and Hantek doesn&apos;t state the
+          two-channel sample rate you would be counting from.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Jobs the Hantek 6022BE handles</h3>
+        <h3 className="text-lg font-semibold mb-2">2. A board that resets once in a while</h3>
         <p className="text-muted leading-7 mb-4">
-          Audio signals, 555 timers, PWM for fans and LEDs, the 50 Hz frame of a hobby servo signal and slow
-          sensor outputs are all well inside its range. You can check whether a UART line is toggling and count
-          its bits at 9600 baud with cursors. What you can&apos;t do is read the bytes as text: Hantek lists no
-          decoding, only an edge trigger, and no AC coupling, so a small ripple on a 12 V rail needs an external
-          blocking capacitor before the 20 mV/div range can show it.
+          Put channel A on the 3.3 V rail and channel B on the reset pin, then trigger on the reset edge. What you
+          need is the rail&apos;s behavior in the milliseconds before the reset. With both channels running, the
+          2206B has 16 MS per channel; at 250 MS/s that is 64 ms of history at 4 ns resolution, so a brief dip of a
+          few hundred nanoseconds still lands on dozens of samples. Without a stated buffer size for the 6022BE, we
+          can&apos;t say how much pre-trigger history it keeps, and at about 20.8 ns between samples a sub-100 ns dip
+          could fall between two points entirely.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Jobs where the PicoScope 2206B is worth the step up</h3>
+        <h3 className="text-lg font-semibold mb-2">3. Ripple on a 12 V adapter</h3>
         <p className="text-muted leading-7 mb-4">
-          An I2C or SPI bus running at a few megahertz, a CAN bus in a car project, or a UART exchange you want
-          decoded into bytes: PicoScope 7 decodes these alongside the waveform. The 32 MS buffer matters for
-          bursty traffic. At 500 MS/s on one channel it holds 64 ms of full-rate data, and shared across two
-          channels at 250 MS/s it still covers 64 ms, long enough to capture a whole sensor transaction or a
-          power-up sequence without dropping to a slow sample rate. The built-in AWG lets you inject a test
-          tone into a filter or amplifier and watch the result on the second channel, without buying a separate
-          generator, though at 1 MHz it is a low-frequency source.
+          Illustrative case: 30 mV peak-to-peak of ripple on a 12 V output. The PicoScope&apos;s AC coupling strips
+          the 12 V, and its most sensitive range, ±20 mV, holds the ±15 mV swing. The Hantek is DC-coupled only, so
+          the 12 V level and the ripple arrive together; at its 20 mV/div setting the trace is far off screen, and at
+          a setting that fits 12 V the ripple is a few pixels tall. The usual workaround is a blocking capacitor in
+          series with the probe, which adds a component you have to size and trust. Our{" "}
+          <Link href="/oscilloscopes/how-to-measure-ripple-voltage-with-an-oscilloscope" className={link}>
+            ripple measurement guide
+          </Link>{" "}
+          covers that method.
         </p>
-        <div className="mt-4">
-          <KeyIdea title="Why memory depth decides your real sample rate">
-            Capture time equals memory divided by sample rate. A scope with a short buffer must slow its sample
-            rate to show a long time window, and fine detail disappears. With 32 MS, the PicoScope can keep
-            sampling at hundreds of megasamples per second across tens of milliseconds. Hantek doesn&apos;t
-            clearly state the 6022BE&apos;s buffer, so we can&apos;t calculate the same figure for it.
-          </KeyIdea>
-        </div>
-        <div className="mt-4">
-          <Callout title="Both share your computer's ground">
-            Neither maker&apos;s spec sheet we checked lists USB isolation, so treat each probe&apos;s ground clip
-            as connected to your computer, and through a desktop PC or earthed charger to mains earth. Pico rates
-            the 2206B inputs at ±20 V full scale with ±100 V overvoltage protection; Hantek&apos;s range tops out
-            at 5 V/div. Never probe mains directly with either. Use an isolated, rated differential probe.
-          </Callout>
-        </div>
+        <h3 className="text-lg font-semibold mb-2">4. Checking an op-amp buffer&apos;s step response</h3>
+        <p className="text-muted leading-7 mb-4">
+          Set the 2206B&apos;s generator to a 100 kHz square wave at ±1 V, feed it into the buffer, and watch input on
+          channel A and output on channel B. Any overshoot, slew limiting or ringing on the output shows against the
+          clean input in one capture, with no second instrument on the bench. Pico&apos;s 7 ns calculated rise time
+          is short enough to resolve the edge of a typical hobby op-amp. The 6022BE can display the same test, but
+          only with an external generator wired in, since it has no output.
+        </p>
+        <KeyIdea title="What 12-bit enhancement does and doesn't buy">
+          The 2206B&apos;s converter is 8-bit. Pico&apos;s resolution enhancement combines neighboring samples in
+          software to approach 12-bit detail, which helps on slow or noisy signals, but averaging of this kind narrows
+          the usable bandwidth. For a fine look at millivolt ripple, AC coupling and the lowest range do more than the
+          enhancement does.
+        </KeyIdea>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Your situation", "Pick", "Reason"]}
+          head={["If you are...", "Buy", "Deciding spec"]}
           rows={[
-            ["First scope, tight budget, Windows laptop", "Hantek 6022BE", "Very low price; enough for audio, timers and PWM"],
-            ["Embedded work with I2C, SPI, UART or CAN", "PicoScope 2206B", "Serial decoding in PicoScope 7"],
-            ["Filter or amplifier testing without a generator", "PicoScope 2206B", "Built-in function generator and AWG to 1 MHz"],
-            ["Mac or Linux user", "PicoScope 2206B", "PicoScope 7 runs on all three; Hantek lists Windows"],
-            ["Capturing a long, bursty sequence", "PicoScope 2206B", "32 MS buffer"],
-            ["Supply ripple checks", "PicoScope 2206B", "AC coupling; the Hantek is DC-only"],
-            ["A throw-in-the-bag spare for slow signals", "Hantek 6022BE", "Cheap, USB-powered, two channels"],
+            ["A student learning what a 555 timer output looks like", "Hantek 6022BE", "Audio-range signals need little more than 48 MS/s"],
+            ["A maker debugging I2C sensors or SPI displays", "PicoScope 2206B", "Decoded bytes in PicoScope 7"],
+            ["Hunting an intermittent reset or brown-out", "PicoScope 2206B", "64 ms of full-rate capture per trigger"],
+            ["Testing amplifiers or filters with no generator at home", "PicoScope 2206B", "AWG and function generator to 1 MHz"],
+            ["Reading a hobby car project's CAN traffic", "PicoScope 2206B", "CAN listed among the decoders"],
+            ["Looking at ripple on a 12 V or 24 V rail", "PicoScope 2206B", "AC coupling; the 6022BE is DC-only"],
+            ["Equipping a classroom with several basic scopes", "Hantek 6022BE", "Lowest outlay per seat; Windows PCs only"],
           ]}
         />
+        <Callout title="Your laptop becomes part of the measurement">
+          Neither maker&apos;s specs we checked list an isolated USB link, so each ground clip is tied to the
+          laptop&apos;s ground and, through a plugged-in charger or desktop PC, possibly to mains earth. Pico protects
+          the 2206B inputs to ±100 V, but that is survival, not a measuring range: its largest range is ±20 V, and the
+          Hantek&apos;s largest setting is 5 V/div. Keep both on low-voltage electronics, and run the laptop on battery
+          when probing anything whose ground you are unsure of. For mains-side circuits use a rated differential
+          probe; our{" "}
+          <Link href="/oscilloscopes/how-to-connect-an-oscilloscope-probe-correctly" className={link}>
+            probe connection guide
+          </Link>{" "}
+          explains why.
+        </Callout>
         <p className="text-muted leading-7 mt-4">
-          For another budget USB scope against the Hantek, read{" "}
+          If you want Pico software for less, the cheaper{" "}
+          <Link href="/oscilloscopes/picoscope-2204a-vs-hantek-6022be" className={link}>
+            PicoScope 2204A vs Hantek 6022BE
+          </Link>{" "}
+          comparison covers the 10 MHz model against the same Hantek. Another low-cost USB option is weighed in{" "}
           <Link href="/oscilloscopes/owon-vds1022i-vs-hantek-6022be" className={link}>
             OWON VDS1022I vs Hantek 6022BE
           </Link>
-          ; for Pico&apos;s cheaper sibling against a lab-in-a-box, see{" "}
-          <Link href="/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" className={link}>
-            PicoScope 2204A vs Digilent Analog Discovery 3
-          </Link>
-          . If a standalone instrument suits you better, compare{" "}
-          <Link href="/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" className={link}>
-            Hantek 6022BE vs Hantek DSO2D10
-          </Link>
-          ,{" "}
+          , and if a standalone screen suits you better, read{" "}
           <Link href="/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" className={link}>
-            Rigol DS1054Z vs Hantek 6022BE for beginners
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" className={link}>
-            FNIRSI DSO152 vs Hantek 6022BE
-          </Link>
-          , or start with the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
-          </Link>{" "}
-          and the{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            full beginner roundup
+            Rigol DS1054Z vs Hantek 6022BE
           </Link>
           .
         </p>
@@ -310,77 +285,50 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "The PicoScope 2206B is the far more capable instrument: 50 MHz, up to 500 MS/s, a 32 MS buffer, a built-in generator, serial decoding and software for Windows, macOS and Linux, backed by a 5-year warranty. The Hantek 6022BE is a learning tool for slow signals on a Windows PC, and its very low price is the reason to buy it. If you already know you'll debug microcontroller buses, skip the stepping stone and buy the PicoScope.",
+    "The PicoScope 2206B is the one to buy if you debug embedded projects: 32 MS of memory, serial decoding, AC coupling and a 1 MHz AWG make it a small PC-based lab with a 5-year warranty. The Hantek 6022BE is a budget window onto slow waveforms on a Windows PC, worth it only when audio, timers and PWM are all you plan to look at.",
   faqs: [
     {
-      question: "Is the PicoScope 2206B worth it over the Hantek 6022BE?",
+      question: "How long can the PicoScope 2206B record at its full sample rate?",
       answer:
-        "If you'll use it beyond basic learning, yes. The 2206B has 2.5 times the bandwidth, over ten times the sample rate, a 32 MS buffer, a function generator and AWG, and serial decoding in PicoScope 7. The Hantek 6022BE suits someone who wants to see audio, timer and PWM waveforms on a Windows PC for the lowest possible outlay.",
+        "Capture time is memory divided by sample rate. With one channel at 500 MS/s, the 32 MS buffer holds 64 ms. With two channels at 250 MS/s, each gets 16 MS, which is again 64 ms. Longer windows are possible at lower rates, and Pico's datasheet also lists USB streaming in PicoScope 7 for slow, continuous recordings.",
     },
     {
-      question: "Can the Hantek 6022BE decode I2C, SPI or UART?",
+      question: "Can the Hantek 6022BE sample both channels at 48 MS/s?",
       answer:
-        "Hantek lists no protocol decoding for the 6022BE: its software offers an edge trigger, FFT, basic math, X-Y mode and cursors. You can still see the bus waveforms and count bits manually at slow speeds. Pico's datasheet lists decoding for the 2206B, including CAN, I2C, SPI, UART, LIN and FlexRay.",
+        "Hantek's spec table gives 48 MS/s as a maximum and doesn't say how it divides when both channels are on, so we can't confirm a two-channel figure. If simultaneous two-channel timing matters, such as clock against data on a serial bus, the PicoScope 2206B states its rate plainly: 250 MS/s on each of two channels.",
     },
     {
-      question: "Does the PicoScope 2206B have a signal generator?",
+      question: "Can the PicoScope 2206B read a car's CAN bus?",
       answer:
-        "Yes. Pico lists a built-in function generator with sine, square, triangle, ramp, noise and other shapes from 0.03 Hz to 1 MHz, plus an arbitrary waveform generator with a 12-bit, 20 MS/s DAC and ±2 V output on a front-panel BNC. The Hantek 6022BE has no generator.",
+        "Pico's datasheet lists CAN among the PicoScope 7 serial decoders, and CAN signals in a 12 V vehicle sit well inside the 2206B's ±20 V range. Clip the ground to chassis, power the laptop from its battery, and stay away from ignition and injector circuits, whose spikes exceed what a general-purpose USB scope should see.",
     },
     {
-      question: "Which of these USB scopes works on a Mac?",
+      question: "Do I need to buy a signal generator to use with the Hantek 6022BE?",
       answer:
-        "The PicoScope 2206B. Pico's PicoScope 7 software runs on Windows, macOS and Linux. Hantek lists only Windows versions (10, 8, 7, Vista and XP) for the 6022BE, so a Mac or Linux user would need a Windows machine or another scope.",
+        "Only if you want to test circuits that need an input, such as filters, amplifiers or comparators. The 6022BE has no output, so any stimulus comes from a separate generator or from the circuit itself. The PicoScope 2206B builds one in: standard shapes and arbitrary waveforms from 0.03 Hz to 1 MHz at up to ±2 V.",
     },
     {
-      question: "Are probes included with the PicoScope 2206B?",
+      question: "What does 5 GS/s ETS mean on the PicoScope 2206B?",
       answer:
-        "Pico's datasheet lists two x1/x10 probes, USB cables and a quick start guide in the kit. The Amazon listing we link doesn't spell out the box contents, so confirm with the seller before ordering if you don't already own probes.",
+        "Equivalent-time sampling builds one picture from many repeats of the same signal, shifting the sampling point slightly each time. It lets the 2206B show fine detail on a stable, repetitive waveform such as a clock. It doesn't help with one-off events like a glitch or a single serial packet, which need the real-time 500 MS/s rate.",
+    },
+    {
+      question: "Is the 6022BE a sensible stepping stone before a PicoScope?",
+      answer:
+        "Only if you're unsure you'll keep using a scope at all. Its Windows-only software, missing decoders and DC-only input mean that someone who moves on to sensors and buses usually ends up buying again. If microcontroller work is the reason you want a scope, going straight to the 2206B avoids paying twice.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "All oscilloscope comparisons", href: "/oscilloscopes/comparisons" },
+    { label: "PicoScope 2204A vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2204a-vs-hantek-6022be" },
+    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
     { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
     { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
     { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
+    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
+    { label: "Oscilloscope memory depth explained", href: "/oscilloscopes/oscilloscope-memory-depth-explained" },
+    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
+    { label: "All oscilloscope comparisons", href: "/oscilloscopes/comparisons" },
   ],
 };
 

@@ -24,9 +24,13 @@
 //   warranty. No insulation test function.
 // PI (10-minute ÷ 1-minute reading) and DAR (60-second ÷ 30-second reading) definitions and the "PI of 2.0 or more"
 // guideline (commonly cited from IEEE 43 for most motor insulation classes) are standard engineering values, hedged.
+// Fluke 87V Pick (best-multimeters): 32-segment analog bar graph; hands-on tested by the owner (no test findings
+// are published on this page). Fluke 1587 FC Pick (multimeter-catalog): rating 4.6, desk research.
+// Uncertainty figures in the 24 V example are arithmetic from the published ±(% of reading + counts) specs, assuming
+// both 6,000-count meters autorange to a 60.00 V range (0.01 V per count); labeled illustrative.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, FlowDiagram, InfoCards, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, FlowDiagram, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { getAllPicks } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/metadata";
@@ -38,81 +42,29 @@ const all = getAllPicks("multimeters");
 export const metadata = buildMetadata({
   title: "Fluke 1587 FC vs 87V: Which Tester Do You Need?",
   description:
-    "Fluke 1587 FC vs Fluke 87V comparison: a 50–1000 V insulation tester with PI/DAR against a precision 10 A multimeter. Specs, charts, test setup and a verdict.",
+    "Fluke 1587 FC vs Fluke 87V for motor and drive work: which to buy first, what each does on a live and a locked-out motor, and where the 87V's precision shows.",
   image: all.find((p) => p.name === "Fluke 1587 FC")!.image,
   path: "/multimeters/fluke-1587-fc-vs-fluke-87v",
 });
 
 const link = "text-accent hover:underline";
 
-/** Insulation resistance test on a de-energized, isolated three-phase motor: winding to frame. */
-function InsulationTestDiagram() {
-  return (
-    <svg
-      viewBox="0 0 380 210"
-      className="w-full h-auto"
-      role="img"
-      aria-label="Insulation test setup: the motor is disconnected and locked out at its disconnect. The 1587 FC's positive lead goes to the motor's winding terminals, which are tied together, and the common lead goes to the bare metal motor frame. The meter applies a DC test voltage such as 500 V and reads the tiny leakage current through the winding insulation as megohms."
-    >
-      {/* Disconnect, open and locked */}
-      <rect x="10" y="20" width="70" height="80" rx="6" className="fill-surface stroke-border" strokeWidth="1.3" />
-      <text x="45" y="14" fontSize="9" textAnchor="middle" className="fill-muted">Disconnect</text>
-      {[34, 45, 56].map((x) => (
-        <g key={x} className="stroke-foreground" strokeWidth="1.5">
-          <line x1={x} y1="30" x2={x} y2="50" />
-          <line x1={x} y1="50" x2={x + 8} y2="62" />
-          <line x1={x} y1="70" x2={x} y2="90" />
-        </g>
-      ))}
-      <text x="45" y="114" fontSize="8.5" textAnchor="middle" className="fill-accent">OPEN + LOCKED</text>
-      {/* Leads to motor (disconnected) */}
-      {[34, 45, 56].map((x, i) => (
-        <path key={x} d={`M${x} 90 V${130 + i * 6} H150`} className="stroke-muted fill-none" strokeWidth="1.2" strokeDasharray="3 3" />
-      ))}
-      <text x="96" y="158" fontSize="8.5" textAnchor="middle" className="fill-muted">feeder lifted</text>
-      {/* Motor */}
-      <rect x="150" y="96" width="110" height="74" rx="10" className="fill-surface stroke-foreground" strokeWidth="1.6" />
-      <text x="205" y="186" fontSize="9" textAnchor="middle" className="fill-foreground">Motor frame (bare metal)</text>
-      <circle cx="205" cy="133" r="24" className="fill-none stroke-accent" strokeWidth="1.4" />
-      <text x="205" y="137" fontSize="9" textAnchor="middle" className="fill-accent">windings</text>
-      {/* Terminal box with jumper */}
-      <rect x="180" y="70" width="50" height="22" rx="3" className="fill-surface stroke-border" strokeWidth="1.2" />
-      {[190, 205, 220].map((x) => (
-        <circle key={x} cx={x} cy="81" r="3" className="fill-foreground" />
-      ))}
-      <line x1="190" y1="81" x2="220" y2="81" className="stroke-accent" strokeWidth="1.6" />
-      <text x="205" y="64" fontSize="8.5" textAnchor="middle" className="fill-muted">T1–T2–T3 jumpered</text>
-      {/* Meter */}
-      <rect x="296" y="30" width="72" height="104" rx="10" className="fill-[#f0b429]" />
-      <rect x="306" y="40" width="52" height="34" rx="3" fill="#c9d4b8" />
-      <text x="332" y="56" fontSize="10" fontWeight="700" textAnchor="middle" fill="#1f2328">512 MΩ</text>
-      <text x="332" y="68" fontSize="7.5" textAnchor="middle" fill="#1f2328">500 V test</text>
-      <circle cx="332" cy="100" r="12" fill="#2a2d31" />
-      <text x="332" y="148" fontSize="9" textAnchor="middle" className="fill-foreground">1587 FC</text>
-      {/* Leads */}
-      <path d="M318 134 V150 H250 V60 H220 V78" className="fill-none stroke-[#e5484d]" strokeWidth="1.8" />
-      <text x="262" y="56" fontSize="8.5" className="fill-[#e5484d]">+ lead</text>
-      <path d="M346 134 V200 H240 V170" className="fill-none stroke-foreground" strokeWidth="1.8" />
-      <text x="300" y="196" fontSize="8.5" className="fill-muted">COM to frame</text>
-      <text x="330" y="164" fontSize="7.5" textAnchor="middle" className="fill-muted">illustrative reading</text>
-    </svg>
-  );
-}
-
 const comparison: ProductComparisonContent = {
   category: "multimeters",
   heading: "Fluke 1587 FC vs Fluke 87V: Which Tester Do You Need?",
   path,
   published: "2026-10-27",
+  updated: "2026-12-11",
   intro:
-    "You need the Fluke 1587 FC if you test insulation: it applies 50 to 1000 V DC to a de-energized motor, cable or transformer winding, reads up to 2 GΩ, and runs PI and DAR ratio tests logged to your phone. You need the Fluke 87V if you want the more precise everyday multimeter: ±(0.05% + 1) DC volts against ±(0.09% + 2), True RMS AC, a 10 A current input, 200 kHz frequency and 250 µs peak capture. The 1587 FC has no 10 A input at all, and the 87V cannot test insulation. Many motor technicians end up carrying both.",
+    "If you troubleshoot motors and drives while they run, buy the Fluke 87V first: tighter accuracy, a 10 A input, 250 µs peak capture and 200 kHz frequency cover the live half of the job. If your work is proving a motor or cable fit to energize, buy the Fluke 1587 FC first: it adds a 50–1000 V insulation test with PI/DAR that no ordinary meter can stand in for, at the cost of having no 10 A jack. Plenty of maintenance techs end up carrying both, because each one covers the half of a motor call the other can't.",
   a: {
     pick: all.find((p) => p.name === "Fluke 1587 FC")!,
     imageAlt: "Fluke 1587 FC insulation multimeter with its insulation test button and rotary dial, front view",
     chooseIf: [
-      "You check motor windings, feeders or transformers for insulation breakdown before re-energizing",
-      "You want polarization index (PI) and dielectric absorption ratio (DAR) tests with trend graphs in an app",
-      "You want one tool for megohm testing plus everyday volts, ohms, capacitance and temperature",
+      "Your shop rewinds or overhauls motors and signs them off with a megohm reading",
+      "You commission new feeders and want a 500 V or 1000 V test on record before first energization",
+      "You want PI/DAR results saved to Fluke Connect so this year's test sits beside last year's",
+      "Running current on your jobs is read with a clamp anyway, so the missing 10 A jack doesn't hurt",
     ],
   },
   b: {
@@ -120,9 +72,10 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/multimeters/fluke-87v-review",
     imageAlt: "Fluke 87V True RMS industrial digital multimeter, front view",
     chooseIf: [
-      "You measure load current in series up to 10 A, or microamps down to 0.01 µA DC resolution",
-      "You want tighter DC accuracy, a 19,999-count hi-res mode and peak capture for intermittent faults",
-      "Insulation testing is done by someone else, or you already own a dedicated megohmmeter",
+      "You chase nuisance trips and dropouts, where 250 µs peak capture catches what a normal reading misses",
+      "You read small-motor or control-transformer current in series, up to 10 A (20 A for 30 s)",
+      "You set up controls where ±(0.05% + 1) DC accuracy and a 19,999-count mode matter",
+      "Someone else on the crew owns the megger, so you only need the live-circuit tool",
     ],
   },
   extraSpecs: [
@@ -135,6 +88,7 @@ const comparison: ProductComparisonContent = {
     { label: "Current", a: "60 mA and 400 mA only; no 10 A input", b: "To 10 A (20 A for 30 s); 0.01 µA DC resolution" },
     { label: "Resistance", a: "To 50 MΩ, ±(0.9% + 2) to 6 MΩ", b: "To 50 MΩ, ±(0.2% + 1)" },
     { label: "Frequency", a: "To 99.99 kHz", b: "To 200 kHz" },
+    { label: "Peak capture", a: "Not listed", b: "250 µs" },
     { label: "Temperature", a: "-40 to 537 °C (K-type included)", b: "-200 to 1090 °C, excl. probe (80BK included)" },
     { label: "Display", a: "6,000 counts", b: "6,000 counts; 19,999 hi-res" },
     { label: "IP rating", a: "IP40 (non-operating)", b: "IP30" },
@@ -144,36 +98,90 @@ const comparison: ProductComparisonContent = {
     { label: "Warranty", a: "3 years", b: "Lifetime" },
   ],
   differences: [
-    "Insulation testing: only the 1587 FC applies a high DC test voltage (50 to 1000 V) and reads leakage resistance up to 2 GΩ. The 87V's ohms function uses a low test voltage and tops out at 50 MΩ, so it can't stress insulation.",
-    "PI and DAR: the 1587 FC runs timed ratio tests and logs them to the Fluke Connect app with TrendIt graphs. The 87V has no logging.",
-    "Current: the 1587 FC measures only to 400 mA through a 0.44 A fuse. The 87V reads to 10 A (20 A for 30 seconds) and resolves 0.01 µA DC.",
-    "Precision: the 87V's DC volts are ±(0.05% + 1) against ±(0.09% + 2), and its AC volts ±(0.7% + 2) against ±(1% + 3) at 50–60 Hz. It also has a 19,999-count hi-res mode and 250 µs peak capture.",
-    "Shared: CAT IV 600V / CAT III 1000V, a low-pass filter for drives, capacitance to 9,999 µF, resistance to 50 MΩ and a K-type temperature input.",
-    "Ownership: the 87V carries a lifetime warranty, the 1587 FC three years.",
+    "Only the 1587 FC can test insulation: it applies 50, 100, 250, 500 or 1000 V DC and reads up to 2 GΩ. The 87V's ohms range stops at 50 MΩ and runs at a low test voltage.",
+    "Current is the 87V's territory: 10 A continuous, 20 A for 30 seconds and 0.01 µA DC resolution, against the 1587 FC's 60 mA and 400 mA ranges behind a 0.44 A fuse.",
+    "DC volts: ±(0.05% + 1) on the 87V against ±(0.09% + 2) on the 1587 FC. AC volts at 50–60 Hz: ±(0.7% + 2) against ±(1% + 3).",
+    "Intermittents: the 87V lists 250 µs peak capture and a 19,999-count hi-res mode; Fluke lists neither for the 1587 FC.",
+    "Records: the 1587 FC saves readings and PI/DAR trends to the Fluke Connect app; the 87V has no logging or wireless link.",
+    "Identical where it counts for drives: both are CAT IV 600V / CAT III 1000V, both have a low-pass filter, and both read capacitance to 9,999 µF.",
+    "Ownership: a lifetime warranty and 355 g for the 87V; three years and 550 g for the 1587 FC.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Two different jobs</h2>
+        <h2 className="text-2xl font-semibold mb-4">One motor call, two halves</h2>
         <p className="text-muted leading-7 mb-4">
-          These two Flukes rarely compete. A multimeter asks &quot;what is the circuit doing right now?&quot; with the
-          power on. An insulation tester asks &quot;will this winding or cable hold up when the power comes back?&quot;
-          with the power off. The 1587 FC answers the second question and keeps a capable meter on board; the 87V
-          answers the first question more precisely and doesn&apos;t touch the second.
+          Take a common call: a conveyor motor on a VFD keeps tripping. The work splits cleanly at the moment you
+          lock out the disconnect. Before that point every check is on live equipment, and that&apos;s where the 87V
+          earns its place. After it, the question becomes whether the winding and feeder insulation can take
+          voltage again, and only the 1587 FC can answer it.
         </p>
-        <InfoCards
-          items={[
-            { label: "1587 FC: megohms", desc: "50 to 1000 V DC test voltage, readings to 2 GΩ." },
-            { label: "1587 FC: PI/DAR", desc: "Timed ratio tests, trended in the Fluke Connect app." },
-            { label: "1587 FC: no 10 A", desc: "Current stops at 400 mA." },
-            { label: "87V: precision", desc: "±(0.05% + 1) DC volts and a 19,999-count mode." },
-            { label: "87V: 10 A and µA", desc: "10 A input plus 0.01 µA DC resolution." },
-            { label: "Same CAT rating", desc: "CAT IV 600V / CAT III 1000V on both." },
+        <FlowDiagram
+          steps={[
+            { label: "Live: drive output", sub: "Low-pass filter on either meter" },
+            { label: "Live: catch the dropout", sub: "87V peak capture, 250 µs" },
+            { label: "Lock out, prove dead", sub: "Disconnect open, tagged" },
+            { label: "Dead: megohm test", sub: "1587 FC at 500 V, winding to frame" },
+            { label: "Record and compare", sub: "1587 FC to Fluke Connect" },
+          ]}
+        />
+        <DataTable
+          head={["Step on the call", "Fluke 87V", "Fluke 1587 FC"]}
+          rows={[
+            ["Read drive output voltage", "Yes, low-pass filter (3 dB at 1 kHz)", "Yes, low-pass filter"],
+            ["Catch a brief voltage sag or spike", "250 µs peak capture", "Not listed"],
+            ["Check the control transformer's load current", "Up to 10 A in series", "Only up to 400 mA"],
+            ["Test winding-to-frame insulation", "No: 50 MΩ ohms at low voltage", "500 V or 1000 V, to 2 GΩ"],
+            ["Run a PI or DAR ratio", "No", "Yes, timed by the meter"],
+            ["Save the result for next year", "Write it down", "Fluke Connect, TrendIt graphs"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          The 87V is a meter we bought and tested, rated 4.8. The 1587 FC is rated 4.6 from Fluke&apos;s specs and its
-          Amazon listing; we haven&apos;t tested it. For the 87V in depth, see our{" "}
+          Neither meter reads a large motor&apos;s running current in series; that job belongs to a clamp. Our{" "}
+          <Link href="/multimeters/clamp-meter-buying-guide" className={link}>
+            clamp meter buying guide
+          </Link>{" "}
+          covers the options that pair with either tool.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Where the 87V&apos;s tighter specs show up</h2>
+        <p className="text-muted leading-7 mb-4">
+          Both meters are 6,000-count True RMS instruments, so on the face of it they look alike. The accuracy
+          specs tell them apart. Take an illustrative 24.00 V DC control supply, read on a 60.00 V range where
+          one count is 0.01 V:
+        </p>
+        <ul className="list-disc pl-6 text-muted leading-7 mb-4 space-y-1">
+          <li>87V: 0.05% of 24.00 V is 0.012 V, plus 1 count (0.01 V), for a worst case of about ±0.022 V.</li>
+          <li>1587 FC: 0.09% of 24.00 V is 0.0216 V, plus 2 counts (0.02 V), for about ±0.042 V.</li>
+        </ul>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Figure caption={<>Worst-case uncertainty on an illustrative 24.00 V reading, worked from each spec sheet. Smaller is tighter.</>}>
+            <BarChart
+              items={[
+                { label: "Fluke 87V", value: 22, display: "±0.022 V", highlight: true },
+                { label: "Fluke 1587 FC", value: 42, display: "±0.042 V" },
+              ]}
+            />
+          </Figure>
+          <Figure caption={<>Highest resistance each tool will show, log scale. The 1587 FC&apos;s figure is at its 1000 V test level.</>}>
+            <BarChart
+              log
+              items={[
+                { label: "87V ohms function", value: 50, display: "50 MΩ" },
+                { label: "1587 FC at 500 V", value: 500, display: "500 MΩ" },
+                { label: "1587 FC at 1000 V", value: 2000, display: "2 GΩ", highlight: true },
+              ]}
+            />
+          </Figure>
+        </div>
+        <p className="text-muted leading-7 mt-4">
+          Is ±0.04 V a problem on a 24 V supply? Rarely. It matters more on the jobs the 87V was built for: trimming
+          a setpoint, logging a slow drift with the 19,999-count mode, or checking a sensor whose output tolerance is
+          a fraction of a percent. Frequency follows the same pattern, ±(0.005% + 1) to 200 kHz on the 87V against
+          ±(0.1% + 1) to 99.99 kHz. For a 60 Hz drive output either is far more than enough. The 87V is our
+          hands-on tested pick; its full write-up is in the{" "}
           <Link href="/multimeters/fluke-87v-review" className={link}>
             Fluke 87V review
           </Link>
@@ -182,207 +190,132 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 1587 FC vs 87V spec by spec</h2>
-        <DataTable
-          head={["Spec", "Fluke 1587 FC", "Fluke 87V", "Edge"]}
-          rows={[
-            ["Insulation test voltages", "50 / 100 / 250 / 500 / 1000 V", "None", "1587 FC"],
-            ["Insulation range", "0.01 MΩ to 2.0 GΩ", "None", "1587 FC"],
-            ["IR accuracy, 250–1000 V", "±(1.5% + 5) to 600 MΩ", "None", "1587 FC"],
-            ["Auto discharge", "< 0.5 s for 1 µF or less", "None", "1587 FC"],
-            ["DC volts", "±(0.09% + 2), 6 V to 1000 V", "±(0.05% + 1), to 1000 V", "87V"],
-            ["AC volts, 50–60 Hz", "±(1% + 3)", "±(0.7% + 2)", "87V"],
-            ["Low-pass filter", "Yes", "Yes, 3 dB at 1 kHz", "Same"],
-            ["Current", "60 mA / 400 mA, AC and DC", "To 10 A; 0.01 µA DC resolution", "87V"],
-            ["Resistance", "±(0.9% + 2) to 6 MΩ; 50 MΩ", "±(0.2% + 1), to 50 MΩ", "87V"],
-            ["Capacitance", "To 9,999 µF, ±(1.2% + 2)", "To 9,999 µF", "Same"],
-            ["Frequency", "To 99.99 kHz, ±(0.1% + 1)", "To 200 kHz, ±(0.005% + 1)", "87V"],
-            ["Temperature", "-40 to 537 °C", "-200 to 1090 °C (excl. probe)", "87V"],
-            ["Peak capture", "Not listed", "250 µs", "87V"],
-            ["Wireless / logging", "Fluke Connect, TrendIt", "None", "1587 FC"],
-            ["Operating temperature", "-20 to 55 °C", "-20 to 55 °C", "Same"],
-            ["Warranty", "3 years", "Lifetime", "87V"],
-          ]}
-        />
-        <div className="mt-6 grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Top of the 1587 FC&apos;s insulation range at each test voltage (log scale). Higher voltages read higher resistance.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "50 V", value: 50, display: "50 MΩ" },
-                { label: "100 V", value: 100, display: "100 MΩ" },
-                { label: "250 V", value: 250, display: "250 MΩ" },
-                { label: "500 V", value: 500, display: "500 MΩ" },
-                { label: "1000 V", value: 2000, display: "2 GΩ", highlight: true },
-                { label: "87V ohms (for scale)", value: 50, display: "50 MΩ, low voltage" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Highest current each meter accepts (log scale). The 1587 FC can&apos;t read a motor&apos;s running amps in series.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 1587 FC", value: 0.4, display: "400 mA" },
-                { label: "Fluke 87V", value: 10, display: "10 A", highlight: true },
-                { label: "Fluke 87V, 30 s max", value: 20, display: "20 A" },
-              ]}
-            />
-          </Figure>
-        </div>
-        <div className="mt-4">
-          <KeyIdea title="Source conflicts we couldn't resolve">
-            Fluke&apos;s 1587 FC page lists a soft case in its box contents but describes a hard case elsewhere on the
-            same page, and sells the C101 hard case separately, so check the listing before you count on one. Amazon
-            gives the bare 1587 FC an item weight of 1645 g; Fluke says 550 g, which we use.
-          </KeyIdea>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">How an insulation test works</h2>
+        <h2 className="text-2xl font-semibold mb-4">What the 1587 FC adds that the 87V can&apos;t fake</h2>
         <p className="text-muted leading-7 mb-4">
-          Good winding insulation still leaks a tiny current. Apply a known DC voltage between the copper and the frame,
-          measure that leakage, and Ohm&apos;s law gives the insulation resistance. The 1587 FC sources 1 mA when the
-          load is at the bottom of each range (for example 1 mA into 1 MΩ at 1000 V), and far less through healthy
-          insulation. Moisture, carbon dust, oil and cracked varnish all give the current an easier path, so the
-          megohm reading falls.
+          The second chart is the whole argument. An 87V reading &quot;OL&quot; on a winding tells you nothing beyond
+          50 MΩ at a few volts. The 1587 FC pushes a real test voltage through the insulation: Ohm&apos;s law says
+          500 V across 500 MΩ drives just 1 µA, and the meter turns that tiny current into a megohm figure. It
+          also refuses to start if it sees more than 30 V on its terminals and discharges the circuit afterward,
+          which Fluke quotes as under 0.5 s for 1 µF or less.
         </p>
-        <Figure caption={<>A typical winding-to-frame test on a disconnected three-phase motor. The reading shown is illustrative.</>}>
-          <InsulationTestDiagram />
-        </Figure>
-        <p className="text-muted leading-7 mt-4">
-          Why can&apos;t the 87V do this? Its ohms function drives a small test current at a low voltage, chosen so it
-          won&apos;t damage components. Insulation that reads &quot;OL&quot; at a few volts can still break down at
-          the 480 V a motor sees in service, plus the spikes riding on it. Only a test at or above working voltage
-          reveals that weakness, which is why the 1587 FC offers 500 V and 1000 V test levels.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">PI and DAR: why the trend matters more than one number</h2>
         <p className="text-muted leading-7 mb-4">
-          A single megohm reading moves with temperature and humidity, so it&apos;s hard to judge on its own. Ratio
-          tests fix that. Clean, dry insulation keeps absorbing charge for minutes, so its resistance climbs over the
-          test; wet or contaminated insulation leaks steadily, so the reading stays flat. Two common ratios capture
-          the climb:
-        </p>
-        <FlowDiagram
-          steps={[
-            { label: "De-energize and isolate", sub: "Lock out, lift the feeder, prove dead" },
-            { label: "Apply test voltage", sub: "e.g. 500 V for a 480 V motor (common practice)" },
-            { label: "DAR", sub: "60-second reading ÷ 30-second reading" },
-            { label: "PI", sub: "10-minute reading ÷ 1-minute reading" },
-            { label: "Discharge and log", sub: "Auto discharge; save to Fluke Connect" },
-          ]}
-        />
-        <div className="mt-4">
-          <DataTable
-            head={["Illustrative example", "1 min", "10 min", "PI", "Reading"]}
-            rows={[
-              ["Dry, clean winding", "400 MΩ", "1,000 MΩ", "2.5", "Healthy by common guidance"],
-              ["Damp or dirty winding", "40 MΩ", "48 MΩ", "1.2", "Investigate: dry and clean, retest"],
-            ]}
-          />
-        </div>
-        <p className="text-muted leading-7 mt-4">
-          These figures are worked examples, not measurements. A PI of 2.0 or more is the guideline commonly cited from
-          IEEE 43 for most modern motor insulation classes; follow the motor maker&apos;s or your plant&apos;s acceptance
-          criteria where they exist. The 1587 FC times the test and computes the ratio for you, and Fluke Connect stores
-          each result so the next test can be compared against it. Fluke also lists temperature compensation in the
-          app, which helps when last year&apos;s test was taken on a hotter day. For lower-voltage winding checks with an
-          ordinary meter, see our guide on{" "}
-          <Link href="/multimeters/how-to-check-a-motor-winding-for-a-short-with-a-multimeter" className={link}>
-            checking a motor winding for a short
+          The timed ratio tests are what make the 1587 FC a maintenance tool rather than a go/no-go checker. We
+          explain how PI and DAR work, and the IEEE 43 guideline behind them, in the{" "}
+          <Link href="/multimeters/fluke-1587-fc-vs-fluke-179" className={link}>
+            Fluke 1587 FC vs Fluke 179
+          </Link>{" "}
+          comparison and the{" "}
+          <Link href="/multimeters/fluke-1587-fc-review" className={link}>
+            Fluke 1587 FC review
           </Link>
-          .
+          , so we won&apos;t repeat it here. For this pair, the practical point is simple: if nobody on your crew can
+          run a 500 V test and file the result, the 87V can&apos;t fill that gap, however good it is.
+        </p>
+        <KeyIdea title="Two listing conflicts to know about">
+          Fluke&apos;s 1587 FC page names a soft case in the box list and a hard case in its feature text, and Amazon
+          lists the bare meter at 1645 g where Fluke says 550 g. We use Fluke&apos;s weight. Check the exact listing
+          before you count on a hard case.
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">If you can only buy one this year</h2>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Industrial maintenance electrician on drives and controls:</strong> the 87V. Most of your faults
+          show up with power on, peak capture catches intermittent sags, and the lifetime warranty suits a tool that
+          lives in the bag every day. Borrow or rent a megger for the occasional insulation check.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Motor repair or rewind shop:</strong> the 1587 FC. Every motor that leaves the shop needs an
+          insulation result, and saving PI/DAR runs to Fluke Connect gives you a record per job. The 400 mA current
+          ceiling barely matters on a test bench where motors are run up on a clamp.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          <strong>Electrical contractor commissioning new runs:</strong> the 1587 FC, for the 500 V or 1000 V test on
+          each new feeder before it&apos;s energized, with everyday volts and continuity on the same tool.
+        </p>
+        <p className="text-muted leading-7">
+          <strong>Apprentice building a first professional kit:</strong> the 87V, then a clamp. Insulation testing is
+          usually a supervised task on your first jobs, and the 87V will still be your main meter in ten years.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 1587 FC vs 87V: which tester do you need?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 1587 FC or 87V: which should you buy?</h2>
         <DataTable
-          head={["Your work", "Tool", "Why"]}
+          head={["If your week looks like", "Buy first", "Spec that settles it"]}
           rows={[
-            ["Motor rewind or repair shop", "Fluke 1587 FC", "Insulation, PI and DAR before and after every job"],
-            ["Plant PM on motors and feeders", "Fluke 1587 FC", "Trend insulation over years in the app"],
-            ["Troubleshooting drives and controls", "Fluke 87V", "Low-pass filter, peak capture, tighter accuracy"],
-            ["Running-current checks up to 10 A", "Fluke 87V", "The 1587 FC stops at 400 mA"],
-            ["Flame sensors and µA signals", "Fluke 87V", "0.01 µA DC resolution"],
-            ["Commissioning new cable runs", "Fluke 1587 FC", "Insulation test before first energization"],
-            ["Do both in one van", "Both", "Megohms from the 1587 FC, precision and amps from the 87V"],
+            ["Nuisance trips on drive-fed motors", "Fluke 87V", "250 µs peak capture and low-pass filter"],
+            ["Signing off rewound motors", "Fluke 1587 FC", "500/1000 V insulation test and PI/DAR"],
+            ["Energizing new feeders after install", "Fluke 1587 FC", "Insulation test to 2 GΩ before first power"],
+            ["Small-motor and transformer current", "Fluke 87V", "10 A input; the 1587 FC stops at 400 mA"],
+            ["Calibrating controls and sensors", "Fluke 87V", "±(0.05% + 1) DC and 19,999-count mode"],
+            ["Yearly PM with trend records", "Fluke 1587 FC", "Fluke Connect saves each test"],
+            ["A meter for the next decade", "Fluke 87V", "Lifetime warranty vs 3 years"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          The missing 10 A input is less painful than it sounds, because motor currents are usually read with a clamp
-          anyway. Fluke sells the 1587 FC in kits with a clamp accessory (sold as separate listings). Our{" "}
-          <Link href="/multimeters/clamp-meter-buying-guide" className={link}>
-            clamp meter buying guide
-          </Link>{" "}
-          covers the options. If you only need a precise meter, compare the 87V with its siblings in{" "}
-          <Link href="/multimeters/fluke-87v-vs-fluke-179" className={link}>
-            Fluke 87V vs Fluke 179
-          </Link>{" "}
-          and{" "}
+          If the 87V&apos;s live-circuit role is what you need but the bag gets wet, look at{" "}
+          <Link href="/multimeters/fluke-1587-fc-vs-fluke-87v-max" className={link}>
+            Fluke 1587 FC vs 87V MAX
+          </Link>
+          . If you want logging without the insulation tester, see{" "}
           <Link href="/multimeters/fluke-87v-vs-fluke-289" className={link}>
             Fluke 87V vs Fluke 289
           </Link>
-          .
+          , and for a megohm meter without the app, the{" "}
+          <Link href="/multimeters/fluke-1577-vs-fluke-87v" className={link}>
+            Fluke 1577 vs 87V
+          </Link>{" "}
+          comparison.
         </p>
       </section>
 
-      <Callout title="Safety: insulation testing puts high voltage on purpose">
-        An insulation tester generates up to 1000 V DC on its own, so treat the leads as live the whole time the test
-        runs. Before testing, de-energize the equipment, lock and tag it out, and prove it dead with a meter on a known
-        live source before and after. Disconnect the motor or cable at both ends so the test voltage can&apos;t reach
-        drives, capacitors, surge protectors or electronics, which it can destroy. Keep everyone clear of the far end of
-        a cable under test. Afterward, let the 1587 FC discharge the circuit (Fluke quotes under 0.5 s for 1 µF or less;
-        long cables can hold more) and confirm zero volts before touching conductors. The 30 V lockout is a backstop,
-        not a substitute for lockout/tagout. If the equipment is part of a service or utility feed, call a qualified
-        electrician.
+      <Callout title="Two tools, two different hazards">
+        With the 87V you are measuring someone else&apos;s energy: a drive&apos;s DC bus and output can bite even with the
+        motor stopped, so stay within its CAT IV 600V / CAT III 1000V rating and use rated leads. With the 1587 FC you
+        create the hazard yourself, up to 1000 V DC, and it can destroy a VFD if the drive is still connected. Lock
+        out, prove dead, lift the motor leads from the drive before you press the test button, and confirm zero volts
+        once the test ends. Service-entrance or utility equipment is a job for a qualified electrician.
       </Callout>
     </>
   ),
   bottomLine:
-    "Buy the Fluke 1587 FC if you maintain motors, cables or transformers: its 50–1000 V insulation test, PI/DAR ratios and Fluke Connect trending answer questions no multimeter can, and it still covers everyday volts, ohms, capacitance and temperature. Buy the Fluke 87V, our hands-on tested pick, if you need a precision meter: tighter DC and AC accuracy, a 10 A input, microamp resolution, 200 kHz and peak capture. For motor work, the two complement each other well.",
+    "The 87V is the better first buy for anyone whose faults appear with the power on: tighter accuracy, a 10 A input, peak capture and a lifetime warranty. The 1587 FC is the better first buy for anyone who must prove insulation before energizing, because no multimeter can substitute for its 500 V and 1000 V tests. For motor work, owning both is the honest answer.",
   faqs: [
     {
-      question: "Can the Fluke 87V test insulation resistance?",
+      question: "Should I buy the Fluke 1587 FC or the 87V first?",
       answer:
-        "No. The 87V's resistance function tops out at 50 MΩ and uses a low test voltage, so it can't stress insulation the way a megohmmeter does. Weak insulation can read open at a few volts and still fail at 480 V. For winding and cable insulation tests you need a tester like the 1587 FC, which applies 50 to 1000 V DC.",
+        "Buy for the half of the job you do most. If your faults show up on running equipment, the 87V's peak capture, 10 A input and tighter accuracy pay off daily. If you sign off motors or new cable runs, the 1587 FC's insulation test is the tool you can't borrow from a multimeter. Many motor technicians end up owning both.",
     },
     {
-      question: "Can the Fluke 1587 FC measure amps?",
+      question: "Can the Fluke 1587 FC measure VFD output voltage like the 87V?",
       answer:
-        "Only small currents. Fluke lists 60 mA and 400 mA ranges, AC and DC, protected by a 0.44 A fuse, with a 600 mA overload allowed for two minutes. There is no 10 A input, so it can't read a motor's running current in series. Use a clamp meter for that, or carry an 87V, which reads to 10 A.",
+        "Yes. Fluke lists a low-pass filter on both meters, which strips the drive's switching noise so the reading tracks the fundamental voltage the motor sees. The 87V's filter is specified at 3 dB at 1 kHz. Its AC accuracy is also tighter, ±(0.7% + 2) against ±(1% + 3) at 50–60 Hz, but for a drive check both will do the job.",
     },
     {
-      question: "What test voltage should I use on a 480 V motor?",
+      question: "Will an insulation test damage a variable-frequency drive?",
       answer:
-        "Common practice, based on IEEE 43 guidance, is a 500 V DC test for motors rated up to about 1000 V, with 1000 V DC used for some higher-rated equipment. The 1587 FC offers 50, 100, 250, 500 and 1000 V. Always check the motor maker's instructions first, and never test with drives or electronics still connected.",
+        "It can. A 500 V or 1000 V test voltage applied to a drive's output terminals can damage its power electronics, which is why the motor leads are lifted from the drive before testing the motor and cable. The 1587 FC won't start if it sees over 30 V, but that guards against live circuits, not connected electronics.",
     },
     {
-      question: "What is a good PI reading?",
+      question: "Which has better battery life, the 1587 FC or the 87V?",
       answer:
-        "A polarization index of 2.0 or higher is the guideline commonly cited from IEEE 43 for most modern motor insulation, while readings near 1.0 suggest moisture or contamination. PI is the 10-minute reading divided by the 1-minute reading. Trends matter more than one result, which is why the 1587 FC's Fluke Connect logging is useful.",
+        "They're rated differently. Fluke quotes about 400 hours from the 87V's single 9V battery, and at least 1000 insulation tests from the 1587 FC's four AA cells. Fluke doesn't publish a meter-mode hour figure for the 1587 FC, so the two ratings can't be compared directly.",
     },
     {
-      question: "Is the Fluke 1587 FC accurate enough as an everyday multimeter?",
+      question: "Why is the Fluke 1587 FC heavier than the 87V?",
       answer:
-        "For most field work, yes. Fluke lists ±(0.09% + 2) on DC volts, ±(1% + 3) on AC volts at 50–60 Hz, a low-pass filter, capacitance to 9,999 µF and temperature to 537 °C. The 87V is tighter, at ±(0.05% + 1) DC and ±(0.7% + 2) AC, and adds a hi-res mode and 10 A input.",
-    },
-    {
-      question: "Does the Fluke 1587 FC need Fluke Connect to work?",
-      answer:
-        "No. Insulation tests and meter functions run on the instrument itself. Fluke Connect adds phone features: saving readings in the app, TrendIt graphs of PI and DAR tests, temperature compensation and sharing results. Fluke lists asset history and trending as Fluke Connect Assets, sold separately, so check what your plan needs before relying on it.",
+        "It carries the insulation tester's high-voltage source and four AA cells. Fluke lists 550 g for the 1587 FC against 355 g for the bare 87V, or 624 g with the 87V's holster. Amazon's listing gives the 1587 FC 1645 g, which conflicts with Fluke; we use Fluke's figure, the maker's own specification.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },
   related: [
     { label: "Fluke 87V review", href: "/multimeters/fluke-87v-review" },
-    { label: "Fluke 28 II vs Fluke 87V", href: "/multimeters/fluke-28-ii-vs-fluke-87v" },
+    { label: "Fluke 1587 FC review", href: "/multimeters/fluke-1587-fc-review" },
+    { label: "Fluke 1587 FC vs Fluke 179", href: "/multimeters/fluke-1587-fc-vs-fluke-179" },
     { label: "Fluke 87V vs Fluke 87V MAX", href: "/multimeters/fluke-87v-vs-fluke-87v-max" },
     { label: "How to check a motor winding for a short", href: "/multimeters/how-to-check-a-motor-winding-for-a-short-with-a-multimeter" },
-    { label: "Clamp meter buying guide", href: "/multimeters/clamp-meter-buying-guide" },
     { label: "Best multimeter for electricians", href: "/multimeters/best-multimeter-for-electricians" },
   ],
 };

@@ -1,6 +1,6 @@
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, KeyIdea, ScopeScreen } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-beginner-oscilloscopes/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -8,6 +8,18 @@ import { SCOPE_TOPICS } from "@/lib/sources";
 
 // SDS1104X-E memory/display/decoding per https://siglentna.com/digital-oscilloscopes/sds1000x-e-series-super-phosphor-oscilloscopes/ (checked 2026-10-24).
 // SDS1104X-E 8-bit resolution, I/O, AC power and MSO/AWG options per Siglent's SDS1000X-E data sheet, https://siglentna.com/download/22005/ (checked 2026-10-24).
+// Further SDS1104X-E figures per the same series page (checked 2026-10-26, as cited on siglent-sds1104x-e-vs-siglent-sds1202x-e):
+// 7 Mpts/ch non-interleaved, 14 Mpts interleaved; 100,000 wfm/s (400,000 sequence); 500 uV/div to 10 V/div; history and
+// sequence up to 80,000 frames; free IIC/SPI/UART/RS232/CAN/LIN decode; 1 Mpt FFT; USB host/device, LAN, pass/fail,
+// trigger out; SLA1016 16-channel MSO option and Bode plot/web control shown for the four-channel models; the Pick notes a
+// USB AWG module and Wi-Fi for the four-channel models; 500 MSa/s per channel with all four on; 100-240 V AC, 50 W max.
+// Rigol DHO804 per Rigol's DHO800 data sheet (checked 2026-10-26/2026-11-07, as cited on rigol-dho804-vs-rigol-ds1054z and
+// rigol-dho804-vs-rigol-dho802): 70 MHz, 5 ns typical rise, 12-bit, 1.25 GSa/s / 625 MSa/s / 312.5 MSa/s, 25 / 10 / 5 Mpts,
+// 30,000 wfms/s vector and 1,000,000 UltraAcquire, 500,000-frame recording, 500 uV/div (magnified 1 mV/div) to 10 V/div,
+// decode Parallel, RS232/UART, I2C, SPI, CAN, 7-inch 1024 x 600 touchscreen, HDMI 1.4, USB-C 15 V 3 A (45 W max),
+// 265.35 x 161.75 x 77.38 mm, 1.78 kg, no generator or logic channels.
+// Both are owner-tested (handsOnTested); no measurements from either unit are published here. SDS1104X-E size and weight
+// are not in our sources. Step sizes, samples-per-cycle and capture-share figures below are arithmetic; jobs are illustrative.
 const path = "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e";
 
 const dho804 = picks.find((p) => p.name === "Rigol DHO804")!;
@@ -16,7 +28,7 @@ const sds1104 = picks.find((p) => p.name === "Siglent SDS1104X-E")!;
 export const metadata = buildMetadata({
   title: "Rigol DHO804 vs SDS1104X-E for a Home Lab",
   description:
-    "Rigol DHO804 vs Siglent SDS1104X-E for a home lab: four 12-bit channels at 70 MHz against four channels at 100 MHz. Charts, use cases and which to buy.",
+    "Rigol DHO804 vs Siglent SDS1104X-E: two owner-tested four-channel scopes. 12-bit and USB-C against 100 MHz, 500 MSa/s on all channels and add-on options.",
   path: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e",
   image: dho804.image,
 });
@@ -29,16 +41,17 @@ const comparison: ProductComparisonContent = {
   heading: "Rigol DHO804 vs Siglent SDS1104X-E",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Rigol DHO804 vs Siglent SDS1104X-E is a rare even match on channels: both give you four. What separates them is the kind of headroom each buys. The Siglent has 100 MHz of bandwidth and keeps 500 MSa/s on every channel with all four running. The Rigol stops at 70 MHz but adds 12-bit resolution, 25 Mpts on one channel, a 1024 × 600 touchscreen, HDMI and USB-C power. Both include serial decoding as standard.",
+    "Both are four-channel scopes our owner has bought and tested, so the choice is about how your lab will grow. Choose the Siglent SDS1104X-E if you want to add logic channels or a signal generator later and need full speed on all four inputs: 100 MHz and 500 MSa/s each. Choose the Rigol DHO804 if you want a finished, portable package today: 12 bits, a touchscreen, HDMI and USB-C power in 1.78 kg.",
   a: {
     pick: dho804,
     imageAlt: "Rigol DHO804 four-channel 12-bit oscilloscope, front panel",
     chooseIf: [
-      "Your bench work is mostly microcontrollers, sensors and power rails rather than fast edges",
-      "You want to see millivolt-level ripple and noise with 12-bit resolution",
-      "You want parallel-bus decoding alongside UART, I2C, SPI and CAN, all included from the start",
-      "Desk space is tight and you like the idea of USB-C power and an HDMI monitor output",
+      "You measure small analog signals, where 4,096 levels show what 256 can't",
+      "You move the scope between a desk, a workshop and a makerspace, or power it from USB-C",
+      "You chase faults that come and go, and want 500,000 stored frames to scroll back through",
+      "You present traces on a monitor or projector through HDMI",
     ],
   },
   b: {
@@ -46,293 +59,225 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/oscilloscopes/siglent-sds1104x-e-review",
     imageAlt: "Siglent SDS1104X-E four-channel digital oscilloscope, front panel",
     chooseIf: [
-      "You expect to look at clocks and edges above roughly 15 to 20 MHz",
-      "You often run all four channels and want the higher per-channel rate of 500 MSa/s",
-      "A well-regarded, approachable interface matters to you as much as the spec sheet",
-      "You want 100 MHz of bandwidth as sold, with room for projects to get faster",
+      "You plan to add Siglent's 16-channel logic probe, its USB generator module or Bode plotting later",
+      "You routinely run all four channels on signals in the 15 to 30 MHz range",
+      "You want 100,000 wfm/s in normal mode for persistence-based glitch hunting",
+      "You need LIN decode, or a trigger output to sync other bench gear",
     ],
   },
   extraSpecs: [
-    { label: "Sample rate, four channels on", a: "312.5 MSa/s per channel", b: "500 MSa/s per channel" },
+    { label: "Bandwidth, rise time", a: "70 MHz; 5 ns typical", b: "100 MHz; rise time not in our sources" },
+    { label: "Sample rate, 1 / 4 channels", a: "1.25 GSa/s / 312.5 MSa/s", b: "1 GSa/s / 500 MSa/s" },
     { label: "Vertical resolution", a: "12-bit", b: "8-bit" },
-    { label: "Memory", a: "25 Mpts (1 ch); 5 Mpts (4 ch)", b: "14 Mpts (1 ch per pair); 7 Mpts (4 ch)" },
-    { label: "Serial decoding", a: "Standard: UART, I2C, SPI, CAN, parallel", b: "Standard: I2C, SPI, UART/RS232, CAN, LIN" },
-    { label: "Display", a: "7-inch 1024 × 600 touchscreen", b: "7-inch 800 × 480 TFT-LCD" },
+    { label: "Most sensitive scale", a: "500 µV/div (magnified 1 mV/div)", b: "500 µV/div" },
+    { label: "Memory", a: "25 Mpts (1 ch); 5 Mpts (4 ch)", b: "14 Mpts interleaved; 7 Mpts per channel" },
+    { label: "Waveform rate", a: "30,000 wfms/s; 1,000,000 UltraAcquire", b: "100,000 wfm/s; 400,000 sequence" },
+    { label: "Stored frames", a: "500,000 (recording)", b: "80,000 (history / sequence)" },
+    { label: "Serial decoding", a: "Standard: parallel, UART, I2C, SPI, CAN", b: "Standard: I2C, SPI, UART/RS232, CAN, LIN" },
+    { label: "Add-on options", a: "None listed (no generator or logic)", b: "16-ch MSO probe, USB AWG module, Bode plot" },
+    { label: "Display, video out", a: "7-inch 1024 × 600 touchscreen; HDMI", b: "7-inch 800 × 480; no HDMI listed" },
+    { label: "Power, weight", a: "USB-C 15 V 3 A; 1.78 kg", b: "100–240 V AC, 50 W max; weight not in our sources" },
   ],
   differences: [
-    "Both have four channels, so input count doesn't separate them.",
-    "Bandwidth: 100 MHz on the Siglent against 70 MHz on the Rigol, about 43% more.",
-    "Single-channel sample rate favors the Rigol (1.25 GSa/s against 1 GSa/s); with all four channels on the Siglent leads (500 MSa/s each against 312.5 MSa/s).",
-    "Resolution: the DHO804 is 12-bit; Siglent lists the SDS1104X-E as 8-bit.",
-    "Memory: 25 Mpts on the Rigol with one channel against 14 Mpts on the Siglent, but with all four on the Siglent keeps 7 Mpts each against the Rigol's 5 Mpts.",
-    "Both decode serial buses as standard: Rigol lists UART, I2C, SPI, CAN and parallel; Siglent lists I2C, SPI, UART/RS232, CAN and LIN.",
-    "The Rigol has a 7-inch 1024 × 600 capacitive touchscreen, HDMI output and USB-C power; the Siglent has a 7-inch 800 × 480 screen, no HDMI in its I/O list, and runs from 100–240 V AC.",
-    "The Siglent's interface is widely regarded as intuitive. Both scopes carry our Hands-on Tested badge, and both score 4.8 in our roundup.",
+    "Four channels each, and both carry our Hands-on Tested badge with a 4.8 rating, so neither channel count nor testing separates them.",
+    "Per-channel sampling with all four on: 500 MSa/s on the Siglent against 312.5 MSa/s on the Rigol. With one channel, the Rigol leads, 1.25 against 1 GSa/s.",
+    "Bandwidth: 100 MHz against 70 MHz.",
+    "Resolution: 12-bit on the DHO804, 8-bit on the SDS1104X-E. Both reach 500 µV/div (the Rigol through a magnified setting).",
+    "Expansion: Siglent offers a 16-channel logic probe, a USB generator module and Bode plotting for its four-channel X-E models; Rigol lists no generator or logic channels for the DHO804.",
+    "Capture: 100,000 wfm/s normal on the Siglent; 30,000 vector and 1,000,000 UltraAcquire on the Rigol, which also stores 500,000 frames against 80,000.",
+    "Form factor: USB-C, HDMI and 1.78 kg on the Rigol; mains power at up to 50 W on the Siglent.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Two tested scopes, two ways to grow</h2>
         <p className="text-muted leading-7 mb-4">
-          With four channels each, the numbers that differ are bandwidth, how the sample rate and memory are shared,
-          resolution and the screen. Rigol figures come from our verified pick data; Siglent&apos;s come from its
-          SDS1000X-E series page and data sheet.
+          Most four-channel comparisons are settled by one spec. This one isn&apos;t, because each scope is the
+          stronger instrument for a different kind of owner. The SDS1104X-E is a platform: it starts as a 100 MHz
+          four-channel scope and can take on logic analysis, signal generation and frequency-response plots through
+          Siglent&apos;s options. The DHO804 is a finished tool: what it does on day one, with 12 bits and a
+          touchscreen, is what it does for its life, and Rigol lists no generator or logic add-ons for it.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Rated analog bandwidth: the SDS1104X-E has 30 MHz more.</>}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Figure caption={<>Total samples per second across all four inputs when every channel is in use.</>}>
             <BarChart
               items={[
-                { label: "Rigol DHO804", value: 70, display: "70 MHz" },
-                { label: "Siglent SDS1104X-E", value: 100, display: "100 MHz", highlight: true },
+                { label: "SDS1104X-E: 4 × 500 MSa/s", value: 2000, display: "2 GSa/s combined", highlight: true },
+                { label: "DHO804: 4 × 312.5 MSa/s", value: 1250, display: "1.25 GSa/s combined" },
               ]}
             />
           </Figure>
-          <Figure
-            caption={
-              <>
-                Sample rate, log scale. The Rigol is faster on one channel; the Siglent is faster per channel once all
-                four are on.
-              </>
-            }
-          >
-            <BarChart
-              log
-              items={[
-                { label: "DHO804, 1 ch", value: 1250, display: "1.25 GSa/s", highlight: true },
-                { label: "DHO804, 4 ch", value: 312.5, display: "312.5 MSa/s each" },
-                { label: "SDS1104X-E, max", value: 1000, display: "1 GSa/s" },
-                { label: "SDS1104X-E, 4 ch", value: 500, display: "500 MSa/s each", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure
-            caption={
-              <>
-                Samples per cycle of a sine at each scope&apos;s rated bandwidth, all four channels on. Both stay
-                above the Nyquist minimum of two.
-              </>
-            }
-          >
-            <BarChart
-              items={[
-                { label: "DHO804 (312.5 ÷ 70)", value: 4.5, display: "≈ 4.5 samples" },
-                { label: "SDS1104X-E (500 ÷ 100)", value: 5, display: "5 samples", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Other items from each maker&apos;s published specifications.</>}>
+          <Figure caption={<>What each can become, per Siglent&apos;s and Rigol&apos;s published options.</>}>
             <DataTable
-              head={["", "DHO804", "SDS1104X-E"]}
+              head={["Capability", "DHO804", "SDS1104X-E"]}
               rows={[
-                ["Vertical resolution", "12-bit", "8-bit"],
-                ["Memory depth", "25 Mpts (1 ch); 5 Mpts (4 ch)", "14 Mpts (1 ch per pair); 7 Mpts (4 ch)"],
-                ["Serial decoding", "Standard: UART, I2C, SPI, CAN, parallel", "Standard: I2C, SPI, UART, CAN, LIN"],
-                ["Screen", "7-inch 1024 × 600 touchscreen", "7-inch 800 × 480"],
-                ["Video out", "HDMI", "None listed (USB, LAN)"],
-                ["Power", "USB-C", "100–240 V AC, 50 W max"],
-                ["Signal generator / logic", "None / none", "Optional USB AWG / optional 16 ch"],
+                ["Analog channels", "4", "4"],
+                ["Digital (logic) channels", "None listed", "16 with SLA1016 option"],
+                ["Signal generator", "None listed", "USB AWG module option"],
+                ["Bode plot", "Not listed", "Listed for 4-ch models"],
+                ["Trigger out to other gear", "Not in our sources", "Yes"],
               ]}
             />
           </Figure>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Rigol DHO804 vs Siglent SDS1104X-E for a Home Lab</h2>
-        <p className="text-muted leading-7 mb-4">
-          A home lab scope lives on a desk that also holds a soldering station, a bench supply and a laptop, and it
-          gets used for whatever the current project is. Since channel count is tied here, the practical questions
-          are how fast your signals get, how small the details you chase are, and how much the instrument itself
-          should fit around your bench.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          The DHO804 suits a bench built around microcontrollers and power. Its 12-bit converter gives 4,096 vertical
-          steps, so the switching ripple on a buck converter&apos;s output or the slow drift of a temperature sensor
-          stays legible after you zoom in, where the Siglent&apos;s 8-bit converter has 256. Decoding an ESP32&apos;s
-          UART log or an I2C sensor read into bytes works on either scope, and with four inputs you can decode a bus
-          while a fourth channel watches a reset or interrupt line. USB-C power and HDMI out make it easy to place: run it from a USB-C source and mirror the
-          screen to the monitor you already have.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          The SDS1104X-E suits a bench where signals keep getting faster. Its 100 MHz rating stretches the comfortable
-          range to roughly 20 to 33 MHz, and it holds 500 MSa/s per channel when all four inputs are busy, which is
-          the situation where the Rigol gives up the most. Siglent&apos;s interface is also widely regarded as easy
-          to learn, which counts for a lot on a tool you reach for in short sessions after work. It decodes I2C,
-          SPI, UART, CAN and LIN as standard and keeps 7 Mpts per channel with four on, more than the Rigol&apos;s 5
-          Mpts. The trade is 8-bit resolution, a non-touch 800 × 480 screen and mains power instead of USB-C.
-        </p>
-        <DataTable
-          head={["Home-lab task", "Better fit", "Why, from the data"]}
-          rows={[
-            ["Buck or boost converter ripple on a 5 V or 12 V rail", "Rigol DHO804", "12-bit resolution shows small ripple in detail"],
-            ["ESP32 or Arduino UART and I2C debugging", "Either", "Both decode UART and I2C as standard"],
-            ["CAN or LIN bus on a car or e-bike project", "Either; Siglent for LIN", "Both decode CAN; only Siglent lists LIN"],
-            ["Long one-off captures on one channel, such as a brown-out", "Rigol DHO804", "25 Mpts against 14 Mpts"],
-            ["Bench with a spare monitor and little desk room", "Rigol DHO804", "HDMI output and USB-C power"],
-            ["Four signals at once near full speed", "Siglent SDS1104X-E", "500 MSa/s and 7 Mpts per channel vs 312.5 MSa/s and 5 Mpts"],
-            ["Clocks and edges above about 15 MHz", "Siglent SDS1104X-E", "100 MHz vs 70 MHz rated bandwidth"],
-            ["First scope, where ease of use matters most", "Siglent SDS1104X-E", "Interface is widely regarded as intuitive"],
-          ]}
-        />
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">What each scope can and can&apos;t measure</h2>
-        <p className="text-muted leading-7 mb-4">
-          Bandwidth is defined at the frequency where a sine wave reads 3 dB low, about 70% of its real amplitude.
-          Applying the familiar 3 to 5 times rule, the DHO804 handles signals up to roughly 14 to 23 MHz with good
-          fidelity and the SDS1104X-E up to roughly 20 to 33 MHz. In hobby terms, both cover I2C at 400 kHz, UART,
-          PWM, audio and the switching frequency of most small converters many times over. The gap shows on a 25 MHz
-          SPI clock or a fast logic edge: inside the Siglent&apos;s comfortable band, past the Rigol&apos;s. More
-          detail is in our explainer on{" "}
-          <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-            what oscilloscope bandwidth means
-          </Link>
-          .
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          For edges, a widely used estimate puts a scope&apos;s own rise time at 0.35 divided by its bandwidth: about
-          5 ns for 70 MHz and 3.5 ns for 100 MHz. That figure varies with each front end&apos;s design, so use it as a
-          guide. A logic edge faster than the scope&apos;s own rise time is shown slower and rounder than it really
-          is, which can hide overshoot or make timing between two lines look different from reality.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          Sample rate is shared across channels on both. With one channel on, the Rigol samples faster (1.25 GSa/s
-          against 1 GSa/s). With four on, the Siglent keeps 500 MSa/s each against the Rigol&apos;s 312.5 MSa/s, so a
-          four-signal capture of a fast bus favors the Siglent twice: more bandwidth and more samples. Our guide to{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
-          </Link>{" "}
-          explains why sample rate per channel is the figure to check.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          Neither has a built-in generator: Rigol lists no generator or logic channels for the DHO804, and Siglent
-          offers a USB 25 MHz generator module and 16 digital channels for the four-channel SDS1104X-E only as paid
-          options. If you test filters and amplifiers, budget for a source whichever you choose.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-4 items-start">
-          <Figure
-            caption={
-              <>
-                Illustration, not a capture: the same fast square wave seen with ample bandwidth (CH1) and near the
-                scope&apos;s limit (CH2), where the edges are rounded and slower than the real signal.
-              </>
-            }
-          >
-            <ScopeScreen
-              wave="square"
-              cycles={3}
-              amplitude={1.2}
-              offset={1.8}
-              second={{ wave: "square-under", cycles: 3, amplitude: 1.2, offset: -1.8, label: "CH2 bandwidth-limited" }}
-              labels={{ left: "CH1 ample bandwidth", right: "illustrative" }}
-            />
-          </Figure>
-          <div className="space-y-4">
-            <KeyIdea title="Speed or detail">
-              The Siglent buys headroom for faster signals; the Rigol buys a closer look at slower ones. Ask which
-              of those your next year of projects needs, not which spec sheet looks bigger.
-            </KeyIdea>
-            <Callout title="Mains and high-voltage circuits">
-              A scope probe&apos;s ground lead is normally earthed through the instrument&apos;s supply or whatever
-              else it is plugged into, and USB-C power doesn&apos;t change that by itself. Never clip it to a
-              mains-referenced node; use a differential probe for that work.
-            </Callout>
-          </div>
         </div>
         <p className="text-muted leading-7 mt-4">
-          To compare the Siglent with Rigol&apos;s older four-channel model, see{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" className={link}>
-            Rigol DS1054Z vs Siglent SDS1104X-E
-          </Link>
-          ; for the two-channel Siglent with 200 MHz, see{" "}
-          <Link href="/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" className={link}>
-            Rigol DHO804 vs Siglent SDS1202X-E
-          </Link>
-          . You can also browse the{" "}
-          <Link href="/oscilloscopes/best-oscilloscope-for-home-electronics-lab" className={link}>
-            best oscilloscopes for a home electronics lab
-          </Link>
-          , the{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            beginner scope roundup
-          </Link>
-          , the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
+          The combined-rate gap comes from architecture. Siglent&apos;s X-E notes describe channels sharing
+          converters in pairs, which is why the SDS1104X-E keeps 500 MSa/s per channel with all four on. Rigol
+          splits one 1.25 GSa/s budget four ways. One caveat on the options table: Siglent&apos;s series page lists
+          the SAG1021I generator as an accessory without saying which models take it, while our Pick data ties the
+          USB AWG module to the four-channel models, so confirm compatibility before ordering.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 1: an 8-bit parallel LCD that shows garbage</h2>
+        <p className="text-muted leading-7 mb-4">
+          Character LCDs and older display modules use an 8-bit data bus plus register-select, enable and
+          read/write lines: eleven signals (illustrative wiring). Seeing them together is the fastest way to find a
+          swapped data line or an enable pulse that comes too early.
+        </p>
+        <ol className="list-decimal pl-6 space-y-2 text-muted leading-7 mb-4">
+          <li>On an SDS1104X-E fitted with the 16-channel logic option, clip D0–D7, RS, E and R/W to digital inputs.</li>
+          <li>Keep two analog channels on E and the 5 V supply to check pulse width and supply droop at the same time.</li>
+          <li>Trigger on E falling and read the byte present on D0–D7 at that edge.</li>
+          <li>Compare each byte with the command your code meant to send.</li>
+        </ol>
+        <p className="text-muted leading-7">
+          The DHO804 lists parallel decoding, but without logic inputs a parallel bus has to come in through its four
+          analog channels, so you see four of the eleven lines per capture and re-probe for the rest. For this kind of
+          wide-bus work, the Siglent&apos;s upgrade path is the difference between one capture and several. See{" "}
+          <Link href="/oscilloscopes/oscilloscope-vs-logic-analyzer" className={link}>
+            oscilloscope vs logic analyzer
           </Link>{" "}
-          and our{" "}
+          for when digital channels are worth adding at all.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 2: sub-millivolt noise on a sensor rail</h2>
+        <p className="text-muted leading-7 mb-4">
+          Both scopes reach 500 µV/div, which is unusual at this level and makes this an honest test of bits alone.
+          Over 8 divisions that scale spans 4 mV. The DHO804 divides it into 4,096 steps of about 1 µV; the
+          SDS1104X-E into 256 steps of about 16 µV. An illustrative 200 µV noise burst on a precision sensor&apos;s
+          supply covers roughly 200 Rigol levels and about 13 Siglent levels.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          At scales this sensitive the scope&apos;s own front-end noise and the probe setup often matter as much as
+          converter bits, so treat the step sizes as the best case. Even so, the 12-bit trace is the one that shows
+          the shape of the noise, which is what tells you whether it comes from a switching regulator, a digital
+          clock or a ground loop. Our guide to{" "}
+          <Link href="/oscilloscopes/how-to-measure-ripple-voltage-with-an-oscilloscope" className={link}>
+            measuring ripple voltage
+          </Link>{" "}
+          covers the probe technique.
+        </p>
+        <Figure caption={<>Calculated vertical step at 500 µV/div across 8 divisions (4 mV full scale), log scale.</>}>
+          <BarChart
+            log
+            items={[
+              { label: "DHO804, 12-bit", value: 0.98, display: "≈ 1 µV per level", highlight: true },
+              { label: "SDS1104X-E, 8-bit", value: 15.6, display: "≈ 16 µV per level" },
+            ]}
+          />
+        </Figure>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 3: four 25 MHz clocks on one board</h2>
+        <p className="text-muted leading-7 mb-4">
+          Flip to speed. Say a board distributes a 25 MHz clock to four chips and one of them misbehaves
+          (illustrative). With all four channels on, the Siglent takes 500 ÷ 25 = 20 samples per clock cycle and the
+          Rigol 312.5 ÷ 25 = 12.5. Both draw the waveform, but 25 MHz is past the DHO804&apos;s comfortable range by
+          the three-to-five-times rule (roughly 14 to 23 MHz) and inside the Siglent&apos;s (roughly 20 to 33 MHz), so
+          the Siglent shows more of each clock&apos;s harmonics and more realistic edges. If faster clocks are where
+          your projects are heading, that combination of bandwidth and four-channel sampling is the SDS1104X-E&apos;s
+          strongest argument.
+        </p>
+        <KeyIdea title="Ask where your bench will be in two years">
+          If you expect to add logic channels, a generator or frequency-response work, or your clocks are climbing
+          past 20 MHz, the SDS1104X-E grows with you. If your work stays analog, small-signal and portable, the
+          DHO804 is the more capable tool from the first day.
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
+        <DataTable
+          head={["Plan or job", "Better fit", "Deciding spec"]}
+          rows={[
+            ["Adding 16 logic channels later", "Siglent SDS1104X-E", "SLA1016 MSO option"],
+            ["Frequency-response plots of filters", "Siglent SDS1104X-E", "Bode plot listed for 4-ch models"],
+            ["All four channels on 20–30 MHz signals", "Siglent SDS1104X-E", "100 MHz, 500 MSa/s per channel"],
+            ["Sub-millivolt noise and sensor drift", "Rigol DHO804", "12-bit at 500 µV/div"],
+            ["Replaying a long run of stored triggers", "Rigol DHO804", "500,000 frames vs 80,000"],
+            ["Bench that moves, or runs from USB-C PD", "Rigol DHO804", "1.78 kg, USB-C 15 V input"],
+            ["Car body modules on LIN", "Siglent SDS1104X-E", "LIN decode standard"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If you want 12 bits and a built-in generator together, Rigol&apos;s DHO900 line is the place to look; for the
+          Siglent against a 100 MHz scope with one shared converter, see{" "}
+          <Link href="/oscilloscopes/siglent-sds1104x-u-vs-siglent-sds1104x-e" className={link}>
+            SDS1104X-U vs SDS1104X-E
+          </Link>
+          . The DHO804 against Siglent&apos;s two-channel 200 MHz model is on{" "}
+          <Link href="/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" className={link}>
+            DHO804 vs SDS1202X-E
+          </Link>
+          , and the full Siglent assessment is in our{" "}
           <Link href="/oscilloscopes/siglent-sds1104x-e-review" className={link}>
-            Siglent SDS1104X-E review
+            SDS1104X-E review
           </Link>
           .
         </p>
+        <div className="mt-4">
+          <Callout title="Different power, same caution">
+            The SDS1104X-E plugs into the mains, so its probe grounds are tied to earth through the cord. The DHO804
+            draws power over USB-C, but its grounds still follow whatever powers it, and a USB-C adapter or a
+            connected laptop can be earthed too. Treat both as earth-referenced, keep probe grounds off live or
+            neutral conductors, and use a differential probe for anything on the mains side of a power supply.
+          </Callout>
+        </div>
       </section>
     </>
   ),
   bottomLine:
-    "For a home lab centred on microcontrollers, sensors and power supplies, the Rigol DHO804 gives you more to work with: 12-bit resolution, 25 Mpts on one channel, a touchscreen, HDMI and USB-C power on four channels. Both decode serial buses as standard. If your signals are heading past 15 to 20 MHz, or you often run all four channels on fast signals, the Siglent SDS1104X-E's 100 MHz and 500 MSa/s per channel make it the better long-term scope.",
+    "Both are owner-tested four-channel scopes, and the better one depends on your plans. The Siglent SDS1104X-E suits a lab that will grow into logic analysis, signal generation and faster clocks, with 100 MHz and 500 MSa/s on all four inputs. The Rigol DHO804 suits a lab that values small-signal detail and portability now: 12 bits, 500,000-frame recording, HDMI and a 1.78 kg USB-C body.",
   faqs: [
     {
-      question: "Is the Rigol DHO804 or the Siglent SDS1104X-E better for a home lab?",
+      question: "Can I add logic analyzer channels to either scope?",
       answer:
-        "For most home benches built around Arduino, ESP32, sensors and power supplies, the DHO804: 12-bit resolution, a 1024 × 600 touchscreen, HDMI and USB-C power. Both include UART, I2C, SPI and CAN decoding. The SDS1104X-E is the better pick when fast clocks and edges are the focus, thanks to 100 MHz and 500 MSa/s per channel with four on.",
+        "Only the Siglent. Siglent shows the SLA1016 16-channel logic probe as an option for its four-channel SDS1000X-E models, which turns the SDS1104X-E into a mixed-signal scope with four analog and 16 digital inputs. Rigol lists no logic channels for the DHO804, so wide parallel buses have to share its four analog inputs.",
     },
     {
-      question: "Is 70 MHz on the DHO804 enough, or do I need the Siglent's 100 MHz?",
+      question: "Does the SDS1104X-E have an HDMI output like the DHO804?",
       answer:
-        "By the 3 to 5 times rule, 70 MHz covers signals up to roughly 14 to 23 MHz, which includes most hobby buses, PWM, audio and converter switching. You need the Siglent's 100 MHz, good to roughly 20 to 33 MHz, mainly for faster SPI clocks and for viewing sharp logic edges accurately.",
+        "HDMI isn't in the I/O list we checked for the SDS1104X-E, which gives USB host, USB device, LAN, pass/fail and trigger out. Siglent lists web control for its four-channel models, which is one way to view the screen remotely. The DHO804 has HDMI 1.4, so it can mirror its 1024 × 600 display straight to a monitor.",
     },
     {
-      question: "Which samples faster with all four channels on?",
+      question: "Has OhmSavvy tested both the DHO804 and the SDS1104X-E?",
       answer:
-        "The Siglent SDS1104X-E, at 500 MSa/s per channel against the DHO804's 312.5 MSa/s. With one channel on the order flips: the Rigol reaches 1.25 GSa/s and the Siglent 1 GSa/s. So the Rigol is quicker for single-signal work and the Siglent for four-signal work.",
+        "Yes. Both carry our Hands-on Tested badge because the site owner bought and uses each one, and both hold a 4.8 rating. This page compares them using Rigol's and Siglent's published specifications; we don't publish bench measurements from those units here, so the figures above are maker specs and arithmetic.",
     },
     {
-      question: "Does the Siglent SDS1104X-E have 12-bit resolution like the DHO804?",
+      question: "Which keeps more memory per channel with all four channels running?",
       answer:
-        "No. Siglent's SDS1000X-E data sheet lists 8-bit vertical resolution, or 256 levels. Rigol specifies the DHO804 as 12-bit, which gives 4,096 vertical levels. If small-signal detail such as ripple decides your purchase, that favors the DHO804.",
+        "The SDS1104X-E. Siglent lists 7 Mpts per channel, against 5 Mpts on the DHO804 with four channels on. The Rigol leads with fewer channels active, reaching 25 Mpts on one channel against Siglent's 14 Mpts interleaved figure. At full speed with four on, that works out to 14 ms of record on the Siglent and 16 ms on the Rigol.",
     },
     {
-      question: "Can either scope generate a test signal?",
+      question: "Can the SDS1104X-E sync other instruments on the bench?",
       answer:
-        "Not on their own. Rigol lists no built-in generator or logic channels for the DHO804. Siglent sells an optional USB 25 MHz generator module for the four-channel SDS1104X-E, which plugs into its USB host port. For filter, amplifier or sensor-input testing, plan on a separate function generator alongside whichever scope you choose.",
+        "Siglent lists a trigger output on the SDS1000X-E series, which sends a pulse when the scope triggers. You can use it to start another instrument's capture or flag an event on a logger. Our DHO804 sources don't list a trigger output, so if your bench relies on that kind of syncing, the Siglent is the safer choice.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "Siglent SDS1104X-E review", href: "/oscilloscopes/siglent-sds1104x-e-review" },
-    { label: "Best oscilloscope for a home electronics lab", href: "/oscilloscopes/best-oscilloscope-for-home-electronics-lab" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
+    { label: "Siglent SDS1104X-U vs Rigol DHO804", href: "/oscilloscopes/siglent-sds1104x-u-vs-rigol-dho804" },
     { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
+    { label: "Siglent SDS1104X-U vs Siglent SDS1104X-E", href: "/oscilloscopes/siglent-sds1104x-u-vs-siglent-sds1104x-e" },
+    { label: "Oscilloscope vs logic analyzer", href: "/oscilloscopes/oscilloscope-vs-logic-analyzer" },
+    { label: "Best oscilloscope for a home electronics lab", href: "/oscilloscopes/best-oscilloscope-for-home-electronics-lab" },
   ],
 };
 

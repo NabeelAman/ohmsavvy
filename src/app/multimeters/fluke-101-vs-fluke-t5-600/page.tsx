@@ -10,9 +10,12 @@
 //   0.1 A resolution, ±(3% + 3), 50/60 Hz, 12.9 mm jaw opening, max 1/0 THHN; no DC current; resistance to 1000 Ω, 1 Ω
 //   resolution, ±(1% + 2); continuity on below 25 Ω, off above 400 Ω; averaging AC response; 2 × AA, 400 h alkaline;
 //   30.5 × 51 × 203 mm; 300 g; 3 m (10 ft) drop; CAT III 600 V; 2-year warranty; probe storage in the back.
+// T5-600 low input impedance (no ghost voltages) per Fluke Q&A as cited on /multimeters/fluke-107-vs-fluke-t5-600.
+// Rewritten 2026-12-11 around property-maintenance use; heater, element, thermistor and outlet values are illustrative,
+// and accuracy figures are arithmetic on the published specs above.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea, MeterReadout } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea, MeterReadout } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -23,7 +26,7 @@ const path = "/multimeters/fluke-101-vs-fluke-t5-600";
 export const metadata = buildMetadata({
   title: "Fluke 101 vs Fluke T5-600",
   description:
-    "Fluke 101 vs Fluke T5-600: the 101 can't measure current at all, the T5-600 reads up to 100A AC. Signals, size and safety compared, plus a verdict.",
+    "Fluke 101 vs Fluke T5-600 for property maintenance: 100A open-jaw current and a 3 m drop rating, or 0.01 V battery checks and 40 MΩ sensor readings.",
   image: picks.find((p) => p.name === "Fluke 101")!.image,
   path: "/multimeters/fluke-101-vs-fluke-t5-600",
 });
@@ -72,32 +75,35 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 101 vs Fluke T5-600",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Fluke 101 vs Fluke T5-600 is the simplest current question in the Fluke range: only one of them measures current at all. The 101 is Fluke's smallest meter, with voltage, resistance, capacitance, frequency and diode test but no current jack. The T5-600 reads AC current up to 100A through its open jaw, and gives up the 101's signal and component functions, plus fine voltage resolution, to do it. Electricians checking loads want the T5-600; anyone measuring batteries, sensors or components wants the 101.",
+    "For a property maintenance kit, the Fluke T5-600 is the first tool to buy: it reads outlet voltage with automatic AC/DC selection, shows a circuit's load current through its open jaw up to 100A, and survives a 3 m drop. The Fluke 101 can't measure current at all, but it reads small batteries, thermostat sensors and capacitors with far finer resolution, so it is the better second tool once the T5-600 is in the bag.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 101")!,
-    imageAlt: "Fluke 101 basic multimeter, front view",
+    imageAlt: "Fluke 101 compact digital multimeter, front view",
     chooseIf: [
-      "You need frequency, duty cycle, capacitance or a diode test",
-      "You want the lightest possible Fluke, at 160 g",
-      "You need readings finer than 1 V, such as battery state of charge",
+      "You check smoke-alarm, remote and thermostat batteries, where 0.01 V steps matter",
+      "You test thermistors and sensors above 1,000 Ω, beyond the T5-600's resistance range",
+      "You want capacitance and frequency for a unit's HVAC capacitor or a backup generator",
+      "You want the smaller, lighter tool: 160 g against 300 g",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke T5-600")!,
-    imageAlt: "Fluke T5-600 electrical tester with OpenJaw",
+    imageAlt: "Fluke T5-600 electrical tester with OpenJaw current fork, front view",
     chooseIf: [
-      "You need to know how much current a circuit draws",
-      "You want a two-year warranty and a model sold on Fluke's US site",
-      "You want a tester rated for a 3 m drop",
+      "Tenants report tripping breakers and you need to see the load current",
+      "You sweep outlets and hardwired fixtures on every unit turnover",
+      "You work in older buildings where unused runs can show induced voltage",
+      "You drop tools from ladders and want a 3 m drop rating and a two-year warranty",
     ],
   },
   extraSpecs: [
     { label: "Instrument type", a: "Basic digital multimeter", b: "Electrical tester" },
     { label: "Current", a: "None", b: "To 100.0A AC via open jaw, ±(3% + 3)" },
     { label: "Voltage", a: "To 600V AC/DC, 0.001 V best resolution", b: "To 600V AC/DC, 1 V resolution, automatic AC/DC" },
-    { label: "Resistance", a: "To 40 MΩ", b: "To 1,000 Ω" },
+    { label: "AC volts accuracy", a: "±(1.0% + 3), 40–500 Hz", b: "±(1.5% + 2)" },
+    { label: "Resistance", a: "To 40 MΩ", b: "To 1,000 Ω, 1 Ω resolution" },
     { label: "Capacitance", a: "Yes (Fluke lists 100 µF and 1,000 µF in different documents)", b: "No" },
     { label: "Frequency / duty cycle", a: "To 100 kHz; 1–99%", b: "No" },
     { label: "Diode test", a: "Yes", b: "Not listed" },
@@ -109,159 +115,119 @@ const comparison: ProductComparisonContent = {
     { label: "US availability", a: "Import listings only", b: "Sold on fluke.com US" },
   ],
   differences: [
-    "The T5-600 measures AC current up to 100A; the 101 has no current function.",
-    "The 101 adds frequency to 100 kHz, duty cycle, capacitance and diode test, which the T5-600 lacks.",
-    "Resistance runs to 40 MΩ on the 101 but only 1,000 Ω on the T5-600.",
-    "The T5-600 shows voltage in whole volts; the 101 resolves down to a millivolt on its 6 V range.",
-    "The 101 weighs 160 g, 140 g less than the T5-600, and is much shorter at 130 mm against 203 mm.",
-    "Fluke warrants the T5-600 for two years and the 101 for one; the 101 isn't sold on Fluke's US site.",
+    "Current: the T5-600 reads up to 100.0A AC through its 12.9 mm open jaw at ±(3% + 3); the 101 has two jacks and no current function.",
+    "Voltage resolution: the 101 shows 0.01 V on a 9 V battery and 0.1 V at the outlet; the T5-600 shows whole volts on every reading.",
+    "Resistance: the 101 reads to 40 MΩ; the T5-600 stops at 1,000 Ω with 1 Ω steps.",
+    "Extras: only the 101 measures capacitance, frequency and duty cycle and has a diode test.",
+    "Safety rating: identical, CAT III 600V on both; neither is True RMS.",
+    "Build and support: the T5-600 is rated for a 3 m drop, carries two years and is sold by Fluke US; the 101 is rated for 1 m, carries one year and reaches the US as an import.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one measures</h2>
-        <InfoCards
-          items={[
-            { label: "Fluke 101", desc: "Voltage, resistance to 40 MΩ, capacitance, frequency, duty cycle, diode, continuity." },
-            { label: "Fluke T5-600", desc: "Voltage with auto AC/DC, resistance to 1,000 Ω, continuity, AC current to 100A." },
-            { label: "Neither", desc: "DC current or temperature; and Fluke describes neither as True RMS." },
+        <h2 className="text-2xl font-semibold mb-4">The unit-turnover checklist, tool by tool</h2>
+        <p className="text-muted leading-7 mb-4">
+          Between tenants, a maintenance tech typically confirms every outlet is live, checks hardwired fixtures and
+          appliances, replaces batteries and follows up on any complaint about tripping. Here is how the two tools
+          split that list.
+        </p>
+        <DataTable
+          head={["Turnover task", "Fluke 101", "Fluke T5-600"]}
+          rows={[
+            ["Outlet and fixture voltage", "Yes, 0.1 V steps", "Yes, whole volts, automatic AC/DC"],
+            ["Load current on a tripping circuit", "No", "Yes, to 100A AC through the jaw"],
+            ["Smoke-alarm and remote batteries", "Yes, 0.01 V steps on a 9 V cell", "Reads to the nearest volt only"],
+            ["Water heater element", "Yes, 0.1 Ω steps", "Yes, 1 Ω steps"],
+            ["Thermostat or appliance thermistor", "Yes, to 40 MΩ", "Only if under 1,000 Ω"],
+            ["HVAC run capacitor", "Yes, see the range caveat", "No"],
+            ["Unused cable showing a phantom reading", "Fluke lists no low-impedance mode", "Low input impedance per Fluke"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          These two are often cross-shopped because both are small, yellow and CAT III 600V, but they are built for
-          different jobs. The 101 is a pocket multimeter for components and low-voltage circuits. The T5-600 is an
-          electrician&apos;s tester that answers three questions fast: is it live, is it continuous, and how much current
-          is it pulling. We haven&apos;t bought either for testing; everything here comes from Fluke&apos;s published
-          specifications.
+          The T5-600 owns the electrical-complaint side of the list. The 101 owns the small-signal side, which
+          turns out to be most of the battery and sensor work in an apartment.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 101 vs T5-600 spec by spec</h2>
-        <DataTable
-          head={["Spec", "Fluke 101", "Fluke T5-600"]}
-          rows={[
-            ["DC volts", "6.000 / 60.00 / 600.0 V, ±(0.5% + 3)", "To 600 V, 1 V resolution, ±(1% + 1)"],
-            ["AC volts", "600.0 mV to 600.0 V, ±(1.0% + 3)", "To 600 V, 1 V resolution, ±(1.5% + 2)"],
-            ["AC/DC selection", "Separate dial positions", "Automatic"],
-            ["AC current", "None", "100.0 A, 0.1 A resolution, ±(3% + 3)"],
-            ["DC current", "None", "None"],
-            ["Resistance", "400.0 Ω to 40.00 MΩ", "To 1,000 Ω, 1 Ω resolution, ±(1% + 2)"],
-            ["Continuity", "Yes, with buzzer", "Beeps below 25 Ω, silent above 400 Ω"],
-            ["Capacitance", "50.00 nF to 1,000 µF ranges", "No"],
-            ["Frequency", "10 Hz to 100 kHz", "No"],
-            ["Size", "130 × 65 × 27 mm", "203 × 51 × 30.5 mm"],
-            ["Safety rating", "CAT III 600V", "CAT III 600V"],
-          ]}
-        />
-        <div className="mt-6 grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Top of the resistance range, log scale. The 101 reaches 40,000 times higher.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 101", value: 40_000_000, display: "40 MΩ", highlight: true },
-                { label: "Fluke T5-600", value: 1_000, display: "1,000 Ω" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Finest voltage step on screen, log scale. Smaller is better for low-voltage work.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 101 (6 V range)", value: 0.001, display: "0.001 V", highlight: true },
-                { label: "Fluke T5-600", value: 1, display: "1 V" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Weight in grams from Fluke&apos;s specifications.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 101", value: 160, display: "160 g", highlight: true },
-                { label: "Fluke T5-600", value: 300, display: "300 g" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Rated drop height in meters. The T5-600 is built for ladders and panels.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 101", value: 1, display: "1 m" },
-                { label: "Fluke T5-600", value: 3, display: "3 m", highlight: true },
-              ]}
-            />
-          </Figure>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Why one reads amps and the other can&apos;t</h2>
+        <h2 className="text-2xl font-semibold mb-4">Job 1: a breaker that trips when the heater runs</h2>
         <p className="text-muted leading-7 mb-4">
-          A conventional multimeter measures current by putting itself in series: you break the circuit and route the
-          current through a fused shunt behind a dedicated amps jack. The 101 has only two jacks, COM and V/Ω, so that
-          path doesn&apos;t exist. The T5-600 takes the other route. Its OpenJaw fork slips around a single conductor and
-          senses the magnetic field that alternating current creates, so the circuit never opens.
+          Take an illustrative 1,500 W space heater on a 120 V, 15 A circuit. Current is P ÷ V = 12.5 A, already 83% of
+          the breaker rating before anything else on the circuit switches on. Measuring the real figure is the
+          T5-600&apos;s job: the fork slips around one conductor and the circuit stays closed.
         </p>
-        <Figure caption={<>The 101 has no amps input; the T5-600 senses current through the field around one wire.</>}>
+        <Figure caption={<>Two jacks on the 101, a magnetic sensing fork on the T5-600: only one of them can see load current.</>}>
           <CurrentPathDiagram />
         </Figure>
         <p className="text-muted leading-7 mt-4">
-          Two limits follow from that design. The fork only senses changing fields, so it can&apos;t read DC current from
-          a battery or solar string. And it must go around one conductor: around a whole cord, the hot and neutral
-          currents cancel and the display reads near zero. Fluke rates the gap at 12.9 mm, enough for wire up to 1/0
-          THHN. For the wider topic, see{" "}
-          <Link href="/multimeters/can-you-measure-current-without-breaking-the-circuit-with-a-multimeter" className={link}>
-            measuring current without breaking the circuit
-          </Link>
-          .
+          On that 12.5 A load the T5-600&apos;s ±(3% + 3) spec works out to 0.375 A plus three 0.1 A counts, about
+          ±0.7 A. That is ample for telling a 12 A load from an 18 A fault. The catch is access: the fork must go around
+          a single conductor, not a cord, because the hot and neutral currents cancel. In practice that means a line
+          splitter accessory, or the hot wire at the panel, which is work for a licensed electrician in many places. See{" "}
+          <Link href="/multimeters/why-does-a-circuit-breaker-keep-tripping" className={link}>
+            why a circuit breaker keeps tripping
+          </Link>{" "}
+          for the wider diagnosis.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What the resolution gap means on a car battery</h2>
+        <h2 className="text-2xl font-semibold mb-4">Job 2: elements, sensors and batteries</h2>
         <p className="text-muted leading-7 mb-4">
-          Whole-volt resolution is fine for confirming 120 V at a receptacle, but it hides the detail that low-voltage
-          work depends on. Take a 12 V battery. On the 101&apos;s 60 V range, a reading of 12.60 V carries a tolerance
-          of 0.5% × 12.60 + 3 × 0.01 = ±0.09 V. The T5-600 would show 13, with a tolerance of 1% × 13 + 1 = ±1.1 V, so a
-          healthy battery and a half-flat one can show the same number.
+          An electric water heater element rated 4,500 W at 240 V should read about 240² ÷ 4,500 = 12.8 Ω cold
+          (illustrative rating; use the one stamped on the element). Both tools can read it with power off, but with
+          different precision.
+        </p>
+        <Figure
+          caption={
+            <>
+              Worked arithmetic on each published resistance spec for an illustrative 12.8 Ω element, ± ohms. The 101 uses
+              its 400.0 Ω range; the T5-600 its 1,000 Ω range with 1 Ω steps.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "Fluke 101, ±(0.5% + 3)", value: 0.36, display: "±0.36 Ω", highlight: true },
+              { label: "T5-600, ±(1% + 2)", value: 2.1, display: "±2.1 Ω" },
+            ]}
+          />
+        </Figure>
+        <p className="text-muted leading-7 mt-4">
+          Either tool separates an open element (OL) from a good one. The difference shows on sensors. A thermistor
+          rated, say, 10 kΩ at room temperature (illustrative) is ten times the T5-600&apos;s top resistance figure, so
+          it reads over range. The 101 reads it on its 40.00 kΩ range with room to spare.
+        </p>
+        <p className="text-muted leading-7">
+          Batteries are the other daily task. A 9 V smoke-alarm cell lands on the 101&apos;s 60.00 V range, so it shows
+          two decimal places; the T5-600 shows &quot;9&quot; whether the cell is fresh or tired, with ±(1% + 1) on top. For
+          battery health the 101 is the useful tool.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Outlet checks: resolution against ruggedness</h2>
+        <p className="text-muted leading-7 mb-4">
+          At a 120 V outlet the 101 reads to 0.1 V with ±(1.0% + 3), roughly ±1.5 V. The T5-600 reads whole volts with
+          ±(1.5% + 2), roughly ±3.8 V. For a live-or-dead check both are fine, and the T5-600 picks AC or DC on its own,
+          so a tech can&apos;t leave it on the wrong function.
         </p>
         <div className="grid grid-cols-2 gap-4">
-          <Figure caption={<>Illustrative only: a resting 12 V battery on the 101.</>}>
-            <MeterReadout value="12.60" unit="V DC" mode="DC V  60 V range" />
+          <Figure caption={<>Illustrative only: a receptacle on the 101&apos;s 600.0 V range.</>}>
+            <MeterReadout value="121.4" unit="V AC" mode="600.0 V range" />
           </Figure>
-          <Figure caption={<>Illustrative only: the same battery on the T5-600.</>}>
-            <MeterReadout value="13" unit="V DC" mode="AUTO V  1 V steps" />
+          <Figure caption={<>Illustrative only: the same receptacle on the T5-600.</>}>
+            <MeterReadout value="121" unit="V AC" mode="auto AC/DC" />
           </Figure>
         </div>
-        <p className="text-muted leading-7 mt-4">
-          The same arithmetic runs the other way for current. A 1.5 A load on the T5-600 reads to ±(3% × 1.5 + 0.3) =
-          ±0.35 A, rough but useful for spotting an overloaded circuit. On a 15 A load the error is about ±0.75 A, which
-          is plenty to compare against a breaker rating. Our guide to{" "}
-          <Link href="/multimeters/how-to-test-a-car-battery-with-a-multimeter" className={link}>
-            testing a car battery with a multimeter
-          </Link>{" "}
-          explains which voltages matter.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 101 vs T5-600: which should you buy?</h2>
-        <DataTable
-          head={["You are…", "Better fit", "Why"]}
-          rows={[
-            ["Electrician checking loads on branch circuits", "Fluke T5-600", "AC current to 100 A without opening the circuit"],
-            ["Electronics hobbyist", "Fluke 101", "Millivolt resolution, diode test, capacitance and frequency"],
-            ["Car or battery owner", "Fluke 101", "Resolves 12.60 V; the T5-600 shows whole volts only"],
-            ["HVAC tech checking a compressor's draw", "Fluke T5-600", "Reads running amps on one conductor"],
-            ["Appliance repair, element and switch checks", "Either", "Both read low resistance and continuity"],
-            ["Tester that lives on a ladder or in a van", "Fluke T5-600", "3 m drop rating and stored probes"],
-            ["Needs DC current", "Neither", "Look at the Fluke 107 or 15B+"],
-          ]}
-        />
         <div className="mt-4">
-          <KeyIdea title="If you need both current and signals">
-            Neither tool covers everything. A pocket meter such as the Fluke 107 adds current to the 101&apos;s
-            signal functions; compare them in{" "}
-            <Link href="/multimeters/fluke-107-vs-fluke-101" className={link}>
-              Fluke 107 vs Fluke 101
+          <KeyIdea title="Phantom voltage in older buildings">
+            A disconnected run sharing a conduit with live wires can pick up induced voltage that a high-impedance meter
+            displays. Fluke&apos;s Q&amp;A says the T5-600&apos;s low input impedance shouldn&apos;t show these ghost readings.
+            Fluke lists no low-impedance mode for the 101, so confirm a surprising reading with the T5-600 or a load.
+            See{" "}
+            <Link href="/multimeters/how-to-test-an-outlet-with-a-multimeter" className={link}>
+              how to test an outlet
             </Link>
             .
           </KeyIdea>
@@ -269,68 +235,76 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Use cases in practice</h2>
-        <p className="text-muted leading-7 mb-4">
-          On a service call the T5-600 earns its place by speed. The meter picks AC or DC on its own, the probes stow in
-          the back, and a quick slip of the fork over a motor lead tells you whether it pulls its nameplate current. It
-          is a go/no-go tool, which is why Fluke designed its protection circuit to tolerate a longer connection to a
-          voltage source than a solenoid tester.
-        </p>
-        <p className="text-muted leading-7">
-          The 101 suits the bench, the glovebox and the hobby drawer. Reading a sensor&apos;s 0.45 V output, checking a
-          PWM fan signal&apos;s frequency, or confirming a resistor is 47 kΩ rather than 4.7 kΩ are all jobs the T5-600
-          simply can&apos;t do. When the 101 shows OL on resistance, our{" "}
-          <Link href="/multimeters/what-does-ol-mean-on-a-multimeter" className={link}>
-            guide to OL on a multimeter
+        <h2 className="text-2xl font-semibold mb-4">Fluke 101 vs T5-600: which should you buy?</h2>
+        <DataTable
+          head={["Who you are", "Better fit", "Deciding spec"]}
+          rows={[
+            ["Maintenance tech, one tool for unit turnovers", "T5-600", "Load current, auto AC/DC, 3 m drop"],
+            ["Landlord who handles tripping-breaker calls", "T5-600", "100A AC open jaw, circuit stays closed"],
+            ["Tech who also swaps thermostats and sensors", "101", "Resistance to 40 MΩ, not 1,000 Ω"],
+            ["Battery and small-electronics checks", "101", "0.01 V steps on a 9 V cell"],
+            ["HVAC capacitor checks in rental units", "101", "Capacitance; the T5-600 has none"],
+            ["Two-tool kit", "Both", "They overlap only on voltage and continuity"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If you want current and fine resolution in one pocket-size meter instead, the{" "}
+          <Link href="/multimeters/fluke-107-vs-fluke-t5-600" className={link}>
+            Fluke 107 vs T5-600
           </Link>{" "}
-          explains what it means.
+          comparison covers that option, and the{" "}
+          <Link href="/multimeters/fluke-101-review" className={link}>
+            Fluke 101 review
+          </Link>{" "}
+          explains the import listing in more detail.
         </p>
       </section>
 
-      <Callout title="Safety: CAT III 600V is the ceiling for both">
-        Both tools are rated CAT III 600V, which covers panels, feeders and branch circuits, not the service drop or meter
-        base. Test on a known live source before and after checking a circuit is dead, keep fingers behind the probe
-        guards, and never clamp a bare conductor you could touch. If you find voltage where there shouldn&apos;t be any, or
-        a breaker that won&apos;t hold, stop and call a licensed electrician.
+      <Callout title="Safety: know where maintenance work ends">
+        Both tools are rated CAT III 600V, which covers receptacles, fixtures and branch circuits. Removing a panel
+        cover to clamp a conductor exposes live bus bars; leave that to a licensed electrician unless you are qualified.
+        Before calling a circuit dead, check the tester on a known live outlet, test the circuit, then check the live
+        outlet again. Never clamp across a cord and treat the reading as the load.
       </Callout>
     </>
   ),
   bottomLine:
-    "Choose the T5-600 if you ever need to know how much current something draws; the 101 simply can't tell you. Choose the 101 for light electronics, battery and signal work, where frequency, duty cycle, diode test, millivolt resolution and a 160 g body matter, and current never does.",
+    "Buy the T5-600 first if your work is electrical complaints and turnover checks: load current through the jaw, automatic AC/DC and a 3 m drop rating suit maintenance rounds. Add the 101, or choose it alone, if your days are mostly batteries, thermostats and sensors, where its 0.01 V steps and 40 MΩ resistance range beat the T5-600's whole volts and 1,000 Ω limit.",
   faqs: [
     {
-      question: "Does the Fluke 101 measure amps?",
+      question: "Can the Fluke T5-600 check a 9-volt smoke-alarm battery?",
       answer:
-        "No. The 101 has only two input jacks, COM and V/Ω, and no current function on the dial, so it can't read amps in any form. If you need current from a pocket Fluke, the 107 and 106 add 4 A and 10 A ranges, and the T5-600 reads AC current up to 100 A through its open jaw.",
+        "It will show that the battery has voltage, but not how healthy it is. The T5-600 resolves DC to 1 V with ±(1% + 1), so a fresh and a tired 9 V cell can both read 9. The Fluke 101 reads the same battery on its 60.00 V range with 0.01 V steps, which is what a battery check needs.",
     },
     {
-      question: "Can the Fluke T5-600 measure DC current?",
+      question: "Can the Fluke T5-600 read a thermostat sensor's resistance?",
       answer:
-        "No. Fluke specifies the T5-600's current function for AC at 50/60 Hz only, up to 100.0 A, and its own product Q&A confirms it can't measure DC amps. The OpenJaw fork senses a changing magnetic field, so batteries, solar strings and automotive DC circuits need a DC-capable clamp meter or a meter with fused amps inputs.",
+        "Only if the sensor is under 1,000 Ω, which is the top of the T5-600's resistance range. Many thermistors are rated in kilohms and read over range. The Fluke 101 measures resistance to 40.00 MΩ with ±(0.5% + 2) on its middle ranges, so it handles sensors, as long as the circuit is powered off first.",
     },
     {
-      question: "Can the T5-600 measure frequency or capacitance?",
+      question: "Can I clamp the T5-600 around an extension cord to see a heater's current?",
       answer:
-        "No. The T5-600 measures voltage, continuity, resistance to 1,000 Ω and AC current, and nothing else. Frequency to 100 kHz, duty cycle, capacitance and diode test are all on the Fluke 101. If you need those plus current in one tool, a pocket meter such as the Fluke 107 covers both sets.",
+        "No. A cord carries the hot and neutral currents in opposite directions, so their magnetic fields cancel and the reading is near zero. The open jaw must surround one conductor. A line-splitter accessory separates the conductors for a plug-in load; otherwise clamp a single wire where it is safely accessible.",
     },
     {
-      question: "Are the Fluke 101 and T5-600 both CAT III 600V?",
+      question: "Why does the Fluke 101 show 121.4 V when the T5-600 shows 121?",
       answer:
-        "Yes. Fluke rates both at CAT III 600V, so either is suitable for distribution panels, feeders and branch circuits in a building. Neither carries a CAT IV rating, so don't use them at the meter base, service drop or outdoor feeds; for that work, look at the Fluke 87V or Fluke 179.",
+        "The T5-600 displays voltage in whole volts, while the 101's 600.0 V range shows one decimal place. Both readings can be correct. Fluke specifies ±(1.0% + 3) for the 101's AC volts and ±(1.5% + 2) for the T5-600, so at 120 V the readings can differ by a few volts and still be within spec.",
     },
     {
-      question: "Why is the Fluke 101 hard to find in the US?",
+      question: "Which is better for a landlord's toolbox, the Fluke 101 or the T5-600?",
       answer:
-        "Fluke sells the 101 in markets such as India and Malaysia but doesn't list it on its US site, so US listings come from third-party importers. It carries a one-year warranty, against two years for the T5-600. Check the seller and the warranty terms on the listing before buying.",
+        "The T5-600 for most landlords, because the calls that cost money are electrical: tripping breakers, dead outlets and appliances that won't heat. It reads current without opening a circuit and has a two-year warranty from Fluke US. The 101 is the better buy only if your jobs are mainly batteries, sensors and small electronics.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },
   related: [
-    { label: "Fluke 106 vs Fluke 101", href: "/multimeters/fluke-106-vs-fluke-101" },
-    { label: "Fluke 117 vs Fluke T5-600", href: "/multimeters/fluke-117-vs-fluke-t5-600" },
+    { label: "Fluke 101 review", href: "/multimeters/fluke-101-review" },
     { label: "Fluke 107 vs Fluke T5-600", href: "/multimeters/fluke-107-vs-fluke-t5-600" },
-    { label: "How to measure AC current with a clamp meter", href: "/multimeters/how-to-measure-ac-current-with-a-clamp-meter" },
-    { label: "What does OL mean on a multimeter?", href: "/multimeters/what-does-ol-mean-on-a-multimeter" },
+    { label: "Fluke T5-600 vs Fluke 323", href: "/multimeters/fluke-t5-600-vs-fluke-323" },
+    { label: "Fluke 106 vs Fluke 101", href: "/multimeters/fluke-106-vs-fluke-101" },
+    { label: "Why does a circuit breaker keep tripping?", href: "/multimeters/why-does-a-circuit-breaker-keep-tripping" },
+    { label: "How to test an outlet with a multimeter", href: "/multimeters/how-to-test-an-outlet-with-a-multimeter" },
   ],
 };
 

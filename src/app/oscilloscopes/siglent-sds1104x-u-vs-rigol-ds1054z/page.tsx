@@ -80,134 +80,133 @@ const comparison: ProductComparisonContent = {
   heading: "Siglent SDS1104X-U vs Rigol DS1054Z: Budget Four-Channel Scopes",
   path,
   published: "2026-11-08",
+  updated: "2026-12-11",
   intro:
-    "Siglent SDS1104X-U vs Rigol DS1054Z is the budget four-channel question. Both are 8-bit, both have a 7-inch 800 × 480 screen, and both drop to exactly 250 MSa/s per channel with all four on. The SDS1104X-U brings 100 MHz instead of 50 MHz, a 100,000 wfm/s update rate and CAN and LIN decoding as standard. The DS1054Z brings deeper memory on one or two channels, a huge base of learning material and our owner's hands-on time.",
+    "These are near-twins: four 8-bit channels, the same 1 GSa/s, 500 MSa/s and 250 MSa/s steps, and the same 7-inch 800 × 480 screen. Pick the Siglent SDS1104X-U if your signals reach past about 10 MHz or you need CAN and LIN decode; pick the Rigol DS1054Z if you work at Arduino speeds and want deeper memory with one or two channels on, plus the hands-on tested model.",
   a: {
     pick: xu,
-    imageAlt: "Siglent SDS1104X-U four-channel 100 MHz oscilloscope, front panel",
+    imageAlt: "Siglent SDS1104X-U 100 MHz four-input oscilloscope, front view",
     chooseIf: [
-      "Your clocks reach 15 to 30 MHz",
-      "You hunt intermittent glitches and want a fast update rate",
-      "You want CAN and LIN decode included, not optional",
-      "You want a 2.6 kg scope rather than 3.2 kg",
+      "You probe SPI or clocks in the 15 to 30 MHz range on STM32, ESP32 or FPGA boards",
+      "You want CAN and LIN trigger and decode in the box, plus I2C, SPI and UART",
+      "You leave a mask test running overnight to catch a rare fault",
+      "You move the scope often and prefer 2.6 kg to 3.2 kg",
     ],
   },
   b: {
     pick: ds1054z,
     reviewHref: "/oscilloscopes/rigol-ds1054z-review",
-    imageAlt: "Rigol DS1054Z four-channel 50 MHz oscilloscope, front panel",
+    imageAlt: "Rigol DS1054Z 50 MHz four-input oscilloscope, front view",
     chooseIf: [
-      "Your signals stay under about 10 MHz",
-      "You want the most tutorials, courses and forum help for your model",
-      "You capture long records on one or two channels (24 or 12 Mpts per Rigol's data sheet)",
+      "Your signals stay below about 10 MHz: AVR Arduinos, audio, PWM, UART and I2C",
+      "You often run one or two channels and want 24 or 12 Mpts behind them (Rigol data sheet)",
+      "You learn from tutorials and courses made for this model",
       "You want the scope our owner has tested",
     ],
   },
   extraSpecs: [
-    { label: "Sample rate, 1 / 2 / 4 channels", a: "1 GSa/s / 500 MSa/s / 250 MSa/s", b: "1 GSa/s / 500 MSa/s / 250 MSa/s" },
-    { label: "Memory, 1 / 2 / 4 channels", a: "14 / 7 / 7 Mpts", b: "24 / 12 / 6 Mpts (data sheet; product page: 12 Mpts standard)" },
+    { label: "Sample rate with 1, 2 or 4 inputs on", a: "1 GSa/s, 500 MSa/s, 250 MSa/s", b: "1 GSa/s, 500 MSa/s, 250 MSa/s" },
+    { label: "Memory with 1, 2 or 4 inputs on", a: "14 Mpts, 7 Mpts, 7 Mpts", b: "24, 12, 6 Mpts (data sheet; product page: 12 Mpts standard)" },
     { label: "Rise time", a: "3.5 ns typical", b: "7 ns calculated" },
     { label: "Vertical resolution and range", a: "8-bit; 1 mV/div to 10 V/div", b: "8-bit; 1 mV/div to 10 V/div" },
     { label: "Waveform rate", a: "100,000 wfm/s; 400,000 sequence", b: "30,000 wfms/s" },
     { label: "Segments / frames", a: "Up to 80,000", b: "Up to 60,000" },
     { label: "Decode", a: "I2C, SPI, UART, CAN, LIN (standard)", b: "Parallel, RS232/UART, I2C, SPI (option per product page)" },
     { label: "FFT", a: "128 kpts", b: "Not stated in our sources" },
-    { label: "Size and weight", a: "312 × 151 × 133 mm; 2.6 kg", b: "313 × 161 × 122 mm; 3.2 kg" },
+    { label: "Weight and size", a: "2.6 kg (312 × 133 × 151 mm)", b: "3.2 kg (313 × 161 × 122 mm)" },
     { label: "Power", a: "100–240 V AC, 50 W max", b: "100–240 V AC, 50 W max" },
+    { label: "Display", a: "7-inch, 800 × 480, intensity graded; not touch", b: "7-inch, 800 × 480, intensity graded; not touch" },
   ],
   differences: [
-    "Bandwidth: 100 MHz against 50 MHz; rise time 3.5 ns typical against Rigol's calculated 7 ns.",
-    "Same sample rate at every channel count: 1 GSa/s, 500 MSa/s and 250 MSa/s with one, two and four channels on.",
-    "Memory: the DS1054Z holds more with one or two channels on (24 and 12 Mpts per its data sheet against 14 and 7); with four on, the X-U holds 7 Mpts against 6.",
-    "Update rate: 100,000 wfm/s normal (400,000 sequence) on the Siglent against 30,000 on the Rigol.",
-    "Decode: Siglent lists I2C, SPI, UART, CAN and LIN as standard; Rigol's DS1054Z sources disagree on whether its I2C, SPI and UART decode is standard or optional, and CAN isn't listed.",
-    "The DS1054Z carries our Hands-on Tested badge; the SDS1104X-U assessment is desk research against Siglent's data sheet.",
+    "Bandwidth and edges: 100 MHz and 3.5 ns typical rise time on the Siglent; 50 MHz and a calculated 7 ns on the Rigol.",
+    "Identical sampling: 1 GSa/s with one input, 500 MSa/s with two, 250 MSa/s with four, on both.",
+    "Memory flips with channel count: the Rigol has more with one or two inputs on (24 and 12 Mpts per its data sheet against 14 and 7), the Siglent slightly more with four (7 Mpts against 6).",
+    "Update rate: 100,000 wfm/s normal and 400,000 in sequence mode on the Siglent; 30,000 on the Rigol. Segment counts are 80,000 against 60,000.",
+    "Decode: CAN and LIN plus I2C, SPI and UART are standard on the Siglent. Rigol lists Parallel, UART, I2C and SPI, and its product page calls decoding an option.",
+    "Weight: 2.6 kg against 3.2 kg. Identical vertical range (1 mV/div to 10 V/div), screen and 50 W mains supply.",
+    "The DS1054Z carries our Hands-on Tested badge; the SDS1104X-U is desk research from Siglent's data sheet and application note.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">Capture time depends on how many inputs you use</h2>
         <p className="text-muted leading-7 mb-4">
-          Same converter resolution, same screen, same sample rates. The charts show where they part.
+          Because both scopes share one sample-rate ladder, memory decides how long each can record at full speed.
+          Divide points by sample rate and the winner changes with the number of channels switched on. Rigol
+          figures use its data sheet; the product page&apos;s 12 Mpts standard figure would halve the one-channel
+          time.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Analog bandwidth per each maker.</>}>
+        <DataTable
+          head={["Inputs on", "Sample rate (both)", "SDS1104X-U record", "DS1054Z record"]}
+          rows={[
+            ["1", "1 GSa/s", "14 Mpts = 14 ms", "24 Mpts = 24 ms"],
+            ["2", "500 MSa/s", "7 Mpts = 14 ms", "12 Mpts = 24 ms"],
+            ["4", "250 MSa/s", "7 Mpts = 28 ms", "6 Mpts = 24 ms"],
+          ]}
+        />
+        <div className="grid sm:grid-cols-2 gap-4 mt-4">
+          <Figure caption={<>Milliseconds stored at full rate with two inputs on.</>}>
             <BarChart
               items={[
-                { label: "Siglent SDS1104X-U", value: 100, display: "100 MHz", highlight: true },
-                { label: "Rigol DS1054Z", value: 50, display: "50 MHz" },
+                { label: "Rigol DS1054Z", value: 24, display: "24 ms", highlight: true },
+                { label: "Siglent SDS1104X-U", value: 14, display: "14 ms" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Normal-mode waveform update rate.</>}>
+          <Figure caption={<>Milliseconds stored at full rate with all four inputs on.</>}>
             <BarChart
               items={[
-                { label: "Siglent SDS1104X-U", value: 100000, display: "100,000 wfm/s", highlight: true },
-                { label: "Rigol DS1054Z", value: 30000, display: "30,000 wfms/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Memory with one channel on (DS1054Z per its data sheet).</>}>
-            <BarChart
-              items={[
-                { label: "Rigol DS1054Z", value: 24, display: "24 Mpts", highlight: true },
-                { label: "Siglent SDS1104X-U", value: 14, display: "14 Mpts" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Memory per channel with all four on.</>}>
-            <BarChart
-              items={[
-                { label: "Siglent SDS1104X-U", value: 7, display: "7 Mpts", highlight: true },
-                { label: "Rigol DS1054Z", value: 6, display: "6 Mpts" },
+                { label: "Siglent SDS1104X-U", value: 28, display: "28 ms", highlight: true },
+                { label: "Rigol DS1054Z", value: 24, display: "24 ms" },
               ]}
             />
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          The update-rate chart matters more than it looks. A scope is blind between captures, and at 100,000 waveforms
-          per second it looks at the signal over three times as often as at 30,000. For a glitch that happens once in
-          thousands of cycles, that raises the odds of seeing it with persistence on. See{" "}
-          <Link href="/oscilloscopes/how-to-use-oscilloscope-persistence-to-find-intermittent-glitches" className={link}>
-            how to use persistence to find glitches
-          </Link>
-          .
+          So the DS1054Z is the better long-record scope for two-signal work such as a UART pair or an
+          amplifier&apos;s input and output, and the X-U edges ahead only with all four inputs busy. The Siglent
+          gets its 7 Mpts per channel from one memory module shared across channels, per its own application
+          note.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Siglent SDS1104X-U vs Rigol DS1054Z: which should you buy?</h2>
-        <DataTable
-          head={["Job", "Pick", "Why"]}
-          rows={[
-            ["Arduino, AVR and audio projects", "Rigol DS1054Z", "50 MHz covers them; more learning material"],
-            ["STM32 or ESP32 SPI at 20 MHz", "Siglent SDS1104X-U", "100 MHz keeps the clock square enough to read"],
-            ["CAN bus on a robot or car", "Siglent SDS1104X-U", "CAN decode standard"],
-            ["Rare glitch on a logic line", "Siglent SDS1104X-U", "100,000 wfm/s update rate"],
-            ["One-channel long capture at full rate", "Rigol DS1054Z", "24 Mpts per its data sheet"],
-            ["Four-channel motor drive phases", "Either", "Both run 250 MSa/s per channel with four on"],
-            ["Following a DS1054Z video course", "Rigol DS1054Z", "Menus match what you watch"],
-          ]}
-        />
+        <h2 className="text-2xl font-semibold mb-4">Who should pick which</h2>
+        <ul className="list-disc pl-6 space-y-2 text-muted leading-7">
+          <li>
+            <strong>An embedded developer on 32-bit boards:</strong> the Siglent. SPI at 20 MHz or faster needs
+            the 100 MHz front end to keep clock edges readable.
+          </li>
+          <li>
+            <strong>A robotics builder with CAN-connected motor controllers:</strong> the Siglent, for standard
+            CAN decode.
+          </li>
+          <li>
+            <strong>A student following a DS1054Z video course:</strong> the Rigol. The menus on screen match the
+            ones in the lessons, and its Pick lists strong community support and documentation.
+          </li>
+          <li>
+            <strong>An audio builder comparing input and output:</strong> the Rigol, whose 12 Mpts with two
+            inputs on hold 24 ms at full rate against the Siglent&apos;s 14 ms.
+          </li>
+        </ul>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
-        <h3 className="text-lg font-semibold mb-2">Siglent SDS1104X-U: more headroom, fewer extras</h3>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">1. Hall sensors and a phase current on a BLDC motor</h3>
         <p className="text-muted leading-7 mb-4">
-          100 MHz is comfortable to roughly 20 to 33 MHz by the three-to-five-times rule, so faster SPI and modern
-          microcontroller signals stay recognizable. Siglent includes I2C, SPI, UART, CAN and LIN trigger and decode, a
-          hardware pass/fail test at up to 40,000 decisions a second and 80,000-segment sequence mode. Its limit is that
-          one converter serves all four channels, per Siglent&apos;s own application note, so four channels share 1 GSa/s
-          as 250 MSa/s each. Siglent also lists no logic option, web control or Bode plot for the X-U.
+          Put hall A, B and C on three inputs and a current probe on the fourth. Both scopes now sample each at
+          250 MSa/s, far more than hall edges and a 20 kHz PWM ripple need (illustrative). The Siglent records 28
+          ms per capture and the Rigol 24 ms, a few electrical revolutions either way. This is a genuine tie:
+          pick on the other differences.
         </p>
-        <h3 className="text-lg font-semibold mb-2">Rigol DS1054Z: the 50 MHz classic</h3>
+        <h3 className="text-lg font-semibold mb-2">2. A 20 MHz SPI clock on an STM32</h3>
         <p className="text-muted leading-7 mb-4">
-          50 MHz is comfortable up to about 10 to 17 MHz. That covers UART, I2C, PWM, servo signals, audio and an Arduino
-          clock at 16 MHz with its edges softened. With one channel on, Rigol&apos;s data sheet gives it 24 Mpts, the
-          deepest one-channel memory of the two. Its 30,000 wfms/s update rate is a third of the Siglent&apos;s, and
-          Rigol&apos;s own pages disagree on whether serial decode is standard. It is also the heavier of the
-          two: 3.2 kg against 2.6 kg.
+          Clock, MOSI and chip select take three inputs, so both drop to 250 MSa/s, 12.5 samples per 20 MHz cycle.
+          The samples are enough on both; the front end is not. A square clock&apos;s third harmonic sits at 60 MHz,
+          inside the Siglent&apos;s 100 MHz and outside the Rigol&apos;s 50 MHz, so on the DS1054Z the clock looks
+          close to a sine and edge timing against MOSI gets vague. The diagram below shows the effect at 40 MHz.
         </p>
         <Figure
           caption={
@@ -219,82 +218,97 @@ const comparison: ProductComparisonContent = {
         >
           <SamplesDiagram />
         </Figure>
-        <div className="mt-4">
-          <KeyIdea title="With four channels on, bandwidth past 50 MHz has little to work with">
-            At 250 MSa/s a 100 MHz signal gets 2.5 samples per cycle, too few to draw it well. So with all four channels
-            on, the SDS1104X-U&apos;s practical gain is in the 15 to 40 MHz range, where its front end passes signals the
-            DS1054Z shrinks and 250 MSa/s still gives six or more samples per cycle. Turn channels off to use the rest.
-          </KeyIdea>
-        </div>
-        <div className="mt-4">
-          <Callout title="Both are earthed bench scopes">
-            Siglent lists 400 Vpk maximum input and Rigol CAT I 300 Vrms. Neither is a mains-measurement tool through a
-            standard probe, and both tie probe grounds to earth. Use a differential probe for mains-referenced circuits.
-          </Callout>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">The question with the SDS1104X-U: what was cut</h2>
-        <p className="text-muted leading-7 mb-4">
-          Siglent is open about it. Its application note lists what the X-U drops against the SDS1104X-E: one converter
-          instead of two (250 against 500 MSa/s with four on), one memory module instead of two, a 1 mV/div floor instead
-          of 500 µV/div, no Bode plot, no logic option, no web control and a 128 kpts FFT instead of 1 Mpt. None of that
-          makes it worse than the DS1054Z, which shares its four-channel sample rate and 1 mV/div floor. It does mean the
-          SDS1104X-E is the Siglent to buy if any of those matter to you.
-        </p>
-        <p className="text-muted leading-7">
-          Read the{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-review" className={link}>
-            Rigol DS1054Z review
-          </Link>
-          , then see{" "}
-          <Link href="/oscilloscopes/siglent-sds1104x-u-vs-siglent-sds1104x-e" className={link}>
-            Siglent SDS1104X-U vs SDS1104X-E
-          </Link>{" "}
-          for the full Siglent breakdown and{" "}
-          <Link href="/oscilloscopes/siglent-sds1104x-u-vs-rigol-ds1104z-s-plus" className={link}>
-            SDS1104X-U vs DS1104Z-S Plus
-          </Link>{" "}
-          for the X-U against Rigol&apos;s 100 MHz four-channel model with a generator. The DS1054Z against a 12-bit Rigol
-          is on{" "}
-          <Link href="/oscilloscopes/rigol-ds1054z-vs-rigol-dho814" className={link}>
-            Rigol DS1054Z vs DHO814
+        <h3 className="text-lg font-semibold mb-2">3. A fault that appears once a night</h3>
+        <p className="text-muted leading-7 mb-4 mt-4">
+          Siglent lists a hardware pass/fail (mask) test on the X-U that makes up to 40,000 decisions a second:
+          draw a tolerance mask around a good waveform, set the scope to stop on the first failure, and leave it
+          overnight. Its sequence mode also stores up to 80,000 segments, and the history keeps up to 80,000 frames
+          to scroll back through. The DS1054Z records up to 60,000 frames; our Rigol sources
+          don&apos;t describe a pass/fail mode, so you would rely on triggering and frame recording. See{" "}
+          <Link href="/oscilloscopes/how-to-use-oscilloscope-segmented-memory-for-intermittent-faults" className={link}>
+            using segmented memory for intermittent faults
           </Link>
           .
         </p>
+        <KeyIdea title="Bandwidth beyond 50 MHz needs channels switched off">
+          With four inputs on, both run at 250 MSa/s, which gives only 2.5 samples per cycle at 100 MHz. The
+          X-U&apos;s real advantage with a full screen of traces lies roughly between 15 and 40 MHz. Above that,
+          turn unused channels off to restore 500 MSa/s or 1 GSa/s.
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
+        <DataTable
+          head={["Your work", "Pick", "Deciding spec"]}
+          rows={[
+            ["AVR Arduino, audio and PWM", "Rigol DS1054Z", "50 MHz is enough; deeper two-channel memory"],
+            ["SPI at 20 MHz on a 32-bit board", "Siglent SDS1104X-U", "100 MHz keeps the clock's third harmonic"],
+            ["CAN-connected motor controllers or a car", "Siglent SDS1104X-U", "CAN and LIN decode standard"],
+            ["Leaving a mask test running overnight", "Siglent SDS1104X-U", "Hardware pass/fail, up to 40,000 decisions/s"],
+            ["Long two-channel captures", "Rigol DS1054Z", "12 Mpts = 24 ms at 500 MSa/s, against 14 ms"],
+            ["Four-channel BLDC hall and current work", "Either", "Same 250 MSa/s; 28 ms against 24 ms"],
+            ["Learning from DS1054Z tutorials", "Rigol DS1054Z", "Menus match the course"],
+          ]}
+        />
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">What the X-U leaves out, and input limits</h2>
+        <p className="text-muted leading-7 mb-4">
+          Siglent&apos;s own application note lists what the X-U drops against the SDS1104X-E: one converter
+          instead of two (250 against 500 MSa/s with four inputs on), one memory module, a 1 mV/div floor instead
+          of 500 µV/div, no Bode plot, no logic option, no web control and a 128 kpts FFT instead of 1 Mpt. On
+          those points it matches the DS1054Z rather than beating it. If they matter, compare{" "}
+          <Link href="/oscilloscopes/siglent-sds1104x-u-vs-siglent-sds1104x-e" className={link}>
+            SDS1104X-U vs SDS1104X-E
+          </Link>
+          . Rigol&apos;s documents also disagree on whether DS1054Z memory and decode are standard, so check the
+          options screen on the unit you receive; the{" "}
+          <Link href="/oscilloscopes/rigol-ds1054z-review" className={link}>
+            DS1054Z review
+          </Link>{" "}
+          has more.
+        </p>
+        <Callout title="Motor drives float well above earth">
+          Siglent lists a 400 Vpk maximum input for the X-U and Rigol rates the DS1054Z CAT I 300 Vrms, and both
+          tie probe grounds to earth. On a BLDC or inverter powered from rectified mains, the phase outputs and
+          the drive&apos;s negative rail are not at earth potential, so never clip a ground lead there. Use rated
+          differential probes, run the drive from an isolated low-voltage supply while debugging, or leave
+          mains-powered drives to a qualified technician.
+        </Callout>
       </section>
     </>
   ),
   bottomLine:
-    "Buy the Siglent SDS1104X-U if your signals reach beyond 10 MHz or you hunt rare glitches: 100 MHz, 100,000 wfm/s and CAN and LIN decode as standard, in a 2.6 kg case. Buy the Rigol DS1054Z if your work is Arduino-class logic, PWM and audio and you value deep one-channel memory and the largest pool of tutorials; it matches the X-U's 250 MSa/s with four channels on, and it is the one our owner has tested.",
+    "Buy the Siglent SDS1104X-U if your signals run past 10 MHz or you need CAN, LIN or an overnight mask test: 100 MHz and 100,000 wfm/s in a 2.6 kg case. Buy the Rigol DS1054Z if you work at Arduino and audio speeds, often use one or two channels and want 24 or 12 Mpts behind them; it is also the scope our owner has tested.",
   chooseNeitherIf:
-    "You need fine detail on small signals such as millivolt ripple. Both are 8-bit; a 12-bit scope such as the Rigol DHO804 or Siglent SDS814X HD resolves 16 times finer steps.",
+    "You need to resolve millivolt detail on top of larger signals. Both are 8-bit with 256 levels; a 12-bit scope such as the Rigol DHO804 or Siglent SDS814X HD divides the screen into 4,096.",
   faqs: [
     {
-      question: "Is the Siglent SDS1104X-U better than the Rigol DS1054Z?",
+      question: "Which holds the longer capture with all four channels on?",
       answer:
-        "On bandwidth, update rate and standard decoding, yes: 100 MHz against 50 MHz, 100,000 against 30,000 waveforms per second, and CAN and LIN included. The DS1054Z has deeper memory with one or two channels on and far more learning material. With four channels on they sample at the same 250 MSa/s.",
+        "The Siglent SDS1104X-U, narrowly. Both sample at 250 MSa/s per channel with four inputs on. Siglent gives 7 Mpts per channel, which lasts 28 ms; Rigol's data sheet gives the DS1054Z 6 Mpts, which lasts 24 ms. With one or two inputs on the order flips, and the Rigol records about 24 ms against the Siglent's 14 ms.",
     },
     {
-      question: "Can the DS1054Z be upgraded to 100 MHz?",
+      question: "Does the SDS1104X-U have a pass/fail mask test?",
       answer:
-        "Rigol's DS1054Z product page lists no bandwidth option, and we don't cover unofficial modifications. Rigol sells 100 MHz four-channel models in the same family, such as the DS1104Z-S Plus. If you need 100 MHz, buy a scope rated for it.",
+        "Yes. Siglent lists a hardware pass/fail function that makes up to 40,000 decisions per second. You build a mask around a known-good waveform and the scope flags or stops on any capture that crosses it, which suits overnight runs hunting a rare fault. Our Rigol sources for the DS1054Z don't describe a comparable mode.",
     },
     {
-      question: "Why do both drop to 250 MSa/s with four channels?",
+      question: "How much lighter is the SDS1104X-U than the DS1054Z?",
       answer:
-        "Siglent's application note says the SDS1104X-U has one analog-to-digital converter shared by all four channels, so 1 GSa/s becomes 250 MSa/s each. Rigol's DS1000Z data sheet lists the same 1 GSa/s, 500 MSa/s and 250 MSa/s steps for the DS1054Z. Turning off unused channels restores the higher rates on both.",
+        "About 0.6 kg: Siglent lists 2.6 kg and Rigol's data sheet 3.2 kg. The footprints are similar, 312 mm wide for the Siglent against 313 mm for the Rigol, though the Rigol is shallower at about 122 mm. Both run from 100–240 V AC and draw up to 50 W, so neither is a field instrument.",
     },
     {
-      question: "Which one has better serial decoding?",
+      question: "Do they have the same volts-per-division range?",
       answer:
-        "The SDS1104X-U, on paper. Siglent lists I2C, SPI, UART, CAN and LIN trigger and decode as standard. Rigol's DS1000Z data sheet lists parallel, RS232/UART, I2C and SPI, while Rigol's product page calls bus decoding an option. Check the options screen on any DS1054Z you buy.",
+        "Yes. Both makers list 1 mV/div to 10 V/div with 8-bit conversion, so small-signal sensitivity is identical. Siglent's application note says the SDS1104X-E goes down to 500 µV/div, a step the X-U lacks. If you need more vertical detail than either offers, a 12-bit scope is the bigger improvement than a finer volts-per-division setting.",
     },
     {
-      question: "Are the screens the same?",
+      question: "Should a beginner following YouTube tutorials pick the DS1054Z?",
       answer:
-        "On paper, yes: both makers list a 7-inch TFT LCD at 800 × 480 with intensity grading. Neither is a touchscreen. Siglent's has 10 one-button shortcut keys; the DS1054Z uses Rigol's menu and soft-key layout. Choose on the other differences rather than the display.",
+        "If the tutorials use a DS1054Z, it makes life easier: the soft-key menus and screens match what you watch, and the Pick lists strong community support and documentation as a strength. The SDS1104X-U is no harder to learn, and Siglent adds 10 one-button shortcut keys, but you will translate menu paths as you follow along.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
@@ -305,7 +319,7 @@ const comparison: ProductComparisonContent = {
     { label: "SDS1104X-U vs DS1104Z-S Plus", href: "/oscilloscopes/siglent-sds1104x-u-vs-rigol-ds1104z-s-plus" },
     { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
     { label: "Rigol DS1054Z vs Rigol DHO814", href: "/oscilloscopes/rigol-ds1054z-vs-rigol-dho814" },
-    { label: "Rigol DS1102Z-E vs Rigol DS1054Z", href: "/oscilloscopes/rigol-ds1102z-e-vs-rigol-ds1054z" },
+    { label: "Segmented memory for intermittent faults", href: "/oscilloscopes/how-to-use-oscilloscope-segmented-memory-for-intermittent-faults" },
   ],
 };
 

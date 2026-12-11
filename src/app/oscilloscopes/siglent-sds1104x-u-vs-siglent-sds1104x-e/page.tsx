@@ -80,16 +80,17 @@ const comparison: ProductComparisonContent = {
   heading: "Siglent SDS1104X-U vs SDS1104X-E: What the Cheaper Model Drops",
   path,
   published: "2026-11-08",
+  updated: "2026-12-11",
   intro:
-    "Siglent SDS1104X-U vs SDS1104X-E is the rare comparison the maker has written up itself. Siglent's application note says both four-channel scopes share a similar platform: 100 MHz, 1 GSa/s, 100,000 wfm/s and a 7-inch 800 × 480 screen. The X-U drops the second converter and memory module, which halves its four-channel sample rate, and loses Bode plot, the logic option, web control and the 500 µV/div scale.",
+    "Buy the SDS1104X-U only if you are sure you will never want a logic analyzer, a Bode plot or fast four-channel captures, because those are hardware and feature cuts you can't add back later. Siglent's own application note lists exactly what goes: one of two converters, one of two memory modules, the 500 µV/div range, the logic option, Bode plot, web control and the long FFT. Everything else, from bandwidth to screen to decode, is shared.",
   a: {
     pick: xu,
     imageAlt: "Siglent SDS1104X-U four-channel 100 MHz oscilloscope, front panel",
     chooseIf: [
-      "You mostly use one or two channels",
-      "You won't add logic channels or plot filter responses",
-      "Budget matters more than the X-E's extras",
-      "You still want standard I2C, SPI, UART, CAN and LIN decode",
+      "Your work is single-channel most of the time, where the X-U matches the X-E at 1 GSa/s and 14 Mpts",
+      "Your four-channel jobs run below about 25 MHz, such as motor phases, PWM or slow buses",
+      "You already own a USB logic analyzer and a way to plot frequency response",
+      "You want CAN and LIN decode for automotive work at the lower price",
     ],
   },
   b: {
@@ -97,10 +98,10 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/oscilloscopes/siglent-sds1104x-e-review",
     imageAlt: "Siglent SDS1104X-E four-channel 100 MHz oscilloscope, front panel",
     chooseIf: [
-      "You run all four channels on fast signals",
-      "You want Bode plots with a Siglent generator",
-      "You may add the 16-channel logic option later",
-      "You want the scope our owner has tested",
+      "You pair it with a Siglent SDG or SAG generator to plot filter and amplifier responses",
+      "You want FFT bins about eight times narrower for hum, harmonics or audio spurs",
+      "You compare two channels on long time bases and want 14 Mpts on each (CH1 with CH3)",
+      "You might add 16 digital inputs through the MSO option later",
     ],
   },
   extraSpecs: [
@@ -116,148 +117,141 @@ const comparison: ProductComparisonContent = {
     { label: "Shared", a: "100 MHz; 100,000 wfm/s; 7-inch 800 × 480; PP510 probes", b: "100 MHz; 100,000 wfm/s; 7-inch 800 × 480; PP510 probes" },
   ],
   differences: [
-    "Converters: two on the X-E, one on the X-U, so with four channels on the X-E samples at 500 MSa/s per channel and the X-U at 250 MSa/s.",
-    "Memory: both reach 14 Mpts. The X-E keeps 14 Mpts per channel on two channels if they come from different pairs; the X-U drops to 7 Mpts as soon as a second channel is on.",
+    "Four channels on: 500 MSa/s per channel on the X-E against 250 MSa/s on the X-U, because the X-E has a converter for each channel pair.",
+    "Two channels on: the X-E keeps 14 Mpts each when the channels come from different pairs; the X-U drops to 7 Mpts with any second channel.",
+    "FFT: 1 Mpt on the X-E against 128 kpts on the X-U, so spectral bins are about 7.8 times narrower at the same sample rate.",
     "Sensitivity: 500 µV/div on the X-E against 1 mV/div on the X-U.",
-    "Features only on the X-E: on-screen Bode plot, external generator control, an optional 16-channel logic upgrade, web browser control and a 1 Mpt FFT (128 kpts on the X-U).",
-    "Shared: 100 MHz, 1 GSa/s maximum, 100,000 wfm/s normal and 400,000 sequence, 80,000-frame history, the display and the probes.",
+    "X-E only: on-screen Bode plot with external generator control, the optional 16-channel logic upgrade and web browser control.",
+    "Identical: 100 MHz, 1 GSa/s with one channel, 100,000 wfm/s (400,000 sequence), 80,000-frame history, the 7-inch 800 × 480 screen and PP510 probes.",
     "The SDS1104X-E carries our Hands-on Tested badge; the SDS1104X-U assessment is desk research against Siglent's documents.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">An extra-by-extra audit of the upgrade</h2>
         <p className="text-muted leading-7 mb-4">
-          Every chart here is a number Siglent itself put in its X-E against X-U application note.
+          Because the two scopes share a platform, the useful question isn&apos;t which is better but which of the
+          X-E&apos;s extras you would actually use. The table lists each one, what it does and the kind of work
+          that needs it. If you can&apos;t see yourself in the last column for any row, the X-U is the sensible buy.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Per-channel sample rate with all four channels on.</>}>
-            <BarChart
-              items={[
-                { label: "Siglent SDS1104X-E", value: 500, display: "500 MSa/s", highlight: true },
-                { label: "Siglent SDS1104X-U", value: 250, display: "250 MSa/s" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Memory per channel with CH1 and CH3 on.</>}>
-            <BarChart
-              items={[
-                { label: "Siglent SDS1104X-E", value: 14, display: "14 Mpts", highlight: true },
-                { label: "Siglent SDS1104X-U", value: 7, display: "7 Mpts" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>FFT length, log scale. More points means finer frequency resolution.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Siglent SDS1104X-E", value: 1000000, display: "1 Mpt", highlight: true },
-                { label: "Siglent SDS1104X-U", value: 128000, display: "128 kpts" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Most sensitive vertical scale. Lower is more sensitive.</>}>
-            <BarChart
-              items={[
-                { label: "Siglent SDS1104X-U", value: 1, display: "1 mV/div" },
-                { label: "Siglent SDS1104X-E", value: 0.5, display: "500 µV/div", highlight: true },
-              ]}
-            />
-          </Figure>
-        </div>
-        <p className="text-muted leading-7 mt-4">
-          With one channel on, the two are effectively the same scope: 1 GSa/s and 14 Mpts each. The gap opens with the
-          second channel on the X-U and with the third and fourth on both. At 250 MSa/s the X-U gets 2.5 samples per cycle
-          at its 100 MHz bandwidth with four channels on; the X-E gets 5.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Siglent SDS1104X-U vs SDS1104X-E: which should you buy?</h2>
         <DataTable
-          head={["Job", "Pick", "Why"]}
+          head={["X-E extra", "What it gives you", "Who needs it"]}
           rows={[
-            ["Single-channel debugging and measurement", "Siglent SDS1104X-U", "Identical numbers with one channel on"],
-            ["Four-channel SPI or motor phases", "Siglent SDS1104X-E", "500 MSa/s per channel against 250"],
-            ["Filter or amplifier frequency response", "Siglent SDS1104X-E", "On-screen Bode plot with a Siglent generator"],
-            ["Parallel bus or many GPIO lines", "Siglent SDS1104X-E", "Only it has a 16-channel logic option"],
-            ["Remote viewing over the network", "Siglent SDS1104X-E", "Web browser control"],
-            ["UART, I2C, CAN, LIN decoding", "Either", "Both decode them as standard"],
-            ["Student on a strict budget", "Siglent SDS1104X-U", "Same screen, decode and update rate for less"],
+            ["Second converter", "500 MSa/s per channel with four on, not 250", "Four-channel work on signals above about 25 MHz"],
+            ["Second memory module", "14 Mpts on each of two channels (one per pair)", "Input-versus-output captures on long time bases"],
+            ["1 Mpt FFT", "About 7.8× finer frequency bins than 128 kpts", "Audio, hum and harmonic hunting"],
+            ["500 µV/div range", "Half the smallest scale of the X-U", "Sensor and low-level analog signals"],
+            ["Bode plot", "Gain and phase versus frequency, drawn by the scope", "Filter, amplifier and loop design"],
+            ["16-channel MSO option", "Digital inputs alongside the four analog channels", "Parallel buses, many GPIO lines"],
+            ["Web browser control", "View and operate the scope over the network", "Remote labs, recording from a PC"],
           ]}
         />
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one can and can&apos;t measure</h2>
-        <h3 className="text-lg font-semibold mb-2">Siglent SDS1104X-U: the same scope for one channel</h3>
-        <p className="text-muted leading-7 mb-4">
-          Most of the time on a hobby bench is spent on one or two channels, and with one channel on the X-U matches the
-          X-E. It keeps the 100,000 wfm/s update rate, the 80,000-frame history, a 3.5 ns typical rise time and standard
-          decode of I2C, SPI, UART, CAN and LIN. What it can&apos;t do is grow: there is no logic option, no Bode plot and
-          no web control, and its 128 kpts FFT gives coarser spectra than the X-E&apos;s 1 Mpt.
-        </p>
-        <h3 className="text-lg font-semibold mb-2">Siglent SDS1104X-E: the version with room to expand</h3>
-        <p className="text-muted leading-7 mb-4">
-          The X-E&apos;s second converter is what keeps 500 MSa/s per channel with four channels on, and its second memory
-          module keeps 14 Mpts per channel on two channels from different pairs. Siglent lists an on-screen Bode plot that
-          drives an external Siglent SDG or SAG generator, an optional 16-channel logic upgrade and web browser control.
-          Its 500 µV/div scale helps a little with small signals, though both are 8-bit scopes.
-        </p>
         <Figure
           caption={
             <>
-              Simplified block view from Siglent&apos;s application note: the X-E gives each channel pair its own
-              converter and memory; the X-U shares one across all four.
+              Simplified block view from Siglent&apos;s application note: each X-E channel pair gets its own
+              converter and memory; the X-U runs all four through one.
             </>
           }
         >
           <ConverterDiagram />
         </Figure>
-        <div className="mt-4">
-          <KeyIdea title="Buy the X-U only if you're sure about the extras">
-            The X-U saves money by removing things you can&apos;t add later: a converter, a memory module, the logic
-            option and Bode plot. If there is a reasonable chance you&apos;ll want a logic analyzer or frequency-response
-            plots within a couple of years, the X-E is the cheaper path in the end.
-          </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">The FFT gap, worked through</h2>
+        <p className="text-muted leading-7 mb-4">
+          FFT bin width is the sample rate divided by the number of FFT points. Take an illustrative capture of a
+          noisy audio preamp at 1 MSa/s. On the X-U, 1,000,000 ÷ 128,000 gives bins about 7.8 Hz wide. On the X-E,
+          1,000,000 ÷ 1,000,000 gives 1 Hz bins. With 7.8 Hz bins, 60 Hz mains hum and its sidebands smear into
+          neighboring bins; with 1 Hz bins you can see whether a spur sits at exactly 120 Hz (full-wave rectifier
+          ripple) or drifts beside it, which points to a different source.
+        </p>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Figure caption={<>FFT length on each model, log scale.</>}>
+            <BarChart
+              log
+              items={[
+                { label: "SDS1104X-E", value: 1_000_000, display: "1,000,000 points", highlight: true },
+                { label: "SDS1104X-U", value: 128_000, display: "128,000 points" },
+              ]}
+            />
+          </Figure>
+          <Figure caption={<>Bin width at an illustrative 1 MSa/s: narrower separates closer tones.</>}>
+            <BarChart
+              items={[
+                { label: "SDS1104X-U", value: 7.8, display: "about 7.8 Hz" },
+                { label: "SDS1104X-E", value: 1, display: "1 Hz", highlight: true },
+              ]}
+            />
+          </Figure>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Three jobs where the choice is clear</h2>
+        <h3 className="text-lg font-semibold mb-2">A brushless motor driver: the X-U is enough</h3>
+        <p className="text-muted leading-7 mb-4">
+          Three phase voltages and a Hall sensor fill all four channels. With an illustrative 20 kHz PWM, one
+          period is 50 µs, so even the X-U&apos;s 250 MSa/s puts 12,500 samples in each period. Commutation timing
+          and dead time read cleanly on both scopes, and the X-U decodes the CAN link to the controller as well.
+          Paying for the second converter buys nothing here.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">An active crossover or filter: the X-E earns its keep</h3>
+        <p className="text-muted leading-7 mb-4">
+          Characterizing a filter by hand means stepping a generator through frequencies and writing down the output
+          amplitude at each one. Siglent lists an on-screen Bode plot for the X-E that drives an external Siglent
+          SDG or SAG generator and draws gain and phase across the sweep. The X-U has no Bode plot or generator
+          control, so you would be back to the notebook, or to a separate analyzer.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">A small sensor signal: a modest X-E edge</h3>
+        <p className="text-muted leading-7 mb-4">
+          At its 500 µV/div range the X-E shows 4 mV across eight divisions, so each of its 256 levels is about
+          15.6 µV. The X-U&apos;s 1 mV/div range shows 8 mV, about 31 µV per level. That helps with thermocouple or
+          strain-gauge outputs, but both remain 8-bit scopes. For serious low-level work the bigger step is a
+          12-bit model, covered in{" "}
+          <Link href="/oscilloscopes/siglent-sds814x-hd-vs-siglent-sds1104x-e" className={link}>
+            SDS814X HD vs SDS1104X-E
+          </Link>
+          .
+        </p>
+        <KeyIdea title="Channel pairs matter on the X-E">
+          The X-E&apos;s memory advantage on two channels only appears when you use one channel from each pair, such
+          as CH1 with CH3. Plug both signals into CH1 and CH2 and it drops to 7 Mpts each, the same as the X-U. Wire
+          your probes accordingly.
+        </KeyIdea>
         <div className="mt-4">
-          <Callout title="Earthed probes on both">
-            Both are mains-powered with probe grounds tied to earth. A ground clip on a live conductor causes a short
-            through the scope and the probe. Use a differential probe for mains circuits, and an electrician for building
-            wiring.
+          <Callout title="Motor drives run from rectified mains or big batteries">
+            Both scopes have earthed probe grounds. On a mains-fed motor drive the DC bus can sit at several hundred
+            volts relative to earth, so a ground clip on the inverter side turns the scope into the short circuit. Fit a
+            differential probe there, and have a qualified technician work on equipment wired into a building supply.
           </Callout>
         </div>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">The question with the SDS1104X-U: the second channel</h2>
-        <p className="text-muted leading-7 mb-4">
-          The X-U&apos;s quietest limit is memory, not sample rate. As soon as a second channel is on, it drops to 7 Mpts
-          per channel, while the X-E keeps 14 Mpts if the two channels sit in different pairs. For input-against-output
-          work on long timebases, that halves the X-U&apos;s full-rate record. The X-E is the scope our owner tested; this
-          comparison uses Siglent&apos;s published figures only.
-        </p>
-        <p className="text-muted leading-7">
-          Read the{" "}
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
+        <DataTable
+          head={["Your situation", "Pick", "Deciding spec"]}
+          rows={[
+            ["Firmware debugging on one or two lines", "Siglent SDS1104X-U", "Identical 1 GSa/s and 14 Mpts with one channel"],
+            ["Motor, PWM or slow-bus work on four channels", "Siglent SDS1104X-U", "250 MSa/s is ample below about 25 MHz"],
+            ["Audio, hum or harmonic analysis", "Siglent SDS1104X-E", "1 Mpt FFT against 128 kpts"],
+            ["Filter, crossover or loop response", "Siglent SDS1104X-E", "Bode plot with a Siglent generator"],
+            ["Four fast digital lines, maybe more later", "Siglent SDS1104X-E", "500 MSa/s each and the 16-channel MSO option"],
+            ["A remote or shared lab", "Siglent SDS1104X-E", "Web browser control"],
+            ["Vehicle CAN and LIN networks", "Either", "Both decode CAN and LIN as standard"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The X-E is the scope our owner has tested; this page uses only Siglent&apos;s published figures, not bench
+          results. Read the{" "}
           <Link href="/oscilloscopes/siglent-sds1104x-e-review" className={link}>
             Siglent SDS1104X-E review
           </Link>{" "}
-          for the X-E on its own. The X-U against Rigol&apos;s four-channel models is on{" "}
-          <Link href="/oscilloscopes/siglent-sds1104x-u-vs-rigol-ds1054z" className={link}>
-            Siglent SDS1104X-U vs Rigol DS1054Z
-          </Link>{" "}
-          and{" "}
-          <Link href="/oscilloscopes/siglent-sds1104x-u-vs-rigol-dho804" className={link}>
-            Siglent SDS1104X-U vs Rigol DHO804
-          </Link>
-          . The X-E against Siglent&apos;s 12-bit model is on{" "}
-          <Link href="/oscilloscopes/siglent-sds814x-hd-vs-siglent-sds1104x-e" className={link}>
-            Siglent SDS814X HD vs SDS1104X-E
-          </Link>
-          , and against the 200 MHz two-channel X-E on{" "}
-          <Link href="/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" className={link}>
-            Siglent SDS1104X-E vs SDS1202X-E
+          for the X-E on its own, or see how the X-U fares against Rigol&apos;s generator model in{" "}
+          <Link href="/oscilloscopes/siglent-sds1104x-u-vs-rigol-ds1104z-s-plus" className={link}>
+            SDS1104X-U vs DS1104Z-S Plus
           </Link>
           .
         </p>
@@ -265,45 +259,44 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "Buy the Siglent SDS1104X-E if you will run four channels on fast signals, want Bode plots or may add logic channels: two converters keep 500 MSa/s per channel with four on, and it is the one our owner has tested. Buy the Siglent SDS1104X-U if you mostly use one or two channels and won't need those extras: with one channel on it matches the X-E, with the same 100 MHz, update rate, screen and standard decode.",
+    "The SDS1104X-U is the X-E with its growth path removed: identical with one channel on, but with no logic option, no Bode plot, a shorter FFT and half the four-channel sample rate. Buy the X-E if any of those could matter within the life of the scope; buy the X-U if your work is mostly one or two channels below 25 MHz.",
   chooseNeitherIf:
     "You need fine detail on small signals. Both are 8-bit; Siglent's SDS814X HD is the 12-bit, 100 MHz four-channel option.",
   faqs: [
     {
-      question: "What is the difference between Siglent's X-U and X-E?",
+      question: "Can I upgrade an SDS1104X-U to an SDS1104X-E with a license key?",
       answer:
-        "Per Siglent's own application note: the X-E has two converters and two 14 Mpt memory modules against one of each, 500 µV/div against 1 mV/div sensitivity, an on-screen Bode plot, external generator control, an optional 16-channel logic upgrade, web control and a 1 Mpt FFT against 128 kpts. Bandwidth, update rate and screen are shared.",
+        "Not according to Siglent's own description of the differences. The X-E has a second analog-to-digital converter and a second 14 Mpt memory module, which are hardware, so the X-U's 250 MSa/s four-channel rate and its memory split can't be changed by software. Siglent's note also lists the logic option and Bode plot for the X-E only.",
     },
     {
-      question: "Can I add logic channels to the SDS1104X-U?",
+      question: "Does the SDS1104X-E's Bode plot work with any function generator?",
       answer:
-        "No. Siglent's application note lists the optional 16-channel logic upgrade for the four-channel X-E models and none for the X-U. If you think you'll need a logic analyzer, buy the X-E or plan on a separate USB logic analyzer alongside the X-U.",
+        "Siglent's series page describes the Bode plot as controlling an external Siglent SDG or SAG generator, so plan on a Siglent unit if you want the automated sweep. With another brand of generator you can still measure frequency response by hand, stepping the frequency and reading amplitude and phase on two channels.",
     },
     {
-      question: "Is the SDS1104X-U's 250 MSa/s with four channels a problem?",
+      question: "Is the X-E worth it if I only ever use two channels?",
       answer:
-        "Only for fast signals. At 250 MSa/s a 10 MHz clock still gets 25 samples per cycle, plenty for a clean trace. At 50 MHz it gets 5 and at 100 MHz only 2.5. If your four-channel work involves signals above about 25 MHz, the X-E's 500 MSa/s is worth paying for.",
+        "Partly. With two channels from different pairs, such as CH1 and CH3, the X-E keeps 14 Mpts on each while the X-U drops to 7 Mpts, which doubles full-rate record time. Two-channel sample rate is 500 MSa/s on both. If you also want Bode plots, the X-E's two-channel case gets stronger; if not, the X-U is close.",
     },
     {
-      question: "Do both include serial decoding?",
+      question: "Which is better for car diagnostics?",
       answer:
-        "Yes, as standard. Siglent lists I2C, SPI, UART, CAN and LIN trigger and decode on the SDS1104X-U, and I2C, SPI, UART, RS232, CAN and LIN on the SDS1104X-E. RS232 is the same UART framing at RS232 levels, so in practice the decode sets match.",
+        "For most automotive work the X-U is enough. Both decode CAN and LIN as standard, both have four channels and both capture up to 100,000 waveforms a second. Ignition, injector and sensor signals are far below the frequencies where the X-U's 250 MSa/s four-channel rate would limit you. The X-E's extras are aimed at lab and design work rather than vehicles.",
     },
     {
-      question: "How do I get full memory on the SDS1104X-E with two channels?",
+      question: "Does the X-E's 500 µV/div range make it a low-noise scope?",
       answer:
-        "Use one channel from each pair, such as CH1 and CH3 or CH2 and CH4. Siglent's application note says that keeps 14 Mpts per channel; using both channels of one pair, such as CH1 and CH2, drops each to 7 Mpts. The X-U gives 7 Mpts with any two channels.",
+        "It makes it more sensitive, not necessarily quieter. The 500 µV/div range shrinks each step to about 15.6 µV, half the X-U's smallest, but both scopes use 8-bit converters and the noise floor isn't in the figures we used. For millivolt-level work where noise matters, a 12-bit scope is the bigger improvement.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "Siglent SDS1104X-E review", href: "/oscilloscopes/siglent-sds1104x-e-review" },
-    { label: "Siglent SDS1104X-U vs Rigol DS1054Z", href: "/oscilloscopes/siglent-sds1104x-u-vs-rigol-ds1054z" },
-    { label: "Siglent SDS1104X-U vs Rigol DHO804", href: "/oscilloscopes/siglent-sds1104x-u-vs-rigol-dho804" },
     { label: "SDS1104X-U vs DS1104Z-S Plus", href: "/oscilloscopes/siglent-sds1104x-u-vs-rigol-ds1104z-s-plus" },
+    { label: "Siglent SDS1104X-U vs Rigol DHO804", href: "/oscilloscopes/siglent-sds1104x-u-vs-rigol-dho804" },
     { label: "Siglent SDS814X HD vs Siglent SDS1104X-E", href: "/oscilloscopes/siglent-sds814x-hd-vs-siglent-sds1104x-e" },
     { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO814", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho814" },
+    { label: "How to use oscilloscope bandwidth measurement for an amplifier", href: "/oscilloscopes/how-to-use-oscilloscope-bandwidth-measurement-for-an-amplifier" },
   ],
 };
 

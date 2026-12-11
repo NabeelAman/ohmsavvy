@@ -37,8 +37,9 @@ const comparison: ProductComparisonContent = {
   heading: "FNIRSI 2C53T vs FNIRSI 1014D",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "FNIRSI 2C53T vs FNIRSI 1014D is a choice between two shapes of instrument from the same maker. The 2C53T is a 300 g battery handheld that folds a 50 MHz two-channel scope, a 19,999-count True RMS multimeter and a 50 kHz generator into one box. The 1014D is a 100 MHz, 1 GSa/s two-channel benchtop with a 7-inch screen and a DDS generator reaching 10 MHz. Where you work, and on what, decides it.",
+    "Choose the FNIRSI 2C53T if you fix things where they are installed: it is a 300 g battery handheld whose 19,999-count True RMS multimeter does most of the work, with a 50 MHz two-channel scope and a 50 kHz generator in reserve. Choose the FNIRSI 1014D if circuits come to your desk: it doubles the bandwidth to 100 MHz, quadruples the sample rate to 1 GSa/s and pushes its generator to 10 MHz, but needs a 5 V adapter and has no meter.",
   a: {
     pick: handheld,
     imageAlt: "FNIRSI 2C53T handheld oscilloscope, multimeter and signal generator",
@@ -71,13 +72,12 @@ const comparison: ProductComparisonContent = {
     { label: "Scope analysis", a: "FFT, 8 math operations, X-Y, roll, cursors, persistence", b: "FFT, X-Y, roll, 12 automatic parameters" },
   ],
   differences: [
-    "Form factor first: the 2C53T is a 300 g handheld on a 3,000 mAh battery; the 1014D is a benchtop that runs from a 5 V adapter and weighs 3.46 lb per its Amazon listing.",
-    "Bandwidth and sampling: 100 MHz and 1 GSa/s on the 1014D against 50 MHz and 250 MSa/s on the 2C53T, so the bench model has twice the bandwidth and four times the sample rate.",
-    "Only the 2C53T has a multimeter: 19,999 counts, True RMS, up to 1000 V DC, 750 V AC and 9.999 A.",
-    "The 1014D's generator reaches 10 MHz on sine and 2 MHz on other waveforms; the 2C53T's 13 waveforms stop at 50 kHz.",
-    "Screen: 7-inch 800 × 480 on the 1014D, five times the pixels of the 2C53T's 2.8-inch 320 × 240.",
-    "Record length: FNIRSI states 1 Kpts for the 2C53T; for the 1014D it gives only \"240Kbit\", which isn't directly comparable.",
-    "Neither carries our Hands-on Tested badge. The 1014D rates 4.3 in our roundup and the 2C53T 4.1.",
+    "Portability: a 300 g, 167 × 89 × 35 mm handheld with a 3,000 mAh cell against a 310 × 145 × 70 mm benchtop on a 5 V adapter, listed at 3.46 lb on Amazon.",
+    "Scope speed: 100 MHz and 1 GSa/s on the 1014D, 50 MHz and 250 MSa/s on the 2C53T. FNIRSI gives neither model's rate with both channels running.",
+    "Meter: the 2C53T adds a 19,999-count True RMS multimeter (1000 V DC, 750 V AC, 9.999 A, capacitance to 99.99 mF, temperature); the 1014D has none.",
+    "Signal source: sine to 10 MHz and other shapes to 2 MHz from the 1014D, against 13 waveforms up to 50 kHz (0–3 V, adjustable duty) from the 2C53T, a 200-fold gap on sine.",
+    "Display: 800 × 480 on a 7-inch panel against 320 × 240 on 2.8 inches, five times the pixel count.",
+    "Memory: 1 Kpts on the 2C53T; the 1014D is quoted only as \"240Kbit\", so the two can't be compared point for point. Ratings are 4.3 (1014D) and 4.1 (2C53T), both from desk research.",
   ],
   sections: (
     <>
@@ -233,11 +233,10 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">What each can and can&apos;t measure</h2>
         <p className="text-muted leading-7 mb-4">
-          Rated bandwidth is where a sine has already lost 3 dB, about 30% of its amplitude, so keep the signals you
-          care about well below it. With the usual three-to-five-times margin, the 2C53T is comfortable up to roughly
-          10–17 MHz and the 1014D up to roughly 20–33 MHz. Both cover the everyday list: mains-frequency signals
-          through a suitable probe, audio, PWM from a motor driver, UART, 100 kHz and 400 kHz I2C, and the switching
-          node of a typical small buck converter. Our{" "}
+          Apply the familiar margin of three to five times and the 2C53T shows waveforms faithfully to roughly
+          10–17 MHz, the 1014D to roughly 20–33 MHz. For a field tool that is generous: car sensors, fan and pump PWM,
+          a thermostat&apos;s serial link and the switching node of a small buck converter all sit far below 10 MHz. The
+          bench model&apos;s extra headroom only pays off once you work on fast logic and clocks. Our{" "}
           <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
             bandwidth explainer
           </Link>{" "}
@@ -263,17 +262,46 @@ const comparison: ProductComparisonContent = {
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          One kit detail: FNIRSI&apos;s own store sells the 2C53T as a standard package with one 10X probe or a full
-          set with two, so check what a listing includes if you want to use both channels at once. The 1014D&apos;s
-          Amazon kit includes two 1X/10X probes plus a P4100 100X high-voltage probe.
+          Check the box contents before you plan two-channel work on the handheld. FNIRSI sells the 2C53T as a
+          standard package with a single P6100 10X probe, or as a full set with two. The 1014D&apos;s Amazon kit ships
+          with a probe for each channel and adds a 100X probe for higher voltages.
         </p>
-        <Callout title="Mains and high-voltage work">
-          The 2C53T&apos;s meter reaches 750 V AC and its scope input is quoted at ±400 V, but FNIRSI&apos;s spec
-          page gives no CAT safety rating, so treat mains measurements with the meter&apos;s rated leads and real
-          caution. On either tool the probe ground clip is tied to the instrument&apos;s own ground, and on the 1014D
-          that ground also connects to whatever its adapter and USB lead are plugged into. Never clip a scope ground
-          lead onto a mains-referenced node such as an off-line supply&apos;s primary; use a differential probe.
+        <Callout title="A 750 V meter range is not a CAT rating">
+          Field work tempts you to put the 2C53T&apos;s meter on a live outlet or a panel. FNIRSI lists 750 V AC and
+          1000 V DC ranges but no CAT category, so the range tells you what it can display, not what transient it
+          will survive. Use a CAT-rated multimeter for distribution boards and service panels, and call an
+          electrician for anything inside one. On the scope side, both tools tie the probe&apos;s ground clip to
+          their own circuitry, and the 1014D&apos;s also to its adapter and any USB lead, so keep ground clips off
+          mains-referenced parts and use a differential probe there.
         </Callout>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Two jobs that settle it</h2>
+        <h3 className="text-lg font-semibold mb-2">On the driveway: is the alternator rectifier failing?</h3>
+        <p className="text-muted leading-7 mb-4">
+          Start on the 2C53T&apos;s meter. With the engine running, read the battery&apos;s DC voltage; a healthy
+          charging system usually sits somewhere around 13.5–14.5 V (typical figures, check the vehicle&apos;s own
+          data). Then switch the same tool to scope mode, choose AC coupling and look at the ripple. A failed diode in
+          a three-phase alternator often shows as a repeating dip in a regular hump pattern. Ripple at engine speeds is
+          in the hundreds of hertz to a few kilohertz (illustrative), far inside 50 MHz, and the 1 Kpts record is
+          enough because the pattern repeats. The 1014D could show the same ripple, but only with an inverter or a long
+          lead to a socket for its 5 V adapter, and you would still need a separate meter.{" "}
+          <strong>2C53T.</strong>
+        </p>
+        <h3 className="text-lg font-semibold mb-2">At the desk: where does this 100 kHz filter roll off?</h3>
+        <p className="text-muted leading-7 mb-4">
+          Say you have built a low-pass filter designed to cut off near 100 kHz (illustrative). To find its real
+          −3 dB point you sweep a sine from well below to well above the cutoff, ideally a decade either side, so 10 kHz
+          to 1 MHz. The 2C53T&apos;s generator stops at 50 kHz, half the cutoff frequency, so you never reach the knee.
+          The 1014D&apos;s sine runs to 10 MHz: drive the filter, put the input on channel 1 and the output on
+          channel 2, and step the frequency until the output reads about 0.71 of the input. With five times the
+          pixels you can also read the phase shift without squinting. <strong>1014D.</strong> For the method, see{" "}
+          <Link href="/oscilloscopes/how-to-use-oscilloscope-bandwidth-measurement-for-an-amplifier" className={link}>
+            measuring an amplifier&apos;s bandwidth
+          </Link>
+          .
+        </p>
       </section>
 
       <section>
@@ -358,50 +386,14 @@ const comparison: ProductComparisonContent = {
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "Oscilloscope vs multimeter", href: "/oscilloscopes/oscilloscope-vs-multimeter" },
-    { label: "Hantek DSO2C10 vs FNIRSI 1014D", href: "/oscilloscopes/hantek-dso2c10-vs-fnirsi-1014d" },
-    { label: "PicoScope 2204A vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2204a-vs-hantek-6022be" },
     { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
+    { label: "OWON HDS272S vs FNIRSI 2C53T", href: "/oscilloscopes/owon-hds272s-vs-fnirsi-2c53t" },
+    { label: "FNIRSI 1013D Plus vs FNIRSI 2C53T", href: "/oscilloscopes/fnirsi-1013d-plus-vs-fnirsi-2c53t" },
+    { label: "Hantek DSO2C10 vs FNIRSI 1014D", href: "/oscilloscopes/hantek-dso2c10-vs-fnirsi-1014d" },
     { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
     { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
-    { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
+    { label: "Oscilloscope vs multimeter", href: "/oscilloscopes/oscilloscope-vs-multimeter" },
+    { label: "Best oscilloscopes for automotive diagnostics", href: "/oscilloscopes/best-oscilloscopes-for-automotive-diagnostics" },
   ],
 };
 

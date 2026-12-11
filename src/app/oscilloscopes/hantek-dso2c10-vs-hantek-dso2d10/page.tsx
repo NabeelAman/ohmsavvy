@@ -10,6 +10,10 @@ import { SCOPE_TOPICS } from "@/lib/sources";
 // CAN and LIN trigger and decode, 7-inch 800 × 480, under 30 W, 1900 g series weight; generator row "1CH" for DSO2D10 and "-" for DSO2C10;
 // generator 200 MSa/s, 12-bit, 25 MHz, sine/square/ramp/Exp/noise/DC, Arb1–Arb4, 4 KSa length, 10 mV–7 Vpp high impedance,
 // 5 mV–3.5 Vpp into 50 Ω, 50 Ω output impedance, per http://www.hantek.com/products/detail/17182 (checked 2026-10-24).
+// Also per the same page (checked 2026-11-08, as cited on hantek-dso2d15-vs-hantek-dso2d10): generator sine to 25 MHz,
+// square/pulse/arbitrary to 10 MHz, triangle to 1 MHz; external trigger input on the generator models; 1900 g.
+// The ±3.5 V (high-Z) / ±1.75 V (50 Ω) DC offset figures are carried over from this page's earlier version.
+// Points-per-cycle, amplitude-step and offset arithmetic below are calculations; job examples are illustrative.
 
 const path = "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10";
 
@@ -32,15 +36,16 @@ const comparison: ProductComparisonContent = {
   heading: "Hantek DSO2C10 vs Hantek DSO2D10",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "Hantek DSO2C10 vs Hantek DSO2D10 is not really a contest between two scopes. Hantek lists both in one DSO2000 series table with the same 100 MHz bandwidth, two channels, 1 GSa/s, 8 Mpts of memory and serial decoding. The single row that differs is the waveform generator: the DSO2D10 has a one-channel 25 MHz output, the DSO2C10 has none. So the question is whether you will use a built-in signal source.",
+    "Buy the DSO2D10 only if you will feed signals into circuits; otherwise the DSO2C10 is the same scope for less. Hantek's DSO2000 table gives both 100 MHz, two channels, 1 GSa/s, 8 Mpts and five serial decoders. The D model adds one generator output (sine to 25 MHz, square and arbitrary to 10 MHz), and Hantek ties the external trigger input to the generator models too.",
   a: {
     pick: c10,
     imageAlt: "Hantek DSO2C10 two-channel 100 MHz digital storage oscilloscope, front view",
     chooseIf: [
-      "You mainly look at signals a circuit already produces: buses, clocks, PWM and supply rails",
-      "You already own a function generator, or a microcontroller board can make the test signals you need",
-      "You want Hantek's serial decoding and 8 Mpts memory without paying for an output you won't use",
+      "You debug firmware by watching buses the board already drives: I2C, SPI, UART, CAN or LIN",
+      "You fix gear that makes its own signals, such as power supplies, motor drivers and PWM controllers",
+      "You already own a function generator, or a spare microcontroller can make your test pulses",
     ],
   },
   b: {
@@ -48,122 +53,135 @@ const comparison: ProductComparisonContent = {
     reviewHref: "/oscilloscopes/hantek-dso2d10-review",
     imageAlt: "Hantek DSO2D10 two-channel oscilloscope with built-in waveform generator, front view",
     chooseIf: [
-      "You test filters, amplifiers or sensor inputs and need a known signal to feed in",
-      "Your bench has room for one instrument, not a scope and a separate generator",
-      "You want custom test shapes from the four arbitrary waveform slots",
+      "You write firmware that reads sensors and want to fake a sensor signal without the real hardware",
+      "You build or repair audio and analog stages and need a sine to push through them",
+      "You want an external trigger input, which Hantek lists only on its generator-equipped models",
     ],
   },
   extraSpecs: [
-    { label: "Built-in generator", a: "None", b: "1 channel, up to 25 MHz, 200 MSa/s, 12-bit" },
+    { label: "Built-in generator", a: "None", b: "1 channel, 200 MSa/s, 12-bit" },
+    { label: "Generator frequency limits", a: "Not applicable", b: "Sine 25 MHz; square, pulse, arbitrary 10 MHz; triangle 1 MHz" },
     {
       label: "Generator waveforms",
       a: "Not applicable",
       b: "Sine, square, ramp, exponential, noise, DC; 4 arbitrary slots (4 KSa each)",
     },
     { label: "Generator output", a: "Not applicable", b: "10 mV–7 Vpp (high impedance); 5 mV–3.5 Vpp (50 Ω)" },
+    { label: "External trigger input", a: "Not listed (Hantek ties it to generator models)", b: "Yes" },
+    { label: "Bandwidth, channels", a: "100 MHz, 2", b: "100 MHz, 2" },
     { label: "Memory depth", a: "8 Mpts (1 ch); 4 Mpts (2 ch)", b: "8 Mpts (1 ch); 4 Mpts (2 ch)" },
     { label: "Vertical resolution", a: "8-bit; high-res mode up to 12-bit", b: "8-bit; high-res mode up to 12-bit" },
     { label: "Serial trigger and decode", a: "UART/RS232, I2C, SPI, CAN, LIN", b: "UART/RS232, I2C, SPI, CAN, LIN" },
-    { label: "Display", a: "7-inch, 800 × 480", b: "7-inch, 800 × 480" },
-    { label: "Power", a: "Mains, under 30 W", b: "Mains, under 30 W" },
+    { label: "Display, power, weight", a: "7-inch 800 × 480; mains, under 30 W; 1.9 kg", b: "7-inch 800 × 480; mains, under 30 W; 1.9 kg" },
   ],
   differences: [
-    "The DSO2D10 adds a one-channel waveform generator: up to 25 MHz, 200 MSa/s, 12-bit, with four arbitrary waveform slots. Hantek's table shows no generator on the DSO2C10.",
-    "Everything on the scope side matches in Hantek's series table: 100 MHz, two channels, 1 GSa/s on one channel and 500 MSa/s on two, 8 Mpts on one channel and 4 Mpts on two.",
-    "Both list UART/RS232, I2C, SPI, CAN and LIN triggering and decoding, so the cheaper model gives up nothing for digital bus work.",
-    "The DSO2C10's front panel still carries WAVE GEN and GEN OUT labels shared with the D model, but Hantek's spec table lists no generator for it, so don't buy it expecting one.",
-    "Both carry a 4.3 rating in our roundup; neither has our Hands-on Tested badge.",
+    "Generator: one output on the DSO2D10, none on the DSO2C10. The generator row is where Hantek's table splits the two models.",
+    "Generator ceilings depend on the shape: 25 MHz for sine, 10 MHz for square, pulse and arbitrary, 1 MHz for triangle.",
+    "External trigger: Hantek lists the EXT input on its generator models, so the DSO2D10 has one and the DSO2C10 shouldn't be expected to.",
+    "Scope side identical: 100 MHz, 1 GSa/s on one channel and 500 MSa/s on two, 8 and 4 Mpts, 8-bit with a high-res mode up to 12-bit.",
+    "Decoding identical: UART/RS232, I2C, SPI, CAN and LIN trigger and decode on both.",
+    "The DSO2C10's panel still shows WAVE GEN and GEN OUT markings from the shared chassis; Hantek's table shows a dash for its generator.",
+    "Both are desk research in our roundup at a 4.3 rating; neither carries our Hands-on Tested badge.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">What the generator can and can&apos;t make</h2>
         <p className="text-muted leading-7 mb-4">
-          Because Hantek publishes both models in a single column-by-column table, this is one of the cleanest
-          comparisons we can make: any figure not listed per model applies to the whole series. The first two charts
-          therefore describe both scopes at once. The last two show the one place they part company.
+          Since the two scopes acquire identically, the whole decision rests on the DSO2D10&apos;s output. Its
+          headline 25 MHz applies to sine waves only. Shapes with sharp corners top out lower, which matters if you
+          bought it to clock a digital circuit.
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Sample rate, identical on both models: the 1 GSa/s converter is split when the second channel is on.</>}>
+          <Figure caption={<>Highest frequency Hantek lists for each DSO2D10 output shape. Log scale.</>}>
             <BarChart
+              log
               items={[
-                { label: "1 channel on", value: 1000, display: "1 GSa/s", highlight: true },
-                { label: "2 channels on", value: 500, display: "500 MSa/s" },
+                { label: "Sine", value: 25, display: "25 MHz", highlight: true },
+                { label: "Square / pulse", value: 10, display: "10 MHz" },
+                { label: "Arbitrary", value: 10, display: "10 MHz" },
+                { label: "Triangle", value: 1, display: "1 MHz" },
               ]}
             />
           </Figure>
-          <Figure caption={<>Memory depth, also identical: halved when both channels are in use.</>}>
-            <BarChart
-              items={[
-                { label: "1 channel on", value: 8, display: "8 Mpts", highlight: true },
-                { label: "2 channels on", value: 4, display: "4 Mpts" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>The DSO2D10&apos;s generator tops out at a quarter of the scope&apos;s rated bandwidth, so its whole range displays cleanly on either model.</>}>
-            <BarChart
-              items={[
-                { label: "Scope bandwidth (both)", value: 100, display: "100 MHz" },
-                { label: "DSO2D10 generator max", value: 25, display: "25 MHz", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>DSO2D10 generator output range by load. Into 50 Ω the available swing is half the high-impedance figure.</>}>
+          <Figure caption={<>Generator points per cycle at each ceiling, from its 200 MSa/s output rate.</>}>
             <DataTable
-              head={["Generator spec", "DSO2D10"]}
+              head={["Output", "Points per cycle"]}
               rows={[
-                ["Max output, high impedance", "7 Vpp"],
-                ["Max output, 50 Ω", "3.5 Vpp"],
-                ["DC offset", "±3.5 V high-Z; ±1.75 V into 50 Ω"],
-                ["Arbitrary length", "4 KSa per waveform"],
+                ["25 MHz sine", "8 (200 ÷ 25)"],
+                ["10 MHz square", "20 (200 ÷ 10)"],
+                ["1 MHz triangle", "200 (200 ÷ 1)"],
+                ["Amplitude step, 7 Vpp at 12-bit", "≈ 1.7 mV (7 V ÷ 4,096)"],
               ]}
             />
           </Figure>
         </div>
+        <p className="text-muted leading-7 mt-4">
+          Eight points per cycle is enough to rebuild a smooth sine after output filtering, which is the general
+          reason sine ranges run higher than square ranges on generators of this type. For the jobs most buyers have
+          in mind, audio tones, sensor pulses, PWM at a few kilohertz, the output has room to spare.
+        </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Job 1: faking a wheel-speed sensor for firmware</h2>
         <p className="text-muted leading-7 mb-4">
-          Since the scope halves are the same, sort your likely jobs by one question: does the circuit make its own
-          signal, or do you have to supply one?
+          Suppose you are writing code that reads a Hall-effect speed sensor on a 3.3 V microcontroller pin, and the
+          real wheel isn&apos;t on the bench yet (illustrative). The DSO2D10 can stand in for it:
         </p>
-        <DataTable
-          head={["Buyer or job", "Better fit", "Why"]}
-          rows={[
-            ["Decoding I2C, SPI or UART on a running project", "Hantek DSO2C10", "Same decoding; the circuit supplies the signal"],
-            ["CAN or LIN on a car or robot", "Hantek DSO2C10", "Same CAN and LIN decode, no generator needed"],
-            ["Checking an RC or active filter's response", "Hantek DSO2D10", "Generator supplies the input sine while the scope watches both sides"],
-            ["Finding where an amplifier starts to clip", "Hantek DSO2D10", "Turn up the generator amplitude until the output flattens"],
-            ["Simulating a sensor or PWM input to firmware", "Hantek DSO2D10", "Square, ramp and arbitrary shapes from one box"],
-            ["Bench already has a function generator", "Hantek DSO2C10", "A second source adds little"],
-            ["Power-supply ripple and startup checks", "Either", "Two channels and 100 MHz on both"],
-          ]}
-        />
+        <ol className="list-decimal pl-6 space-y-2 text-muted leading-7 mb-4">
+          <li>Choose square wave, 200 Hz, amplitude 3.3 Vpp into high impedance.</li>
+          <li>Set a +1.65 V DC offset so the output swings 0 V to 3.3 V instead of −1.65 V to +1.65 V. Hantek lists ±3.5 V of offset into high impedance, so this fits.</li>
+          <li>Connect the output to the input pin and CH1; put CH2 on a debug pin your code toggles on each detected edge.</li>
+          <li>Sweep the frequency up and watch for the point where CH2 stops keeping pace with CH1.</li>
+        </ol>
+        <p className="text-muted leading-7">
+          To mimic a dirtier sensor, load a hand-drawn pulse into one of the four 4 KSa arbitrary slots, with a slow
+          rising edge or a bounce. The DSO2C10 can watch the same pins and decode the result, but it can&apos;t make
+          the input, so you would need a second board or a separate generator. Always check the offset before
+          connecting: a forgotten 0 V offset swings the pin 1.65 V below ground, outside most microcontrollers&apos;
+          ratings.
+        </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Do you actually need the generator?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Job 2: finding where a preamp starts to clip</h2>
         <p className="text-muted leading-7 mb-4">
-          A large share of scope work is passive observation. You clip onto a node and look at what is already there:
-          the clock on a microcontroller, the data on an I2C line, the ripple on a 5 V rail, a PWM signal driving a
-          motor. For that, a generator is idle hardware. The DSO2C10 is listed with the same decoding (UART/RS232, I2C,
-          SPI, CAN, LIN) and the same 8 Mpts memory, which is what makes it the budget decoder in our roundup.
+          Take an illustrative op-amp preamp with a gain of 10 running from a 9 V battery, whose output can swing
+          only about ±4 V. Feed a 1 kHz sine from the DSO2D10 to the input and CH1, put CH2 on the output, and raise
+          the amplitude. At 0.5 Vpp in, you expect 5 Vpp out with clean peaks. Near 0.8 Vpp in, the expected 8 Vpp
+          output reaches the ±4 V limit and the peaks flatten. The 12-bit generator steps its amplitude in about
+          1.7 mV increments at full scale, fine enough to find that point closely.
         </p>
+        <p className="text-muted leading-7">
+          The same test on a DSO2C10 needs another signal source. A phone headphone jack or a microcontroller&apos;s
+          PWM can make a tone, but neither gives you a calibrated amplitude to read back, which is the whole point.
+          Our guide to{" "}
+          <Link href="/oscilloscopes/how-to-measure-frequency-with-an-oscilloscope" className={link}>
+            measuring frequency with an oscilloscope
+          </Link>{" "}
+          covers reading the traces either way.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 3: debugging a CAN link on a robot</h2>
         <p className="text-muted leading-7 mb-4">
-          The generator earns its place when the circuit can&apos;t test itself. A filter, an amplifier, a comparator
-          or an analog sensor input only reveals its behavior when you feed it a known signal. With the DSO2D10 you
-          set a sine at, say, 1 kHz, connect the output to the circuit&apos;s input and channel 1, put channel 2 on the
-          output, then step the frequency up and watch the ratio change. Swap to a square wave to see how a stage handles
-          edges, or load one of the four arbitrary slots to mimic a sensor pulse your firmware has
-          to recognize. Note that this uses both scope channels: the generator adds a source, not an input.
+          Here the circuit makes all the signals. You probe CAN-H and CAN-L, set the trigger on a frame ID, and read
+          the decoded bytes. Both scopes list the same CAN and LIN trigger and decode, the same 1 GSa/s and the same
+          memory, so the DSO2D10&apos;s generator sits unused through the whole session. For a buyer whose work looks
+          like this most weeks, the DSO2C10 is the sensible choice. Our{" "}
+          <Link href="/oscilloscopes/how-to-use-an-oscilloscope-to-diagnose-a-uart-communication-problem" className={link}>
+            UART troubleshooting guide
+          </Link>{" "}
+          shows the same decode-and-trigger approach on a simpler bus.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4 items-start mb-4">
+        <div className="grid sm:grid-cols-2 gap-4 items-start">
           <Figure
             caption={
               <>
-                Illustration: a low-pass filter test on the DSO2D10. CH1 (green) is the generator&apos;s sine at the
-                input; CH2 (blue) is the output, smaller and lagging as frequency rises past the cutoff.
+                Illustration: the DSO2D10 driving a low-pass stage. CH1 is the generator&apos;s sine at the input;
+                CH2 is the smaller, delayed output above the cutoff.
               </>
             }
           >
@@ -172,156 +190,95 @@ const comparison: ProductComparisonContent = {
               cycles={3}
               amplitude={2.2}
               offset={1.4}
-              second={{ wave: "sine", cycles: 3, amplitude: 1, offset: -1.6, shift: 0.6, label: "CH2 filter out" }}
-              labels={{ left: "CH1 gen in", right: "illustrative" }}
+              second={{ wave: "sine", cycles: 3, amplitude: 1, offset: -1.6, shift: 0.6, label: "CH2 stage out" }}
+              labels={{ left: "CH1 gen out", right: "illustrative" }}
             />
           </Figure>
-          <div className="space-y-4">
-            <KeyIdea title="Why 25 MHz is a sensible ceiling">
-              By the usual 3–5x rule, a 100 MHz scope measures signals up to roughly 20–33 MHz comfortably. The
-              DSO2D10&apos;s 25 MHz generator sits inside that window, so the scope can display everything the
-              generator can produce. A sine at the top of the range may read slightly low, as it would on any
-              100 MHz scope. Our{" "}
-              <Link href="/oscilloscopes/what-is-oscilloscope-bandwidth" className={link}>
-                bandwidth explainer
-              </Link>{" "}
-              covers the rule.
-            </KeyIdea>
-            <KeyIdea title="High impedance vs 50 Ω">
-              Hantek quotes 10 mV–7 Vpp into a high-impedance load and 5 mV–3.5 Vpp into 50 Ω. The 50 Ω output
-              impedance and a 50 Ω load form a 2:1 divider, which is why the figure halves. Most hobby circuits are
-              high impedance, so expect the larger range there.
-            </KeyIdea>
-          </div>
+          <KeyIdea title="Count your stimulus jobs">
+            Look back at your last ten bench sessions. If fewer than two needed a signal you had to supply, the
+            DSO2C10 covers you. If several did, the DSO2D10 pays for itself the first time you skip buying a
+            separate generator.
+          </KeyIdea>
         </div>
-        <p className="text-muted leading-7 mb-4">
-          Sampling is shared the same way on both. With one channel on, 1 GSa/s gives ten samples per cycle of a
-          100 MHz sine; with both on, 500 MSa/s still gives five, well above the Nyquist minimum of two. That leaves
-          both models comfortable on the generator&apos;s full range and on typical hobby buses. For how the GSa/s
-          figure relates to what you see, read{" "}
-          <Link href="/oscilloscopes/what-does-gsa-s-mean" className={link}>
-            what GSa/s means
-          </Link>
-          .
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          One thing to watch for when buying the DSO2C10: the front panel is shared with the D model, so WAVE GEN,
-          BURST and GEN OUT markings are still printed on it. Hantek&apos;s own table shows a dash in the generator
-          row for this model. Treat any listing text that promises waveform output on the DSO2C10 with suspicion and
-          go by Hantek&apos;s specification.
-        </p>
-        <Callout title="Mains-referenced circuits">
-          Both are mains-powered bench scopes, and the probe ground clip on this kind of instrument is normally
-          connected to mains earth. Never clip it onto a mains-referenced node such as the primary side of an
-          off-line supply; use a differential probe or an isolation arrangement set up by someone who knows the
-          hazards.
-        </Callout>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">More on these two and their rivals</h2>
-        <p className="text-muted leading-7">
-          Our{" "}
-          <Link href="/oscilloscopes/hantek-dso2d10-review" className={link}>
-            Hantek DSO2D10 review
+        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
+        <DataTable
+          head={["Your work", "Better fit", "Deciding factor"]}
+          rows={[
+            ["Bus decoding on running boards", "Hantek DSO2C10", "Identical decoders; no generator needed"],
+            ["Firmware that reads sensors not yet built", "Hantek DSO2D10", "Square and arbitrary outputs fake the input"],
+            ["Audio preamps and filters", "Hantek DSO2D10", "Calibrated sine to 25 MHz, 10 mV to 7 Vpp"],
+            ["Power-supply ripple and startup", "Hantek DSO2C10", "Circuit supplies the signal"],
+            ["Syncing on a third signal via EXT", "Hantek DSO2D10", "External trigger listed on generator models"],
+            ["Bench already has a function generator", "Hantek DSO2C10", "A second source adds little"],
+            ["Clocking digital logic above 10 MHz", "Neither", "Square output stops at 10 MHz"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If two channels already feel tight, see{" "}
+          <Link href="/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" className={link}>
+            Rigol DHO804 vs Hantek DSO2D10
           </Link>{" "}
-          covers the generator model in depth; the DSO2C10 is ranked in the{" "}
-          <Link href="/oscilloscopes/best-beginner-oscilloscopes" className={link}>
-            beginner oscilloscope roundup
+          for a four-channel alternative. The faster sibling of the generator model is covered on{" "}
+          <Link href="/oscilloscopes/hantek-dso2d15-vs-hantek-dso2d10" className={link}>
+            Hantek DSO2D15 vs DSO2D10
           </Link>
-          . If two channels feel tight, see{" "}
-          <Link href="/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" className={link}>
-            Hantek DSO2D10 vs Siglent SDS1104X-E
-          </Link>{" "}
-          or the four-channel scope with a two-channel generator in{" "}
-          <Link href="/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" className={link}>
-            Rigol DS1104Z-S Plus vs Siglent SDS1104X-E
+          , and the DSO2C10 against a portable rival on{" "}
+          <Link href="/oscilloscopes/hantek-dso2c10-vs-fnirsi-1014d" className={link}>
+            Hantek DSO2C10 vs FNIRSI 1014D
           </Link>
-          . For a PC-based alternative, read{" "}
-          <Link href="/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" className={link}>
-            Hantek 6022BE vs Hantek DSO2D10
-          </Link>
-          , and start with the{" "}
-          <Link href="/oscilloscopes/oscilloscope-buying-guide" className={link}>
-            oscilloscope buying guide
-          </Link>{" "}
-          if the specs are new to you.
+          .
         </p>
+        <div className="mt-4">
+          <Callout title="Don't back-feed the generator">
+            The DSO2D10&apos;s output is a 50 Ω signal source, not a power supply. Connecting it to a node that is
+            already driven, such as a powered supply rail or another output, can damage the generator or the
+            circuit. And like any mains-powered bench scope, its probe grounds and generator ground are normally
+            earthed, so keep both off mains-referenced nodes and use a differential probe there.
+          </Callout>
+        </div>
       </section>
     </>
   ),
   bottomLine:
-    "Hantek's own table shows these are the same two-channel, 100 MHz scope with the same memory and decoding; only the DSO2D10 adds a 25 MHz single-channel generator. Buy the DSO2D10 if you test filters, amplifiers or sensor inputs and have no separate signal source. Buy the DSO2C10 if your work is mostly watching and decoding signals a circuit already produces, or you already own a generator.",
+    "The DSO2C10 and DSO2D10 are the same 100 MHz, two-channel scope with the same decoders. Pay for the DSO2D10 if you will regularly fake sensor inputs, drive audio stages or want the external trigger input; choose the DSO2C10 if your scope will mostly watch and decode signals your circuits already make.",
   faqs: [
     {
-      question: "Is the Hantek DSO2C10 the same oscilloscope as the DSO2D10?",
+      question: "Does the Hantek DSO2C10 have an external trigger input?",
       answer:
-        "On the scope side, yes. Hantek's DSO2000 series table gives both 100 MHz, two channels, 1 GSa/s on one channel, 8 Mpts of memory and the same serial decoding. The only row that differs is the waveform generator, which the DSO2D10 has and the DSO2C10 does not.",
+        "Hantek's DSO2000 spec table lists the external trigger input on the generator-equipped models, so don't count on one on the DSO2C10. If you need to start a capture from a third signal, such as a reset or frame sync, while both channels watch other lines, that points to the DSO2D10.",
     },
     {
-      question: "Why does the DSO2C10 have WAVE GEN buttons if it has no generator?",
+      question: "Can I safely connect the DSO2D10's generator to a 3.3 V microcontroller pin?",
       answer:
-        "The two models share a front panel, so the DSO2C10 still carries WAVE GEN, BURST and GEN OUT markings. Hantek's specification table shows a dash in the generator row for the DSO2C10, so go by that and assume it has no signal output, whatever some listing text suggests.",
+        "Yes, if you set it up first. Choose 3.3 Vpp into high impedance and add a +1.65 V DC offset so the output swings 0 to 3.3 V. Without the offset, a 3.3 Vpp wave swings 1.65 V below ground, which most microcontroller inputs aren't rated for. Check the settings on CH1 before connecting to the pin.",
     },
     {
-      question: "What can the Hantek DSO2D10's built-in generator produce?",
+      question: "Why does the DSO2D10's square wave stop at 10 MHz when the sine reaches 25 MHz?",
       answer:
-        "One channel up to 25 MHz at 200 MSa/s and 12-bit, with sine, square, ramp, exponential, noise and DC waveforms plus four arbitrary waveform slots of 4 KSa each. Hantek quotes an output of 10 mV to 7 Vpp into high impedance, or 5 mV to 3.5 Vpp into 50 ohms.",
+        "Hantek lists 25 MHz for sine and 10 MHz for square, pulse and arbitrary output. Sharp edges need many points per cycle: at the generator's 200 MSa/s a 10 MHz square gets 20 points, while a sine can be rebuilt smoothly from fewer. Plan on 10 MHz as the ceiling for clock-like test signals.",
     },
     {
-      question: "Can the cheaper DSO2C10 decode I2C, SPI and CAN?",
+      question: "Is a DSO2C10 plus a separate function generator better than one DSO2D10?",
       answer:
-        "Yes. Hantek lists UART/RS232, I2C, SPI, CAN and LIN triggering and decoding for the whole DSO2000 series, including the DSO2C10. Skipping the generator does not cost you any bus-debugging features, which is why the DSO2C10 is our budget two-channel decoder pick.",
+        "It can be, if you need two outputs, higher frequencies or a generator you can move around the bench independently. The DSO2D10's single output suits one-signal tests and saves a second power cord and footprint. If your stimulus needs are occasional, one DSO2D10 is simpler; if they are central to your work, a dedicated generator is more flexible.",
     },
     {
-      question: "Does the generator on the DSO2D10 use up one of the scope channels?",
+      question: "Why does the DSO2C10 show WAVE GEN markings if it has no generator?",
       answer:
-        "No, it is a separate output, but it doesn't add an input either. In a typical stimulus test you connect the generator to the circuit, watch the input on channel 1 and the output on channel 2, which leaves no spare channel for a third signal.",
+        "Both models share a chassis and front panel, so the markings carry over. Hantek's specification table shows a dash in the generator row for the DSO2C10, and that is the source to trust. If a listing describes a signal output on a DSO2C10, treat it as an error rather than a feature.",
     },
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
     { label: "Hantek DSO2D10 review", href: "/oscilloscopes/hantek-dso2d10-review" },
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "OWON VDS1022I vs Hantek 6022BE", href: "/oscilloscopes/owon-vds1022i-vs-hantek-6022be" },
-    { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
+    { label: "Hantek DSO2D15 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2d15-vs-hantek-dso2d10" },
+    { label: "Hantek DSO2C10 vs FNIRSI 1014D", href: "/oscilloscopes/hantek-dso2c10-vs-fnirsi-1014d" },
     { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
     { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
+    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
   ],
 };
 

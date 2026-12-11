@@ -89,8 +89,9 @@ const comparison: ProductComparisonContent = {
   heading: "OWON VDS1022I vs Hantek 6022BE",
   path,
   published: "2026-10-24",
+  updated: "2026-12-11",
   intro:
-    "OWON VDS1022I vs Hantek 6022BE is the cheapest end of the PC oscilloscope market: two screenless USB boxes, each with two 8-bit channels and no power supply beyond the USB cable. The OWON offers 25 MHz, 100 MSa/s, five trigger types and an isolated USB link. The Hantek is the lower-cost option at 20 MHz and 48 MS/s, with an edge trigger, DC coupling only and Windows software.",
+    "The OWON VDS1022I is the better USB scope for anyone who will hunt glitches or small signals: it samples at 100 MSa/s against 48 MS/s, triggers on pulse width, slope and video as well as edges, reaches down to 5 mV/div and isolates its USB link. The Hantek 6022BE is the pick only when the lowest outlay matters most and an edge trigger on a Windows PC is all you need. Both are two-channel, 8-bit, screenless boxes powered by USB.",
   a: {
     pick: owon,
     imageAlt: "OWON VDS1022I two-channel USB PC oscilloscope with probes",
@@ -268,6 +269,32 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
+        <h2 className="text-2xl font-semibold mb-4">Two jobs worked through</h2>
+        <h3 className="text-lg font-semibold mb-2">A hobby servo that twitches now and then</h3>
+        <p className="text-muted leading-7 mb-4">
+          A standard servo expects a pulse every 20 ms (50 Hz) that is 1–2 ms wide. A twitch usually means the odd
+          pulse is the wrong width, perhaps once in a few hundred frames (illustrative). On the VDS1022I, set the pulse
+          trigger to a width just past the normal 2 ms limit (OWON doesn&apos;t list the exact width conditions, so check the
+          software) and the scope can wait for the bad pulse, then freeze it. On the 6022BE the only option is an edge trigger, so every frame looks the same until the
+          faulty one flashes past, and you rely on catching it by eye or saving long captures and scrolling through
+          them. <strong>VDS1022I.</strong> The technique is covered in{" "}
+          <Link href="/oscilloscopes/how-to-measure-pulse-width-with-an-oscilloscope" className={link}>
+            how to measure pulse width
+          </Link>
+          .
+        </p>
+        <h3 className="text-lg font-semibold mb-2">A 4 MHz SPI clock from a sensor board</h3>
+        <p className="text-muted leading-7 mb-4">
+          Take an SPI clock of 4 MHz (illustrative, a common setting for small displays and sensors). The VDS1022I at
+          100 MSa/s places 25 samples in each cycle; the 6022BE at 48 MS/s places 12. Both resolve the frequency and
+          duty cycle. The edges are another matter: a square wave&apos;s third harmonic is 12 MHz and its fifth is
+          20 MHz, so the 6022BE&apos;s 20 MHz front end and the OWON&apos;s 25 MHz both trim the edges into
+          something closer to a rounded trapezoid. Read the timing from either; judge ringing on neither.{" "}
+          <strong>Slight edge to the VDS1022I</strong>, on sample density and its 14 ns rise time.
+        </p>
+      </section>
+
+      <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
           head={["If you are…", "Pick", "Why"]}
@@ -326,19 +353,19 @@ const comparison: ProductComparisonContent = {
         "For most uses, yes. OWON lists 100 MSa/s against Hantek's 48 MS/s, 25 MHz against 20 MHz, pulse, slope, video and alternate triggers on top of edge, a 5 mV/div range and an isolated USB link. The Hantek's one clear advantage is its very low price.",
     },
     {
-      question: "Does the Hantek 6022BE work on a Mac?",
+      question: "Which of these USB scopes is smaller to carry?",
       answer:
-        "Hantek lists only Windows versions (10, 8, 7, Vista and XP) for the 6022BE software, so plan on a Windows PC. OWON's VDS product page offers PC software for the VDS1022I but doesn't name the operating systems it supports, so check the download page for your system before buying either.",
+        "The OWON. It measures 170 × 120 × 18 mm and weighs 0.26 kg, while the Hantek measures 205 × 120 × 35 mm and Hantek doesn't state its weight. By volume that is roughly 370 cm³ against 860 cm³, so the 6022BE takes a bit more than twice the space in a laptop bag. Both draw all their power from the USB cable.",
     },
     {
-      question: "Can the Hantek 6022BE measure ripple on a power supply?",
+      question: "Do these USB scopes support pass/fail testing?",
       answer:
-        "Not easily. Hantek lists DC coupling only, so a supply's DC level stays on screen along with the ripple, and the most sensitive setting is 20 mV/div. Small ripple on a 5 V or 12 V rail needs an external DC-blocking capacitor in series with the probe. The OWON reaches 5 mV/div, though OWON doesn't state its coupling options on the page we checked.",
+        "Both list it. Hantek includes pass/fail among the 6022BE's 23 measurement functions, run in its Windows software. OWON lists a 2+1 multi-function port on the VDS1022I that serves as a trigger and pass/fail connection, which is useful when a test result needs to reach other equipment. Neither maker publishes the port's signal levels in the data we verified.",
     },
     {
       question: "How much memory does the Hantek 6022BE have?",
       answer:
-        "Hantek's spec table doesn't clearly assign a memory figure to the 6022BE, so we don't quote one. The OWON VDS1022I's record length is stated: 5K points, which at 100 MSa/s fills in 50 microseconds. Slower timebases spread those points over a longer window at a lower effective sample rate.",
+        "We can't give a reliable figure: the memory row on Hantek's product page lists a buffer without tying it to the 6022BE column, so we leave it out. The OWON VDS1022I's record length is stated: 5K points, which at 100 MSa/s fills in 50 microseconds. Slower timebases spread those points over a longer window at a lower effective sample rate.",
     },
     {
       question: "Which USB scope is safer to use with a laptop?",
@@ -348,47 +375,14 @@ const comparison: ProductComparisonContent = {
   ],
   roundup: { label: "See all beginner oscilloscope picks", href: "/oscilloscopes/best-beginner-oscilloscopes" },
   related: [
-    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
-    { label: "What is oscilloscope bandwidth?", href: "/oscilloscopes/what-is-oscilloscope-bandwidth" },
-    { label: "What does GSa/s mean?", href: "/oscilloscopes/what-does-gsa-s-mean" },
-    { label: "All oscilloscope comparisons", href: "/oscilloscopes/comparisons" },
+    { label: "PicoScope 2204A vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2204a-vs-hantek-6022be" },
     { label: "PicoScope 2206B vs Hantek 6022BE", href: "/oscilloscopes/picoscope-2206b-vs-hantek-6022be" },
-    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
-    { label: "Hantek 6022BE vs Hantek DSO2D10", href: "/oscilloscopes/hantek-6022be-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek 6022BE", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-6022be" },
     { label: "Rigol DS1054Z vs OWON VDS1022I", href: "/oscilloscopes/rigol-ds1054z-vs-owon-vds1022i" },
-    { label: "PicoScope 2204A vs Digilent Analog Discovery 3", href: "/oscilloscopes/picoscope-2204a-vs-digilent-analog-discovery-3" },
-    { label: "OWON HDS2202S vs FNIRSI DSO152", href: "/oscilloscopes/owon-hds2202s-vs-fnirsi-dso152" },
-    { label: "Hantek DSO2C10 vs Hantek DSO2D10", href: "/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" },
-    { label: "Rigol DHO914 vs Rigol DHO804", href: "/oscilloscopes/rigol-dho914-vs-rigol-dho804" },
-    { label: "Rigol DHO914S vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho914s-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1104Z-S Plus vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1104z-s-plus-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs OWON SDS1102", href: "/oscilloscopes/rigol-ds1054z-vs-owon-sds1102" },
-    { label: "Rigol DS1054Z vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1104x-e" },
-    { label: "Rigol DS1054Z vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-ds1054z-vs-siglent-sds1202x-e" },
-    { label: "Rigol DS1054Z vs Hantek DSO2D10", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso2d10" },
-    { label: "Rigol DS1054Z vs Hantek DSO5102P", href: "/oscilloscopes/rigol-ds1054z-vs-hantek-dso5102p" },
-    { label: "Rigol DS1054Z vs FNIRSI DSO152", href: "/oscilloscopes/rigol-ds1054z-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho802-vs-rigol-ds1054z" },
-    { label: "Rigol DHO802 vs FNIRSI DSO152", href: "/oscilloscopes/rigol-dho802-vs-fnirsi-dso152" },
-    { label: "Rigol DHO802 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho802-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs Rigol DS1054Z", href: "/oscilloscopes/rigol-dho804-vs-rigol-ds1054z" },
-    { label: "Rigol DHO804 vs Siglent SDS1104X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1104x-e" },
-    { label: "Rigol DHO804 vs Siglent SDS1202X-E", href: "/oscilloscopes/rigol-dho804-vs-siglent-sds1202x-e" },
-    { label: "Rigol DHO804 vs Hantek DSO2D10", href: "/oscilloscopes/rigol-dho804-vs-hantek-dso2d10" },
-    { label: "Rigol DHO804 vs FNIRSI 1014D", href: "/oscilloscopes/rigol-dho804-vs-fnirsi-1014d" },
-    { label: "Hantek DSO5102P vs Rigol DHO804", href: "/oscilloscopes/hantek-dso5102p-vs-rigol-dho804" },
-    { label: "Rigol DS1102Z-E vs Siglent SDS1102CML+", href: "/oscilloscopes/rigol-ds1102z-e-vs-siglent-sds1102cml-plus" },
-    { label: "Siglent SDS1104X-E vs Siglent SDS1202X-E", href: "/oscilloscopes/siglent-sds1104x-e-vs-siglent-sds1202x-e" },
-    { label: "Siglent SDS1104X-E vs Rigol DHO802", href: "/oscilloscopes/siglent-sds1104x-e-vs-rigol-dho802" },
-    { label: "Siglent SDS1104X-E vs Hantek DSO5102P", href: "/oscilloscopes/siglent-sds1104x-e-vs-hantek-dso5102p" },
-    { label: "Siglent SDS1202X-E vs Hantek DSO2D10", href: "/oscilloscopes/siglent-sds1202x-e-vs-hantek-dso2d10" },
-    { label: "Hantek DSO2D10 vs Siglent SDS1104X-E", href: "/oscilloscopes/hantek-dso2d10-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO152 vs Hantek DSO2D10", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-dso2d10" },
-    { label: "FNIRSI DSO152 vs Siglent SDS1104X-E", href: "/oscilloscopes/fnirsi-dso152-vs-siglent-sds1104x-e" },
-    { label: "FNIRSI DSO-TC3 vs FNIRSI DSO152", href: "/oscilloscopes/fnirsi-dso-tc3-vs-fnirsi-dso152" },
-    { label: "FNIRSI 1014D vs FNIRSI DSO-TC3", href: "/oscilloscopes/fnirsi-1014d-vs-fnirsi-dso-tc3" },
-    { label: "Hantek 2D72 vs FNIRSI 2C53T", href: "/oscilloscopes/hantek-2d72-vs-fnirsi-2c53t" },
+    { label: "Hantek 1008B vs Hantek 6022BE", href: "/oscilloscopes/hantek-1008b-vs-hantek-6022be" },
+    { label: "FNIRSI DSO152 vs Hantek 6022BE", href: "/oscilloscopes/fnirsi-dso152-vs-hantek-6022be" },
+    { label: "How to connect an oscilloscope probe correctly", href: "/oscilloscopes/how-to-connect-an-oscilloscope-probe-correctly" },
+    { label: "How to measure pulse width", href: "/oscilloscopes/how-to-measure-pulse-width-with-an-oscilloscope" },
+    { label: "Oscilloscope buying guide", href: "/oscilloscopes/oscilloscope-buying-guide" },
   ],
 };
 

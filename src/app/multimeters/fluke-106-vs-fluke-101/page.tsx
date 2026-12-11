@@ -7,6 +7,8 @@
 //   (130 × 65 × 27 mm, 160 g, 1-year warranty, 1 m drop, frequency 10 Hz to 100 kHz, duty cycle 0.1% to 99.9%,
 //   diode and continuity with buzzer, two AAA)
 // Fixed 2026-10-26: the 101's duty-cycle range was given as 1–99%; Fluke's 101 page lists 0.1% to 99.9%.
+// Rewritten 2026-12-11 around RV and camper use. Load currents, run hours and generator readings are illustrative; the
+// 106 10 A range time limit is as stated on /multimeters/fluke-15b-plus-vs-fluke-106. Accuracy figures are spec arithmetic.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
 import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
@@ -19,7 +21,7 @@ const path = "/multimeters/fluke-106-vs-fluke-101";
 export const metadata = buildMetadata({
   title: "Fluke 106 vs Fluke 101",
   description:
-    "Fluke 106 vs Fluke 101: the 106 reads current up to 10A, the smaller 101 can't read current but adds frequency and diode test. Specs, diagrams, verdict.",
+    "Fluke 106 vs Fluke 101 for RVs and campers: 12 V load current to 10A for a battery budget, or generator frequency and diode tests in a 160 g Fluke.",
   image: picks.find((p) => p.name === "Fluke 106")!.image,
   path: "/multimeters/fluke-106-vs-fluke-101",
 });
@@ -81,25 +83,25 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 106 vs Fluke 101",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "The Fluke 106 vs Fluke 101 decision turns on one question: do you need to measure current? The 106 has 4A and 10A ranges; the 101 has only two input jacks and cannot read current at all. In return the 101 is smaller and lighter and adds frequency, duty cycle and a diode test that the 106 lacks. Both are CAT III 600V, 6,000-count meters that Fluke doesn't describe as True RMS.",
+    "For an RV, camper van or boat, the Fluke 106 is the more useful pocket meter, because it measures DC current to 10A and so can show what each 12 V load takes from the house battery. The Fluke 101 can't read current, but it reads frequency to check a generator or inverter at 60 Hz and has a diode test for isolator and solar diodes. Their voltage specs are identical, so battery checks don't decide it.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 106")!,
     imageAlt: "Fluke 106 digital multimeter, front view",
     chooseIf: [
-      "You need to measure a load's current up to 10A",
-      "You want a two-year warranty and a model Fluke sells in the US",
-      "You don't need diode or frequency readings",
+      "You boondock and want to measure each 12 V load to build a battery budget",
+      "You suspect a 12 V appliance, such as a water pump or vent fan, is drawing more than its label",
+      "You want a two-year warranty on a model Fluke sells in the US",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke 101")!,
-    imageAlt: "Fluke 101 basic digital multimeter, front view",
+    imageAlt: "Fluke 101 compact digital multimeter, front view",
     chooseIf: [
-      "You only check voltage, resistance and continuity, never current",
-      "You want frequency, duty cycle and a diode test in the smallest Fluke",
-      "Every gram counts: it weighs 160 g",
+      "You run a portable generator and want to check its output frequency under load",
+      "You have a diode-type battery isolator or solar blocking diodes to test",
+      "Your shore power and battery checks are voltage only, and you want the smallest Fluke: 160 g",
     ],
   },
   extraSpecs: [
@@ -117,208 +119,190 @@ const comparison: ProductComparisonContent = {
     { label: "US availability", a: "Sold on fluke.com US", b: "Not on fluke.com US; Amazon listing is an import" },
   ],
   differences: [
-    "Only the 106 measures current; the 101 has a COM jack and a single input for everything else.",
-    "The 101 adds frequency to 100 kHz, duty cycle and a diode test, none of which the 106 has.",
-    "The 101 is 40 g lighter and a little smaller in every dimension.",
-    "Fluke gives the 106 a two-year warranty and the 101 one year.",
-    "Fluke's own 101 documents disagree on maximum capacitance (100 µF vs 1,000 µF); the 106 is listed to 1,000 µF.",
-    "The 101 isn't sold on Fluke's US site, so US buyers get it through an import listing.",
+    "Current: the 106 reads DC and AC current on 4.000 A and 10.00 A ranges through a jack fused at 11 A; the 101 has two jacks and no current function.",
+    "Frequency: the 101 reads 10 Hz to 100 kHz and duty cycle; the 106 has neither.",
+    "Diode test: the 101 has one; Fluke lists diode test as a 107 feature in the 106/107 family.",
+    "Identical: both are 6,000-count meters with 6.000 / 60.00 / 600.0 V ranges and ±(0.5% + 3) DC volts, so a house battery reads the same on either.",
+    "Size: 142 × 69 × 28 mm and 200 g for the 106, 130 × 65 × 27 mm and 160 g for the 101; both run on two AAA cells.",
+    "Support: the 106 carries two years and is sold by Fluke US; the 101 carries one year and reaches the US as an import.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Why the 101 can&apos;t read current</h2>
+        <h2 className="text-2xl font-semibold mb-4">What a 12 V camper asks of a meter</h2>
         <p className="text-muted leading-7 mb-4">
-          Measuring current means routing it through the meter, which needs a dedicated, fused current jack.
-          The 106 has a 10A jack beside COM; the 101 has none, so no setting on its dial can read amps.
+          An RV electrical system has three parts worth measuring: the 12 V house battery and its loads, the 120 V
+          side fed by shore power or a generator, and the charging gear in between. The two pocket Flukes split that
+          list neatly, and the difference starts with their input jacks.
         </p>
-        <Figure caption={<>Input jacks on each meter. The 106&apos;s extra jack (highlighted) is what makes current readings possible.</>}>
+        <Figure caption={<>The 106 adds a third, 10 A jack; the 101 has only COM and the volts-ohms input.</>}>
           <JackDiagram />
         </Figure>
+        <DataTable
+          head={["RV check", "Fluke 106", "Fluke 101"]}
+          rows={[
+            ["House battery resting voltage", "60.00 V range, 0.01 V", "Identical"],
+            ["Current of a 12 V pump, fan or fridge", "4.000 A or 10.00 A range", "Not possible"],
+            ["Shore-power voltage at a receptacle", "Yes, CAT III 600V", "Yes, CAT III 600V"],
+            ["Generator or inverter frequency", "Not possible", "10 Hz to 100 kHz"],
+            ["Battery isolator or solar diode", "No diode test", "Diode test"],
+            ["Fuse or wire continuity", "Yes", "Yes"],
+          ]}
+        />
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Building a battery budget with the 106</h2>
+        <p className="text-muted leading-7 mb-4">
+          Off-grid camping comes down to amp-hours: each load&apos;s current multiplied by the hours it runs, summed and
+          compared with what the battery can usefully give. Label ratings are a starting point; measuring each load
+          tells you what it really takes. With the 106 you open the load&apos;s positive feed, typically at its fuse, and
+          put the meter in series through the 10 A jack.
+        </p>
+        <Figure caption={<>Reading a load&apos;s current: the 106 sits in series, and the full current flows through its fused jack.</>}>
+          <SeriesCurrentDiagram />
+        </Figure>
         <p className="text-muted leading-7 mt-4">
-          A separate jack isn&apos;t a design quirk. In current mode the meter is deliberately close to a short
-          circuit: a low-value shunt that drops only a small voltage while the full load current flows through it.
-          Fluke protects that path on the 106 with an 11 A, 1000 V fast fuse. Sharing one jack between that shunt
-          and the high-impedance voltage input would leave a dangerous short a single dial click away, so a two-jack
-          meter like the 101 simply omits current.
+          The figures below are an illustrative example of the arithmetic, not measured loads. A compressor fridge
+          that draws 3.20 A while running and runs a third of the time uses 3.20 × 8 = 25.6 Ah a day.
         </p>
-        <div className="mt-4">
-          <Figure caption={<>Current measurement on the 106: break the circuit and let the load current pass through the meter.</>}>
-            <SeriesCurrentDiagram />
-          </Figure>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 106 vs 101 spec by spec</h2>
-        <p className="text-muted leading-7 mb-4">
-          Where both meters measure the same thing, Fluke&apos;s figures barely differ: 600 V on a 6,000-count
-          display, 0.5% basic DC accuracy and resistance to 40 MΩ. The decision comes from the functions each one
-          leaves out and from the practical details of size, warranty and where you can buy it.
-        </p>
-        <DataTable
-          head={["Spec", "Fluke 106", "Fluke 101"]}
-          rows={[
-            ["Volts", "6.000 to 600.0 V AC/DC", "6.000 to 600.0 V AC/DC"],
-            ["AC millivolts", "600.0 mV, ±(3.0% + 3)", "600.0 mV, 3.0% + 3"],
-            ["Current", "4.000 A and 10.00 A, AC and DC", "None"],
-            ["Resistance", "400.0 Ω to 40.00 MΩ", "400.0 Ω to 40.00 MΩ"],
-            ["Capacitance", "50.00 nF to 1,000 µF", "50.00 nF up; top range 100 µF or 1,000 µF"],
-            ["Frequency", "No", "10 Hz to 100 kHz"],
-            ["Duty cycle", "No", "0.1% to 99.9%"],
-            ["Diode test", "No", "Yes, with buzzer"],
-            ["Continuity", "Beeps below 70 Ω", "Yes, with buzzer"],
-            ["Drop rating", "Not stated", "1 m"],
-            ["Battery life", "200 h minimum", "Not stated"],
-          ]}
-        />
-        <div className="mt-6 grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Weight from Fluke&apos;s specifications. The 101 is 20% lighter.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 106", value: 200, display: "200 g" },
-                { label: "Fluke 101", value: 160, display: "160 g", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Warranty length in years: the 106 per its Fluke datasheet, the 101 per Fluke&apos;s 101 page.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 106", value: 2, display: "2 years", highlight: true },
-                { label: "Fluke 101", value: 1, display: "1 year" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Case length in millimeters. Width and depth differ by only 4 mm and 1 mm.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 106", value: 142, display: "142 mm" },
-                { label: "Fluke 101", value: 130, display: "130 mm", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Case thickness in millimeters: almost identical, so both slip into a shirt pocket.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 106", value: 28, display: "28 mm" },
-                { label: "Fluke 101", value: 27, display: "27 mm", highlight: true },
-              ]}
-            />
-          </Figure>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Real jobs, and which meter handles them</h2>
-        <p className="text-muted leading-7 mb-4">
-          The 106 suits people whose questions are about loads: is the space heater drawing what its label says, is a
-          motor pulling more than normal, or is a battery charger actually delivering current? With 4.000 A at 1 mA
-          resolution and a 10.00 A range, it answers those directly, which the 101 cannot do at any price.
-        </p>
-        <p className="text-muted leading-7 mb-4">
-          The 101 suits people whose questions are about signals and parts: is this LED or rectifier good, what
-          frequency is this sensor putting out, what duty cycle is this fan controller commanding? Its diode test and
-          100 kHz frequency range cover those, and the 1 m drop rating helps a meter that lives loose in a bag.
-        </p>
-        <DataTable
-          head={["Task", "Fluke 106", "Fluke 101"]}
-          rows={[
-            ["Outlet or battery voltage", "Yes", "Yes"],
-            ["Appliance current draw", "Yes, to 10 A", "No"],
-            ["Continuity of a cable or fuse", "Yes", "Yes"],
-            ["PWM or fan signal frequency", "No", "Yes"],
-            ["Diode or LED check", "No", "Yes"],
-            ["Charger output current", "Yes, in series", "No"],
-          ]}
-        />
-        <div className="mt-4">
-          <KeyIdea title="Need current without a current jack?">
-            A clamp meter reads AC current around a single conductor without breaking the circuit, which pairs well
-            with a 101. See{" "}
-            <Link href="/multimeters/how-to-measure-ac-current-with-a-clamp-meter" className={link}>
-              how to measure AC current with a clamp meter
-            </Link>{" "}
-            and{" "}
-            <Link href="/multimeters/can-you-measure-current-without-breaking-the-circuit-with-a-multimeter" className={link}>
-              whether a multimeter can measure current without breaking the circuit
-            </Link>
-            .
-          </KeyIdea>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 106 or 101: which should you buy?</h2>
-        <DataTable
-          head={["You are…", "Better fit", "Why"]}
-          rows={[
-            ["Homeowner checking appliances", "Fluke 106", "Reads running current; US warranty support"],
-            ["Car owner with a glovebox meter", "Fluke 101", "Diode test for alternator diodes, duty cycle for injectors, 160 g"],
-            ["Electronics hobbyist", "Fluke 101", "Frequency, duty cycle and diode test matter more than amps"],
-            ["Solar or battery tinkerer", "Fluke 106", "DC current to 10 A for charge and load checks"],
-            ["Electrician wanting a backup", "Fluke 106", "Current plus 2-year warranty; neither is True RMS"],
-            ["Buyer who wants every function", "Neither", "The Fluke 107 has current and the 101's signal functions"],
-          ]}
-        />
+        <Figure
+          caption={
+            <>
+              Illustrative daily amp-hours by load: measured current × hours of use. Example values for the arithmetic,
+              not readings from any specific RV.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "Fridge, 3.20 A × 8 h", value: 25.6, display: "25.6 Ah", highlight: true },
+              { label: "Vent fan, 1.50 A × 6 h", value: 9, display: "9.0 Ah" },
+              { label: "LED lights, 0.80 A × 5 h", value: 4, display: "4.0 Ah" },
+              { label: "Water pump, 4.00 A × 0.5 h", value: 2, display: "2.0 Ah" },
+            ]}
+          />
+        </Figure>
         <p className="text-muted leading-7 mt-4">
-          That last row is worth a look: the Fluke 107 keeps the 106&apos;s body and current ranges and adds diode,
-          frequency and duty cycle. Compare it in{" "}
-          <Link href="/multimeters/fluke-106-vs-fluke-107" className={link}>
-            Fluke 106 vs Fluke 107
+          That example totals 40.6 Ah a day. On the 4.000 A range, the fridge&apos;s 3.20 A reading carries ±(1.5% + 3
+          counts): 0.048 A plus 0.003 A, about ±0.05 A, which is far finer than the budget needs. Fluke rates the 10 A
+          range for limited periods, so use the 4.000 A range wherever the load allows. The 101 can&apos;t take part in this
+          job at all; with it you are left with label ratings.
+        </p>
+        <p className="text-muted leading-7">
+          Small standby loads are a different matter. A propane detector or stereo memory might draw tens of
+          milliamps, where the 106&apos;s 1 mA steps and 3 mA three-count error make readings rough. For that, see our{" "}
+          <Link href="/multimeters/best-multimeter-for-rv" className={link}>
+            best multimeter for RV owners
+          </Link>{" "}
+          guide.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Generators, inverters and diodes: the 101&apos;s turn</h2>
+        <p className="text-muted leading-7 mb-4">
+          Many RV appliances and chargers expect power close to 60 Hz. On a conventional portable generator the engine
+          speed sets the frequency, so a tired governor or a heavy load can pull it off target. The 101 on a generator
+          receptacle shows the frequency directly; an illustrative reading of 57.8 Hz under air-conditioner load would
+          point to the engine rather than the wiring. The 106 can show the voltage but not the frequency.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          The 101&apos;s diode test helps with charging hardware. Older battery isolators that use diodes, and blocking
+          diodes on some solar panels, can fail open or shorted. With the circuit disconnected, a good silicon diode
+          shows a forward drop one way and OL the other. See{" "}
+          <Link href="/multimeters/how-to-test-a-diode-with-a-multimeter" className={link}>
+            how to test a diode
           </Link>{" "}
           and{" "}
-          <Link href="/multimeters/fluke-107-vs-fluke-101" className={link}>
-            Fluke 107 vs Fluke 101
+          <Link href="/multimeters/how-to-test-a-solar-charge-controller-with-a-multimeter" className={link}>
+            how to test a solar charge controller
+          </Link>{" "}
+          for the wider checks.
+        </p>
+        <KeyIdea title="Modified sine inverters fool both meters">
+          Neither meter is described by Fluke as True RMS. On utility power or a clean inverter-generator output that
+          is fine. On a modified sine inverter, whose output is a stepped wave rather than a sine, an average-responding
+          meter can read well away from the true RMS value. Treat AC voltage readings on that kind of inverter as
+          approximate on either meter; the 101&apos;s frequency reading is still useful.
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 106 vs 101 on the road: which should you buy?</h2>
+        <DataTable
+          head={["Your travel style", "Better fit", "Deciding spec"]}
+          rows={[
+            ["Boondocking on batteries and solar", "106", "Measures each 12 V load to 10A"],
+            ["Campgrounds with shore power, occasional generator", "101", "Frequency check at the generator"],
+            ["Older rig with a diode isolator", "101", "Diode test"],
+            ["Full-timer who wants support from Fluke US", "106", "Two-year warranty, sold on fluke.com US"],
+            ["Weekend camper checking batteries and fuses", "Either", "Identical voltage specs and continuity"],
+            ["Lightest possible kit", "101", "160 g against 200 g"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If you want current and frequency in the same pocket body, the Fluke 107 combines the two; see{" "}
+          <Link href="/multimeters/fluke-106-vs-fluke-107" className={link}>
+            Fluke 106 vs 107
           </Link>
-          .
+          . The{" "}
+          <Link href="/multimeters/fluke-106-review" className={link}>
+            Fluke 106 review
+          </Link>{" "}
+          and{" "}
+          <Link href="/multimeters/fluke-101-review" className={link}>
+            Fluke 101 review
+          </Link>{" "}
+          cover each meter in detail.
         </p>
       </section>
 
-      <Callout title="Safety: never leave leads in the current jack">
-        After measuring current on the 106, move the red lead back to the V Ω jack before you measure voltage. A lead
-        left in the 10A jack and placed across a supply puts a near short across it; the fuse should open, but the
-        arc can still hurt you. Both meters are CAT III 600V, so keep them off the service drop and meter base, and
-        call a licensed electrician if a reading at the panel makes no sense.
+      <Callout title="Safety: RV batteries and shore power">
+        A house battery bank can deliver very high current into a short, so never connect the 106&apos;s 10 A jack across
+        the battery terminals, and move the lead back to V/Ω before reading voltage. Shore-power pedestals can be
+        miswired; if you find voltage on the RV&apos;s chassis or an unexpected reading at the pedestal, disconnect and
+        report it to the campground rather than investigating inside the pedestal.
       </Callout>
     </>
   ),
   bottomLine:
-    "Pick the Fluke 106 if you will ever measure current: it's the only one of the two that can, and it carries a longer warranty and US availability. Pick the Fluke 101 only as an ultra-light voltage, continuity and signal checker, where its frequency and diode functions matter more than amps.",
+    "For most RV and van owners the 106 is the better pocket meter: measuring 12 V loads is the job that saves batteries, and it comes with a two-year warranty from Fluke US. Choose the 101 if you mainly need to check generator frequency or test isolator and solar diodes, and you are happy with a one-year import.",
   faqs: [
     {
-      question: "Can the Fluke 101 measure current?",
+      question: "Can the Fluke 106 measure my RV's 12 V fridge current?",
       answer:
-        "No. The 101 has only two input jacks, COM and one input for voltage, resistance and its other functions, and Fluke's documents list no current function. Measuring current in series needs a separate fused jack and shunt, which the 106 has. A 101 owner who needs AC current would pair it with a clamp meter.",
+        "Yes. Put it in series with the fridge's positive feed through the 10 A jack and use the 4.000 A range if the draw fits, which gives 1 mA steps. A 3.20 A reading carries about ±0.05 A by Fluke's ±(1.5% + 3) spec. Keep the 10.00 A range for short readings, since Fluke limits how long it can run.",
     },
     {
-      question: "Which is smaller, the Fluke 101 or 106?",
+      question: "Which meter tells me if my RV generator is running at 60 Hz?",
       answer:
-        "The 101, at 130 × 65 × 27 mm and 160 g, against the 106's 142 × 69 × 28 mm and 200 g. The difference is mostly length; both fit a jacket pocket. The 101 also carries a 1 m drop rating on Fluke's spec page, while Fluke's 106 page doesn't list one.",
+        "The Fluke 101. It reads frequency from 10 Hz to 100 kHz, so on a generator receptacle it shows the output frequency directly, ideally while the generator carries a typical load. The 106 has no frequency function, so it can confirm voltage but not frequency. Check your generator maker's specification for the acceptable range.",
     },
     {
-      question: "Does the Fluke 106 measure frequency?",
+      question: "Are the Fluke 106 and 101 accurate on a modified sine wave inverter?",
       answer:
-        "No. Fluke's 106/107 manual lists frequency and duty cycle as 107-only functions, along with the diode test. The 101 measures frequency from 10 Hz to 100 kHz and duty cycle, so for signal checks it is the more capable of these two, despite having no current function.",
+        "Not reliably for AC voltage. Fluke doesn't describe either meter as True RMS, and average-responding meters assume a sine wave. A modified sine inverter's stepped output breaks that assumption, so treat AC voltage readings on it as approximate. DC readings on the battery side are unaffected and match on both meters.",
     },
     {
-      question: "What warranty do the Fluke 101 and 106 have?",
+      question: "Is the Fluke 106 sensitive enough for house-battery standby drain?",
       answer:
-        "Fluke's 106 datasheet gives two years, while Fluke's 101 page gives one year. Because the 101 isn't sold through Fluke's US site, warranty service for a US buyer may also be less straightforward than for the 106, so check the importer's terms on the Amazon listing before you buy.",
+        "Only for larger drains. The 106 starts at 4.000 A, where each count is 1 mA and the spec adds 3 mA on top of 1.5%, so a 20 mA standby draw reads as 0.020 A with about ±3.3 mA. That shows the drain exists but not small changes. A meter with milliamp ranges, such as the Fluke 15B+, is better for that check.",
     },
     {
-      question: "Is the Fluke 101 sold in the US?",
+      question: "Which pocket Fluke suits a full-time RVer better for warranty and support?",
       answer:
-        "Fluke's US site doesn't offer it; it's listed on Fluke's Indian and Malaysian sites. US Amazon listings come from third-party importers. If you want a palm-sized Fluke that Fluke sells and supports in the US, the 106 and 107 are the models to look at.",
+        "The 106. Fluke gives it a two-year warranty and sells it on its US site. The 101 carries one year and reaches the US through a third-party importer on Amazon, so check the seller's return and warranty terms before buying, particularly if you travel and can't easily return a meter.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },
   related: [
+    { label: "Fluke 106 review", href: "/multimeters/fluke-106-review" },
+    { label: "Fluke 101 review", href: "/multimeters/fluke-101-review" },
     { label: "Fluke 106 vs Fluke 107", href: "/multimeters/fluke-106-vs-fluke-107" },
     { label: "Fluke 107 vs Fluke 101", href: "/multimeters/fluke-107-vs-fluke-101" },
-    { label: "Fluke 117 vs Fluke 101", href: "/multimeters/fluke-117-vs-fluke-101" },
-    { label: "Fluke 106 vs Fluke T5-600", href: "/multimeters/fluke-106-vs-fluke-t5-600" },
+    { label: "Best multimeter for RV owners", href: "/multimeters/best-multimeter-for-rv" },
     { label: "Fluke 101 vs Fluke T5-600", href: "/multimeters/fluke-101-vs-fluke-t5-600" },
-    { label: "Clamp meter buying guide", href: "/multimeters/clamp-meter-buying-guide" },
   ],
 };
 

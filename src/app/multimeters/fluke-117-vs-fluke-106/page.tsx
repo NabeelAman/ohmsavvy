@@ -79,31 +79,34 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 117 vs Fluke 106",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Fluke 117 vs Fluke 106 pits Fluke's electrician's meter against its entry-level pocket model. Both are CAT III 600V with 6,000-count displays and similar 10A current ranges, but the 117 adds True RMS, VoltAlert non-contact detection, AutoVolt and a low-impedance mode, while the 106 trades all of that for a 200 g body. Electricians and anyone working on household wiring should buy the 117; the 106 suits a cheap second meter for batteries, fuses and continuity.",
+    "Make the Fluke 117 your main meter if you open electrical boxes; keep a Fluke 106 as the 200 g backup that lives in a glovebox or kitchen drawer. On easy signals they are close: the same 6,000-count display, CAT III 600V and DC accuracy within one count. What the 106 leaves out is everything that helps you prove a conductor is dead, plus True RMS, diode test and frequency.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 117")!,
     reviewHref: "/multimeters/fluke-117-review",
     imageAlt: "Fluke 117 True RMS electrician's multimeter, front view",
     chooseIf: [
-      "You work on building wiring and want NCV and LoZ to rule out live and ghost voltages",
-      "You measure on drives, LED drivers or other electronic loads where True RMS matters",
-      "You want frequency, a bar graph and Min/Max/Average",
+      "You replace switches, receptacles or fixtures and want VoltAlert before the leads touch anything",
+      "You work in older buildings where a LoZ input separates induced voltage from a real feed",
+      "You test diodes, start capacitors above 1,000 µF or signal frequency",
+      "You want a 33-segment bar graph and Min/Max/Average for readings that move",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke 106")!,
-    imageAlt: "Fluke 106 palm-sized digital multimeter, front view",
+    imageAlt: "Fluke 106 pocket multimeter, front view",
     chooseIf: [
-      "You want a light, inexpensive Fluke for a drawer, van or glovebox",
-      "Your checks are batteries, outlets, fuses and continuity",
-      "You don't need True RMS or electrician-specific safety features",
+      "You want a 200 g, 28 mm-thick Fluke that fits a glovebox or shirt pocket",
+      "Your checks are car batteries, AA and 9V cells, fuses and continuity",
+      "You already own a full-size meter and want a cheap spare that reads the same 6,000 counts",
+      "You want resistance accuracy of ±(0.5% + 2) on the middle ranges, tighter than the 117 on paper",
     ],
   },
   extraSpecs: [
     { label: "True RMS", a: "Yes", b: "No" },
-    { label: "VoltAlert NCV / AutoVolt / LoZ", a: "Yes / Yes / Yes", b: "No / No / No" },
+    { label: "Non-contact voltage (VoltAlert)", a: "Yes", b: "No" },
+    { label: "Low-impedance AutoVolt input", a: "Yes, about 3 kΩ", b: "No" },
     { label: "Display", a: "6,000 counts + 33-segment bar graph", b: "6,000 counts" },
     { label: "DC volts accuracy", a: "±(0.5% + 2)", b: "±(0.5% + 3)" },
     { label: "Current ranges", a: "6A and 10A AC/DC", b: "4A and 10A AC/DC" },
@@ -116,11 +119,12 @@ const comparison: ProductComparisonContent = {
     { label: "Warranty", a: "3 years", b: "Not stated on Fluke's current US page" },
   ],
   differences: [
-    "The 117 is True RMS; Fluke positions the 106 for work where True RMS accuracy isn't needed.",
-    "Only the 117 has VoltAlert non-contact voltage detection, AutoVolt AC/DC selection and a low-impedance mode for ghost voltages.",
-    "The 117 reads frequency to 50 kHz, tests diodes and reaches 9,999 µF; the 106 has no frequency or diode test and stops at 1,000 µF.",
-    "Neither has milliamp or microamp ranges: the 117 has 6A and 10A, the 106 4A and 10A.",
-    "The 106 weighs 200 g against the 117's 550 g, and is 28 mm thick rather than 46 mm.",
+    "Size: 200 g and 28 mm thick for the 106, against 550 g and 46 mm for the 117, nearly three times the weight.",
+    "Proving dead: VoltAlert, AutoVolt and a roughly 3 kΩ LoZ input are on the 117 only.",
+    "AC readings: the 117 computes True RMS, the 106 averages, and Fluke positions the 106 for work where True RMS isn't needed.",
+    "Functions: the 117 adds diode test, frequency to 50 kHz and capacitance to 9,999 µF; the 106 stops at 1,000 µF.",
+    "Shared limits: both use a 6,000-count display, are CAT III 600V and have no mA or µA input (6 A/10 A on the 117, 4 A/10 A on the 106).",
+    "Display speed: 4 readings a second plus a 32-per-second bar graph on the 117, against 3 a second on the 106.",
   ],
   sections: (
     <>
@@ -138,8 +142,8 @@ const comparison: ProductComparisonContent = {
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          The owner has bought and used the 117, which is why it carries our Hands-on Tested badge. The 106 hasn&apos;t
-          been tested by OhmSavvy, so its column is drawn from Fluke&apos;s product page and users manual only.
+          The 117 column describes a meter the owner has bought and used, hence its Hands-on Tested badge. OhmSavvy
+          has not tested the 106, so its column comes from Fluke&apos;s product page and users manual only.
         </p>
         <div className="mt-4">
           <KeyIdea title="Why LoZ matters on building wiring">
@@ -162,8 +166,8 @@ const comparison: ProductComparisonContent = {
             ["DC volts", "600.0 mV to 600.0 V, ±(0.5% + 2)", "6.000 to 600.0 V, ±(0.5% + 3)"],
             ["AC volts", "±(1.0% + 3), 45–500 Hz, True RMS", "±(1.0% + 3), 40–500 Hz, average-responding"],
             ["AC/DC current", "6.000 A and 10.00 A, ±(1.5% + 3)", "4.000 A and 10.00 A, ±(1.5% + 3)"],
-            ["Resistance", "600.0 Ω to 40.00 MΩ, ±(0.9% + 1)", "400.0 Ω to 40.00 MΩ, ±(0.5% + 2) mid ranges"],
-            ["Capacitance", "1 nF to 9,999 µF, ±(1.9% + 2)", "50.00 nF to 1,000 µF, ±(2% + 5) to ±(5% + 5)"],
+            ["Resistance", "Up to 40.00 MΩ; ±(0.9% + 1)", "Up to 40.00 MΩ; ±(0.5% + 2) from 4 kΩ to 4 MΩ"],
+            ["Capacitance", "1 nF to 9,999 µF; ±(1.9% + 2)", "50.00 nF to 1,000 µF"],
             ["Continuity", "Beeps below 20 Ω", "Yes"],
             ["Display updates", "4 per second, bar graph 32 per second", "3 per second"],
             ["Battery", "One 9V, 400 h typical", "2 × AAA, 200 h minimum"],
@@ -171,20 +175,12 @@ const comparison: ProductComparisonContent = {
           ]}
         />
         <div className="mt-6 grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Maximum capacitance, log scale: the 117 reaches about ten times higher.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 117", value: 9999, display: "9,999 µF", highlight: true },
-                { label: "Fluke 106", value: 1000, display: "1,000 µF" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Weight in grams: the 106 is well under half the 117&apos;s weight.</>}>
+          <Figure caption={<>Display updates per second, per Fluke: the 117&apos;s bar graph refreshes eight times faster than its digits.</>}>
             <BarChart
               items={[
-                { label: "Fluke 117", value: 550, display: "550 g" },
-                { label: "Fluke 106", value: 200, display: "200 g", highlight: true },
+                { label: "117 bar graph", value: 32, display: "32 / s", highlight: true },
+                { label: "117 digits", value: 4, display: "4 / s" },
+                { label: "106 digits", value: 3, display: "3 / s" },
               ]}
             />
           </Figure>
@@ -206,9 +202,9 @@ const comparison: ProductComparisonContent = {
           </Figure>
         </div>
         <p className="text-muted leading-7 mt-4">
-          On a clean 120 V receptacle the two agree closely: on the 600.0 V range, both tolerances work out to 1.0% × 120
-          + 3 × 0.1 = ±1.5 V. The 106 is even slightly tighter on resistance. The 117&apos;s advantages are not about raw
-          accuracy on easy signals; they are about getting the right answer on difficult ones.
+          At a clean 120 V outlet the two land within the same band: 1.0% × 120 + 3 × 0.1 gives ±1.5 V on either
+          meter&apos;s 600.0 V range. Where the 117 pulls ahead is speed: its bar graph tracks a drifting reading 32
+          times a second, which helps when you watch a voltage sag or hunt an intermittent connection.
         </p>
       </section>
 
@@ -226,20 +222,39 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">When True RMS changes the reading</h2>
+        <h2 className="text-2xl font-semibold mb-4">Four jobs, and where the pocket meter stops</h2>
+        <h3 className="text-lg font-semibold mb-2">A car that won&apos;t crank on a cold morning</h3>
         <p className="text-muted leading-7 mb-4">
-          The 106 rectifies AC, averages it and scales the result for a sine wave. That is exact for a clean sine and
-          drifts for anything else. On a triangle wave with a 10 V peak, for example, the true RMS is 10 ÷ √3 ≈ 5.77 V,
-          while an average-responding meter shows 5.0 × 1.11 ≈ 5.55 V, about 4% low. Narrow, peaky waveforms, like the
-          current drawn by LED drivers and switch-mode supplies, push the error much further.
+          Both meters read battery voltage on their 60.00 V DC range in 0.01 V steps. At an illustrative 12.40 V, the
+          106&apos;s ±(0.5% + 3) works out to ±0.09 V and the 117&apos;s ±(0.5% + 2) to ±0.08 V, a difference no one
+          will notice when deciding whether a battery needs charging. This is the 106&apos;s home turf, and it rides in
+          the glovebox where a 550 g meter wouldn&apos;t.
         </p>
-        <p className="text-muted leading-7">
-          On household receptacles, heater circuits and incandescent lighting the waveform is close to a sine, and the 106
-          is fine. On variable-speed drives, dimmers and electronic ballasts, trust the 117. Our{" "}
-          <Link href="/multimeters/fluke-117-vs-fluke-107" className={link}>
-            Fluke 117 vs Fluke 107
+        <h3 className="text-lg font-semibold mb-2">A dryer that runs but won&apos;t heat</h3>
+        <p className="text-muted leading-7 mb-4">
+          Unplug it and check the thermal fuse and element for continuity, then measure the element&apos;s resistance.
+          Both meters handle this; the 117&apos;s beeper triggers below 20 Ω, and the 106 has a beeper too, though
+          Fluke&apos;s page doesn&apos;t give its threshold.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">Swapping a ceiling fixture in an older house</h3>
+        <p className="text-muted leading-7 mb-4">
+          Here the gap shows. With the 117, VoltAlert gives a no-contact check, then AutoVolt on the conductors
+          tells induced voltage from a real feed. The 106 shows a high-impedance reading only, so a dead conductor
+          beside a live one can look live, and it can&apos;t warn you before contact. A 106 owner should carry a
+          separate non-contact tester for this job. The voltage-divider math is on our{" "}
+          <Link href="/multimeters/fluke-117-vs-klein-mm400" className={link}>
+            Fluke 117 vs Klein MM400
           </Link>{" "}
-          comparison draws the sine and square-wave case.
+          page.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">A furnace blower on a variable-speed motor</h3>
+        <p className="text-muted leading-7 mb-4">
+          Electronically commutated motors draw distorted current, so the 106&apos;s averaging input can misread it
+          while the 117&apos;s True RMS input reads it correctly. The arithmetic of that error is worked through on{" "}
+          <Link href="/multimeters/fluke-115-vs-klein-mm400" className={link}>
+            Fluke 115 vs Klein MM400
+          </Link>
+          , and the 117 behaves like the 115 there. On a plain resistive heater circuit, the 106 is fine.
         </p>
       </section>
 
@@ -279,32 +294,32 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "If you do electrical work in buildings, the Fluke 117 is worth the step up: True RMS, NCV, AutoVolt and LoZ are safety and accuracy features the 106 simply doesn't have. The 106 is a sensible cheap second meter for batteries, outlets and continuity, not a replacement for the 117.",
+    "Buy the Fluke 117 if you work on building wiring: VoltAlert, LoZ and True RMS are what a pocket meter gives up, and they matter most when you need to know a circuit is dead. The Fluke 106 makes a good spare for batteries, fuses and appliance continuity, at 200 g and 28 mm thick.",
   faqs: [
     {
-      question: "Is the Fluke 106 True RMS?",
+      question: "Is the Fluke 106 a good backup for someone who owns a 117?",
       answer:
-        "No. Fluke's US page positions the 106 for everyday work where True RMS accuracy isn't needed, and it reads AC by averaging. That's accurate on clean sine waves such as a healthy receptacle, but readings drift on drives, dimmers and LED drivers. The 117 is True RMS on both AC volts and AC amps.",
+        "Yes, for the jobs a backup usually does. It shares the 117's 6,000-count display, CAT III 600V rating and nearly identical DC volts accuracy, at 200 g instead of 550 g. Keep it in the car or a drawer for batteries, fuses and continuity. Don't let it stand in for the 117 on live building wiring, where it has no VoltAlert or LoZ.",
     },
     {
-      question: "Does the Fluke 106 have non-contact voltage detection?",
+      question: "Can the Fluke 106 test a start capacitor?",
       answer:
-        "No. VoltAlert non-contact detection, AutoVolt and the low-impedance mode are 117 features, and none is listed for the 106. If you buy the 106 for household wiring, pair it with a separate non-contact voltage tester, and remember that a high-impedance meter can show ghost voltage on disconnected wires.",
+        "Only if the capacitor is 1,000 µF or smaller, the top of the 106's capacitance range. Many motor start capacitors fall inside that, but some larger ones and power-supply electrolytics don't. The 117 reads up to 9,999 µF at ±(1.9% + 2). On either meter, discharge the capacitor safely before connecting the leads.",
     },
     {
       question: "Can either meter measure milliamps?",
       answer:
-        "Only coarsely. The 117 has 6A and 10A ranges with 1 mA best resolution, and the 106 has 4A and 10A ranges, also with 1 mA steps. Neither has a dedicated mA or µA input, so small currents like standby draw or flame-sensor signals need a meter such as the Fluke 17B+ or 87V.",
+        "Only coarsely. The 117 has 6 A and 10 A ranges and the 106 offers 4 A and 10 A, both with 1 mA steps at best. Neither has a dedicated mA or µA input, so standby draw or flame-sensor signals need a meter such as the Fluke 17B+ or 87V.",
     },
     {
-      question: "Which battery lasts longer, the Fluke 117 or 106?",
+      question: "Which is easier to read on a changing signal, the 117 or the 106?",
       answer:
-        "Fluke quotes about 400 hours typical for the 117's single 9V cell without backlight, and a 200-hour minimum for the 106's two AAA cells. The figures are measured on different bases, typical against minimum, so treat them as a rough guide rather than a direct comparison.",
+        "The 117. Its digits update 4 times a second and its 33-segment bar graph 32 times a second, so a flickering connection or a sagging supply shows as movement you can follow. The 106 updates 3 times a second with no bar graph. For steady readings like a battery or an outlet, the difference doesn't matter.",
     },
     {
-      question: "Which is better for a homeowner?",
+      question: "Should a homeowner swapping light fixtures buy the 117 or the 106?",
       answer:
-        "For occasional battery, outlet and fuse checks, the 106 is enough and costs less. If you plan to replace switches, receptacles or light fixtures yourself, the 117's VoltAlert and LoZ make it the safer choice, because they help you confirm a circuit is really dead before you touch it.",
+        "The 117, or the 106 plus a separate non-contact voltage tester. Fixture work means confirming a circuit is dead in a box that may hold other live cables, and the 117's VoltAlert and LoZ input are built for that. For a few battery and fuse checks a year, the 106 on its own will do.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },

@@ -9,9 +9,11 @@
 // continuity beeper on below 25 ohm, off above 400 ohm; averaging AC response; low input impedance (Fluke Q&A);
 // CAT III 600 V; 2 x AA, 400 h alkaline; 30.5 x 51 x 203 mm; 300 g; 3 m drop; jaw opening 12.9 mm, max 1/0 THHN;
 // 2-year warranty.
+// Rewritten 2026-12-11 around home-workshop use. Machine currents, charger and cord values are illustrative; cord resistance
+// uses standard copper wire-table values (about 4.0 / 2.5 / 1.6 Ω per 1,000 ft for 16 / 14 / 12 AWG). Accuracy figures are spec arithmetic.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, FlowDiagram, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -21,7 +23,7 @@ const path = "/multimeters/fluke-106-vs-fluke-t5-600";
 export const metadata = buildMetadata({
   title: "Fluke 106 vs Fluke T5-600",
   description:
-    "Fluke 106 vs Fluke T5-600: both read current, one through test leads to 10A, the other through an open jaw to 100A. Steps, specs and the right pick.",
+    "Fluke 106 vs Fluke T5-600 for a home workshop: 100A open-jaw current for saws and compressors, or DC current and capacitance for chargers and motor caps.",
   image: picks.find((p) => p.name === "Fluke 106")!.image,
   path: "/multimeters/fluke-106-vs-fluke-t5-600",
 });
@@ -74,24 +76,27 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 106 vs Fluke T5-600",
   path,
   published: "2026-10-22",
+  updated: "2026-12-11",
   intro:
-    "Fluke 106 vs Fluke T5-600 is unusual among Fluke match-ups because both tools read current, just in completely different ways. The palm-sized 106 measures up to 10A, AC or DC, with its leads wired into the circuit. The T5-600 measures up to 100A AC by sliding its open jaw around a conductor. Which approach suits you matters more than any other spec here.",
+    "For a home workshop, the choice depends on whether your problems are 120 V or 12 V. The Fluke T5-600 reads a table saw's or compressor's AC current to 100A through its open jaw without opening the circuit. The Fluke 106 is the meter for the DC side and the parts: it measures DC current, motor capacitors and fine voltage that the T5-600 cannot, but its leads top out at 10A in series.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 106")!,
-    imageAlt: "Fluke 106 pocket multimeter, front view",
+    imageAlt: "Fluke 106 palm-sized digital multimeter, front view",
     chooseIf: [
-      "You need DC current, for batteries, solar or automotive circuits",
-      "You want capacitance and resistance to 40 MΩ in a 200 g meter",
-      "Your currents stay at or below 10A",
+      "You check battery chargers, 12 V shop lights and bench supplies, where current is DC",
+      "You test start and run capacitors on compressors, grinders and saws",
+      "You want 0.01 V on a 12 V battery to judge its charge, rather than whole volts",
+      "You measure cord and conductor resistance below 1 Ω steps",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke T5-600")!,
-    imageAlt: "Fluke T5-600 tester with open jaw",
+    imageAlt: "Fluke T5-600 electrical tester with OpenJaw current fork, front view",
     chooseIf: [
-      "You need AC current readings above 10A",
-      "You can't or don't want to break the circuit to measure",
-      "You want voltage that switches between AC and DC by itself",
+      "Your saw, planer or dust collector trips its breaker and you need to see running current",
+      "Your machines draw more than 10A, beyond any lead-based meter's fused range",
+      "You want automatic AC/DC selection when checking an unfamiliar outlet or subpanel feed",
+      "You want a tester rated for a 3 m drop onto a concrete floor",
     ],
   },
   extraSpecs: [
@@ -108,205 +113,192 @@ const comparison: ProductComparisonContent = {
     { label: "Warranty", a: "2 years", b: "2 years" },
   ],
   differences: [
-    "The 106 reads current through its leads, so the circuit must be opened; the T5-600 reads through its jaw with the circuit intact.",
-    "The 106 measures DC current as well as AC; the T5-600 reads AC current only.",
-    "The T5-600's current range reaches 100A against the 106's 10A.",
-    "Only the 106 measures capacitance, and its resistance range runs to 40 MΩ instead of 1,000 Ω.",
-    "The 106 resolves voltage to the millivolt on its 6 V range; the T5-600 shows whole volts.",
-    "The 106 is the lighter tool at 200 g; the T5-600 weighs 300 g but is rated for a 3 m drop.",
+    "DC current: the 106 reads it on 4.000 A and 10.00 A ranges; Fluke confirms the T5-600 has no DC current function.",
+    "AC current: the T5-600 reads to 100.0A through a 12.9 mm jaw at ±(3% + 3) with the circuit closed; the 106 tops out at 10.00 A with its leads in series.",
+    "Capacitance: the 106 reads 50 nF to 1,000 µF; the T5-600 has no capacitance function.",
+    "Resolution: the 106 shows 0.01 V on a 12 V battery and 0.1 Ω on its lowest resistance range; the T5-600 shows whole volts and whole ohms.",
+    "Identical: CAT III 600V, 600 V maximum, and a two-year warranty on both; neither is True RMS.",
+    "Build: the T5-600 is 300 g and rated for a 3 m drop; the 106 is 200 g and palm-sized.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Two ways to measure current</h2>
+        <h2 className="text-2xl font-semibold mb-4">Two kinds of workshop fault</h2>
         <p className="text-muted leading-7 mb-4">
-          A multimeter&apos;s current range works by making the meter part of the circuit: you open the circuit, and
-          the full load current flows in through the 10 A jack, across an internal shunt and fuse, and back out
-          through COM. The T5-600 instead senses the magnetic field that AC current creates around a single
-          conductor, so nothing is disconnected. That one design choice explains most of the spec differences
-          below, including why the T5-600 can&apos;t read DC.
+          Workshop electrical problems fall into two camps. Big machines on 120 V or 240 V circuits trip breakers,
+          stall or run hot, and the question is how much current they pull. Chargers, batteries, capacitors and
+          long cords fail more quietly, and the questions are about DC current, microfarads and small resistances.
+          The T5-600 is built for the first camp and the 106 for the second.
         </p>
-        <Figure caption={<>Series measurement on the 106 against the T5-600&apos;s open jaw. Schematic, not to scale.</>}>
-          <CurrentMethodDiagram />
-        </Figure>
-        <p className="text-muted leading-7 mt-4">
-          The jaw has to go around one conductor, not a whole cord: in a two-wire cord the out-and-back currents
-          cancel and the reading falls toward zero. Fluke gives the jaw a 12.9 mm opening, which fits wire up to
-          1/0 THHN. The 106&apos;s series method has the opposite limits. It reads DC as easily as AC, but the
-          current must stay within the 10 A range and its 11 A fuse.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Measuring the same load, step by step</h2>
-        <p className="text-muted leading-7 mb-4">
-          Suppose you want the current drawn by a heater. Here is what each tool asks of you.
-        </p>
-        <div className="space-y-4">
-          <Figure caption={<>Fluke 106: the meter has to become part of the circuit.</>}>
-            <FlowDiagram
-              steps={[
-                { label: "Switch off", sub: "Isolate the circuit" },
-                { label: "Open it", sub: "Disconnect one wire" },
-                { label: "Wire in leads", sub: "10A jack and COM" },
-                { label: "Power up, read", sub: "Up to 10A" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Fluke T5-600: the circuit stays as it is.</>}>
-            <FlowDiagram
-              steps={[
-                { label: "Set to current", sub: "Select amps" },
-                { label: "Slide the jaw", sub: "Round one conductor" },
-                { label: "Read", sub: "Up to 100A AC" },
-              ]}
-            />
-          </Figure>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 106 vs T5-600 spec by spec</h2>
-        <p className="text-muted leading-7 mb-4">
-          The T5-600 trades precision for speed and toughness. Its voltage display shows whole volts, and its
-          accuracy figures are looser than the 106&apos;s on every function both share.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Maximum current on a log scale: 10 A through the 106&apos;s leads, 100 A AC through the T5-600&apos;s jaw.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 106", value: 10, display: "10 A" },
-                { label: "Fluke T5-600", value: 100, display: "100 A AC", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Top resistance range on a log scale: 40 MΩ against 1,000 Ω.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 106", value: 40_000_000, display: "40 MΩ", highlight: true },
-                { label: "Fluke T5-600", value: 1000, display: "1,000 Ω" },
-              ]}
-            />
-          </Figure>
-        </div>
-        <div className="mt-4">
-          <Figure caption={<>Basic accuracy, ±% of reading (digits not shown). Lower is better.</>}>
-            <BarChart
-              items={[
-                { label: "DC volts, 106", value: 0.5, display: "0.5%", highlight: true },
-                { label: "DC volts, T5-600", value: 1, display: "1%" },
-                { label: "AC volts, 106", value: 1, display: "1.0%", highlight: true },
-                { label: "AC volts, T5-600", value: 1.5, display: "1.5%" },
-                { label: "AC amps, 106", value: 1.5, display: "1.5%", highlight: true },
-                { label: "AC amps, T5-600", value: 3, display: "3%" },
-              ]}
-            />
-          </Figure>
-        </div>
-        <p className="text-muted leading-7 mt-4">
-          Resolution matters most on batteries. A 12 V lead-acid battery at about 12.6 V is roughly full and at
-          about 12.0 V is largely discharged, a 0.6 V spread that is a typical guide rather than a hard rule. The 106
-          shows that battery to 0.01 V on its 60 V range; the T5-600 displays it as 12 or 13 V and can&apos;t
-          separate the two states. Our guide to{" "}
-          <Link href="/multimeters/how-to-test-a-car-battery-with-a-multimeter" className={link}>
-            testing a car battery with a multimeter
-          </Link>{" "}
-          covers the readings in detail.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Current to check", "Fluke 106", "Fluke T5-600"]}
+          head={["Workshop job", "Fluke 106", "Fluke T5-600"]}
           rows={[
-            ["Car or RV battery drain (DC)", "Coarsely: lowest range is 4A", "No (AC only)"],
-            ["Solar panel output (DC)", "Yes, to 10A", "No"],
-            ["Space heater on a 15A or 20A circuit", "Only to 10A", "Yes"],
-            ["Air-conditioner or pump motor", "Only if it draws 10A or less", "Yes, to 100A"],
-            ["Checking a 12 V battery's charge", "Yes, 0.01 V steps", "Too coarse: whole volts"],
-            ["Measuring a run capacitor", "Yes, to 1,000 µF", "No capacitance function"],
+            ["Table saw or compressor running current", "Only if under 10 A, and the circuit must be opened", "Yes, to 100A, circuit stays closed"],
+            ["Battery charger output current", "Yes, DC on 4.000 A or 10.00 A", "No DC current"],
+            ["12 V battery state of charge", "0.01 V steps", "Whole volts"],
+            ["Motor start or run capacitor", "50 nF to 1,000 µF", "No"],
+            ["Extension cord resistance", "0.1 Ω steps", "1 Ω steps"],
+            ["Is this outlet live, AC or DC?", "Set the dial", "Selects AC/DC itself"],
           ]}
         />
-        <p className="text-muted leading-7 mt-4">
-          The two tools suit different trades. The 106 fits a vehicle, boat or off-grid toolbox, where most
-          circuits are DC and the loads you&apos;ll measure stay under 10 A. The T5-600 fits an electrician&apos;s
-          belt: it reads receptacle voltage without choosing AC or DC, beeps continuity, and checks a motor or
-          heater feed in seconds without touching a terminal screw. If you want clamp-on current and a full meter
-          in one, see{" "}
-          <Link href="/multimeters/fluke-117-vs-fluke-t5-600" className={link}>
-            Fluke 117 vs Fluke T5-600
+        <Figure caption={<>The 106 must sit in the circuit to read current; the T5-600&apos;s jaw reads it from outside one conductor.</>}>
+          <CurrentMethodDiagram />
+        </Figure>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 1: a saw that trips its breaker</h2>
+        <p className="text-muted leading-7 mb-4">
+          A cabinet saw on a 15 A circuit that trips during long rip cuts may simply be overloaded. With the T5-600
+          around the single hot conductor, for example in a junction box or on a line-splitter accessory, you read the
+          running current while the blade cuts. An illustrative 13.0 A reading carries ±(3% + 3 counts): 0.39 A plus
+          0.3 A, about ±0.7 A, and shows the saw is close to the breaker&apos;s rating on its own.
+        </p>
+        <p className="text-muted leading-7 mb-4">
+          The 106 can&apos;t take that reading. Its 10.00 A range is fused at 11 A, a 13 A motor exceeds it, and reading
+          any mains motor through test leads means opening the circuit. What neither tool shows is the brief start-up
+          surge, since the Fluke specifications we checked list no peak-hold or inrush function for either. Our{" "}
+          <Link href="/multimeters/circuit-drawing-too-much-current" className={link}>
+            circuit drawing too much current
           </Link>{" "}
-          or the{" "}
-          <Link href="/multimeters/clamp-meter-buying-guide" className={link}>
-            clamp meter buying guide
-          </Link>
-          ; for the 106&apos;s step-up with diode test and frequency, read{" "}
-          <Link href="/multimeters/fluke-106-vs-fluke-107" className={link}>
-            Fluke 106 vs Fluke 107
-          </Link>
-          .
+          guide covers what to check next.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 2: a long cord that starves a tool</h2>
+        <p className="text-muted leading-7 mb-4">
+          Long, thin extension cords drop voltage under load, which makes motors run hot. Standard copper wire tables
+          give roughly 4.0 Ω per 1,000 ft for 16 AWG and 1.6 Ω per 1,000 ft for 12 AWG. A 100 ft cord has 200 ft of
+          conductor in the loop, so expect about 0.80 Ω and 0.32 Ω. At an illustrative 12 A, Ohm&apos;s law gives the drop.
+        </p>
+        <Figure
+          caption={
+            <>
+              Illustrative voltage drop at 12 A over a 100 ft cord (200 ft loop), from standard wire-table resistance.
+              Arithmetic, not a measurement.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "16 AWG, about 0.80 Ω", value: 9.6, display: "9.6 V (8% of 120 V)", highlight: true },
+              { label: "14 AWG, about 0.50 Ω", value: 6.0, display: "6.0 V (5%)" },
+              { label: "12 AWG, about 0.32 Ω", value: 3.8, display: "3.8 V (3%)" },
+            ]}
+          />
+        </Figure>
+        <p className="text-muted leading-7 mt-4">
+          With the cord unplugged, short the far end&apos;s hot and neutral and read the loop on the 106&apos;s 400.0 Ω range.
+          It shows tenths of an ohm, though the ±(0.5% + 3) spec adds about ±0.3 Ω, plus your lead resistance, so
+          subtract the reading with the probes touching. That is enough to tell 16 AWG from 12 AWG. The T5-600&apos;s 1 Ω
+          steps can&apos;t. Under load, the 106&apos;s 0.1 V steps on the 600.0 V range also show the drop more clearly than
+          the T5-600&apos;s whole volts.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Job 3: chargers and capacitors</h2>
+        <p className="text-muted leading-7 mb-4">
+          A battery charger&apos;s output is DC, so only the 106 can read its current: break the positive lead and put the
+          meter in series on the 4.000 A range for an illustrative 2 A charger. The same meter shows the battery&apos;s
+          voltage to 0.01 V on its 60.00 V range, so you can watch it climb. The T5-600 would show &quot;13&quot; or
+          &quot;14&quot; and no current at all, because Fluke&apos;s Q&amp;A confirms it doesn&apos;t measure DC current.
+        </p>
+        <p className="text-muted leading-7">
+          Capacitor-start motors on compressors, grinders and some saws rely on a start or run capacitor that can
+          fail with age. With the tool unplugged and the capacitor discharged, the 106 reads it against the label on its
+          50 nF to 1,000 µF ranges, at ±(2% + 5) to ±(5% + 5) depending on range. The T5-600 has no capacitance function.
+          See{" "}
+          <Link href="/multimeters/how-to-test-a-capacitor-with-a-multimeter" className={link}>
+            how to test a capacitor
+          </Link>{" "}
+          for the discharge steps.
         </p>
         <div className="mt-4">
-          <KeyIdea title="Open-jaw safety">
-            Measuring through a jaw keeps you from handling disconnected live conductors. For the technique on a
-            clamp meter, see{" "}
-            <Link href="/multimeters/how-to-measure-ac-current-with-a-clamp-meter" className={link}>
-              how to measure AC current with a clamp meter
+          <KeyIdea title="A pair that covers the shop">
+            The two tools overlap only on voltage and continuity, so they pair well. If you would rather have one
+            tool, decide by your machines: anything over 10 A points to the T5-600, and DC or parts work points to the
+            106. For more open-jaw and clamp options, see our{" "}
+            <Link href="/multimeters/clamp-meter-buying-guide" className={link}>
+              clamp meter buying guide
             </Link>
             .
           </KeyIdea>
         </div>
-        <div className="mt-4">
-          <Callout title="Safety: opening a live circuit">
-            Wiring the 106 in series means disconnecting a conductor, so always switch off and verify the circuit is
-            dead before you open it, and restore power only once the leads are secure. Keep the load within 10 A:
-            a heater or motor drawing more will blow the meter&apos;s 11 A fuse. Both tools are CAT III 600V, fine for
-            branch circuits and panels but not the service entrance; call a licensed electrician for that.
-          </Callout>
-        </div>
       </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 106 vs T5-600 in the workshop: which should you buy?</h2>
+        <DataTable
+          head={["Your shop", "Better fit", "Deciding spec"]}
+          rows={[
+            ["Woodshop with saws, planers and a dust collector", "T5-600", "AC current to 100A without opening circuits"],
+            ["Garage with chargers, batteries and 12 V gear", "106", "DC current to 10A, 0.01 V on 12 V"],
+            ["Restoring old compressors and grinders", "106", "Capacitance to 1,000 µF"],
+            ["Choosing extension cords and checking them", "106", "0.1 Ω and 0.1 V steps"],
+            ["Wiring a new subpanel or shop circuits", "T5-600", "Auto AC/DC, 3 m drop, load checks"],
+            ["Small bench, mostly hand tools", "106", "Palm-sized, 200 g"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          The{" "}
+          <Link href="/multimeters/fluke-106-review" className={link}>
+            Fluke 106 review
+          </Link>{" "}
+          covers the pocket meter in full, and{" "}
+          <Link href="/multimeters/fluke-t5-600-vs-fluke-323" className={link}>
+            Fluke T5-600 vs 323
+          </Link>{" "}
+          compares the T5-600 with a True RMS clamp for motors with electronic speed control.
+        </p>
+      </section>
+
+      <Callout title="Safety: machines restart and capacitors bite">
+        Unplug a machine before any resistance or capacitance reading, and discharge motor capacitors through a
+        suitable resistor before touching their terminals. Keep hands clear of blades and belts while a helper runs a
+        machine for a current reading. Both tools are CAT III 600V; if a reading points to a fault inside a subpanel, call
+        a licensed electrician.
+      </Callout>
     </>
   ),
   bottomLine:
-    "Pick the Fluke 106 if you need DC current or capacitance, or want the smallest tool that reads amps. Pick the T5-600 if your current checks are AC, often above 10A, and you'd rather not open circuits to make them. The 106 suits batteries and vehicles; the T5-600 suits panels and motors.",
+    "In a shop full of big machines, buy the T5-600: open-jaw current to 100A is the reading that explains tripped breakers and hot motors. In a garage built around chargers, batteries, capacitors and cords, the 106 is the better tool, with DC current, capacitance and finer volts and ohms the T5-600 lacks.",
   faqs: [
     {
-      question: "Can the Fluke T5-600 measure DC current?",
+      question: "Can the Fluke T5-600 measure a battery charger's output current?",
       answer:
-        "No. Its open jaw reads AC current only, up to 100A at 50 or 60 Hz, and Fluke's own Q&A confirms it can't measure DC amps. For battery, solar or automotive current you need a meter with a DC current range, such as the Fluke 106, which reads AC and DC current up to 10A through its leads.",
+        "No. The T5-600's open jaw senses only AC current at 50/60 Hz, and Fluke's Q&A confirms it doesn't measure DC current. A charger's output is DC. The Fluke 106 reads DC current on its 4.000 A and 10.00 A ranges with its leads in series with the battery's positive lead.",
     },
     {
-      question: "Do I need to break the circuit to measure current with the Fluke 106?",
+      question: "Will the Fluke 106 test an air compressor's start capacitor?",
       answer:
-        "Yes. Like any multimeter current range, its leads go in series with the load, so you switch off, disconnect one wire, connect the 10 A jack and COM across the gap and power up again. The T5-600 avoids this by reading through its open jaw while the circuit stays intact.",
+        "Yes, if it is within 1,000 µF, the top of the 106's capacitance ranges. Unplug the compressor, discharge the capacitor, remove one lead and read it against the label. Fluke specifies ±(2% + 5) to ±(5% + 5) depending on range. The T5-600 has no capacitance function, so it can't do this check.",
     },
     {
-      question: "What is the largest wire the T5-600's jaw takes?",
+      question: "Can the T5-600 show a table saw's start-up surge?",
       answer:
-        "Fluke gives a 12.9 mm (0.5 in) jaw opening, enough for wire up to 1/0 THHN. Put the jaw around a single conductor only. Around a two-wire cord the currents in each wire flow in opposite directions and cancel, so the reading drops toward zero even when the appliance is running.",
+        "Not reliably. It shows the live current, and the Fluke specifications we checked list no peak-hold or inrush function, so the brief surge at switch-on passes too quickly to read. It is accurate for running current, which is usually what matters when a saw trips its breaker during a long cut rather than at start-up.",
     },
     {
-      question: "Is the Fluke T5-600 good for checking a car battery?",
+      question: "Which meter shows voltage drop on a long extension cord?",
       answer:
-        "Not really. It reads DC voltage to 600 V but in 1 V steps, so a healthy 12.6 V battery and a nearly flat 12.0 V one can look the same. It also can't measure DC current for a parasitic drain test. The Fluke 106 shows 0.01 V steps and has a DC current range.",
+        "The 106 shows it more clearly. Under load, its 600.0 V range reads to 0.1 V, while the T5-600 shows whole volts. Unplugged, the 106 can also read the cord's loop resistance in 0.1 Ω steps, enough to tell a 16 AWG cord from a 12 AWG one. The T5-600's resistance function resolves only 1 Ω.",
     },
     {
-      question: "Are either of these True RMS?",
+      question: "Can the Fluke 106 measure a 15 A shop tool's current?",
       answer:
-        "No. Fluke lists the T5-600's AC response as averaging, and its page for the 106 positions it for jobs where True RMS isn't needed. Both read clean sine-wave mains and resistive loads correctly, but on variable-speed drives or LED lighting their AC readings can drift from the true value.",
+        "No. Its highest range is 10.00 A, fused at 11 A, and a 15 A tool would exceed it. Reading any mains tool through test leads also means opening the circuit. The T5-600 reads to 100A AC around one conductor, so it suits heavy tools, provided you can reach a single conductor rather than the whole cord.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },
   related: [
-    { label: "Fluke 106 vs Fluke 107", href: "/multimeters/fluke-106-vs-fluke-107" },
+    { label: "Fluke 106 review", href: "/multimeters/fluke-106-review" },
+    { label: "Fluke T5-600 vs Fluke 323", href: "/multimeters/fluke-t5-600-vs-fluke-323" },
     { label: "Fluke 107 vs Fluke T5-600", href: "/multimeters/fluke-107-vs-fluke-t5-600" },
-    { label: "Fluke 117 vs Fluke T5-600", href: "/multimeters/fluke-117-vs-fluke-t5-600" },
-    { label: "Fluke 101 vs Fluke T5-600", href: "/multimeters/fluke-101-vs-fluke-t5-600" },
-    { label: "How to measure parasitic battery drain", href: "/multimeters/how-to-measure-parasitic-battery-drain" },
+    { label: "Fluke 15B+ vs Fluke T5-600", href: "/multimeters/fluke-15b-plus-vs-fluke-t5-600" },
     { label: "Clamp meter buying guide", href: "/multimeters/clamp-meter-buying-guide" },
+    { label: "Circuit drawing too much current", href: "/multimeters/circuit-drawing-too-much-current" },
   ],
 };
 

@@ -11,9 +11,12 @@
 // automatic AC/DC; AC current to 100.0 A, 0.1 A resolution, ±(3% + 3), 50/60 Hz; no DC current; resistance to 1000 Ω;
 // continuity beeps below 25 Ω; averaging AC response; CAT III 600V; 2 × AA, 400 h alkaline; 300 g; 3 m drop; jaw opening
 // 12.9 mm, max 1/0 THHN; not for multi-conductor cords (currents cancel); 2-year warranty.
+// T5-600 low input impedance and continuity beeper off above 400 Ω per Fluke as cited on /multimeters/fluke-107-vs-fluke-t5-600
+// and /multimeters/fluke-101-vs-fluke-t5-600. Rewritten 2026-12-11 around apprentice electricians; load, loop and winding
+// values are illustrative and accuracy figures are arithmetic on the published specs.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -23,7 +26,7 @@ const path = "/multimeters/fluke-15b-plus-vs-fluke-t5-600";
 export const metadata = buildMetadata({
   title: "Fluke 15B+ vs Fluke T5-600",
   description:
-    "Fluke 15B+ vs Fluke T5-600: microamps to 10A through leads against 100A AC through an open jaw. Ranges, safety ratings and who should buy which.",
+    "Fluke 15B+ vs Fluke T5-600 for apprentice electricians: a 100A open-jaw tester for branch circuits, or a multimeter for 4–20 mA loops, coils and windings.",
   image: picks.find((p) => p.name === "Fluke 15B+")!.image,
   path: "/multimeters/fluke-15b-plus-vs-fluke-t5-600",
 });
@@ -77,25 +80,27 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 15B+ vs Fluke T5-600",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Fluke 15B+ vs Fluke T5-600 comes down to which end of the current scale you work at. The 15B+ is a basic multimeter whose current ranges start at microamps and stop at 10A, with capacitance and resistance to 40 MΩ. The T5-600 is an electrical tester that starts where the 15B+ stops, reading AC current to 100A through an open jaw, but it can't see small currents or test capacitors.",
+    "For an apprentice electrician, the Fluke T5-600 is the tool for day-to-day building wiring: automatic AC/DC voltage, load current to 100A through its open jaw, and a 3 m drop rating. The Fluke 15B+ is the tool for the control side of the trade, where 4–20 mA loops, coil and winding resistance, and readings finer than one volt or one ohm matter. Most apprentices need the T5-600 first and a multimeter like the 15B+ once controls work starts.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 15B+")!,
     imageAlt: "Fluke 15B+ digital multimeter, front view",
     chooseIf: [
-      "You measure small currents, from microamps upward, on electronics or batteries",
-      "You need capacitance up to 1,000 µF",
-      "You want a CAT II 1000V rating as well as CAT III 600V",
+      "You are moving into controls and need to read 4–20 mA loops on a 40.00 mA range",
+      "You check motor windings and coils, where 0.1 Ω steps and resistance to 40 MΩ matter",
+      "You read 24 V control circuits and want 0.01 V resolution rather than whole volts",
+      "You want capacitance and a diode test for HVAC and control-board work",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke T5-600")!,
-    imageAlt: "Fluke T5-600 electrical tester, front view",
+    imageAlt: "Fluke T5-600 electrical tester with OpenJaw current fork, front view",
     chooseIf: [
-      "Your current checks are on motors, heaters and circuits above 10A",
-      "You don't want to open a circuit to read its current",
-      "You want automatic AC/DC voltage without turning a dial",
+      "You spend your days on receptacles, lighting and branch circuits in new construction or service work",
+      "You need branch-circuit load current without opening the circuit, up to 100A AC",
+      "You want a tester that picks AC or DC on its own, so the dial can't be left on the wrong function",
+      "Your tools fall off ladders: Fluke rates the T5-600 for a 3 m drop",
     ],
   },
   extraSpecs: [
@@ -114,206 +119,190 @@ const comparison: ProductComparisonContent = {
     { label: "Warranty", a: "1 year (Fluke manual)", b: "2 years" },
   ],
   differences: [
-    "The 15B+ covers small currents from the microamp range up to 10A, AC and DC; the T5-600 reads only AC current, up to 100A.",
-    "The T5-600 doesn't need the circuit opened to read current; the 15B+ does.",
-    "Only the 15B+ measures capacitance, and its resistance range runs to 40 MΩ against 1,000 Ω.",
-    "The 15B+ carries a CAT II 1000V rating in addition to CAT III 600V; the T5-600 is CAT III 600V.",
-    "The T5-600 weighs 300 g, 155 g less than the 15B+, and is rated for a 3 m drop.",
-    "Fluke's manual gives the 15B+ a 1-year warranty; the T5-600 has 2 years.",
+    "Current method: the T5-600 reads to 100.0A AC around one conductor at ±(3% + 3); the 15B+ reads 400.0 µA to 10.00 A AC or DC with its leads in series.",
+    "Small current: only the 15B+ reads milliamps, including a 40.00 mA range with 0.01 mA steps for 4–20 mA loops.",
+    "Resistance: the 15B+ reads 400.0 Ω to 40.00 MΩ; the T5-600 tops out at 1,000 Ω in 1 Ω increments.",
+    "Voltage: the T5-600 selects AC or DC automatically and shows whole volts; the 15B+ uses a dial and reads to 0.001 V on its lowest range.",
+    "Safety rating: CAT III 600V on both; the 15B+'s 1000 V reading applies to CAT II locations only.",
+    "Build: the T5-600 is 300 g, rated for a 3 m drop and warrantied for two years; the 15B+ is 455 g with one year in its manual and no drop rating stated.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 15B+ vs T5-600 spec by spec</h2>
+        <h2 className="text-2xl font-semibold mb-4">An apprentice&apos;s week, split by tool</h2>
         <p className="text-muted leading-7 mb-4">
-          On a log scale the two current ranges barely overlap. The 15B+ resolves the tiny currents of
-          electronics and standby loads; the T5-600 handles the heavy currents of motors and heating elements.
+          Early in an apprenticeship most of the work is rough-in, trim-out and service calls on 120 V and 240 V
+          branch circuits. Later come motor circuits, HVAC equipment and control panels. The T5-600 is shaped for the
+          first stage and the 15B+ for the second, and the table shows where each runs out.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Current coverage on a log scale: the 15B+&apos;s top range is the T5-600&apos;s starting point.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "15B+ smallest range", value: 0.0004, display: "400 µA" },
-                { label: "15B+ maximum", value: 10, display: "10A", highlight: true },
-                { label: "T5-600 maximum", value: 100, display: "100A AC" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Smallest current step on a log scale: 0.1 µA against 0.1 A, a factor of one million.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 15B+", value: 0.0000001, display: "0.1 µA", highlight: true },
-                { label: "Fluke T5-600", value: 0.1, display: "0.1 A" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Continuity beep threshold in ohms. The T5-600 is stricter, so it beeps only on a firmer connection.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 15B+", value: 70, display: "< 70 Ω" },
-                { label: "Fluke T5-600", value: 25, display: "< 25 Ω", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Rated battery life in hours on two AA cells: the 15B+ minimum against the T5-600&apos;s alkaline figure.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 15B+", value: 500, display: "500 h+", highlight: true },
-                { label: "Fluke T5-600", value: 400, display: "400 h" },
-              ]}
-            />
-          </Figure>
-        </div>
-        <p className="text-muted leading-7 mt-4">
-          Accuracy follows the same split. The 15B+ is specified at ±(1.5% + 3) on every current range, so a 25.00 mA
-          reading is good to about ±0.4 mA (0.375 mA plus three 0.01 mA counts). The T5-600 is ±(3% + 3) with 0.1 A
-          counts, so even a 5 A reading carries about ±0.45 A (0.15 A plus 0.3 A), and anything below a few tenths of an
-          amp is lost in the last digit.
-        </p>
+        <DataTable
+          head={["Task", "Fluke 15B+", "Fluke T5-600"]}
+          rows={[
+            ["Is this receptacle live, and is it AC or DC?", "Yes, set the dial first", "Yes, selects AC/DC itself"],
+            ["Load on a 20 A branch circuit", "No: 10 A in series only", "Yes, jaw around one conductor"],
+            ["Continuity of a new home run", "Beeps below 70 Ω", "Beeps below 25 Ω"],
+            ["24 V thermostat or doorbell transformer", "0.01 V steps", "Whole volts"],
+            ["Motor winding resistance of a few ohms", "0.1 Ω steps", "1 Ω steps"],
+            ["Contactor coil above 1,000 Ω", "Yes, to 40 MΩ", "Over range"],
+            ["4–20 mA transmitter loop", "Yes, 40.00 mA range", "No"],
+          ]}
+        />
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Why the open jaw needs a single wire</h2>
+        <h2 className="text-2xl font-semibold mb-4">Branch-circuit load: the T5-600&apos;s job</h2>
         <p className="text-muted leading-7 mb-4">
-          The T5-600&apos;s OpenJaw senses the magnetic field that AC current creates around a conductor. Fluke warns that
-          it won&apos;t read a multi-conductor cord, and the reason is simple: the current going out on the hot wire comes
-          back on the neutral, so inside a cord the two fields are equal and opposite and cancel. Slip the jaw around the
-          hot conductor alone, up to 1/0 THHN in its 12.9 mm opening, and it reads the full load.
+          Say a condenser on a 30 A circuit is suspected of overloading it. With the panel cover off under a
+          journeyman&apos;s supervision, the T5-600&apos;s fork goes around the single hot conductor; its 12.9 mm opening
+          takes conductors up to 1/0 THHN. An illustrative reading of 24.0 A carries ±(3% + 3 counts): 0.72 A plus
+          0.3 A, about ±1.0 A, which is plenty to compare against the nameplate.
         </p>
-        <Figure caption={<>Jaw placement decides the reading: a whole cord reads about zero, a single conductor reads the load.</>}>
+        <p className="text-muted leading-7 mb-4">
+          The 15B+ can&apos;t do this job sensibly. Its 10.00 A range is fused at 11 A, and reading current with test
+          leads means breaking the circuit and carrying the full load through the meter. Clamp the whole cord or cable
+          with the T5-600 and the reading is wrong for a different reason, shown below.
+        </p>
+        <Figure caption={<>The jaw must surround one conductor; around a cable, opposing currents cancel.</>}>
           <CordCancellationDiagram />
         </Figure>
-        <p className="text-muted leading-7 mt-4">
-          In a panel that is easy, because each branch circuit&apos;s hot conductor runs separately to its breaker. On a
-          plug-in appliance it isn&apos;t, so you would need a line splitter. The 15B+ has no such limit but pays for it
-          another way: the circuit must be opened and the meter wired in series. Our guide to{" "}
-          <Link href="/multimeters/can-you-measure-current-without-breaking-the-circuit-with-a-multimeter" className={link}>
-            measuring current without breaking the circuit
-          </Link>{" "}
-          compares both methods.
-        </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What each can and can&apos;t do</h2>
-        <InfoCards
-          items={[
-            { label: "15B+ only", desc: "Capacitance, µA and mA current, DC current, resistance to 40 MΩ." },
-            { label: "T5-600 only", desc: "AC current to 100A without breaking the circuit, automatic AC/DC voltage." },
-            { label: "Both", desc: "AC/DC voltage, continuity, hold, CAT III 600V." },
-          ]}
-        />
-        <div className="mt-4">
-          <DataTable
-            head={["Example", "Use"]}
-            rows={[
-              ["A phone charger's standby draw", "15B+ (needs mA or µA)"],
-              ["An air-conditioner compressor", "T5-600 (above 10A)"],
-              ["A motor-run capacitor", "15B+ (capacitance)"],
-              ["A quick live/dead check at a panel", "T5-600"],
-              ["A car's parasitic battery drain", "15B+ (DC mA)"],
+        <h2 className="text-2xl font-semibold mb-4">Controls work: the 15B+&apos;s job</h2>
+        <h3 className="text-lg font-semibold mb-2">Reading a 4–20 mA loop</h3>
+        <p className="text-muted leading-7 mb-4">
+          Industrial sensors often report on a 4–20 mA loop, where 4 mA means 0% of the measured range and 20 mA
+          means 100%. Break the loop at a terminal and put the 15B+ in series on its 40.00 mA range. An illustrative
+          12.00 mA reading means 50%, and Fluke&apos;s ±(1.5% + 3) spec works out to 0.18 + 0.03, about ±0.21 mA, or
+          roughly ±1.3% of the 16 mA span. The T5-600 has no milliamp function, and its jaw resolves only 0.1 A. See{" "}
+          <Link href="/multimeters/best-multimeters-for-4-20ma-loop-testing" className={link}>
+            multimeters for 4–20 mA loop testing
+          </Link>{" "}
+          for meters built around this job.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">Checking a motor winding</h3>
+        <p className="text-muted leading-7 mb-4">
+          With the motor locked out, winding resistance is a few ohms at most on many small motors, and the reading
+          that matters is whether one winding differs from the others. On the 15B+&apos;s 400.0 Ω range an illustrative
+          2.4 Ω winding carries ±(0.5% + 3 counts), about ±0.31 Ω. The T5-600 shows whole ohms with ±(1% + 2), about
+          ±2 Ω, so a healthy and a damaged winding can show the same number.
+        </p>
+        <Figure
+          caption={
+            <>
+              Worked arithmetic on each published spec, not a measurement: uncertainty on an illustrative 2.4 Ω winding,
+              in ohms.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "15B+, 400.0 Ω range", value: 0.31, display: "±0.31 Ω", highlight: true },
+              { label: "T5-600, 1 Ω steps", value: 2.02, display: "±2.0 Ω" },
             ]}
           />
-        </div>
-        <div className="mt-4">
-          <KeyIdea title="Small currents need small ranges">
-            A 10A-only range can&apos;t resolve a few milliamps. See{" "}
-            <Link href="/multimeters/how-to-measure-microamps-with-a-multimeter" className={link}>
-              how to measure microamps with a multimeter
-            </Link>{" "}
-            for when those ranges matter.
-          </KeyIdea>
-        </div>
+        </Figure>
+        <p className="text-muted leading-7 mt-4">
+          Coils go the other way. Some relay and contactor coils measure above 1,000 Ω, beyond the T5-600&apos;s range,
+          and the 15B+ reads them on its kilohm ranges. It also has capacitance to 1,000 µF and a diode test, which an
+          apprentice meets on HVAC equipment and control boards.
+        </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Which jack the 15B+ uses, and why it has two fuses</h2>
+        <h2 className="text-2xl font-semibold mb-4">Ghost voltage and the dial</h2>
         <p className="text-muted leading-7 mb-4">
-          The 15B+ splits current across two inputs. Microamps and milliamps up to 400 mA go through the µA/mA jack,
-          protected by a 440 mA, 1000 V fast fuse. The 4 A and 10 A ranges use the A jack and an 11 A, 1000 V fuse. Start a
-          measurement of unknown size on the A jack, then move down once you know it is small; putting several amps
-          through the mA jack is the classic way to blow its fuse. Our guide on{" "}
-          <Link href="/multimeters/why-does-a-multimeter-fuse-blow-when-measuring-current" className={link}>
-            why a multimeter fuse blows when measuring current
+          On a jobsite full of unterminated runs, induced voltage is a daily nuisance. Fluke&apos;s Q&amp;A describes the
+          T5-600 as low input impedance, which shouldn&apos;t show these ghost readings. The 15B+ has a high input
+          impedance above 10 MΩ, which is right for electronics but can display a sizable voltage on a dead conductor that
+          shares a conduit with live ones. Confirm with the T5-600 before deciding a run is live.
+        </p>
+        <KeyIdea title="Neither is True RMS">
+          Fluke describes the T5-600&apos;s AC response as averaging and makes no True RMS claim for the 15B+. On LED
+          drivers, VFDs and electronic ballasts both can misread current or voltage. When that work starts, look at a
+          True RMS meter; our{" "}
+          <Link href="/multimeters/best-multimeter-for-electricians" className={link}>
+            best multimeter for electricians
           </Link>{" "}
-          covers the other causes.
-        </p>
-        <p className="text-muted leading-7">
-          The T5-600 needs no current fuse for its jaw because no load current flows through the tester. That is one
-          reason electricians like it for motor and heater checks: there is no series connection to make and nothing to
-          blow.
-        </p>
+          guide covers the step up.
+        </KeyIdea>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 15B+ vs T5-600: which should you buy?</h2>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 15B+ vs T5-600 for apprentices: which should you buy?</h2>
         <DataTable
-          head={["You are…", "Better fit", "Why"]}
+          head={["Where you are", "Better fit", "Deciding spec"]}
           rows={[
-            ["Homeowner building a first toolbox", "Fluke 15B+", "Batteries, fuses, capacitors and small currents"],
-            ["Electronics hobbyist", "Fluke 15B+", "µA ranges, 40 MΩ resistance and capacitance"],
-            ["Car owner chasing a battery drain", "Fluke 15B+", "DC milliamps; the T5-600 reads AC only"],
-            ["Electrician checking motors and heaters", "Fluke T5-600", "100A AC without opening the circuit"],
-            ["HVAC tech reading compressor amps", "Fluke T5-600", "Clamp the compressor feed at the disconnect"],
-            ["Anyone who works off ladders", "Fluke T5-600", "300 g and rated for a 3 m drop"],
+            ["First-year apprentice on residential work", "T5-600", "Auto AC/DC, 100A jaw, 3 m drop"],
+            ["Service calls on tripping circuits", "T5-600", "Load current without opening the circuit"],
+            ["Controls or instrumentation coursework", "15B+", "40.00 mA range for 4–20 mA loops"],
+            ["Motor and HVAC equipment checks", "15B+", "0.1 Ω steps, capacitance, diode test"],
+            ["Low-voltage and thermostat wiring", "15B+", "0.01 V steps on 24 V"],
+            ["One tool on the belt, every day", "T5-600", "Probes store in the back; two-year warranty"],
           ]}
         />
         <p className="text-muted leading-7 mt-4">
-          Our assessment of both is desk research against Fluke&apos;s published specs. If you want the 15B+ body with
-          frequency, temperature and MIN MAX added, compare it in{" "}
-          <Link href="/multimeters/fluke-17b-plus-vs-fluke-15b-plus" className={link}>
-            Fluke 17B+ vs Fluke 15B+
-          </Link>
-          .
+          For other first tools at this level, see our{" "}
+          <Link href="/multimeters/best-multimeters-for-electricians-under-100" className={link}>
+            budget multimeters for electricians
+          </Link>{" "}
+          and{" "}
+          <Link href="/multimeters/best-clamp-meter-for-electricians" className={link}>
+            best clamp meter for electricians
+          </Link>{" "}
+          guides, or the{" "}
+          <Link href="/multimeters/fluke-t5-600-vs-fluke-323" className={link}>
+            Fluke T5-600 vs 323
+          </Link>{" "}
+          comparison if you want a True RMS clamp instead.
         </p>
       </section>
 
-      <Callout title="Safety: opening a circuit to measure current">
-        With the 15B+, switch the circuit off before you break it and connect the leads in series; never touch the probes
-        across a voltage source while they sit in a current jack, because that is a near short through the fuse. Keep the
-        T5-600&apos;s jaw clear of bare busbars and use it only on insulated conductors. Both tools are CAT III 600V, so
-        leave service-entrance and meter-base work to a licensed electrician.
+      <Callout title="Safety: work inside the panel only with supervision">
+        Clamping a conductor inside a live panel puts your hands near exposed bus bars and breaker terminals. Do it
+        only where your apprenticeship rules allow and under a qualified electrician&apos;s supervision, with the PPE your
+        employer requires. Both tools are rated CAT III 600V, which doesn&apos;t cover the service entrance or meter base.
+        Lock out motors before any winding or coil resistance check.
       </Callout>
     </>
   ),
   bottomLine:
-    "Choose the Fluke 15B+ if your work involves electronics, batteries or capacitors: it reads currents the T5-600 can't see and has the wider resistance range. Choose the T5-600 for electrical service work, where currents run past 10A and opening a circuit to measure is a nuisance.",
+    "Start with the T5-600 if you are an apprentice on residential or light commercial wiring: automatic AC/DC, open-jaw current to 100A and a body Fluke rates for a 3 m fall fit daily work. Add the 15B+ when controls, motors and low-voltage systems arrive, because its milliamp ranges, 0.1 Ω resistance steps and 0.01 V readings do what the T5-600 can't.",
   faqs: [
     {
-      question: "Can the Fluke T5-600 measure milliamps?",
+      question: "Should a first-year apprentice electrician buy the T5-600 or the 15B+?",
       answer:
-        "Not usefully. It reads AC current through its open jaw with 0.1 A resolution up to 100A, and its ±(3% + 3) spec adds 0.3 A of uncertainty on every reading. Anything under a few tenths of an amp, and any DC current, needs a multimeter with mA or µA ranges such as the 15B+.",
+        "Usually the T5-600. Early apprenticeship work is mostly receptacles, lighting and branch circuits, and the T5-600 checks voltage without dial errors, reads load current through its jaw and is rated for a 3 m drop. The 15B+ becomes useful when controls, motors and low-voltage systems enter your coursework.",
     },
     {
-      question: "Does the Fluke 15B+ measure capacitance?",
+      question: "Can the Fluke 15B+ troubleshoot a 4–20 mA loop?",
       answer:
-        "Yes, from 40.00 nF to 1,000 µF per Fluke's specifications, at ±(2% + 5) on the nanofarad ranges and ±(5% + 5) above. That covers motor-run and filter capacitors. Discharge the capacitor first, and expect large values to take several seconds to settle. The T5-600 has no capacitance function at all.",
+        "Yes, as a series current reader. Its 40.00 mA range shows 0.01 mA steps, and Fluke's ±(1.5% + 3) spec gives about ±0.21 mA at 12 mA. It can't source or simulate loop current, which dedicated loop calibrators do. The T5-600 has no milliamp function, so it can't read a loop at all.",
     },
     {
-      question: "Is the 15B+ True RMS?",
+      question: "Why does the T5-600 beep below 25 Ω and the 15B+ below 70 Ω?",
       answer:
-        "Fluke makes no True RMS claim for the 15B+, and it lists the T5-600 as averaging, so neither suits distorted waveforms from variable-speed drives, dimmers or LED drivers. On ordinary 60 Hz sine-wave circuits both read correctly. If you need True RMS from Fluke, look at the Fluke 115 or 117 instead.",
+        "Each maker sets its own continuity threshold. Fluke's T5-600 page says the beeper comes on below 25 Ω and turns off above 400 Ω, and the 15B+/17B+ manual gives below 70 Ω. Both will beep on a sound conductor; use the ohms reading rather than the beep when you need to judge a marginal connection.",
     },
     {
-      question: "Which has the higher voltage rating?",
+      question: "Can the Fluke T5-600 check a motor winding?",
       answer:
-        "The 15B+ measures to 1000V and Fluke's datasheet gives it CAT II 1000V alongside CAT III 600V. The T5-600 measures to 600V and is CAT III 600V. For household panels and branch circuits the two share the same CAT III 600V rating, and neither is rated for CAT IV service-entrance work.",
+        "Only for a gross fault such as an open winding. Its resistance function resolves 1 Ω with ±(1% + 2), so a few-ohm winding reads with about ±2 Ω of uncertainty, enough to hide an imbalance between windings. The 15B+ reads the same winding with 0.1 Ω steps. Lock the motor out before either check.",
     },
     {
-      question: "Which is better for a home toolbox?",
+      question: "Is the 15B+'s 10 A range useful on building circuits?",
       answer:
-        "The 15B+, because typical household jobs such as testing AA and car batteries, checking fuses and continuity, and measuring a capacitor need its multimeter functions. The T5-600 suits electricians who mainly check panels and motors. If you want both kinds of tool, a basic multimeter plus a separate clamp meter covers most home work.",
+        "Rarely. Most branch circuits are rated 15 A or more, and reading current with test leads means opening the circuit and passing the load through the meter's 11 A fuse. On building wiring an open-jaw or clamp reading is safer and faster. The 15B+'s current ranges earn their place on control and electronics work.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },
   related: [
-    { label: "Fluke 106 vs Fluke T5-600", href: "/multimeters/fluke-106-vs-fluke-t5-600" },
+    { label: "Fluke 15B+ review", href: "/multimeters/fluke-15b-plus-review" },
+    { label: "Fluke T5-600 vs Fluke 323", href: "/multimeters/fluke-t5-600-vs-fluke-323" },
     { label: "Fluke 17B+ vs Fluke T5-600", href: "/multimeters/fluke-17b-plus-vs-fluke-t5-600" },
-    { label: "Fluke 17B+ vs Fluke 15B+", href: "/multimeters/fluke-17b-plus-vs-fluke-15b-plus" },
-    { label: "How to measure milliamps with a multimeter", href: "/multimeters/how-to-measure-milliamps-with-a-multimeter" },
-    { label: "Clamp meter buying guide", href: "/multimeters/clamp-meter-buying-guide" },
+    { label: "Fluke 117 vs Fluke T5-600", href: "/multimeters/fluke-117-vs-fluke-t5-600" },
+    { label: "Best multimeter for electricians", href: "/multimeters/best-multimeter-for-electricians" },
+    { label: "Best multimeters for 4-20 mA loop testing", href: "/multimeters/best-multimeters-for-4-20ma-loop-testing" },
   ],
 };
 

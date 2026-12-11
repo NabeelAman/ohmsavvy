@@ -87,6 +87,7 @@ const comparison: ProductComparisonContent = {
   heading: "OWON SDS1102 vs Hantek DSO2C10",
   path,
   published: "2026-11-08",
+  updated: "2026-12-11",
   intro:
     "OWON SDS1102 vs Hantek DSO2C10 is a question of what you need the trigger to do. Both are two-channel 100 MHz benches at 1 GSa/s with 7-inch 800 × 480 screens. The OWON is slim and light, about 1.1 kg and 70 mm deep, with 10K points and edge and video triggers. The Hantek weighs 1.9 kg but brings 14 trigger types, including runt, window and five serial buses, plus 8 Mpts of memory and decoding. If you hunt intermittent faults or debug digital buses, buy the Hantek; if you mainly view steady waveforms on a cramped bench, the OWON is enough.",
   a: {
@@ -130,7 +131,7 @@ const comparison: ProductComparisonContent = {
     "Size: about 1.1 kg and 70 mm deep for the OWON against 1.9 kg for the Hantek.",
     "Sensitivity: the OWON listing gives 5 mV/div; the DSO2C10's range isn't in our sources, though it adds a 12-bit high-res mode.",
     "Shared: 100 MHz, 1 GSa/s headline, 8-bit converter, 7-inch 800 × 480, mains power, SCPI control, no generator.",
-    "Neither carries our Hands-on Tested badge; both assessments are desk research from published specs.",
+    "OhmSavvy hasn't bench-tested either scope; this comparison reads OWON's and Hantek's spec pages and the two Amazon listings.",
   ],
   sections: (
     <>
@@ -204,6 +205,16 @@ const comparison: ProductComparisonContent = {
           channels match a logic state. The SDS1102 can only approach these problems by watching many sweeps, and with
           10K points per sweep it can&apos;t record long stretches at full speed while it waits.
         </p>
+        <h3 className="text-lg font-semibold mb-2">Worked example: a 3.3 V rail that dips under load</h3>
+        <p className="text-muted leading-7 mb-4">
+          Say a 3.3 V rail should stay within about ±5%, so between roughly 3.14 V and 3.47 V (illustrative
+          limits). On the DSO2C10, set a window trigger with those two levels, single mode, and leave it. The first
+          time the rail leaves the band the scope stops, and with 8 Mpts at 1 GSa/s you get up to 8 ms of trace
+          around the event, enough to see whether a motor start or a radio burst came first. On the SDS1102 you
+          would set an edge trigger just below 3.14 V on a falling slope. That can work, but its 10K points hold
+          only 10 µs at full rate, so to see the lead-up you must slow the time base and give up detail on the dip
+          itself.
+        </p>
         <h3 className="text-lg font-semibold mb-2">Serial triggers close the loop</h3>
         <p className="text-muted leading-7 mb-4">
           For buses, the DSO2C10 can trigger on a specific UART value, I2C address or CAN frame and decode it on screen.
@@ -221,7 +232,7 @@ const comparison: ProductComparisonContent = {
       <section>
         <h2 className="text-2xl font-semibold mb-4">Which should you buy?</h2>
         <DataTable
-          head={["Buyer or job", "Pick", "One-line reason"]}
+          head={["Problem on your bench", "Pick", "Trigger or spec that settles it"]}
           rows={[
             ["A board that resets once an hour", "Hantek DSO2C10", "Window trigger on the supply rail, 8 Mpts to see what led up to it"],
             ["Glitchy I2C sensor readings", "Hantek DSO2C10", "Trigger on the address, decode the reply"],
@@ -235,10 +246,10 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">What both can and can&apos;t measure</h2>
+        <h2 className="text-2xl font-semibold mb-4">Gaps neither scope fills</h2>
         <p className="text-muted leading-7 mb-4">
-          With the three-to-five-times rule, both show signals up to about 20–35 MHz at close to true size. Neither has a
-          signal generator: OWON lists none, and Hantek&apos;s table shows none for the DSO2C10 despite its Amazon listing
+          Both are 100 MHz instruments, so faithful waveforms top out somewhere around a third to a fifth of that,
+          roughly 20 to 33 MHz. Neither has a signal generator: OWON lists none, and Hantek&apos;s table shows none for the DSO2C10 despite its Amazon listing
           mentioning waveform output. For a generator on this Hantek platform, see{" "}
           <Link href="/oscilloscopes/hantek-dso2c10-vs-hantek-dso2d10" className={link}>
             Hantek DSO2C10 vs DSO2D10
@@ -246,16 +257,17 @@ const comparison: ProductComparisonContent = {
           . Neither has logic channels, and both are 8-bit at their core, so very small signals on top of large ones stay
           coarse unless the DSO2C10&apos;s high-res mode is on.
         </p>
-        <Callout title="Mains bench scopes share earth">
-          Both plug into mains, which ties every probe ground clip to earth. Clipping a ground lead to a live mains point
-          or the hot side of an off-line supply shorts it through the scope. Neither listing gives a CAT rating for these
-          models. Use a differential probe or an isolation transformer on the circuit under test, never on the scope, and
-          call an electrician for building wiring.
+        <Callout title="Audio amps and repair benches carry mains inside">
+          The OWON&apos;s natural home, an amplifier repair bench, is also where mains voltages sit a few centimeters
+          from the signal path. Both scopes earth their probe grounds through the power cord, and neither listing
+          gives these models a CAT rating. Keep ground clips on the amplifier&apos;s signal ground, never the
+          primary side of its supply; for line-side work use a differential probe or an isolation transformer on the
+          device under test (never on the scope), and call an electrician for building wiring.
         </Callout>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">The trust question: listing photos and claims</h2>
+        <h2 className="text-2xl font-semibold mb-4">What the listings get wrong</h2>
         <p className="text-muted leading-7 mb-4">
           The SDS1102 listing&apos;s main photos show an SDS1022, a different OWON model, so judge it by OWON&apos;s spec
           pages and check the model badge on delivery. The DSO2C10 listing claims arbitrary waveform output, which
@@ -291,12 +303,12 @@ const comparison: ProductComparisonContent = {
   bottomLine:
     "Buy the Hantek DSO2C10 if you debug digital circuits or hunt intermittent faults: 14 trigger types including runt and window, five serial decoders and 8 Mpts of memory. Buy the OWON SDS1102 if your bench is small and your signals are steady: about 1.1 kg, 70 mm deep and a 5 mV/div range, with edge and video triggers and 10K points.",
   chooseNeitherIf:
-    "You need a built-in signal generator or four channels. Neither has a generator, and both have two channels.",
+    "Your work needs a signal source or three or more simultaneous traces. Both are generator-free, two-channel benches, so look at the DSO2D10 or a four-channel scope.",
   faqs: [
     {
-      question: "Does the OWON SDS1102 have serial decoding?",
+      question: "Can I still look at a UART line on the OWON SDS1102?",
       answer:
-        "No. OWON lists edge and video triggers only and no protocol decoding for the SDS1102. You can see a UART or I2C line as edges and read bits by hand. The Hantek DSO2C10 triggers on and decodes RS232/UART, I2C, SPI, CAN and LIN.",
+        "Yes, as a waveform. An edge trigger on the start bit will freeze a frame, and you can read bits by hand against the baud period. What OWON doesn't list is protocol decoding or a trigger on a specific byte, and the 10K record limits how many bytes fit at a fast sample rate. The DSO2C10 labels the bytes and can wait for one value.",
     },
     {
       question: "What is an under-amplitude (runt) trigger?",
@@ -304,9 +316,9 @@ const comparison: ProductComparisonContent = {
         "It uses two voltage thresholds and fires only when a pulse crosses the lower one but fails to reach the upper. That isolates pulses that didn't reach a valid logic level, often caused by bus contention or a weak driver. The Hantek DSO2C10 lists it; the OWON SDS1102 doesn't.",
     },
     {
-      question: "Which has more memory?",
+      question: "Does the OWON's video trigger matter today?",
       answer:
-        "The Hantek DSO2C10, with 8 Mpts on one channel and 4 Mpts on two, against 10K points on the OWON SDS1102. At 1 GSa/s that is 8 ms against 10 µs of recorded time, which decides whether a single slow event can be captured at full detail.",
+        "Only for analog video work, such as servicing composite outputs on older cameras, consoles or CCTV. Both scopes list a video trigger, so neither has an edge there. For most electronics benches the triggers that matter now are pulse width, runt, window and serial, which the DSO2C10 lists and the SDS1102 doesn't.",
     },
     {
       question: "Is the OWON SDS1102 lighter than the DSO2C10?",

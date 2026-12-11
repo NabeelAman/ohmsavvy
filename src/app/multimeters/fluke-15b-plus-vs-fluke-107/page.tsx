@@ -14,9 +14,11 @@
 // - Added 2026-12-05: Fluke 101 130 × 65 × 27 mm, 160 g, 2 × AAA, no current input (fluke.com en-in 101 page and 101
 //   datasheet, as cited on /multimeters/fluke-107-vs-fluke-101); Fluke 115 True RMS, 6 A / 10 A, 550 g, 3-year warranty
 //   (Fluke 110 Series datasheet). Displayed readings in the current table are range/resolution arithmetic.
+// Rewritten 2026-12-11 around automotive use. Drain currents, duty-cycle readings and battery figures are illustrative;
+// accuracy figures are arithmetic on the published specs above.
 import Link from "@/components/AppLink";
 import { ContentLinks } from "@/components/ContentLinks";
-import { BarChart, Callout, DataTable, Figure, InfoCards, KeyIdea } from "@/components/HowTo";
+import { BarChart, Callout, DataTable, Figure, KeyIdea } from "@/components/HowTo";
 import { ProductComparison, type ProductComparisonContent } from "@/components/ProductComparison";
 import { picks } from "../best-multimeters/page";
 import { buildMetadata } from "@/lib/metadata";
@@ -27,7 +29,7 @@ const path = "/multimeters/fluke-15b-plus-vs-fluke-107";
 export const metadata = buildMetadata({
   title: "Fluke 15B+ vs Fluke 107",
   description:
-    "Fluke 15B+ vs Fluke 107: the full-size meter has µA and mA ranges and a 1000V reading, the pocket 107 adds frequency and duty cycle. Specs and verdict.",
+    "Fluke 15B+ vs Fluke 107 for car electrics: milliamp ranges for parasitic drain tests, or frequency and duty cycle for PWM fans and sensors in a 200 g body.",
   image: picks.find((p) => p.name === "Fluke 15B+")!.image,
   path: "/multimeters/fluke-15b-plus-vs-fluke-107",
 });
@@ -92,25 +94,26 @@ const comparison: ProductComparisonContent = {
   heading: "Fluke 15B+ vs Fluke 107",
   path,
   published: "2026-10-22",
-  updated: "2026-12-05",
+  updated: "2026-12-11",
   intro:
-    "Fluke 15B+ vs Fluke 107: buy the 15B+ if you measure small currents in µA or mA, and the 107 if you want frequency, duty cycle and a meter that fits a pocket. It is an unusual trade, because the smaller meter has the extra signal functions while the full-size 15B+ counters with six current ranges from 400.0 µA and a reading up to 1000V. Neither is True RMS, and both carry CAT III 600V.",
+    "For car and truck work, the choice depends on which electrical problem you chase most. The Fluke 15B+ is the battery-drain meter: its 400.0 mA range reads a parked car's draw to 0.1 mA, where the 107 only resolves 1 mA. The Fluke 107 is the sensor-and-actuator meter: it reads frequency and duty cycle, which the 15B+ cannot, in a 200 g body Fluke rates for a 1 m drop.",
   a: {
     pick: picks.find((p) => p.name === "Fluke 15B+")!,
     imageAlt: "Fluke 15B+ digital multimeter, front view",
     chooseIf: [
-      "Small currents in µA or mA are part of your work",
-      "You sometimes measure above 600V on CAT II equipment",
-      "You want long battery life from AA cells: 500 hours minimum",
+      "Batteries keep going flat overnight and you need to measure key-off drain in milliamps",
+      "You pull fuses one by one during a drain test and want readings fine enough to see a 2 mA change",
+      "You also work on accessory wiring, dash cams or trailer lights that draw under an amp",
+      "You want AA cells rated for at least 500 hours in a meter that lives in the garage",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "Fluke 107")!,
     imageAlt: "Fluke 107 palm-sized digital multimeter, front view",
     chooseIf: [
-      "You need frequency or duty cycle, for example on PWM or motor signals",
-      "You want a 6,000-count display",
-      "You want a meter that fits in a pocket and survives a 1 m drop",
+      "You check PWM-controlled fans, pumps and solenoids, where duty cycle tells you what the module is commanding",
+      "You read frequency-output sensors and want a meter that shows hertz",
+      "You keep a meter in the vehicle and want 200 g, a 1 m drop rating and a two-year warranty",
     ],
   },
   extraSpecs: [
@@ -127,278 +130,199 @@ const comparison: ProductComparisonContent = {
     { label: "Battery", a: "2 × AA, 500 h minimum", b: "2 × AAA, 200 h minimum" },
   ],
   differences: [
-    "The 107 measures frequency and duty cycle; Fluke's datasheet lists both as unavailable on the 15B+.",
-    "The 15B+ includes µA and mA current ranges; the 107 starts at a 4 A range with 1 mA steps.",
-    "The 15B+ reads up to 1000V and is also rated CAT II 1000V; the 107 is a 600V meter.",
-    "The 107's display reaches 6,000 counts, the 15B+'s 4,000.",
-    "The 107 is less than half the weight (200 g against 455 g) and is rated for a 1 m drop.",
+    "Milliamps: the 15B+ has 40.00 mA and 400.0 mA ranges (plus two µA ranges) on a 440 mA fuse; the 107's lowest current range is 4.000 A.",
+    "Frequency and duty cycle: the 107 reads 10 Hz to 100 kHz at ±(0.1% + 3) and 1% to 99% duty; Fluke's datasheet lists neither for the 15B+.",
+    "Identical for battery and charging checks: ±(0.5% + 3) DC volts, so a 12.6 V reading carries about ±0.09 V on either meter.",
+    "Both have diode test and continuity, so either can check an alternator diode or a relay coil circuit.",
+    "Display: 6,000 counts on the 107, 4,000 on the 15B+.",
+    "Build: the 107 is 200 g, 28 mm thick, drop-rated to 1 m and warrantied for two years; the 15B+ is 455 g with no drop rating stated and one year in its manual.",
   ],
   sections: (
     <>
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 107 vs 15B+: the one difference that matters</h2>
+        <h2 className="text-2xl font-semibold mb-4">Two automotive problems, two different meters</h2>
         <p className="text-muted leading-7 mb-4">
-          <span className="text-foreground font-medium">It comes down to currents below about 10 mA.</span> The
-          107&apos;s smallest current step is 1 mA, so an 8 mA load shows as 0.008 A, a single significant digit. The
-          15B+ reads the same load as 8.00 mA on its 40.00 mA range, with 0.01 mA steps. If you never measure currents
-          that small, the 107&apos;s frequency, duty cycle and pocket size make it the better meter.
+          Most electrical faults a DIY mechanic meets fall into two groups. Static faults, such as a battery that
+          dies overnight, are about small currents measured with the car parked. Dynamic faults, such as a cooling fan
+          that never reaches full speed, are about signals a module sends while the engine runs. The 15B+ is built
+          for the first group; the 107 for the second.
         </p>
         <DataTable
-          head={["Load current", "Fluke 107 shows", "Fluke 15B+ shows"]}
+          head={["Garage job", "Function", "Fluke 15B+", "Fluke 107"]}
           rows={[
-            ["2 A motor", "2.000 A", "2.000 A"],
-            ["150 mA board", "0.150 A", "150.0 mA"],
-            ["8 mA LED string", "0.008 A", "8.00 mA"],
-            ["300 µA sensor", "0.000 A", "300.0 µA"],
+            ["Key-off parasitic drain", "DC mA", "40.00 / 400.0 mA ranges", "4.000 A range only"],
+            ["Battery resting voltage", "DC volts", "40.00 V range, 0.01 V", "60.00 V range, 0.01 V"],
+            ["Charging voltage at idle", "DC volts", "Same as above", "Same as above"],
+            ["Alternator diode check", "Diode test", "Yes", "Yes"],
+            ["PWM fan or pump command", "Duty cycle", "No", "1% to 99%"],
+            ["Frequency-output sensor", "Frequency", "No", "10 Hz to 100 kHz"],
+            ["Relay coil resistance", "Ohms", "Yes", "Yes"],
           ]}
         />
-        <p className="mt-3 text-xs text-muted leading-5">
-          Worked from each meter&apos;s published ranges and resolution; illustrative, not measured readings.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">What each one has that the other doesn&apos;t</h2>
-        <div className="grid sm:grid-cols-2 gap-6">
-          <div>
-            <p className="font-display text-xs uppercase tracking-wide text-accent mb-3">Only on the 15B+</p>
-            <InfoCards
-              items={[
-                { label: "µA / mA", desc: "Small-current ranges on a fused input." },
-                { label: "1000V", desc: "Reads to 1000V; CAT II 1000V." },
-              ]}
-            />
-          </div>
-          <div>
-            <p className="font-display text-xs uppercase tracking-wide text-accent mb-3">Only on the 107</p>
-            <InfoCards
-              items={[
-                { label: "Frequency", desc: "For signals, motors and supplies." },
-                { label: "Duty cycle", desc: "For PWM and switching outputs." },
-              ]}
-            />
-          </div>
-        </div>
-        <p className="text-muted leading-7 mt-4">
-          OhmSavvy hasn&apos;t bought either meter; the figures on this page come from Fluke&apos;s product pages and its
-          15B+/17B+ datasheet. Both share the same voltage and resistance accuracy class, so the choice comes down to
-          which extra functions you&apos;ll use.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 15B+ vs 107 spec by spec</h2>
-        <DataTable
-          head={["Spec", "Fluke 15B+", "Fluke 107"]}
-          rows={[
-            ["DC volts ranges", "4.000 / 40.00 / 400.0 / 1000 V", "6.000 / 60.00 / 600.0 V"],
-            ["DC volts accuracy", "±(0.5% + 3)", "±(0.5% + 3)"],
-            ["AC volts accuracy", "±(1.0% + 3), 40–500 Hz", "±(1.0% + 3), 40–500 Hz"],
-            ["Current ranges", "400.0 µA, 4000 µA, 40.00 mA, 400.0 mA, 4.000 A, 10.00 A", "4.000 A, 10.00 A"],
-            ["Current accuracy", "±(1.5% + 3)", "±(1.5% + 3)"],
-            ["AC current bandwidth", "40–400 Hz", "40–200 Hz"],
-            ["Resistance", "400.0 Ω to 40.00 MΩ", "400.0 Ω to 40.00 MΩ"],
-            ["Frequency", "No", "10 Hz to 100 kHz, ±(0.1% + 3)"],
-            ["Duty cycle", "No", "1% to 99%"],
-            ["Display", "4,000 counts, 3 updates/s", "6,000 counts, 3 updates/s"],
-            ["Safety rating", "CAT III 600V, CAT II 1000V", "CAT III 600V"],
-            ["Warranty", "1 year (users manual)", "2 years"],
-          ]}
-        />
-        <div className="mt-6 grid sm:grid-cols-2 gap-4">
-          <Figure caption={<>Finest current step, log scale. The 15B+ resolves 10,000 times smaller currents.</>}>
-            <BarChart
-              log
-              items={[
-                { label: "Fluke 15B+ (400 µA range)", value: 0.0000001, display: "0.1 µA", highlight: true },
-                { label: "Fluke 107 (4 A range)", value: 0.001, display: "1 mA" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Weight in grams, per Fluke. The 107 is 255 g lighter.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 15B+", value: 455, display: "455 g" },
-                { label: "Fluke 107", value: 200, display: "200 g", highlight: true },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Minimum battery life in hours, per Fluke. AA cells give the 15B+ 2.5 times the runtime.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 15B+ (2 × AA)", value: 500, display: "500 h", highlight: true },
-                { label: "Fluke 107 (2 × AAA)", value: 200, display: "200 h" },
-              ]}
-            />
-          </Figure>
-          <Figure caption={<>Display counts. More counts keep an extra digit on readings just above a range boundary.</>}>
-            <BarChart
-              items={[
-                { label: "Fluke 15B+", value: 4000, display: "4,000" },
-                { label: "Fluke 107", value: 6000, display: "6,000", highlight: true },
-              ]}
-            />
-          </Figure>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Where small-current ranges make the difference</h2>
-        <p className="text-muted leading-7 mb-4">
-          Both meters quote the same ±(1.5% + 3) current accuracy, but the &quot;+ 3&quot; is counted in the last digit
-          of whichever range you&apos;re on, so resolution decides what you can see. A device drawing 50 µA in standby
-          reads 50.0 µA on the 15B+&apos;s 400 µA range, with a tolerance of 1.5% × 50 + 3 × 0.1 = ±1.05 µA. On the
-          107&apos;s 4 A range, the same current is a twentieth of one 1 mA step, so the display shows 0.000 A.
-        </p>
-        <Figure caption={<>Current coverage on a log axis. The dashed region is below the 107&apos;s 1 mA resolution.</>}>
+        <Figure caption={<>Where each meter can resolve current, on a log scale from microamps to amps.</>}>
           <CurrentLadderDiagram />
         </Figure>
-        <p className="text-muted leading-7 mt-4">
-          That gap covers battery-powered sensors, remote controls in standby, a car module that should be asleep, and
-          4–20 mA instrument loops, which read 4.00 to 20.00 mA on the 15B+&apos;s 40 mA range but only 0.004 to 0.020 A
-          on the 107. Our guide to{" "}
-          <Link href="/multimeters/how-to-measure-standby-current-in-an-electronic-device" className={link}>
-            measuring standby current
-          </Link>{" "}
-          walks through the hookup.
-        </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Where frequency and duty cycle make the difference</h2>
+        <h2 className="text-2xl font-semibold mb-4">The drain test, worked on both meters</h2>
         <p className="text-muted leading-7 mb-4">
-          Going the other way, the 107 turns PWM questions into numbers. A 12 V PWM output switching at 25 kHz and 40% duty shows
-          as about 4.8 V average on a voltmeter, which tells you little on its own. The 107 adds the frequency, read to
-          ±(0.1% + 3), and the duty cycle, so you can confirm a controller is actually commanding 40%. The 15B+ shows
-          only the average voltage. These figures are an illustrative example, not a measurement.
+          With the car locked and its modules asleep, connect the meter in series between the negative battery post
+          and its cable, then read the current. Suppose the meter settles at an illustrative 35 mA. On the 15B+&apos;s
+          400.0 mA range that reading carries ±(1.5% + 3 counts): 0.525 mA plus 0.3 mA, about ±0.8 mA. On the
+          107&apos;s 4.000 A range it shows 0.035 A with 0.525 mA plus 3 mA, about ±3.5 mA.
+        </p>
+        <Figure
+          caption={
+            <>
+              Worked arithmetic, not a measurement: spec uncertainty on an illustrative 35 mA key-off drain, in mA.
+            </>
+          }
+        >
+          <BarChart
+            items={[
+              { label: "15B+ on 400.0 mA", value: 0.83, display: "±0.8 mA", highlight: true },
+              { label: "107 on 4.000 A", value: 3.53, display: "±3.5 mA" },
+            ]}
+          />
+        </Figure>
+        <p className="text-muted leading-7 mt-4">
+          That gap matters when you pull fuses one at a time looking for the culprit. A glovebox light or a module that
+          won&apos;t sleep might account for only a few milliamps. On the 15B+ the drop from 35.0 to 31.2 mA is plain to
+          see; on the 107 it is a change from 0.035 to 0.031 A, inside the meter&apos;s own uncertainty. For a sense of
+          scale, an illustrative 35 mA running for 24 hours removes 0.84 Ah, so a parked car can lose a large share of
+          a small battery in a few weeks.
         </p>
         <p className="text-muted leading-7">
-          Frequency also helps confirm 60 Hz from a generator or an inverter&apos;s output. For waveform shape, though,
-          neither meter replaces a scope; our guide to{" "}
-          <Link href="/oscilloscopes/how-to-measure-pwm-duty-cycle-with-an-oscilloscope" className={link}>
-            measuring PWM duty cycle with an oscilloscope
+          A practical caution for the 15B+: opening a door or pressing the key fob can wake modules that briefly draw
+          more than its 440 mA fuse allows. Start on the A jack with the 10.00 A range, wait for the car to sleep, and
+          only then move to the mA input. Our{" "}
+          <Link href="/multimeters/how-to-measure-parasitic-battery-drain" className={link}>
+            parasitic drain guide
           </Link>{" "}
-          shows what a meter can&apos;t.
+          gives the full sequence.
         </p>
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Fluke 15B+ vs 107: which should you buy?</h2>
-        <DataTable
-          head={["You are", "Better fit", "Reason"]}
-          rows={[
-            ["An electronics hobbyist debugging PWM", "107", "Frequency and duty cycle"],
-            ["Checking device standby current", "15B+", "mA and µA ranges"],
-            ["Keeping a meter in a car or bag", "107", "200 g, 1 m drop rating"],
-            ["Testing CAT II equipment above 600V", "15B+", "Reads to 1000V"],
-            ["Servicing 4–20 mA sensors", "15B+", "40.00 mA range with 0.01 mA steps"],
-            ["Student on a lab bench", "15B+", "Full current ranges and AA battery life"],
-            ["Electrician on mains wiring", "Neither ideal", "Not True RMS; see the Fluke 117"],
-          ]}
-        />
-        <div className="mt-4">
-          <KeyIdea title="If you want both sets of features">
-            The Fluke 17B+ combines the 15B+&apos;s current ranges with frequency, duty cycle, temperature and MIN
-            MAX in the same full-size case, though still without True RMS. Compare it in{" "}
-            <Link href="/multimeters/fluke-17b-plus-vs-fluke-107" className={link}>
-              Fluke 17B+ vs Fluke 107
-            </Link>
-            .
-          </KeyIdea>
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Size: pocket 107 vs full-size 15B+</h2>
+        <h2 className="text-2xl font-semibold mb-4">Reading what a module commands: the 107&apos;s edge</h2>
         <p className="text-muted leading-7 mb-4">
-          The 107 is the pocket meter here: 142 × 69 × 28 mm and 200 g against the 15B+&apos;s 183 × 91 × 49.5 mm and
-          455 g. Multiply the dimensions out and the 15B+&apos;s bounding box is roughly three times the volume. If you
-          are weighing the even smaller Fluke 101 (130 × 65 × 27 mm, 160 g), note that it has no current input at all.
+          Many cooling fans, fuel pumps and purge solenoids are driven by pulse-width modulation: the module switches
+          the supply on and off rapidly, and the fraction of time it is on sets the speed or flow. A plain voltmeter
+          averages that into a single number that is hard to interpret. The 107&apos;s duty-cycle function shows the
+          on-time directly.
         </p>
-        <DataTable
-          head={["Meter", "Dimensions", "Weight", "Battery"]}
-          rows={[
-            ["Fluke 101", "130 × 65 × 27 mm", "160 g", "2 × AAA"],
-            ["Fluke 107", "142 × 69 × 28 mm", "200 g", "2 × AAA, 200 h min"],
-            ["Fluke 15B+", "183 × 91 × 49.5 mm", "455 g", "2 × AA, 500 h min"],
-          ]}
-        />
-        <p className="text-muted leading-7 mt-4">
-          The bigger case pays for itself in AA runtime and the second fused current input. For the pocket-size
-          trade in detail, see{" "}
-          <Link href="/multimeters/fluke-107-vs-fluke-101" className={link}>
-            Fluke 107 vs 101
-          </Link>
-          ; if you are deciding between the 107 and a full-size True RMS meter, see{" "}
-          <Link href="/multimeters/fluke-107-vs-fluke-115" className={link}>
-            Fluke 107 vs 115
-          </Link>
-          . Single-meter details are in our{" "}
-          <Link href="/multimeters/fluke-15b-plus-review" className={link}>
-            Fluke 15B+ review
+        <p className="text-muted leading-7 mb-4">
+          An illustrative check: the fan should run at half speed with the engine warm, but feels slow. The 107 on
+          the fan control wire shows 22% duty. That points to the module&apos;s command, not a seized motor, and sends
+          you to the temperature sensor input or the module itself. The 15B+ can confirm that voltage is present but
+          cannot show the duty cycle at all, because Fluke lists frequency and duty cycle as unavailable on it.
+        </p>
+        <KeyIdea title="Frequency sensors and the 10 Hz floor">
+          The 107&apos;s frequency function starts at 10 Hz, so a sensor that only pulses slowly, such as a wheel
+          sensor at walking pace, will read below its range. Spin the wheel or raise engine speed so the signal is
+          comfortably above 10 Hz before reading it. Our{" "}
+          <Link href="/multimeters/how-to-use-an-automotive-multimeter" className={link}>
+            automotive multimeter guide
+          </Link>{" "}
+          covers sensor checks in more depth.
+        </KeyIdea>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Where they tie: batteries, charging and diodes</h2>
+        <p className="text-muted leading-7 mb-4">
+          For the most common car-electrical checks there is nothing to choose. A 12.6 V resting battery lands on the
+          15B+&apos;s 40.00 V range and the 107&apos;s 60.00 V range, both with 0.01 V steps, and both carry ±(0.5% + 3):
+          0.063 V plus 0.03 V, about ±0.09 V. Charging voltage at idle reads the same way. Both meters have a diode
+          test for checking a rectifier diode on the bench, and both read relay coil resistance; see{" "}
+          <Link href="/multimeters/how-to-check-a-car-alternator-diode-with-a-multimeter" className={link}>
+            how to check an alternator diode
           </Link>{" "}
           and{" "}
-          <Link href="/multimeters/fluke-107-review" className={link}>
-            Fluke 107 review
+          <Link href="/multimeters/how-to-test-an-automotive-relay-with-a-multimeter" className={link}>
+            how to test an automotive relay
           </Link>
           .
         </p>
+        <p className="text-muted leading-7">
+          The 15B+&apos;s 1000 V reading has no use on a conventional 12 V or 24 V vehicle. Hybrid and EV high-voltage
+          systems need insulated tools, training and the manufacturer&apos;s service procedure, whichever meter you own.
+        </p>
       </section>
 
-      <Callout title="Safety: current ranges are fused for a reason">
-        The 15B+ protects its µA/mA input with a 440 mA fuse and its A input with an 11 A fuse; the 107 has the 11 A
-        fuse only. Never connect either current input across a voltage source, always start on the highest range when
-        the current is unknown, and replace fuses only with Fluke&apos;s specified 1000V parts. Both meters are CAT III
-        600V for building wiring; the 15B+&apos;s 1000V rating is CAT II only, for equipment, not panels.
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Fluke 15B+ vs 107 in the garage: which should you buy?</h2>
+        <DataTable
+          head={["Your automotive work", "Better fit", "Deciding spec"]}
+          rows={[
+            ["Chasing a dead-overnight battery", "Fluke 15B+", "400.0 mA range with 0.1 mA steps"],
+            ["Wiring a dash cam or trailer lights to a fuse tap", "Fluke 15B+", "Reads accessory draw in mA"],
+            ["Diagnosing PWM fans, pumps and solenoids", "Fluke 107", "Duty cycle 1% to 99%"],
+            ["Checking frequency-output sensors", "Fluke 107", "Frequency 10 Hz to 100 kHz"],
+            ["Battery, charging and diode checks", "Either", "Same DC volts spec; both have diode test"],
+            ["A meter that lives in the vehicle", "Fluke 107", "200 g, 1 m drop, two-year warranty"],
+          ]}
+        />
+        <p className="text-muted leading-7 mt-4">
+          If you want both the milliamp ranges and frequency, the Fluke 17B+ adds frequency, duty cycle and temperature
+          to the 15B+&apos;s case; see{" "}
+          <Link href="/multimeters/fluke-17b-plus-vs-fluke-15b-plus" className={link}>
+            Fluke 17B+ vs 15B+
+          </Link>
+          . Our{" "}
+          <Link href="/multimeters/best-multimeter-for-automotive" className={link}>
+            best multimeter for automotive work
+          </Link>{" "}
+          guide lists other options.
+        </p>
+      </section>
+
+      <Callout title="Safety around a car battery">
+        A 12 V battery can deliver hundreds of amps into a short, so never put either meter&apos;s current input across
+        the battery posts: that blows the fuse at best. Keep the meter in series only, through the correct jack. Remove
+        rings and watches, keep sparks away from a battery that has been charging, and wear eye protection when you
+        work near the terminals.
       </Callout>
     </>
   ),
   bottomLine:
-    "The 107 is the better pick for most electronics hobbyists: frequency, duty cycle and a 6,000-count display in a pocketable, drop-rated body. The 15B+ wins if you need small-current ranges or readings above 600V, and you're happy with a full-size meter.",
+    "Buy the 15B+ if flat batteries and accessory wiring are your main automotive jobs: its milliamp ranges read a key-off drain to 0.1 mA. Buy the 107 if you diagnose engine-running faults on PWM actuators and frequency sensors, where its duty-cycle and frequency functions do what the 15B+ can't, in a tougher, smaller body.",
   faqs: [
     {
-      question: "Does the Fluke 15B+ measure frequency?",
+      question: "Can the Fluke 107 find a parasitic battery drain?",
       answer:
-        "No. Fluke's 15B+/17B+ datasheet lists frequency and duty cycle as not available on the 15B+, and its product page specifies only volts, current, resistance, capacitance, diode and continuity. The 107 reads frequency from 10 Hz to 100 kHz and duty cycle from 1 to 99%, and the full-size 17B+ has both as well.",
+        "Roughly. It can only use its 4.000 A range, which shows 1 mA steps and carries a three-count error of 3 mA, so a 35 mA drain reads 0.035 A with about ±3.5 mA. That shows a large drain but makes small changes hard to see while pulling fuses. The 15B+'s 400.0 mA range reads to 0.1 mA.",
     },
     {
-      question: "Can the Fluke 107 measure milliamps?",
+      question: "Which meter reads a PWM cooling fan's duty cycle?",
       answer:
-        "Only coarsely. Fluke lists 4.000 A and 10.00 A ranges for the 107, so the smallest step is 1 mA and a 25 mA load reads 0.025 A. There are no dedicated mA or µA ranges. The 15B+ has 400.0 µA, 4000 µA, 40.00 mA and 400.0 mA ranges for small currents.",
+        "Only the Fluke 107. It measures duty cycle from 1% to 99% and frequency from 10 Hz to 100 kHz, so it shows what the engine module is commanding. Fluke's 15B+/17B+ datasheet lists frequency and duty cycle as unavailable on the 15B+; the 17B+ is the version of that meter that adds them.",
     },
     {
-      question: "Which is more rugged, the 15B+ or the 107?",
+      question: "Will the 15B+'s 440 mA fuse blow during a drain test?",
       answer:
-        "Fluke states a 1 m drop rating for the 107 and gives both meters an IP 40 rating. The 15B+ product page doesn't state a drop height, though it is a larger meter in a full-size case. Neither is sealed against water, so keep both out of rain and wet work.",
+        "It can if you start on the mA input while the car is awake. Opening a door or unlocking can make modules draw more than 440 mA for a moment. Begin on the 10.00 A range through the A jack, let the vehicle go to sleep, then move to the mA input. That habit protects the fuse.",
     },
     {
-      question: "Are the Fluke 15B+ and 107 True RMS?",
+      question: "Is the Fluke 107 accurate enough to judge a 12 V battery's charge?",
       answer:
-        "No. Fluke's 107 page says plainly that it is not a true-RMS meter, and Fluke makes no True RMS claim for the 15B+. Both read clean sine waves well, but on variable-speed drives, LED drivers and switch-mode supplies their AC readings can be wrong. The Fluke 115 or 117 are the True RMS step up.",
+        "Yes. A 12.6 V reading sits on its 60.00 V range with 0.01 V resolution and ±(0.5% + 3), about ±0.09 V. The 15B+ gives the same figure on its 40.00 V range. Let the battery rest with the engine off before reading, since surface charge after driving inflates the number.",
     },
     {
-      question: "Why does the 15B+ read 1000V but carry a 600V CAT III rating?",
+      question: "Do I need True RMS for car diagnostics with these meters?",
       answer:
-        "The measurement range and the safety category are different things. The 15B+ can display up to 1000V and is rated CAT II 1000V for equipment plugged into outlets, but only CAT III 600V for building wiring such as panels and feeders. Never use it above 600V on fixed installation circuits.",
-    },
-    {
-      question: "Fluke 107 vs 115: which is the better step from a 107?",
-      answer:
-        "If you're moving up from a 107 for mains work, the Fluke 115 adds True RMS, 6A and 10A ranges and a 3-year warranty in a 550 g case. It drops the 107's duty cycle and pocket size. If what you actually miss is small current, the 15B+ or 17B+ is the better step, since the 115 also lacks mA and µA ranges.",
-    },
-    {
-      question: "Is the Fluke 107 the same size as the Fluke 101?",
-      answer:
-        "No, the 101 is a little smaller. Fluke lists the 101 at 130 × 65 × 27 mm and 160 g, and the 107 at 142 × 69 × 28 mm and 200 g. Both are far smaller than the 15B+. The 101 saves that space by leaving out current measurement, the backlight and data hold.",
+        "Rarely. Battery, charging, drain and sensor checks are DC measurements, where True RMS plays no part. Neither the 15B+ nor the 107 is described by Fluke as True RMS. It matters for AC mains loads and drives; on a 12 V vehicle the bigger gaps are milliamp ranges on the 107 and duty cycle on the 15B+.",
     },
   ],
   roundup: { label: "See the full multimeter roundup", href: "/multimeters/best-multimeters" },
   related: [
-    { label: "Fluke 17B+ vs Fluke 107", href: "/multimeters/fluke-17b-plus-vs-fluke-107" },
+    { label: "Fluke 15B+ review", href: "/multimeters/fluke-15b-plus-review" },
+    { label: "Fluke 107 review", href: "/multimeters/fluke-107-review" },
     { label: "Fluke 15B+ vs Fluke 106", href: "/multimeters/fluke-15b-plus-vs-fluke-106" },
-    { label: "Fluke 117 vs Fluke 107", href: "/multimeters/fluke-117-vs-fluke-107" },
-    { label: "Fluke 107 vs Fluke 101", href: "/multimeters/fluke-107-vs-fluke-101" },
-    { label: "Best multimeters for measuring microamps", href: "/multimeters/best-multimeters-for-measuring-microamps" },
+    { label: "Fluke 17B+ vs Fluke 107", href: "/multimeters/fluke-17b-plus-vs-fluke-107" },
+    { label: "How to measure parasitic battery drain", href: "/multimeters/how-to-measure-parasitic-battery-drain" },
+    { label: "Best multimeter for automotive work", href: "/multimeters/best-multimeter-for-automotive" },
   ],
 };
 

@@ -94,25 +94,27 @@ const comparison: ProductComparisonContent = {
   heading: "Hantek 2D72 vs FNIRSI 2C53T",
   path,
   published: "2026-10-22",
-  updated: "2026-10-26",
+  updated: "2026-12-11",
   intro:
-    "Hantek 2D72 vs FNIRSI 2C53T compares two battery-powered handhelds that each combine a two-channel oscilloscope, a multimeter and a signal generator behind a 2.8-inch 320 × 240 screen. The Hantek has the stronger scope and generator; the FNIRSI has the far better multimeter and weighs half as much.",
+    "Pick the Hantek 2D72 if the waveform is the job: its 70 MHz scope keeps a 6K record and its generator outputs sine to 25 MHz. Pick the FNIRSI 2C53T if the meter is the job: a 19,999-count True RMS multimeter that reads to 1000 V DC, in a 300 g body with a built-in battery. Both are two-channel 3-in-1 handhelds with the same 2.8-inch 320 × 240 screen, so the split is a scope-first technician against a meter-first electrician.",
   a: {
     pick: picks.find((p) => p.name === "Hantek 2D72")!,
     imageAlt: "Hantek 2D72 handheld oscilloscope, multimeter and signal generator",
     chooseIf: [
-      "You need a usable signal generator: sine output to 25 MHz",
-      "70 MHz of bandwidth and a 6K record matter more than meter resolution",
-      "You want a fold-out stand for bench use",
+      "You inject test signals above the audio band: sine to 25 MHz, square to 10 MHz, 2.5 Vpp into 50 Ω",
+      "You capture slow automotive or sensor waveforms, where a 6K record keeps six times the detail of 1K",
+      "You need fast edges: Hantek states a rise time of 5 ns or less",
+      "You want a stand to prop it up on a workbench or in an engine bay",
     ],
   },
   b: {
     pick: picks.find((p) => p.name === "FNIRSI 2C53T")!,
     imageAlt: "FNIRSI 2C53T handheld oscilloscope multimeter with blue trim",
     chooseIf: [
-      "The multimeter is your main tool: 19,999 counts and True RMS",
-      "You want the lightest kit at 300 g with a built-in 3,000 mAh battery",
-      "Your scope work stays at audio and low-frequency signals",
+      "Most of your readings are volts, amps and ohms, where 19,999 counts and True RMS pay off",
+      "You check PV strings or battery banks above 600 V DC, up to the meter's 1000 V DC",
+      "You want a built-in 3,000 mAh battery rated up to 6 hours, charged over USB-C",
+      "Your scope glances stay at PWM, audio and sensor signals, where 50 MHz is plenty",
     ],
   },
   extraSpecs: [
@@ -253,20 +255,42 @@ const comparison: ProductComparisonContent = {
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Use cases in practice</h2>
+        <h2 className="text-2xl font-semibold mb-4">Four field jobs, step by step</h2>
+        <h3 className="text-lg font-semibold mb-2">1. A fuel injector pulse on a 100 ms screen</h3>
         <p className="text-muted leading-7 mb-4">
-          If your day starts with a multimeter, the FNIRSI makes more sense. Its 19,999-count True RMS meter handles
-          distorted waveforms from drives and switching supplies better than an average-responding meter, and its 3,000 mAh battery is built in, so there is nothing to
-          source separately. The scope is a backup for a quick look at a signal rather than a debugging tool.
+          To see a whole injector event plus the gap before the next one, you might set about 100 ms across the
+          screen. The Hantek spreads its 6K record over that window, a sample every 16.7 µs; the FNIRSI spreads 1K, a
+          sample every 100 µs. Illustrative pulse: 3 ms of on-time gets about 180 points on the Hantek and 30 on the
+          FNIRSI. The short voltage spike when the injector switches off is the part that tells you most about the
+          coil, and at 100 µs spacing it can fall between two FNIRSI samples. That spike can rise far above battery
+          voltage, so use a ×10 probe and stay within the 2D72&apos;s 150 Vrms scope input.
         </p>
+        <h3 className="text-lg font-semibold mb-2">2. Finding where a small amplifier rolls off</h3>
         <p className="text-muted leading-7 mb-4">
-          If your day starts with signals, the Hantek is the better kit. A generator that reaches 25 MHz can sweep a
-          filter or drive an amplifier input, and 70 MHz with a 5 ns rise time shows faster edges than the FNIRSI&apos;s
-          50 MHz. Our guide to{" "}
+          Illustrative case: a preamp whose response you suspect falls off somewhere around 80 kHz. Feed the
+          Hantek&apos;s sine into the input and channel 1, put the output on channel 2, and raise the frequency until
+          the output drops to about 70% of its mid-band level; that is the −3 dB point. The FNIRSI&apos;s generator
+          stops at 50 kHz, so it can confirm the amplifier is flat across the audio band but never reaches the corner.
+          Our guide to{" "}
           <Link href="/oscilloscopes/how-to-use-oscilloscope-bandwidth-measurement-for-an-amplifier" className={link}>
             measuring an amplifier&apos;s bandwidth
           </Link>{" "}
-          shows the job where a wide-range generator pays off.
+          covers the method.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">3. A rooftop PV string</h3>
+        <p className="text-muted leading-7 mb-4">
+          Illustrative string: 18 panels at about 45 V open-circuit each, roughly 810 V DC. That is above the
+          Hantek meter&apos;s 600 V limit and inside the FNIRSI&apos;s 1000 V DC range. Neither maker states a CAT
+          rating in the sources we checked, though, and string voltages like this are dangerous. Use a meter with a
+          published CAT rating suitable for PV work, or leave it to the installer.
+        </p>
+        <h3 className="text-lg font-semibold mb-2">4. Reading a 12 V battery&apos;s state of charge</h3>
+        <p className="text-muted leading-7 mb-4">
+          Resting voltage separates a full lead-acid battery from a half-discharged one by only a few tenths of a
+          volt, so resolution matters. On a typical range arrangement, a 19,999-count meter shows 12.600 V on its
+          20 V range while a 4,000-count meter shows 12.60 V on its 40 V range: one more digit for the FNIRSI.
+          Hantek doesn&apos;t state True RMS for the 2D72 meter in our sources; FNIRSI does for the 2C53T, which also
+          matters for AC readings on inverters and drives.
         </p>
         <p className="text-muted leading-7">
           For car work, see our{" "}
@@ -290,7 +314,7 @@ const comparison: ProductComparisonContent = {
     </>
   ),
   bottomLine:
-    "Buy the Hantek 2D72 if the scope and signal generator are the point: more bandwidth, a longer record and a generator that reaches 25 MHz. Buy the FNIRSI 2C53T if you mainly want a high-resolution True RMS multimeter with a basic scope attached, in a lighter package.",
+    "Buy the Hantek 2D72 if you diagnose with waveforms: 70 MHz, a 6K record that holds slow automotive signals in more detail, and a generator that reaches 25 MHz. Buy the FNIRSI 2C53T if you diagnose with a meter: 19,999 counts, True RMS and 1000 V DC in a 300 g body, with a basic scope for quick looks.",
   chooseNeitherIf:
     "You need to probe mains voltage directly: the 2D72's scope input is rated only 150 Vrms, below a 120 V outlet's peak, and FNIRSI gives no CAT rating for the 2C53T's ±400 V scope input either — use a meter's rated inputs for mains, not either scope's probes.",
   faqs: [
@@ -315,9 +339,9 @@ const comparison: ProductComparisonContent = {
         "Both cover audio frequencies on the scope side, and both generators produce test tones across the audible range. The Hantek's generator goes far beyond audio, to 25 MHz on sine, and its 6K record holds more cycles of a low tone. The FNIRSI's generator reaches 50 kHz, which is still enough for speaker and amplifier checks.",
     },
     {
-      question: "Do they have the same screen?",
+      question: "Is the Hantek 2D72's multimeter True RMS?",
       answer:
-        "Yes, both use a 2.8-inch, 320 × 240 color display. That is small for waveform work, so neither shows fine detail the way a 7-inch benchtop does. The Hantek adds a fold-out stand for bench use, while the FNIRSI is the smaller body at 167 × 89 × 35 mm against 199 × 98 × 40 mm.",
+        "Hantek's spec page in our sources lists a 4,000-count meter with 600 V AC/DC and 10 A AC/DC ranges, but doesn't state True RMS, so treat it as not confirmed. FNIRSI explicitly lists True RMS for the 2C53T's 19,999-count meter, the safer choice for AC readings on inverters, LED drivers and variable-speed drives.",
     },
   ],
   roundup: { label: "See the full oscilloscope roundup", href: "/oscilloscopes/best-beginner-oscilloscopes" },

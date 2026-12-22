@@ -5,5 +5,5 @@
 :HL["/_next/static/media/a036da9e181f7bda-s.p.17c61zbdzi3u-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/ab181a5889868501-s.p.3_l0g533s-o0-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":{"n":"locale","t":"d","k":"es","s":["about","affiliate-disclosure","authors","contact","editorial-policy","feed.json","how-we-research","how-we-test","multimeters","oscilloscopes","privacy-policy","search-index.json","social-card","soldering-irons","terms-of-service"]},"h":65600,"c":"$Q2"}]]
-0:{"b":"rjE19QBSkFBV1LhzhmS28","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+1:[["children",{"s":{"n":"locale","t":"d","k":"es","s":["about","affiliate-disclosure","authors","contact","editorial-policy","feed.json","how-we-research","how-we-test","multimeters","oscilloscopes","privacy-policy","search-index.json","social-card","soldering-irons","terms-of-service"]},"h":131136,"c":"$Q2"}]]
+0:{"b":"6P8k60-HWq-kxa-EOfEIz","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

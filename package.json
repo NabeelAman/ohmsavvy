@@ -17,7 +17,7 @@
     "article:service": "node automation/ollama/server.mjs"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
@@ -28,26 +28,26 @@
     "safari 16.4"
   ],
   "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^10.6.2",
+    "@storybook/addon-docs": "^10.6.2",
+    "@storybook/addon-mcp": "^10.6.2",
+    "@storybook/addon-vitest": "^10.6.2",
+    "@storybook/nextjs-vite": "^10.6.2",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "^4",
-    "typescript": "^5",
-    "storybook": "^10.6.2",
-    "@storybook/nextjs-vite": "^10.6.2",
-    "@chromatic-com/storybook": "latest",
-    "@storybook/addon-vitest": "^10.6.2",
-    "@storybook/addon-a11y": "^10.6.2",
-    "@storybook/addon-docs": "^10.6.2",
-    "@storybook/addon-mcp": "^10.6.2",
-    "vite": "latest",
-    "eslint-plugin-storybook": "^10.6.2",
-    "vitest": "^4",
     "@vitest/browser-playwright": "^4",
     "@vitest/coverage-v8": "^4",
-    "playwright": "latest"
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "eslint-plugin-storybook": "^10.6.2",
+    "playwright": "latest",
+    "storybook": "^10.6.2",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "latest",
+    "vitest": "^4"
   }
 }

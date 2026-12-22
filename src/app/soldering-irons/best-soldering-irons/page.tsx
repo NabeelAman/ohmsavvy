@@ -19,7 +19,8 @@ export const picks: Pick[] = [
     badge: "Best Overall",
     // Specs per hakkousa.com (FX-888DX page): 100W/120VAC station, FX-8801 65W iron with T18 tips, 50–480°C, ±1°C idle, ESD safe, 5 presets.
     name: "Hakko FX-888DX",
-    image: "https://hakkousa.com/media/catalog/product/cache/df61d37d6011304edba9471c8a539a49/d/x/dx_001.jpg",
+    // Photo: official Hakko product image from hakko.com (hakkousa.com blocks image requests from some regions, 2026-12-22).
+    image: "https://www.hakko.com/assets/upload_e/images/fx888dx_293.jpg",
     rating: 4.7,
     bottomLine: "The FX-888D's replacement: the same T18 tips and handpiece, with a 100W station, a proper dial and five presets.",
     verdict:
@@ -38,7 +39,7 @@ export const picks: Pick[] = [
     badge: "Discontinued",
     // Specs per hakkousa.com (FX888D page): 70W/120VAC station, 65W/26VAC iron; status Discontinued, replaced by the FX-888DX.
     name: "Hakko FX888D",
-    image: "https://hakkousa.com/media/catalog/product/f/x/fx888d_handpiece.jpg",
+    image: "https://www.hakko.com/english/products/hakko_fx888d/imgs/fx888d_4.jpg",
     rating: 4.8,
     bottomLine: "The bench station hobbyist and pro communities keep recommending independently of each other.",
     verdict:
@@ -141,7 +142,7 @@ export const picks: Pick[] = [
     badge: "Best Stationless Iron",
     // Specs per hakkousa.com (FX-601 page, US model FX601-02): 67W/120V, 240–540°C dial on the handle, ceramic heater with sensor, T19 tips, 68 g.
     name: "Hakko FX-601",
-    image: "https://hakkousa.com/media/catalog/product/cache/df61d37d6011304edba9471c8a539a49/f/x/fx601_001.jpg",
+    image: "https://www.hakko.com/english/products/hakko_fx601/imgs/fx601_2.jpg",
     rating: 4.4,
     bottomLine: "A temperature-controlled Hakko iron with the dial on the handle and no station to find room for.",
     verdict:

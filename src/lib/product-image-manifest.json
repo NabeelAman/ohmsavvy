@@ -817,5 +817,23 @@
       828,
       1200
     ]
+  },
+  "https://www.hakko.com/assets/upload_e/images/fx888dx_293.jpg": {
+    "h": "476eba78d87b",
+    "w": [
+      256
+    ]
+  },
+  "https://www.hakko.com/english/products/hakko_fx601/imgs/fx601_2.jpg": {
+    "h": "2f747dbdceff",
+    "w": [
+      256
+    ]
+  },
+  "https://www.hakko.com/english/products/hakko_fx888d/imgs/fx888d_4.jpg": {
+    "h": "070b27c12398",
+    "w": [
+      130
+    ]
   }
 }

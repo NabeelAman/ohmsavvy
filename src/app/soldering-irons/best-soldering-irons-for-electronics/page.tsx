@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
   description:
     "The 10 best soldering irons for electronics in 2026, ranked on temperature control, tips, ESD safety and SMD rework, from Hakko and Weller to USB-C pens.",
   path: "/soldering-irons/best-soldering-irons-for-electronics",
-  image: "https://hakkousa.com/media/catalog/product/cache/df61d37d6011304edba9471c8a539a49/d/x/dx_001.jpg",
+  image: "https://www.hakko.com/assets/upload_e/images/fx888dx_293.jpg",
 });
 
 const names = guidePicks("/soldering-irons/best-soldering-irons-for-electronics");

@@ -59,7 +59,7 @@ const LOCATIONS: { id: string; label: string; cat: Cat; why: string }[] = [
 
 const SYSTEMS: { id: string; label: string; minV: number }[] = [
   { id: "lv", label: "Low-voltage DC only (under 60 V)", minV: 0 },
-  { id: "res", label: "US home: 120/240 V split phase", minV: 300 },
+  { id: "res", label: "US home: 120/240 V split phase", minV: 600 },
   { id: "com", label: "Commercial: 208 V or 277/480 V three-phase", minV: 600 },
   { id: "hv", label: "Above 600 V (some solar arrays, industrial)", minV: 1000 },
 ];
@@ -79,7 +79,7 @@ export function CatRatingPicker() {
   const worstPick = picks.find((l) => l.cat === worst);
   const mainsLocation = worst > 0;
   const lowVoltageMismatch = mainsLocation && sys.minV === 0;
-  const volts = lowVoltageMismatch ? 300 : sys.minV;
+  const volts = lowVoltageMismatch ? 600 : sys.minV;
 
   const toggle = (id: string) =>
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -149,7 +149,7 @@ export function CatRatingPicker() {
             )}
             {lowVoltageMismatch && (
               <p className="mt-2 text-sm leading-6 text-muted">
-                You picked a mains location with a low-voltage system, so the result assumes at least 300 V. Choose the
+                You picked a mains location with a low-voltage system, so the result assumes at least 600 V. Choose the
                 actual system voltage above for a firmer answer.
               </p>
             )}

@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/0pk16gf4cc-gq.css","style"]
+:HL["/_next/static/chunks/3clqp4fiso0lb.css","style"]
 :HL["/_next/static/media/38a15c9a0b6aa5e1.p.2l41_ldkjomdb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -7,5 +7,5 @@
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":"fluke-117-review","h":96,"c":"$Q4"}]]
 2:[["children",{"s":"multimeters","h":96,"c":"$Q3"}]]
-1:[["children",{"s":{"n":"locale","t":"d","k":"fr","s":["about","affiliate-disclosure","authors","contact","editorial-policy","feed.json","how-we-research","how-we-test","multimeters","oscilloscopes","privacy-policy","search-index.json","social-card","soldering-irons","terms-of-service"]},"h":131136,"c":"$Q2"}]]
-0:{"b":"-lwx5Y5ZhwTPtPotXR84b","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+1:[["children",{"s":{"n":"locale","t":"d","k":"fr","s":["about","affiliate-disclosure","authors","contact","editorial-policy","feed.json","how-we-research","how-we-test","multimeters","oscilloscopes","privacy-policy","search-index.json","social-card","soldering-irons","terms-of-service","tools"]},"h":131136,"c":"$Q2"}]]
+0:{"b":"hmrtmzBoBLyOp4n3_0MMg","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

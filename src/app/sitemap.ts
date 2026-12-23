@@ -41,6 +41,12 @@ const staticPages = [
   "/multimeters/guides",
   "/soldering-irons/guides",
   "/oscilloscopes/guides",
+  // Free calculators and reference charts (/tools), outside the per-category content registry.
+  "/tools",
+  "/tools/resistor-color-code-calculator",
+  "/tools/ohms-law-calculator",
+  "/tools/solder-melting-point-chart",
+  "/tools/multimeter-cat-rating-guide",
 ];
 
 const allRoutes = [...staticPages, ...content.map((c) => c.href), ...localeRoutes];

@@ -57,6 +57,7 @@ const START_HERE = [
   { href: "/multimeters/how-to-use-a-multimeter", label: "How to use a multimeter" },
   { href: "/soldering-irons/how-to-use-a-soldering-iron", label: "How to use a soldering iron" },
   { href: "/oscilloscopes/how-to-use-an-oscilloscope", label: "How to use an oscilloscope" },
+  { href: "/tools", label: "Free electronics calculators" },
 ];
 
 const TRUST = ["Top picks bought and tested", "Specs verified at the source"];

@@ -132,9 +132,9 @@ export function CatRatingPicker() {
             <p className="font-mono text-3xl font-semibold text-foreground">
               {mainsLocation ? `${CAT_NAME[worst]} ${volts} V` : "No CAT rating required"}
             </p>
-            {mainsLocation && sys.minV < 1000 && (
+            {mainsLocation && volts < 1000 && (
               <p className="mt-1 text-sm text-muted">
-                Many technicians buy one step higher in voltage ({sys.minV < 600 ? "600 V" : "1000 V"}) for extra margin.
+                Many technicians buy one step higher in voltage ({volts < 600 ? "600 V" : "1000 V"}) for extra margin.
               </p>
             )}
             <p className="mt-3 text-sm leading-6 text-muted">

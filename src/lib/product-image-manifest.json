@@ -1,4 +1,12 @@
 {
+  "https://alc-sh-ecdata.oss-cn-shanghai.aliyuncs.com/160744ffabe6d10fb10628a97a04b44b.jpg": {
+    "h": "b39b03e22f89",
+    "w": [
+      256,
+      384,
+      640
+    ]
+  },
   "https://alc-sh-ecdata.oss-cn-shanghai.aliyuncs.com/512c4a0a9a7897d1da9a2d86e6823745.png?x-oss-process=image/resize,w_1200,h_1200": {
     "h": "2010c3398243",
     "w": [
@@ -53,6 +61,16 @@
       1200
     ]
   },
+  "https://cdn.astroai.com/astroai-banner/video/02ce440d-6098-7a49-2f97-fa2b8c6e0bcf_20261106.webp": {
+    "h": "fd5919d25bdd",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
   "https://cdn11.bigcommerce.com/s-7gavg/images/stencil/1280x1280/products/752/6126/AnalogDiscovery3-obl-2000__36112.1685545096.png?c=2": {
     "h": "2bb9ab22db9e",
     "w": [
@@ -88,6 +106,15 @@
       384
     ]
   },
+  "https://eevblog.store/cdn/shop/files/BM786-Front-Straight-Full2-1061x2048.jpg": {
+    "h": "893336a43ce9",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
   "https://gcdn.meidianbang.cn/comdata/70212/product/20241010103216CDD11687FE6B481A_s.jpg": {
     "h": "53d0c5085ca9",
     "w": [
@@ -111,8 +138,44 @@
       384
     ]
   },
+  "https://kaiweets.com/cdn/shop/files/HT208D-Clamp-meter.jpg": {
+    "h": "dc0fec71a38e",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
+  "https://kaiweets.com/cdn/shop/files/KAIWEETS-HT118A-T-RMS-Digital-Multimeter_8d08d112-f131-44ee-8a21-e56d41a3e1e5.jpg": {
+    "h": "2de6adb18e56",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
+  "https://kaiweets.com/cdn/shop/files/KAIWEETS-HT118E-Digital-Multimeter_69616fc9-f58b-401f-b897-2586b467098a.jpg": {
+    "h": "16923288ea15",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
   "https://kaiweets.com/cdn/shop/files/KAIWEETS-KM200s-True-RMS-Smart-Digital-Multimeter.jpg?width=1000": {
     "h": "2c9dcabefb22",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
+  "https://kaiweets.com/cdn/shop/files/KAIWEETS-KM602-Smart-Digital-Multimeter.jpg": {
+    "h": "26c8efac3dd6",
     "w": [
       256,
       384,
@@ -617,6 +680,13 @@
       384
     ]
   },
+  "https://siglentna.com/wp-content/uploads/2019/06/SDS1202X-1.jpg": {
+    "h": "dc420755a5f1",
+    "w": [
+      256,
+      384
+    ]
+  },
   "https://siglentna.com/wp-content/uploads/2020/11/SDS1000XU_2.png": {
     "h": "f11e6c841851",
     "w": [
@@ -675,6 +745,37 @@
       384
     ]
   },
+  "https://www.extech.com/netx-assets/ex355_web/": {
+    "h": "c07192b1093c",
+    "w": [
+      256,
+      384
+    ]
+  },
+  "https://www.extech.com/netx-assets/ex430a_web/": {
+    "h": "67ee0b19093f",
+    "w": [
+      256,
+      384
+    ]
+  },
+  "https://www.extech.com/netx-assets/ex505a_web/": {
+    "h": "931e74c63005",
+    "w": [
+      256,
+      384
+    ]
+  },
+  "https://www.fnirsi.com/cdn/shop/files/fnirsi-1013d-tablet-dual-channel-100mhz-1gss-touchable-panel-oscilloscopedigital-oscilloscopefnirsifnirsi-2481717.jpg": {
+    "h": "9a496659c499",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
   "https://www.fnirsi.com/cdn/shop/files/fnirsi-1014d-2-in-1-dual-channel-100mhz-1gss-digital-oscilloscope-signal-generatordigital-oscilloscopefnirsifnirsi-2564419.jpg": {
     "h": "d39985d5cea8",
     "w": [
@@ -685,8 +786,26 @@
       1200
     ]
   },
+  "https://www.fnirsi.com/cdn/shop/files/fnirsi-2c53p-3-in-1-50mhz-250mss-dual-channel-tablet-touchable-oscilloscope-multimeter-dds-generatordigital-oscilloscopefnirsifnirsi-8874574.jpg": {
+    "h": "9dce55dbc4e3",
+    "w": [
+      256,
+      384,
+      640
+    ]
+  },
   "https://www.fnirsi.com/cdn/shop/files/fnirsi-2c53t-50mhz-250mss-handheld-3in1-oscilloscope-multimeter-signal-generatordigital-oscilloscopefnirsifnirsi-3123073.jpg": {
     "h": "69faab31d962",
+    "w": [
+      256,
+      384,
+      640,
+      828,
+      1200
+    ]
+  },
+  "https://www.fnirsi.com/cdn/shop/files/fnirsi-dso-510-10mhz-48mss-mini-handheld-digital-oscilloscope-signal-generatordigital-oscilloscopefnirsifnirsi-5855665.jpg": {
+    "h": "b4acc74d333f",
     "w": [
       256,
       384,
@@ -725,12 +844,48 @@
       1200
     ]
   },
+  "https://www.hakko.com/assets/upload_e/images/fx888dx_293.jpg": {
+    "h": "476eba78d87b",
+    "w": [
+      256
+    ]
+  },
+  "https://www.hakko.com/english/products/hakko_fx601/imgs/fx601_2.jpg": {
+    "h": "2f747dbdceff",
+    "w": [
+      256
+    ]
+  },
+  "https://www.hakko.com/english/products/hakko_fx888d/imgs/fx888d_4.jpg": {
+    "h": "070b27c12398",
+    "w": [
+      130
+    ]
+  },
   "https://www.hantek.com/uploadpic/hantek/image/20200606/20200606100121_212640283.jpg": {
     "h": "dc7ed3d685cf",
     "w": [
       256,
       384,
       640
+    ]
+  },
+  "https://www.hantek.com/uploadpic/hantek/image/20200606/20200606104212_939515105.jpg": {
+    "h": "a2bf21c68362",
+    "w": [
+      256,
+      384,
+      640,
+      828
+    ]
+  },
+  "https://www.hantek.com/uploadpic/hantek/image/20200606/20200606104458_825609962.jpg": {
+    "h": "d69d2d3097f0",
+    "w": [
+      256,
+      384,
+      640,
+      828
     ]
   },
   "https://www.hantek.com/uploadpic/hantek/image/20200610/20200610083644_864886636.jpg": {
@@ -751,13 +906,22 @@
       828
     ]
   },
-  "https://www.hioki.com/system/files/image/2021-06/DT4256_1__0.png": {
-    "h": "9a03ac5001f2",
+  "https://www.innova.com/cdn/shop/products/Innova_DIgitalMultimeter_DMM_3340.png": {
+    "h": "bc873a0bf2f7",
+    "w": [
+      256,
+      384,
+      640
+    ]
+  },
+  "https://www.keysight.com/content/dam/keysight/en/img/migrated/scene7/products/1a/PROD-3049608-01.png": {
+    "h": "0967bc9d79dd",
     "w": [
       256,
       384,
       640,
-      828
+      828,
+      1200
     ]
   },
   "https://www.milwaukeetool.com/--/web-images/sc/95924a2af12d4059acb29134f9a5c6fa?hash=8de461cf918be65701f0851f17c988fd&lang=en": {
@@ -816,24 +980,6 @@
       640,
       828,
       1200
-    ]
-  },
-  "https://www.hakko.com/assets/upload_e/images/fx888dx_293.jpg": {
-    "h": "476eba78d87b",
-    "w": [
-      256
-    ]
-  },
-  "https://www.hakko.com/english/products/hakko_fx601/imgs/fx601_2.jpg": {
-    "h": "2f747dbdceff",
-    "w": [
-      256
-    ]
-  },
-  "https://www.hakko.com/english/products/hakko_fx888d/imgs/fx888d_4.jpg": {
-    "h": "070b27c12398",
-    "w": [
-      130
     ]
   }
 }

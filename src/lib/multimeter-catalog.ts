@@ -9,7 +9,7 @@ import type { Pick } from "@/components/ReviewArticle";
 export const multimeterCatalogPicks: Pick[] = [
   {
     badge: "Best for Low Resistance",
-    // Specs per fluke.com (Fluke 289 page), the 289 datasheet and the 287/289 Users Manual spec tables. Photo: none. No verified maker photo (checked 2026-12-11: fluke.com shows the 289 only with an ir3000 FC connector and phone, or in kits with extra clamps/cases, never as the bare meter); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per fluke.com (Fluke 289 page), the 289 datasheet and the 287/289 Users Manual spec tables. Photo: none. Re-checked 2026-12-26 with a real browser: fluke.com's gallery still has no bare-289 hero shot — the og:image is the 289 with a laptop running Fluke Connect software, and the only other 289-labeled gallery photo pairs it side-by-side with a Fluke 287 (not a clean single-unit shot); the other gallery photos (kit combos) also include extra accessories. The datasheet PDF failed to render in the browser. Still no verified maker photo; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "Fluke 289",
     verifiedAt: "2026-10-24",
     image: "",
@@ -49,10 +49,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Brymen for Electronics",
-    // Specs per the Brymen BM786 user manual (hosted by EEVblog, linked from eevblog.store). brymen.com has no BM786 page; this is the EEVblog-exclusive model. Photo: none. No verified maker photo (checked 2026-12-11: brymen.com has no BM786 page and eevblog.store refuses automated requests (HTTP 403)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per the Brymen BM786 user manual (hosted by EEVblog, linked from eevblog.store). brymen.com has no BM786 page; this is the EEVblog-exclusive model. Photo: official eevblog.store product image, verified by eye 2026-12-26 (real-browser retry past the earlier HTTP 403: front-on shot clearly printed "BRYMEN BM786 AC+DC True RMS DMM / EEVBlog", matching the exact Pick).
     name: "EEVblog Brymen BM786",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://eevblog.store/cdn/shop/files/BM786-Front-Straight-Full2-1061x2048.jpg",
     rating: 4.6,
     bottomLine: "A 60,000-count Brymen with 0.01 µA and 0.01 Ω resolution and CAT IV 600V, for about a third of a Fluke 287.",
     verdict:
@@ -153,7 +153,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Bluetooth Logger",
-    // Specs per owon.com.hk (B41T+ page). OWON's page gives no CAT rating; the meter's front is marked 1000V CAT III. Photo: none. No verified maker photo (checked 2026-12-11: owon.com.hk renders its product pages with script only; no B41T+ photo URL could be read); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per owon.com.hk (B41T+ page). OWON's page gives no CAT rating; the meter's front is marked 1000V CAT III. Photo: none. Re-checked 2026-12-26 with a real browser: owon.com.hk now redirects to en.owon.com.cn, whose B41T+ page (https://en.owon.com.cn/productsdetail/b41t-4-1-2-digit-digital-multimeter-with-bluetooth.html) renders a clean front shot correctly labeled "OWON B41T+" (alt text confirms it) — so the earlier "script-only, no photo URL" problem is gone. But the image itself (on omo-oss-image.thefastimg.com) is behind CDN hotlink protection: a plain server-side fetch (the build pipeline's User-Agent, no Referer) gets HTTP 403 ("567" wrapper), so it would break the build. No OWON-hosted copy of this photo is fetchable without a browser session; the Amazon listing photo was removed under the Associates image rules, so cards still show the placeholder. Amazon-buyable 2026-10-24.
     name: "OWON B41T+",
     verifiedAt: "2026-10-24",
     image: "",
@@ -173,7 +173,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget µA Meter",
-    // Specs per owon.com.hk (OW18D/E page). CAT rating from the meter's front marking; OWON's page doesn't state it. Photo: none. No verified maker photo (checked 2026-12-11: owon.com.hk renders its product pages with script only; no OW18E photo URL could be read); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24 (only 1 left at check).
+    // Specs per owon.com.hk (OW18D/E page). CAT rating from the meter's front marking; OWON's page doesn't state it. Photo: none. Re-checked 2026-12-26 with a real browser: owon.com.hk now redirects to en.owon.com.cn, whose OW18D/E page (https://en.owon.com.cn/productsdetail/ow18d/e-4-1-2-smart-digital-multimeter.html) renders a clean front shot correctly labeled "OW18E", "TRUE RMS 20000 Counts", "1000V CAT III / 600V CAT IV" — so the earlier "script-only, no photo URL" problem is gone. But like the B41T+, the image (on omo-oss-image.thefastimg.com) is behind CDN hotlink protection: a plain server-side fetch (the build pipeline's User-Agent, no Referer) gets HTTP 403 ("567" wrapper), so it would break the build. No fetchable OWON-hosted copy exists; the Amazon listing photo was removed under the Associates image rules, so cards still show the placeholder. Amazon-buyable 2026-10-24 (only 1 left at check).
     name: "OWON OW18E",
     verifiedAt: "2026-10-24",
     image: "",
@@ -193,10 +193,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Cheapest 20,000-Count µA Meter",
-    // Specs per kaiweets.com (HT118E page, "Upgraded Specification"). Per-range resolution isn't published; 0.01 µA / 0.01 Ω follow from 200 µA / 200 Ω ranges at 20,000 counts. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24. Neither kaiweets.com nor the Amazon title (checked 2026-10-29) claims True RMS, so none is stated here.
+    // Specs per kaiweets.com (HT118E page, "Upgraded Specification"). Per-range resolution isn't published; 0.01 µA / 0.01 Ω follow from 200 µA / 200 Ω ranges at 20,000 counts. Photo: official kaiweets.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier bot check: https://kaiweets.com/products/ht118e-20000-counts-digital-multimeter now loads directly, front shot printed "KAIWEETS HT118E", matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-24. Neither kaiweets.com nor the Amazon title (checked 2026-10-29) claims True RMS, so none is stated here.
     name: "KAIWEETS HT118E",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://kaiweets.com/cdn/shop/files/KAIWEETS-HT118E-Digital-Multimeter_69616fc9-f58b-401f-b897-2586b467098a.jpg",
     rating: 4.2,
     bottomLine: "A budget 20,000-count meter with a 200 µA range (KAIWEETS doesn't claim True RMS) and no relative mode for low-ohm work.",
     verdict:
@@ -293,10 +293,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Low-Cost True RMS",
-    // Specs per the KAIWEETS HT118A user manual (spec tables: 1000V DC / 750V AC, 600 µA range at 0.1 µA, 2 x AA) and kaiweets.com (3-year warranty). kaiweets.com product text says 600V AC/DC, which conflicts with the manual, Amazon listing and meter face. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $37.99).
+    // Specs per the KAIWEETS HT118A user manual (spec tables: 1000V DC / 750V AC, 600 µA range at 0.1 µA, 2 x AA) and kaiweets.com (3-year warranty). kaiweets.com product text says 600V AC/DC, which conflicts with the manual, Amazon listing and meter face. Photo: official kaiweets.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier bot check: https://kaiweets.com/products/ht118a-digital-multimeter now loads directly, front shot printed "KAIWEETS HT118A T-RMS", matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $37.99).
     name: "KAIWEETS HT118A",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://kaiweets.com/cdn/shop/files/KAIWEETS-HT118A-T-RMS-Digital-Multimeter_8d08d112-f131-44ee-8a21-e56d41a3e1e5.jpg",
     rating: 4.4,
     bottomLine: "True RMS, CAT III 1000V and µA current with NCV and temperature at a low price.",
     verdict:
@@ -313,10 +313,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Rechargeable Smart Meter",
-    // Specs per the KAIWEETS KM602 user manual (general and accuracy tables: CAT III 600V, 600V max, 600 mA/6 A/10 A current, 3.7V Li-ion) and kaiweets.com (3-year warranty). Amazon and kaiweets.com claim CAT III 1000V / CAT IV 600V; the manual and the printed meter face say CAT III 600V, used here. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $52.24).
+    // Specs per the KAIWEETS KM602 user manual (general and accuracy tables: CAT III 600V, 600V max, 600 mA/6 A/10 A current, 3.7V Li-ion) and kaiweets.com (3-year warranty). Amazon and kaiweets.com claim CAT III 1000V / CAT IV 600V; the manual and the printed meter face say CAT III 600V, used here. Photo: official kaiweets.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier bot check: https://kaiweets.com/products/km602-smart-digital-multimeter now loads directly, front shot printed "KAIWEETS KM602", "SMART", "TRUE RMS", "600V CAT III", matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-24 (sold by KAIWEETS Direct, $52.24).
     name: "KAIWEETS KM602",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://kaiweets.com/cdn/shop/files/KAIWEETS-KM602-Smart-Digital-Multimeter.jpg",
     rating: 4.2,
     bottomLine: "A rechargeable True RMS meter whose Smart mode measures voltage, resistance or continuity without turning a dial.",
     verdict:
@@ -473,10 +473,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget AC/DC Clamp",
-    // Specs per kaiweets.com (HT208D product page and parameter table; the table lists AC voltage to 750 V and DC to 1000 V). Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per kaiweets.com (HT208D product page and parameter table; the table lists AC voltage to 750 V and DC to 1000 V). Photo: official kaiweets.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier bot check: https://kaiweets.com/products/ht208d-1000a-inrush-clamp-meter now loads directly, clamp printed "KAIWEETS HT208D", "TRUE RMS AC/DC CLAMP METER", "CAT III 1000V", matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-24.
     name: "KAIWEETS HT208D",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://kaiweets.com/cdn/shop/files/HT208D-Clamp-meter.jpg",
     rating: 4.2,
     bottomLine: "A low-cost 1000 A AC/DC clamp with 1000 V DC, CAT III 1000V, LoZ, VFD and inrush modes.",
     verdict:
@@ -553,7 +553,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best HVAC Clamp with LoZ",
-    // Specs per the UEi DL579 data sheet (ueitest.com). Amazon's title says "AC/DC", but UEi lists AC amps only through the jaw. Photo: none. No verified maker photo (checked 2026-12-11: ueitest.com has no reachable DL579 product page (only a PDF sell sheet)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per the UEi DL579 data sheet (ueitest.com). Amazon's title says "AC/DC", but UEi lists AC amps only through the jaw. Photo: none. Re-checked 2026-12-26 with a real browser: ueitest.com (including the product URL found via Google, /ECommerce/product/dl579, and the staging.ueitest.com mirror, which redirects back to the main domain) is genuinely unreachable end to end — the browser shows a connection error, not a bot block, so this isn't something a real browser can get past. No verified maker photo; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "UEi DL579",
     verifiedAt: "2026-10-24",
     image: "",
@@ -573,10 +573,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Value Automotive",
-    // Specs per innova.com (Innova 3340 product page + FAQs) and the official Amazon listing. CAT II 600V is read off the meter face in the listing photo; Innova's text doesn't state a CAT rating. Photo: none. No verified maker photo (checked 2026-12-11: innova.com refuses automated requests (HTTP 403)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per innova.com (Innova 3340 product page + FAQs) and the official Amazon listing. CAT II 600V is read off the meter face in the listing photo; Innova's text doesn't state a CAT rating. Photo: official innova.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier HTTP 403: https://www.innova.com/collections/all/products/automotive-dmm-3340, titled "Innova 3340 Digital Multimeter", $129; the clean studio photo prints "INNOVA 3340a" on the meter face — the "a" is Innova's current hardware-revision suffix for this exact model on its own current listing, not a different product). Amazon-buyable 2026-10-24.
     name: "Innova 3340",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://www.innova.com/cdn/shop/products/Innova_DIgitalMultimeter_DMM_3340.png",
     rating: 4.5,
     bottomLine: "A proper engine-analyzer meter (RPM, dwell, duty cycle, pulse width, temperature) with the inductive pickup in the box.",
     verdict:
@@ -613,7 +613,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Battery Checker",
-    // Specs per innova.com (Innova 3320 product page + FAQs) and the official Amazon listing; CAT I and the 1.5/6/9/12V battery-load positions are read off the meter face. Photo: none. No verified maker photo (checked 2026-12-11: innova.com refuses automated requests (HTTP 403)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per innova.com (Innova 3320 product page + FAQs) and the official Amazon listing; CAT I and the 1.5/6/9/12V battery-load positions are read off the meter face. Photo: none. Re-checked 2026-12-26 with a real browser: innova.com no longer 403s (the 3340 page loads fine), but the 3320 has been dropped from the current site entirely — /collections/all/products/automotive-dmm-3320 is a genuine 404, and "Digital Multimeters" on the current site lists only the 3340. No maker photo exists to find; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "Innova 3320",
     verifiedAt: "2026-10-24",
     image: "",
@@ -673,7 +673,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Engine Analyzer",
-    // Specs per the official Amazon listing (no BTMETER maker page found). The listing gives RPM as 600–12,000 in one place and 300–1,200 in another; the BT-705A inductive clamp is NOT included. Photo: none. No verified maker photo (checked 2026-12-11: no maker site (btmeter.com is a parked domain)); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per the official Amazon listing (no BTMETER maker page found). The listing gives RPM as 600–12,000 in one place and 300–1,200 in another; the BT-705A inductive clamp is NOT included. Photo: none. Re-checked 2026-12-26 with a real browser: btmeter.com still redirects straight to a domain-parking sales page (domains.atom.com) — still no maker site at all, so no maker photo exists to find; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "BTMETER BT-770K",
     verifiedAt: "2026-10-24",
     image: "",
@@ -693,7 +693,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Cheapest With RPM & Dwell",
-    // Specs per the official Amazon listing (no ANENG maker spec page found); CAT III 600V / CAT II 1000V and dial ranges read off the meter face. Photo: none. No verified maker photo (checked 2026-12-11: no ANENG maker product page found); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per the official Amazon listing (no ANENG maker spec page found); CAT III 600V / CAT II 1000V and dial ranges read off the meter face. Photo: none. Re-checked 2026-12-26 with a real browser: ANENG has no single official global site (just unaffiliated storefronts like aneng.co, anengmultimeterstore.com, "ANENG Tools"), and the SZ26 doesn't appear in any of their catalogs (anengmultimeterstore.com's own search for it 404s) — still no maker site or maker photo to find; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "ANENG SZ26",
     verifiedAt: "2026-10-24",
     image: "",
@@ -713,10 +713,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Cheapest Glovebox Meter",
-    // Specs per astroai.com (AM33D page: CAT II 600V / CAT III 300V, manual range, 2000 counts, not True RMS) and the official Amazon listing. Photo: none. No verified maker photo (checked 2026-12-11: astroai.com's AM33D page loads its gallery by script; the only meter photo in its HTML is a different model); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per astroai.com (AM33D page: CAT II 600V / CAT III 300V, manual range, 2000 counts, not True RMS) and the official Amazon listing. Photo: official astroai.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier script-rendering gap: https://www.astroai.com/digital-multimeter-2000-counts-am33d/ap/100071 now renders a clean studio shot printed "ASTROAI AM33D" on the dial, matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-24.
     name: "AstroAI AM33D",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://cdn.astroai.com/astroai-banner/video/02ce440d-6098-7a49-2f97-fa2b8c6e0bcf_20261106.webp",
     rating: 3.8,
     bottomLine: "A basic manual-range meter for checking battery voltage, fuses and continuity on the road.",
     verdict:
@@ -733,7 +733,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Ultra-Budget Pick",
-    // Specs per the official Amazon listing (accuracy table, CAT III 600V); no KM100 page on kaiweets.com. Photo: none. No verified maker photo (checked 2026-12-11: kaiweets.com product pages sit behind a bot check ("Verifying your connection")); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per the official Amazon listing (accuracy table, CAT III 600V); no KM100 page on kaiweets.com. Photo: none. Re-checked 2026-12-26 with a real browser (past the earlier bot check, which no longer blocks kaiweets.com): https://kaiweets.com/products/km100-digital-multimeter is a genuine 404, and the live site search for "KM100" returns no product result either, so there is still no maker page or maker photo for this exact model; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
     name: "KAIWEETS KM100",
     verifiedAt: "2026-10-24",
     image: "",
@@ -933,7 +933,7 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best mA Source Without the 789's Price",
-    // Specs per fluke.com (https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-787b) and the official Amazon listing (B071ZPSQ88). fluke.com doesn't state a built-in 24 V loop supply or HART resistor for the 787B (the 789 has both); simulate mode needs an external 15–48 V supply. Display count not stated. Amazon bullet gives only "CAT III 1000 V"; Fluke and the meter say CAT IV 600V / CAT III 1000V. Photo: none. No verified maker photo (checked 2026-12-11: every 787B photo on fluke.com has the model label blurred, so the model can't be read off the device); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-28 (buy box seller "Amazan-Warehouse", a third party; other new offers).
+    // Specs per fluke.com (https://www.fluke.com/en-us/product/calibration-tools/ma-loop-calibrators/fluke-787b) and the official Amazon listing (B071ZPSQ88). fluke.com doesn't state a built-in 24 V loop supply or HART resistor for the 787B (the 789 has both); simulate mode needs an external 15–48 V supply. Display count not stated. Amazon bullet gives only "CAT III 1000 V"; Fluke and the meter say CAT IV 600V / CAT III 1000V. Photo: none. Re-checked 2026-12-26 with a real browser: fluke.com's 787B page has only one 787B-specific gallery photo (the others shown are the 789, 773 and an accessory), and zooming into it confirms the model label is still blurred ("FLUKE" is sharp, "787B PROCESSMETER" beneath it is not), so the model still can't be verified by eye on this photo. Still no verified maker photo; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-28 (buy box seller "Amazan-Warehouse", a third party; other new offers).
     name: "Fluke 787B",
     verifiedAt: "2026-10-28",
     image: "",
@@ -1037,10 +1037,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Compact Extech with LoZ and NCV",
-    // Specs per extech.com (https://www.extech.com/products/ex355/), the EX350 Series datasheet (flir.netx.net asset 51819) and the EX35x user manual (V1.5, flir.netx.net asset 49131): True RMS, CAT III 600V, 600 V AC/DC, 600.0 µA to 10.00 A, 60.00 mF, 10 MHz, Type K -40 to 1000°C, LoZ (3 kΩ), LPF for VFD signals, NCV, basic DCV ±0.5%, AC 45–400 Hz, 3-year warranty, 130 h battery. Conflicts: counts 6000 (datasheet) vs 4000 (extech.com table); resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); batteries 2 × AA (manual, datasheet) vs 2 × AAA (extech.com); weight 370 g (datasheet) vs 407 g (manual). IP and drop not stated. Photo: none. No verified maker photo (checked 2026-12-11: extech.com and flir.com refuse automated requests (HTTP 403), so the photo couldn't be downloaded and checked); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-29 (ships from Amazon).
+    // Specs per extech.com (https://www.extech.com/products/ex355/), the EX350 Series datasheet (flir.netx.net asset 51819) and the EX35x user manual (V1.5, flir.netx.net asset 49131): True RMS, CAT III 600V, 600 V AC/DC, 600.0 µA to 10.00 A, 60.00 mF, 10 MHz, Type K -40 to 1000°C, LoZ (3 kΩ), LPF for VFD signals, NCV, basic DCV ±0.5%, AC 45–400 Hz, 3-year warranty, 130 h battery. Conflicts: counts 6000 (datasheet) vs 4000 (extech.com table); resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); batteries 2 × AA (manual, datasheet) vs 2 × AAA (extech.com); weight 370 g (datasheet) vs 407 g (manual). IP and drop not stated. Photo: official extech.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier HTTP 403: https://www.extech.com/products/ex355/ now loads directly, clean studio shot printed "EXTECH", "True RMS MultiMeter", "EX355", matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-29 (ships from Amazon).
     name: "Extech EX355",
     verifiedAt: "2026-10-29",
-    image: "",
+    image: "https://www.extech.com/netx-assets/ex355_web/",
     rating: 4.4,
     bottomLine: "A compact True RMS meter with LoZ, a low-pass filter, NCV, µA ranges and temperature, rated CAT III 600V.",
     verdict:
@@ -1057,10 +1057,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Waterproof Industrial Extech",
-    // Specs per extech.com (https://www.extech.com/products/ex505a/), the EX5xxA Series datasheet (Rev. 1/24/24, flir.netx.net asset 61332) and the EX505A user manual (flir.netx.net asset 62804): 6000 counts, True RMS, CAT IV 600V / CAT III 1000V (manual), 1000 V AC/DC, DC V ±(0.5% + 5), 600.0 µA to 10.00 A, 60 MΩ, 99.99 mF, frequency to 10 MHz, Type K -20 to 760°C (supplied probe rated 250°C), AC V bandwidth 50 Hz–1 kHz sine or 50/60 Hz all waveforms, one 9 V, IP67, 2 m drop, 365 g, 3-year warranty. Datasheet: LoZ and low-pass filter "--" on the EX505A (EX520A/EX530A only). Conflicts: resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); a datasheet bullet says 0.09% accuracy while its table says ±0.5% (we use the manual's ±(0.5% + 5)). NCV not stated. Photo: none. No verified maker photo (checked 2026-12-11: extech.com and flir.com refuse automated requests (HTTP 403), so the photo couldn't be downloaded and checked); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-29 (FBA, low stock).
+    // Specs per extech.com (https://www.extech.com/products/ex505a/), the EX5xxA Series datasheet (Rev. 1/24/24, flir.netx.net asset 61332) and the EX505A user manual (flir.netx.net asset 62804): 6000 counts, True RMS, CAT IV 600V / CAT III 1000V (manual), 1000 V AC/DC, DC V ±(0.5% + 5), 600.0 µA to 10.00 A, 60 MΩ, 99.99 mF, frequency to 10 MHz, Type K -20 to 760°C (supplied probe rated 250°C), AC V bandwidth 50 Hz–1 kHz sine or 50/60 Hz all waveforms, one 9 V, IP67, 2 m drop, 365 g, 3-year warranty. Datasheet: LoZ and low-pass filter "--" on the EX505A (EX520A/EX530A only). Conflicts: resistance 60 MΩ (datasheet, manual) vs 40 MΩ (extech.com); a datasheet bullet says 0.09% accuracy while its table says ±0.5% (we use the manual's ±(0.5% + 5)). NCV not stated. Photo: official extech.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier HTTP 403: https://www.extech.com/products/ex505a/ now loads directly, clean studio shot printed "EXTECH", "True RMS Industrial MultiMeter", "EX505A", matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-29 (FBA, low stock).
     name: "Extech EX505A",
     verifiedAt: "2026-10-29",
-    image: "",
+    image: "https://www.extech.com/netx-assets/ex505a_web/",
     rating: 4.5,
     bottomLine: "An IP67, CAT IV 600V True RMS meter that survives a 2 m drop, with µA to 10 A and temperature, but no LoZ or filter.",
     verdict:
@@ -1077,10 +1077,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Extech for Microamps and Temperature",
-    // Specs per extech.com (https://www.extech.com/products/ex430a/), the EX400A Series datasheet (Rev. 1/9/18, flir.netx.net asset 51812) and the EX430A user manual (v6.0 7/16, flir.netx.net asset 67303): 4000 counts, True RMS, autoranging, CAT III 600V, 600 V AC/DC, 400 µA to 10 A ranges at 0.1 µA resolution, 40 MΩ, 100 µF, 10 MHz, duty cycle 0.1–99.9%, Type K -20 to 750°C, DC V ±(0.3% + 2) on 400 mV, ACV bandwidth 50 Hz–1 kHz, one 9 V, 342 g with holster. Conflicts: resistance 40 MΩ (datasheet) vs 20 MΩ (extech.com table); DCV ±0.3% (datasheet, manual 400 mV range) vs ±0.5% (extech.com); warranty 1 year (manual) vs 2 years (extech.com) vs 3 years (datasheet). LoZ, NCV and logging not stated. Photo: none. No verified maker photo (checked 2026-12-11: extech.com and flir.com refuse automated requests (HTTP 403), so the photo couldn't be downloaded and checked); the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-29 (FBA).
+    // Specs per extech.com (https://www.extech.com/products/ex430a/), the EX400A Series datasheet (Rev. 1/9/18, flir.netx.net asset 51812) and the EX430A user manual (v6.0 7/16, flir.netx.net asset 67303): 4000 counts, True RMS, autoranging, CAT III 600V, 600 V AC/DC, 400 µA to 10 A ranges at 0.1 µA resolution, 40 MΩ, 100 µF, 10 MHz, duty cycle 0.1–99.9%, Type K -20 to 750°C, DC V ±(0.3% + 2) on 400 mV, ACV bandwidth 50 Hz–1 kHz, one 9 V, 342 g with holster. Conflicts: resistance 40 MΩ (datasheet) vs 20 MΩ (extech.com table); DCV ±0.3% (datasheet, manual 400 mV range) vs ±0.5% (extech.com); warranty 1 year (manual) vs 2 years (extech.com) vs 3 years (datasheet). LoZ, NCV and logging not stated. Photo: official extech.com product image, verified by eye 2026-12-26 (real-browser retry past the earlier HTTP 403: https://www.extech.com/products/ex430a/ now loads directly, clean studio shot printed "EXTECH", "True RMS Multimeter", "EX430A", matching the exact Pick). The Amazon listing photo was removed under the Associates image rules; this maker photo replaces the placeholder. Amazon-buyable 2026-10-29 (FBA).
     name: "Extech EX430A",
     verifiedAt: "2026-10-29",
-    image: "",
+    image: "https://www.extech.com/netx-assets/ex430a_web/",
     rating: 4.2,
     bottomLine: "A 4000-count True RMS Extech with 0.1 µA resolution, temperature and 10 MHz frequency, rated CAT III 600V.",
     verdict:

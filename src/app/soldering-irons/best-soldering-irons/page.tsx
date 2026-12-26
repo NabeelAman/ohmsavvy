@@ -82,7 +82,7 @@ export const picks: Pick[] = [
     badge: "Best Budget",
     name: "Q-MING 60W Kit",
     // Range 200–450°C per the listing text.
-    // Photo: no maker photo found (no Q-MING maker site exists). Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
+    // Photo: re-checked 2026-12-26 (Google search for a Q-MING maker site, plus the Amazon storefront's own "Q-MINGSoldering" page) — still no standalone Q-MING maker domain exists; only the Amazon storefront and third-party manuals (manuals.plus), both ineligible under the maker-photos-only rule. Image left empty, the card renders without a photo.
     image: "",
     rating: 4.3,
     bottomLine: "A genuinely complete starter kit — easy first purchase for anyone new to soldering.",
@@ -180,7 +180,7 @@ export const picks: Pick[] = [
   {
     badge: "Best Budget Station",
     // Specs per the official Amazon listing (B082F1WKP9) and yihua-soldering.com (926LED-III page): 90–480°C, PID, LED display, °C/°F, calibration, sleep 5/10/30 min, 900M-series tips. Listing says 60W; YIHUA's page says 130W max / 18W rated, so we quote the listing's 60W.
-    // Photo: yihua-soldering.com only shows the 926 LED III in orange; this ASIN ships the black version, so no exact-variant maker photo exists. Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
+    // Photo: re-checked 2026-12-26 on yihua-soldering.com (926LED-III/926LED-IV product page, real browser) — still only an orange "926 LED III" (all 5 gallery thumbnails orange); the black unit shown alongside it is the different model "926LED-IV", not III. This ASIN ships black, so no exact-variant maker photo exists; image left empty, the card renders without a photo.
     // Named "YIHUA 926 III" after Amazon's part number; the unit itself is printed "926 LED III".
     name: "YIHUA 926 III",
     image: "",
@@ -221,7 +221,7 @@ export const picks: Pick[] = [
   {
     badge: "Best Value ESD-Safe Station",
     // Specs per the official Amazon listing (B08RBPHJNQ): "75W equivalent", 200–480°C, PID, ESD safe, °C/°F, calibration, built-in transformer, 907E iron, 900M tips, 110–127V. Listing Wattage row says 120W (conflict). yihua-soldering.com 939D+ page (220V model): ±1°C static, 200–450°C.
-    // Photo: yihua-soldering.com's 939D+ page shows an older W.E.P-branded 220V unit, not this YIHUA-branded green station, so no matching maker photo exists. Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
+    // Photo: re-checked 2026-12-26 on yihua-soldering.com (real browser) — the "936A-II/939D+-III" page now shows a YIHUA-branded "939D+ III" (blue/black), and the "939D+/937BD+/939BD+" page shows a YIHUA-branded "937BD+" (navy blue, matches the 200–450°C/±1°C static specs); the old W.E.P-branded unit is gone. But both are blue, not the green station this ASIN ships, so still no exact-color maker photo exists; image left empty, the card renders without a photo.
     name: "YIHUA 939D+",
     image: "",
     rating: 4.4,
@@ -241,7 +241,7 @@ export const picks: Pick[] = [
   {
     badge: "Cheapest Digital Kit",
     // Specs per the official Amazon listing (B08PZBPXLZ; no maker site found): 80W, 110–120V, 180–480°C, LCD, °C/°F, temperature memory, calibration, 5-min auto sleep, ceramic core, 24-month replacement. "Heats up in 10 seconds" is the listing's own claim.
-    // Photo: no maker site or maker photo exists for Liouhoum. Amazon listing photo removed 2026-12-11 (Associates review: no hotlinked Amazon images); image left empty, the card renders without a photo.
+    // Photo: re-checked 2026-12-26 (Google search) — Liouhoum is a trademark of Shenzhen Kaila Trading Co. (Justia trademark record); no maker site exists, only third-party resellers (manuals.plus, avsagric.com, whizz.ae, noon) and Amazon. No verified maker photo exists; image left empty, the card renders without a photo.
     name: "Liouhoum 80W Soldering Iron Kit",
     image: "",
     rating: 4.2,

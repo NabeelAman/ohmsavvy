@@ -153,10 +153,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Bluetooth Logger",
-    // Specs per owon.com.hk (B41T+ page). OWON's page gives no CAT rating; the meter's front is marked 1000V CAT III. Photo: none. Re-checked 2026-12-26 with a real browser: owon.com.hk now redirects to en.owon.com.cn, whose B41T+ page (https://en.owon.com.cn/productsdetail/b41t-4-1-2-digit-digital-multimeter-with-bluetooth.html) renders a clean front shot correctly labeled "OWON B41T+" (alt text confirms it) — so the earlier "script-only, no photo URL" problem is gone. But the image itself (on omo-oss-image.thefastimg.com) is behind CDN hotlink protection: a plain server-side fetch (the build pipeline's User-Agent, no Referer) gets HTTP 403 ("567" wrapper), so it would break the build. No OWON-hosted copy of this photo is fetchable without a browser session; the Amazon listing photo was removed under the Associates image rules, so cards still show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per owon.com.hk (B41T+ page). OWON's page gives no CAT rating; the meter's front is marked 1000V CAT III. Photo: official en.owon.com.cn B41T+ page (https://en.owon.com.cn/productsdetail/b41t-4-1-2-digit-digital-multimeter-with-bluetooth.html), unit reads "OWON B41T+", "1000V CAT III". The source CDN (omo-oss-image.thefastimg.com) blocks server-side/hotlink fetches with a 403, so this photo was downloaded via a real browser session (2026-12-26) and is self-hosted at /img/maker/ instead of linked remotely — this file is NOT picked up by automation/build-product-images.mjs (its `image:` value isn't an https URL), so it's stable across future re-runs. Amazon-buyable 2026-10-24.
     name: "OWON B41T+",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "/img/maker/owon-b41t-plus.webp",
     rating: 4.2,
     bottomLine: "A 22,000-count Bluetooth meter with 0.01 µA and 0.01 Ω resolution that logs 10,000 points by itself.",
     verdict:
@@ -173,10 +173,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget µA Meter",
-    // Specs per owon.com.hk (OW18D/E page). CAT rating from the meter's front marking; OWON's page doesn't state it. Photo: none. Re-checked 2026-12-26 with a real browser: owon.com.hk now redirects to en.owon.com.cn, whose OW18D/E page (https://en.owon.com.cn/productsdetail/ow18d/e-4-1-2-smart-digital-multimeter.html) renders a clean front shot correctly labeled "OW18E", "TRUE RMS 20000 Counts", "1000V CAT III / 600V CAT IV" — so the earlier "script-only, no photo URL" problem is gone. But like the B41T+, the image (on omo-oss-image.thefastimg.com) is behind CDN hotlink protection: a plain server-side fetch (the build pipeline's User-Agent, no Referer) gets HTTP 403 ("567" wrapper), so it would break the build. No fetchable OWON-hosted copy exists; the Amazon listing photo was removed under the Associates image rules, so cards still show the placeholder. Amazon-buyable 2026-10-24 (only 1 left at check).
+    // Specs per owon.com.hk (OW18D/E page). CAT rating from the meter's front marking; OWON's page doesn't state it. Photo: official en.owon.com.cn OW18D/E page (https://en.owon.com.cn/productsdetail/ow18d/e-4-1-2-smart-digital-multimeter.html), the "OW18E"-specific hero shot (not the generic series photo), unit reads "OW18E", "TRUE RMS 20000 Counts", "1000V CAT III / 600V CAT IV". The source CDN (omo-oss-image.thefastimg.com) blocks server-side/hotlink fetches with a 403, so this photo was downloaded via a real browser session (2026-12-26) and is self-hosted at /img/maker/ instead of linked remotely — this file is NOT picked up by automation/build-product-images.mjs (its `image:` value isn't an https URL), so it's stable across future re-runs. Amazon-buyable 2026-10-24 (only 1 left at check).
     name: "OWON OW18E",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "/img/maker/owon-ow18e.webp",
     rating: 4.1,
     bottomLine: "A budget True RMS meter with a 200.00 µA range, 0.01 Ω resolution, Bluetooth and offline logging.",
     verdict:
@@ -613,10 +613,10 @@ export const multimeterCatalogPicks: Pick[] = [
   },
   {
     badge: "Best Budget Battery Checker",
-    // Specs per innova.com (Innova 3320 product page + FAQs) and the official Amazon listing; CAT I and the 1.5/6/9/12V battery-load positions are read off the meter face. Photo: none. Re-checked 2026-12-26 with a real browser: innova.com no longer 403s (the 3340 page loads fine), but the 3320 has been dropped from the current site entirely — /collections/all/products/automotive-dmm-3320 is a genuine 404, and "Digital Multimeters" on the current site lists only the 3340. No maker photo exists to find; the Amazon listing photo was removed under the Associates image rules, so cards show the placeholder. Amazon-buyable 2026-10-24.
+    // Specs per innova.com (Innova 3320 product page + FAQs) and the official Amazon listing; CAT I and the 1.5/6/9/12V battery-load positions are read off the meter face. Photo: the earlier "dropped from the site" finding was a wrong URL guess (/collections/all/products/automotive-dmm-3320) — the real live page is innova.com/products/auto-ranging-dmm-3320 (found 2026-12-26), unit reads "INNOVA 3320". Amazon-buyable 2026-10-24.
     name: "Innova 3320",
     verifiedAt: "2026-10-24",
-    image: "",
+    image: "https://www.innova.com/cdn/shop/products/auto-ranging-dmm-3320-1.png",
     rating: 4.2,
     bottomLine: "A simple auto-ranging meter with green/yellow/red battery-load LEDs that make quick battery checks easy.",
     verdict:

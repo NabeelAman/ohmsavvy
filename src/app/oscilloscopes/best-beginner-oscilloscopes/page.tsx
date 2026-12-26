@@ -452,9 +452,9 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 3-in-1 Handheld",
-    // Specs per OWON's HDS200 series page (owon.com.hk/products_owon_hds200_series_digital_oscilloscope), HDS2202S column. Photo: main image of the exact Amazon listing (B0BJVK6RV7), unit reads "OWON HDS2202S 200MHz Handheld oscilloscope". Amazon-buyable (In Stock) 2026-10-24 (third-party seller, shipped by Amazon).
+    // Specs per OWON's HDS200 series page (owon.com.hk/products_owon_hds200_series_digital_oscilloscope), HDS2202S column. Photo: official en.owon.com.cn HDS200-series page (https://en.owon.com.cn/productsdetail/hds200-series-2ch-digital-oscilloscope.html) hero shot, unit's LCD bezel reads "OWON HDS2202S 200MHz". The source CDN (omo-oss-image.thefastimg.com) blocks server-side/hotlink fetches with a 403, so this photo was downloaded via a real browser session (2026-12-26) and is self-hosted at /img/maker/ instead of linked remotely — this file is NOT picked up by automation/build-product-images.mjs (its `image:` value isn't an https URL), so it's stable across future re-runs. Checked the other 7 gallery photos on that page (back/side/probe angles): none show a distinct HDS272S-labeled unit, so that Pick stays on the placeholder (see below). Amazon-buyable (In Stock) 2026-10-24 (third-party seller, shipped by Amazon).
     name: "OWON HDS2202S",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "/img/maker/owon-hds2202s.webp",
     rating: 4.3,
     bottomLine: "A battery handheld that combines a 200 MHz two-channel scope, a 20,000-count multimeter and a 25 MHz generator.",
     verdict:
@@ -575,9 +575,9 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 70 MHz 3-in-1 Handheld",
-    // Specs per OWON's HDS200 spec sheet (files.owon.com.cn/specifications/HDS200.pdf) and owon.com.hk HDS200 series page (the web table's column alignment is unclear; the PDF and Amazon both give 250 MSa/s). Photo: main image of the exact Amazon listing (B094FR78JB, sold by SmartTek, OWON Store byline), unit reads "OWON HDS272S Handheld oscilloscope". Amazon-buyable 2026-10-24.
+    // Specs per OWON's HDS200 spec sheet (files.owon.com.cn/specifications/HDS200.pdf) and owon.com.hk HDS200 series page (the web table's column alignment is unclear; the PDF and Amazon both give 250 MSa/s). Photo: none. Re-checked 2026-12-26 with a real browser: en.owon.com.cn's HDS200-series page (https://en.owon.com.cn/productsdetail/hds200-series-2ch-digital-oscilloscope.html) only shows a front hero shot labeled "HDS2202S" (used for that Pick instead) plus 7 back/side/probe-angle photos of the same unit — no distinct HDS272S-labeled photo exists anywhere on the page. The Amazon listing photo was removed under the Associates image rules, so the card still shows the placeholder. Amazon-buyable 2026-10-24.
     name: "OWON HDS272S",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "", // No verified maker photo of this exact model (re-checked 2026-12-26)
     rating: 4.2,
     bottomLine: "A two-channel 70 MHz handheld with a 20,000-count meter and a 25 MHz signal generator.",
     verdict:
@@ -636,9 +636,9 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Pocket Mixed-Signal Scope",
-    // Specs per Miniware's DS213 product page (miniware.com.cn, via the Wayback Machine capture of 2023-05-28; the live site is down) plus the exact Amazon listing (B09XXBBRPF) for bandwidth and display, which Miniware's page omits. Photo: main image of that listing, bezel reads "MINIWARE" and "DS213". Amazon-buyable (In Stock) 2026-10-24 (third-party seller, shipped by Amazon).
+    // Specs per Miniware's DS213 product page (miniware.com.cn, via the Wayback Machine capture of 2023-05-28; the live site is down) plus the exact Amazon listing (B09XXBBRPF) for bandwidth and display, which Miniware's page omits. Photo: found the real manufacturer (2026-12-26) — "miniware.com.cn" is an unrelated domain; the actual maker is Guangzhou e-Design Intelligent Technology Co., Ltd (e-design.com.cn), which lists this exact unit under "Brands" as "MINIWARE DS213". Its product page photo (gcdn.meidianbang.cn CDN, fetchable directly, no hotlink block) is a clean studio shot, bezel/screen reads "MINIWARE" and "DS213". Self-hosted at /img/maker/ since it's a hand-verified source, not scanned from `image:` by automation/build-product-images.mjs. Amazon-buyable (In Stock) 2026-10-24 (third-party seller, shipped by Amazon).
     name: "MINIWARE DS213",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "/img/maker/miniware-ds213.webp",
     rating: 4.0,
     bottomLine: "A 129 g pocket scope with two analog and two digital channels plus a built-in signal generator.",
     verdict:

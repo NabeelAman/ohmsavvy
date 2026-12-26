@@ -136,9 +136,9 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 200MHz Value",
-    // Specs per siglentna.com (SDS1000X-E series). Photo: Amazon listing B06XZML6RD, panel reads "SDS1202X-E".
+    // Specs per siglentna.com (SDS1000X-E series). Photo: official siglentna.com product image, verified by eye 2026-12-26.
     name: "Siglent SDS1202X-E",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://siglentna.com/wp-content/uploads/2019/06/SDS1202X-1.jpg",
     rating: 4.5,
     bottomLine: "200 MHz on two channels with a fast 100,000 wfm/s update rate and standard serial decoding.",
     verdict:
@@ -414,9 +414,9 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best 4-Channel Scope + Generator",
-    // Specs per Rigol's MSO1000Z/DS1000Z datasheet and rigolna.com/products/digital-oscilloscopes/1000z/ (memory conflicts: datasheet 24 Mpts standard, series page 12 Mpts standard / 24 Mpts optional; series page lists decoding as optional). Photo: main image of the exact Amazon listing (B08JGZ218X), panel reads "RIGOL DS1104 Z Plus ... 4 Channel 100MHz 1GSa/s"; "-S" isn't printed but the generator "Source" key is visible. Amazon-buyable 2026-10-24 (third-party seller).
+    // Specs per Rigol's MSO1000Z/DS1000Z datasheet and rigolna.com/products/digital-oscilloscopes/1000z/ (memory conflicts: datasheet 24 Mpts standard, series page 12 Mpts standard / 24 Mpts optional; series page lists decoding as optional). Photo: official mall.rigol.com product image (RIGOL's own online store), panel reads "RIGOL DS1104 Z Plus" with the generator "Source" key visible, verified by eye 2026-12-26.
     name: "Rigol DS1104Z-S Plus",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://alc-sh-ecdata.oss-cn-shanghai.aliyuncs.com/160744ffabe6d10fb10628a97a04b44b.jpg",
     rating: 4.5,
     bottomLine: "A four-channel 100 MHz classic with a two-channel 25 MHz signal generator built in.",
     verdict:
@@ -512,9 +512,9 @@ export const picks: Pick[] = [
   {
     badge: "Best Touchscreen Tablet Scope",
     // Specs per fnirsi.com/products/1013d ("1013D Plus" is FNIRSI's style option for the 1013D sold with a P4100 100X probe; FNIRSI doesn't state ADC bits or the two-channel sample rate, and quotes memory as "240 Kbit"). No photo: the exact Amazon listing (B0BHHYMVKV, sold by FNIRSI's store) shows no model number on the unit, so no image is used. Amazon-buyable (In Stock) 2026-10-24.
-    // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B0BHHYMVKV, FNIRSI tablet with the P4100 probe.
+    // Photo: official fnirsi.com product image, "1013D Plus" style variant selected (bundled with the P4100 probe), verified by eye 2026-12-26.
     name: "FNIRSI 1013D Plus",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://www.fnirsi.com/cdn/shop/files/fnirsi-1013d-tablet-dual-channel-100mhz-1gss-touchable-panel-oscilloscopedigital-oscilloscopefnirsifnirsi-2481717.jpg",
     rating: 4.1,
     bottomLine: "A battery-powered tablet oscilloscope with a 7-inch touchscreen, sold with a 100X high-voltage probe.",
     verdict:
@@ -617,9 +617,9 @@ export const picks: Pick[] = [
   {
     badge: "Best 8-Channel Automotive USB Scope",
     // Specs per hantek.com/products/detail/13169 and the Hantek1008 manual Appendix A (100 kHz bandwidth is stated in the manual only; Hantek's 1008A/B/C pages share one spec table, including an ignition probe the Amazon kit photo doesn't show). No photo: the exact Amazon listing (B01EZWJRGG, Hantek Store byline) shows a case printed only "Hantek", so no image is used. Amazon-buyable 2026-10-24.
-    // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B01EZWJRGG, Hantek case and 8-lead kit.
+    // Photo: official hantek.com product image from the dedicated Hantek1008B product page, verified by eye 2026-12-26.
     name: "Hantek 1008B",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://www.hantek.com/uploadpic/hantek/image/20200606/20200606104458_825609962.jpg",
     rating: 3.9,
     bottomLine: "An eight-channel, 12-bit USB scope for slow automotive and sensor signals, run from a Windows PC.",
     verdict:
@@ -660,9 +660,9 @@ export const picks: Pick[] = [
     // "DSO-510", even though the title and fnirsi.com both call it "DSO-510" with identical specs — flagging the
     // conflict per CLAUDE.md rather than treating the two names as confirmed interchangeable. No physical-casing
     // photo shows any printed model number, so no image is used either way. Amazon-buyable (In Stock) 2026-10-24.
-    // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B0DKK5VB79 (no model printed on the unit; note the listing's own "How to Choose" graphic labels this column "DSO-153", a naming conflict in the seller's material).
+    // Photo: official fnirsi.com product image from the dedicated DSO-510 product page, verified by eye 2026-12-26 (naming caution above still applies).
     name: "FNIRSI DSO-510",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://www.fnirsi.com/cdn/shop/files/fnirsi-dso-510-10mhz-48mss-mini-handheld-digital-oscilloscope-signal-generatordigital-oscilloscopefnirsifnirsi-5855665.jpg",
     rating: 4.0,
     bottomLine: "A 1-channel pocket scope with a built-in signal generator, though its own listing disputes its name.",
     verdict:
@@ -684,8 +684,9 @@ export const picks: Pick[] = [
     // IPS touchscreen, 4000mAh battery. Photo: main image of this exact ASIN, bezel reads "FNIRSI" and "2C53P" (the
     // "Plus" in the title refers to the bundled carrying case, matching this listing's included components).
     // Amazon-buyable (In Stock) 2026-10-24.
+    // Photo: official fnirsi.com product image for the FNIRSI 2C53P (same hardware sold under the Amazon brand "WESTOBiG"), bezel reads "FNIRSI" and "2C53P", verified by eye 2026-12-26.
     name: "WESTOBiG 2C53P Plus",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://www.fnirsi.com/cdn/shop/files/fnirsi-2c53p-3-in-1-50mhz-250mss-dual-channel-tablet-touchable-oscilloscope-multimeter-dds-generatordigital-oscilloscopefnirsifnirsi-8874574.jpg",
     rating: 4.2,
     bottomLine: "A 3-in-1 scope/multimeter/generator handheld bundled with a carrying case.",
     verdict:
@@ -753,9 +754,9 @@ export const picks: Pick[] = [
     // (Oscilloscope, Instruction CD, Auto Probe, 4x alligator-clip cables, 4 coaxial connectors) does not mention
     // one — confirm with the seller before assuming it's in the box. No photo: like the 1008B listing, this case is
     // printed only "Hantek" with no model number, so no image is used. Amazon-buyable (in stock) 2026-10-24.
-    // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): main image of the exact listing B00BSR98KW, Hantek case and kit.
+    // Photo: official hantek.com product image from the dedicated Hantek1008C product page, verified by eye 2026-12-26.
     name: "Hantek 1008C",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://www.hantek.com/uploadpic/hantek/image/20200606/20200606104212_939515105.jpg",
     rating: 4.0,
     bottomLine: "The top tier of Hantek's shared 1008 automotive USB scope hardware, with more diagnostic software.",
     verdict:
@@ -795,9 +796,9 @@ export const picks: Pick[] = [
   },
   {
     badge: "Best Name-Brand Trainer Scope",
-    // Specs per Keysight's InfiniiVision 1000 X-Series data sheet 5992-3484EN (Nov 2024) and keysight.com (two N2142A probes, 3-year warranty). Photo: main image of the exact Amazon listing (B08F6DYVHB), panel reads "KEYSIGHT EDUX1052G ... 50 MHz 1 GSa/s" (Amazon serves it at 500 x 375 only). Amazon-buyable 2026-10-24 from third-party sellers only; the listing's bullet points describe a different instrument and were not used.
+    // Specs per Keysight's InfiniiVision 1000 X-Series data sheet 5992-3484EN (Nov 2024) and keysight.com (two N2142A probes, 3-year warranty). Photo: official keysight.com product image from the dedicated EDUX1052G product page, panel reads "KEYSIGHT EDUX1052G ... 50 MHz 1 GSa/s", verified by eye 2026-12-26. Amazon-buyable 2026-10-24 from third-party sellers only; the listing's bullet points describe a different instrument and were not used.
     name: "Keysight EDUX1052G",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "https://www.keysight.com/content/dam/keysight/en/img/migrated/scene7/products/1a/PROD-3049608-01.png",
     rating: 4.5,
     bottomLine: "Keysight's education scope: two 50 MHz channels, a 100,000 wfm/s update rate, a built-in 20 MHz generator, Bode plot and training signals.",
     verdict:

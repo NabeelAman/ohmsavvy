@@ -97,7 +97,7 @@ export const picks: Pick[] = [
     badge: "Best 12-bit Upgrade",
     // Specs per rigolna.com (DHO800 series page and datasheet). Photo: main image of the exact Amazon listing (B0CGHQHQN7), panel reads "DHO804".
     name: "Rigol DHO804",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "", // No verified maker photo of this exact model: rigol.com/mall.rigol.com's DHO800 photo reads "DHO814" (wrong variant); re-checked 2026-12-27 against Rigol's own DHO800_DataSheet_EN.pdf, which only shows one flagship hero photo for the whole family, labeled "DHO824" — same wrong-variant problem, no distinct DHO804 photo exists anywhere official.
     rating: 4.8,
     bottomLine: "Four channels, 12-bit resolution and a 7-inch touchscreen in a compact body that runs from USB-C power.",
     verdict:
@@ -299,7 +299,7 @@ export const picks: Pick[] = [
     // Specs per OWON's SDS1000 series product page and technical specification. No photo: neither the exact Amazon listing (B0781CXRP5) nor OWON's page shows a unit marked "SDS1102" (the main image is an SDS1022), so no image is used. Amazon-buyable (In Stock) 2026-10-24.
     // Photo (owner rule 2026-10-24: buyable on Amazon → use the listing photo): gallery image of the exact listing B0781CXRP5: an SDS1000-series front panel with a blank model badge (no model printed). The main image and other gallery shots show an SDS1022, so they are not used.
     name: "OWON SDS1102",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "", // No verified maker photo of this exact model: re-checked 2026-12-27 on en.owon.com.cn's live SDS1000-series page — all 8 gallery photos (front, back, side, every angle) read "SDS1202" on the front panel, none say "SDS1102". No distinct photo exists for this model.
     rating: 4.2,
     bottomLine: "A slim, light two-channel 100 MHz benchtop with a 7-inch screen and simple controls.",
     verdict:
@@ -318,7 +318,7 @@ export const picks: Pick[] = [
     badge: "Best Isolated USB Scope",
     // Specs per OWON's VDS series product page and datasheet (the Amazon bullets quote series-level figures that don't apply to this model; OWON lists 25 MHz, 100 MSa/s and 5K for the VDS1022I). Photo: main image of the exact Amazon listing (B07PRT5WMJ), device reads "VDS1022I". Amazon-buyable 2026-10-24.
     name: "OWON VDS1022I",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "", // No verified maker photo of this exact model: re-checked 2026-12-27 — en.owon.com.cn's current site has no VDS1022(I) product page at all, only a legacy software-download reference (the model was superseded by the VDS2000 series). No photo to find.
     rating: 4.1,
     bottomLine: "A small, USB-powered two-channel PC oscilloscope with an isolated USB connection, for laptop-based work.",
     verdict:
@@ -378,7 +378,7 @@ export const picks: Pick[] = [
     badge: "Best 125 MHz 12-bit",
     // Specs per Rigol's DHO900 datasheet (linked from rigolna.com/products/digital-oscilloscopes/dho900/). Photo: main image of the exact Amazon listing (B0CGHQC6ZP, sold by RIGOL Official Store), panel reads "RIGOL DHO914 125MHz ... 1.25GSa/s 12bit". Amazon-buyable (In Stock) 2026-10-24.
     name: "Rigol DHO914",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "", // No verified maker photo of this exact model: rigol.com/mall.rigol.com's DHO900 photo reads "DHO924S" (wrong variant); re-checked 2026-12-27 against Rigol's own DHO800_DataSheet_EN.pdf (covers the DHO900 family too), which only shows one flagship hero photo, labeled "DHO824" — no distinct DHO914 photo exists anywhere official.
     rating: 4.6,
     bottomLine: "Four 12-bit channels at 125 MHz with 16 logic inputs built in, in a compact USB-C powered body.",
     verdict:
@@ -397,7 +397,7 @@ export const picks: Pick[] = [
     badge: "Best 12-bit Scope + Generator",
     // Specs per Rigol's DHO900 datasheet (generator and Bode plot on S models only, datasheet footnote 7). Photo: main image of the exact Amazon listing (B0CGHRL266, sold by RIGOL Official Store), panel reads "RIGOL DHO914S 125MHz ... 1.25GSa/s 12bit" with the GI generator key. Amazon-buyable (In Stock) 2026-10-24.
     name: "Rigol DHO914S",
-    image: "", // Amazon-hosted photo removed 2026-12-11 (Associates image rules); no verified maker photo of this exact model
+    image: "", // No verified maker photo of this exact model: same DHO900-family page shows the "DHO924S" photo (wrong variant); re-checked 2026-12-27 against Rigol's own DHO800_DataSheet_EN.pdf — still only the one "DHO824" flagship hero photo for the whole DHO800/900 range, no distinct DHO914S photo exists anywhere official.
     rating: 4.6,
     bottomLine: "The DHO914 plus a built-in 25 MHz signal generator and Bode plot, for a one-box home lab.",
     verdict:

@@ -6,7 +6,7 @@ import { ToolShell } from "@/components/tools/ToolShell";
 import { buildMetadata } from "@/lib/metadata";
 
 const description =
-  "Free electronics calculators and reference charts: resistor color codes, Ohm's law, solder melting points and multimeter CAT ratings. Free, no sign-up.";
+  "Free electronics calculators and charts: resistor color codes, Ohm's law, LED resistors, solder melting points and multimeter CAT ratings. No sign-up.";
 
 export const metadata = buildMetadata({
   title: "Free Electronics Calculators and Tools",
@@ -98,7 +98,7 @@ export default function ToolsHubPage() {
         },
         {
           q: "Will you add more tools?",
-          a: "Yes, when a tool solves a real, recurring bench problem better than a paragraph of text can. Candidates include capacitor codes, voltage dividers and LED resistor sizing. Each new tool gets the same treatment as these: standard values only, a written explanation and automated checks against known answers.",
+          a: "Yes, when a tool solves a real, recurring bench problem better than a paragraph of text can. Candidates include capacitor codes, voltage dividers and battery runtime. Each new tool gets the same treatment as these: standard values only, a written explanation and automated checks against known answers.",
         },
       ]}
       next={[
@@ -154,6 +154,16 @@ export default function ToolsHubPage() {
               <span className="mt-2 text-sm text-muted leading-6">
                 Tick where you&apos;ll measure and the system voltage, and get the minimum CAT rating your meter and
                 leads should carry, with the IEC 61010 background.
+              </span>
+            </Link>
+          </li>
+          <li>
+            <Link prefetch={false} href="/tools/led-resistor-calculator" className={card}>
+              <span className="font-display text-xs uppercase tracking-wide text-accent">Calculator</span>
+              <span className="mt-1 font-semibold group-hover:text-accent transition-colors">LED Resistor Calculator →</span>
+              <span className="mt-2 text-sm text-muted leading-6">
+                Enter the supply, LED color or forward voltage, current and LEDs in series to get the resistor, the
+                next E12 and E24 value up, the real current and a safe wattage.
               </span>
             </Link>
           </li>

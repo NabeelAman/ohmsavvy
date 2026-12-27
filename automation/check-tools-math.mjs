@@ -1,5 +1,5 @@
 // Checks the /tools calculators' math against known values: resistor color codes (decode and
-// reverse lookup), E-series tables and Ohm's law/power. Node 22.18+ loads the .ts modules
+// reverse lookup), E-series tables, Ohm's law/power and LED series resistors. Node 22.18+ loads the .ts modules
 // directly (type stripping). Run: node automation/check-tools-math.mjs
 import {
   decodeBands,
@@ -11,6 +11,7 @@ import {
   E_SERIES,
 } from "../src/lib/tools/resistor.ts";
 import { solve, formatEng } from "../src/lib/tools/ohms-law.ts";
+import { ledResistor, nextEUp, recommendWattage } from "../src/lib/tools/led.ts";
 
 let failures = 0;
 let passes = 0;
@@ -143,6 +144,63 @@ eq("formatEng 4700", formatEng(4700, "Ω"), "4.7 kΩ");
 eq("formatEng 0.06", formatEng(0.06, "W"), "60 mW");
 eq("formatEng 999.96", formatEng(999.96, "V"), "1 kV");
 eq("formatEng 1e-6", formatEng(1e-6, "A"), "1 µA");
+
+// --- LED resistor ---
+// 5 V, red 2.0 V, 20 mA: 3 V / 0.02 A = 150 Ω exactly (an E12 value), 0.06 W; 2 × 0.06 = 0.12 W fits 1/8 W.
+const l1 = ledResistor({ supply: 5, vf: 2, currentMa: 20, count: 1 });
+eq("LED 5V red exact", l1.exactOhms, 150);
+eq("LED 5V red E12", l1.e12.ohms, 150);
+eq("LED 5V red E24", l1.e24.ohms, 150);
+eq("LED 5V red current", l1.e12.current, 0.02);
+eq("LED 5V red resistor W", l1.e12.resistorPower, 0.06);
+eq("LED 5V red rating 1/8 W", l1.e12.rating, 0.125);
+eq("LED 5V red LED W", l1.e12.ledPower, 0.04);
+eq("LED 5V red efficiency", l1.efficiency, 0.4);
+// 12 V, 3 white at 3.1 V, 20 mA: 2.7 / 0.02 = 135 Ω -> E12 150, E24 150 -> 18 mA, 48.6 mW -> 1/8 W.
+const l2 = ledResistor({ supply: 12, vf: 3.1, currentMa: 20, count: 3 });
+eq("LED 12V 3 white exact", l2.exactOhms, 135);
+eq("LED 12V 3 white E12", l2.e12.ohms, 150);
+eq("LED 12V 3 white E24", l2.e24.ohms, 150);
+eq("LED 12V 3 white current", l2.e12.current, 0.018);
+eq("LED 12V 3 white rating", l2.e12.rating, 0.125);
+eq("LED 12V 3 white efficiency", l2.efficiency, 0.775);
+// 9 V, red 2.0 V, 20 mA: 350 Ω -> E12 390 (17.9 mA, 0.1256 W -> 2x = 0.251 W -> 1/2 W), E24 360 (19.4 mA, 0.136 W -> 1/2 W).
+const l3 = ledResistor({ supply: 9, vf: 2, currentMa: 20, count: 1 });
+eq("LED 9V red exact", l3.exactOhms, 350);
+eq("LED 9V red E12", l3.e12.ohms, 390);
+eq("LED 9V red E24", l3.e24.ohms, 360);
+eq("LED 9V red E12 current", l3.e12.current, 7 / 390);
+eq("LED 9V red E12 rating", l3.e12.rating, 0.5);
+eq("LED 9V red E24 rating", l3.e24.rating, 0.5);
+// 12 V, red, 20 mA: 500 Ω -> E12 560, E24 510.
+const l4 = ledResistor({ supply: 12, vf: 2, currentMa: 20, count: 1 });
+eq("LED 12V red E12", l4.e12.ohms, 560);
+eq("LED 12V red E24", l4.e24.ohms, 510);
+// 3.3 V, red, 10 mA: 130 Ω -> E12 150, E24 130 (exact).
+const l5 = ledResistor({ supply: 3.3, vf: 2, currentMa: 10, count: 1 });
+eq("LED 3.3V red exact", l5.exactOhms, 130);
+eq("LED 3.3V red E12", l5.e12.ohms, 150);
+eq("LED 3.3V red E24", l5.e24.ohms, 130);
+// Two white LEDs need 6.2 V: a 5 V supply can't drive them.
+eq("LED no headroom", ledResistor({ supply: 5, vf: 3.1, currentMa: 20, count: 2 }), { ok: false, reason: "no-headroom", stringVolts: 6.2 });
+eq("LED equal volts no headroom", ledResistor({ supply: 6, vf: 3, currentMa: 20, count: 2 }).ok, false);
+eq("LED invalid count", ledResistor({ supply: 5, vf: 2, currentMa: 20, count: 1.5 }).ok, false);
+eq("LED invalid zero mA", ledResistor({ supply: 5, vf: 2, currentMa: 0, count: 1 }).ok, false);
+// Parallel strings multiply supply current.
+eq("LED 3 strings supply current", ledResistor({ supply: 5, vf: 2, currentMa: 20, count: 1, strings: 3 }).supplyCurrentE12, 0.06);
+// Low headroom flag: 5 V with 2 red LEDs at 2.2 V leaves 0.6 V (12%).
+eq("LED low headroom", ledResistor({ supply: 5, vf: 2.2, currentMa: 20, count: 2 }).lowHeadroom, true);
+eq("nextEUp 150 E12", nextEUp(150, "E12"), 150);
+eq("nextEUp 151 E12", nextEUp(151, "E12"), 180);
+eq("nextEUp 9.9 E12", nextEUp(9.9, "E12"), 10);
+eq("nextEUp 830 E12", nextEUp(830, "E12"), 1000);
+eq("nextEUp 4.71k E24", nextEUp(4710, "E24"), 5100);
+eq("wattage 0.06 W", recommendWattage(0.06), 0.125);
+eq("wattage 0.0625 W", recommendWattage(0.0625), 0.125);
+eq("wattage 0.07 W", recommendWattage(0.07), 0.25);
+eq("wattage 0.4 W", recommendWattage(0.4), 1);
+eq("wattage 1.2 W -> over 2 W", recommendWattage(1.2), null);
+eq("24V 350mA over 2 W", ledResistor({ supply: 24, vf: 3.2, currentMa: 350, count: 1 }).e12.rating, null);
 
 console.log(`${passes} checks passed, ${failures} failed.`);
 if (failures) process.exit(1);

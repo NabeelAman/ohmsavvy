@@ -198,4 +198,9 @@ export const TOOLS = [
     title: "Multimeter CAT Rating Guide",
     desc: "Choose where you'll measure and get the minimum CAT rating and voltage your meter should carry.",
   },
+  {
+    href: "/tools/led-resistor-calculator",
+    title: "LED Resistor Calculator",
+    desc: "Supply voltage, LED color and current in; the series resistor, nearest E12/E24 value and wattage out.",
+  },
 ];

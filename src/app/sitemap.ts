@@ -47,6 +47,7 @@ const staticPages = [
   "/tools/ohms-law-calculator",
   "/tools/solder-melting-point-chart",
   "/tools/multimeter-cat-rating-guide",
+  "/tools/led-resistor-calculator",
 ];
 
 const allRoutes = [...staticPages, ...content.map((c) => c.href), ...localeRoutes];

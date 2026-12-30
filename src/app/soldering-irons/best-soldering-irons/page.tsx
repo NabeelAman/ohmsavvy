@@ -176,6 +176,10 @@ export const picks: Pick[] = [
     pros: ["USB-C PD or DC input; 65W adapter in the box", "Motion-sensing sleep and Boost button", "Takes TS100 tips"],
     cons: ["400°C ceiling is lower than bench stations", "Maximum wattage not clearly stated by Miniware", "Amazon listing is a kit sold by a third-party seller"],
     ctaHref: "https://www.amazon.com/dp/B0BF63H4ZC?tag=ohmsavvy-20",
+    unavailable: {
+      note: "Amazon lists the Miniware TS101 as currently unavailable (checked 2026-12-30). The Pinecil V2 is the closest in-stock alternative: a portable USB-C smart iron in the same class.",
+      alternative: "Pinecil V2",
+    },
   },
   {
     badge: "Best Budget Station",

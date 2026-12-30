@@ -65,11 +65,8 @@ export const multimeterCatalogPicks: Pick[] = [
     ],
     pros: ["0.01 µA and 0.01 Ω resolution at 60,000 counts", "Fast latching BeepLit continuity (<100 µs)", "Relative zero, Max/Min/Avg and crest capture"],
     cons: ["0.2 mV/µA burden is higher than the BM235's", "No data logging or PC connection"],
+    // Availability re-checked 2026-12-30: back in stock on Amazon (buy box).
     ctaHref: "https://www.amazon.com/dp/B08N61LF4Z?tag=ohmsavvy-20",
-    unavailable: {
-      note: "Amazon lists the EEVblog Brymen BM786 as currently unavailable (checked 2026-11-28). The Fluke 87V is the in-stock alternative for high-resolution electronics and CAT IV work.",
-      alternative: "Fluke 87V",
-    },
   },
   {
     badge: "Best Budget Meter for Electronics",

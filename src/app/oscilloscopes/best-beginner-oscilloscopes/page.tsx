@@ -92,6 +92,10 @@ export const picks: Pick[] = [
     pros: ["Built-in waveform generator saves bench space", "Solid 100MHz bandwidth for the price", "Compact footprint"],
     cons: ["Only 2 channels, vs. 4 on the Rigol and Siglent", "The built-in generator is single-channel (25 MHz)"],
     ctaHref: "https://www.amazon.com/dp/B0D6B7HRMG?tag=ohmsavvy-20",
+    unavailable: {
+      note: "Amazon lists the Hantek DSO2D10 as currently unavailable (checked 2026-12-30). The Siglent SDS1202X-E is the closest in-stock two-channel bench alternative, though it has no built-in signal generator.",
+      alternative: "Siglent SDS1202X-E",
+    },
   },
   {
     badge: "Best 12-bit Upgrade",

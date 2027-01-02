@@ -76,6 +76,7 @@ log(run(`node automation/trailing-slash-stubs.mjs "${resolve(BUILD, "out")}"`, B
 run("git checkout -q --detach origin/gh-pages", PAGES);
 // The main-branch commit the live site was built from ("Deploy <sha>: ..."), so IndexNow only gets the changed pages.
 const prevSha = (run("git log -1 --format=%s", PAGES).match(/^Deploy ([0-9a-f]{7,40})/) || [])[1] || "";
+log(`Previous deploy: ${prevSha || "unknown (IndexNow will send only recently changed pages)"}`);
 // robocopy exit codes below 8 mean success. In a git worktree .git is a FILE
 // (a gitdir pointer), so it must be excluded with /XF as well as /XD, or /MIR
 // deletes it and the worktree stops being a repository.

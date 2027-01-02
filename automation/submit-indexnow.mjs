@@ -1,4 +1,4 @@
-// Submits every page on the site to Bing's IndexNow endpoint so new and
+// Submits the pages changed since the last deploy to the IndexNow endpoint so new and
 // changed pages get picked up near-instantly instead of waiting for a crawl.
 // Wired as the npm "postbuild" script, so it runs automatically on every
 // production deploy (Vercel runs `npm run build`, which runs `postbuild`
@@ -31,22 +31,41 @@ function extractRoutes() {
 
 // Only the pages this deploy changed (page files under src/app since the previous production deploy), plus the
 // homepage. Re-sending all ~600 URLs on every deploy made Bing and partners re-crawl the whole site each time
-// (Vercel usage review, 2026-11-10). If the previous commit isn't available, fall back to every route.
+// (Vercel usage review, 2026-11-10), and Bing Webmaster Tools flags it as "IndexNow is in batch mode" (2027-01-02:
+// 91K URLs submitted since October). Changed pages also include routes whose sitemap lastmod (real content changes,
+// from scripts/update-sitemap-lastmod.mjs) is newer than the previous deploy. Never falls back to the whole site:
+// if the previous deploy is unknown, only pages changed in the last 3 days are sent.
+function lastmodSince(all, sinceIso) {
+  let map = {};
+  try {
+    map = JSON.parse(readFileSync("src/lib/sitemap-lastmod.json", "utf8"));
+  } catch {
+    return [];
+  }
+  const since = Date.parse(sinceIso);
+  return all.filter((r) => map[r] && Date.parse(map[r]) > since);
+}
+
 function changedRoutes(all) {
   const prev = process.env.VERCEL_GIT_PREVIOUS_SHA || process.env.PREVIOUS_DEPLOY_SHA;
-  if (!prev) return null;
-  let files;
-  try {
-    files = execFileSync("git", ["diff", "--name-only", prev, "HEAD", "--", "src/app"], { encoding: "utf8" }).split(/\r?\n/);
-  } catch {
-    return null;
-  }
-  const known = new Set(all);
   const changed = new Set(["/"]);
-  for (const file of files) {
-    const m = file.match(/^src\/app\/(.+)\/page\.tsx$/);
-    if (m && !m[1].includes("[") && known.has(`/${m[1]}`)) changed.add(`/${m[1]}`);
+  const known = new Set(all);
+  let since = new Date(Date.now() - 3 * 864e5).toISOString();
+  if (prev) {
+    try {
+      since = execFileSync("git", ["log", "-1", "--format=%cI", prev], { encoding: "utf8" }).trim() || since;
+      const files = execFileSync("git", ["diff", "--name-only", prev, "HEAD", "--", "src/app"], { encoding: "utf8" }).split(/\r?\n/);
+      for (const file of files) {
+        const m = file.match(/^src\/app\/(.+)\/page\.tsx$/);
+        if (m && !m[1].includes("[") && known.has(`/${m[1]}`)) changed.add(`/${m[1]}`);
+      }
+    } catch (err) {
+      console.warn(`IndexNow: could not diff against previous deploy ${prev} (${String(err.message).slice(0, 120)}); using the last 3 days of lastmod.`);
+    }
+  } else {
+    console.warn("IndexNow: previous deploy SHA unknown; using the last 3 days of lastmod.");
   }
+  for (const r of lastmodSince(all, since)) changed.add(r);
   return [...changed];
 }
 
@@ -58,7 +77,7 @@ async function main() {
   }
 
   const all = extractRoutes();
-  const routes = changedRoutes(all) ?? all;
+  const routes = changedRoutes(all);
   const urlList = routes.map((r) => `${SITE}${r}`);
 
   const res = await fetch(ENDPOINT, {
